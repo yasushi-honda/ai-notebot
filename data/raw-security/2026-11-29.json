@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-29",
+  "collectedAt": "2026-11-28T22:01:38.686Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-dacaf5de12",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "College Board confirms data breach after unauthorized password changes",
+      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+      "publishedAt": "2026-11-28T17:45:59.000Z",
+      "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]"
+    },
+    {
+      "id": "s-2074afbb61",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+      "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+      "publishedAt": "2026-11-28T15:32:49.000Z",
+      "summary": "Official distribution channels for the Q-Dir and DesktopOK Windows utilities were compromised to deliver trojanized installers containing Python-based remote access malware. [...]"
+    },
+    {
+      "id": "s-ed56aac972",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+      "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+      "publishedAt": "2026-11-28T08:08:11.000Z",
+      "summary": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in response to a number of posts on Reddit. \"Unfortunately, a small number of pCloud Pass user email"
+    },
+    {
+      "id": "s-ef65d14bf3",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "GMOペパボへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/11/28/110735",
+      "publishedAt": "2026-11-28T02:07:35.000Z",
+      "summary": "2026年11月27日、GMOペパボは「ロリポップ！レンタルサーバー」などで第三者による不正アクセスが確認され、顧客情報が漏えいしたことが判明したと公表しました。ここでは関連する情報をまとめます。 データ分析基盤を経由した顧客情報の持ち出し GMOペパボは原因について、サービス利用者のWebサイトではなく自社の内部システムへの不正アクセスだとしている(出典: 2)。 攻撃と対処の流れは次のとおり(出典: 1, 2)。 第三者が内部システムに不正アクセス。不正アクセスには認証情報が使われた *1 データ分析基盤を経由して、顧客情報を含むデータを外部に持ち出し 11月24日、データ分析基盤の監査ログで不審なデータダウンロードを検知 同日、使用された認証情報を無効化してアクセス経路を遮断 顧客情報が持ち出されるまでの流れ ロリポップ！ほかの顧客情報漏えい 漏えいした可能性のある顧客情報は以下4サ"
+    },
+    {
+      "id": "s-b766baa71e",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "SAP confirms security incident after suspicious GitHub activity",
+      "url": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
+      "publishedAt": "2026-11-27T09:56:36.000Z",
+      "summary": "SAP has confirmed to BleepingComputer that it took urgent action to protect its customers after detecting suspicious activity in its IT environment. [...]"
+    },
+    {
+      "id": "s-c4f4c770d4",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft pushes emergency hotpatch to fix Windows Server crashes",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
+      "publishedAt": "2026-11-27T09:08:16.000Z",
+      "summary": "Microsoft has released an emergency hotpatch update to address Windows Server 2025 crashes triggered after installing this month's security hotpatch update (KB5131077). [...]"
+    },
+    {
+      "id": "s-fb43673d03",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
+      "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
+      "publishedAt": "2026-11-27T08:06:58.000Z",
+      "summary": "​A 12-year-old critical vulnerability in the Linux kernel's Network File System (NFS) server, tracked as CVE-2026-99362, allows remote attackers to gain root privileges. [...]"
+    },
+    {
+      "id": "s-cdb45c3a37",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「ESX」「vCenter」などVMware製品に23件の脆弱性",
+      "url": "https://www.security-next.com/193422",
+      "publishedAt": "2026-11-26T23:44:49.000Z",
+      "summary": "「ESX」「vCenter」などVMware製品に23件の脆弱性 Broadcomは、「VMware ESX」や「VMware vCenter」など複数製品に関するセキュリティアドバイザリを公開した。「クリティカル」とされる脆弱性も複数含まれる。 同社は現地時間2026年11月24日にセキュリティアドバイザリを公開。CVEベースで23件の脆弱性について明らかにした。重要度がもっとも高い「クリティカル（Critical）」とされる脆弱性は4件。「重要（Important）」とされる脆弱性が6件、「中（Moderate）」が10件、「低（Low）」が3件だった。 「VMware ESX」では、「I/Oフィルタサービス」において域外メモリに書き込むおそれがある脆弱性「CVE-2026-123910」や、解放後のメモリを使用する脆弱性「CVE-2026-123911」が判明。いずれもリモートよりホスト上でコードを実行されるおそれがある。 「VMware vCenter」では、ディレクトリサービスにおいて認証を回避される脆弱性「CVE-2026-123903」が明らかとなった。認証を回避してリモートからシステムへアクセスできるという。これら3件について、同社は共通脆弱性評価システム「CVSSv3.1」のベーススコアを「9.8」と評価している。 また「VMware ESX」「VMware Workstation」「VMware Fusion」に共通する脆弱性として、USBコントローラにおいて域外メモリへの書き込みが可能となる「CVE-2026-123912」が明らかとなった。 （Security NEXT - 2026/11/27 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-424b54fae6",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「ミツモア」にシステムの脆弱性を悪用した不正アクセス、最大36万6,850件の情報が取得される",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/27/56913.html",
+      "publishedAt": "2026-11-26T23:05:02.000Z",
+      "summary": "550 views 株式会社ミツモアは11月16日、同社が運営する「ミツモア」サービス（ https://meetsmore.com ）への不正アクセスについて発表した。 これは「ミツモア」サービスに第三者から不正アクセスがあり、同社システムの一部機能の脆弱性を悪用し、顧客情報が外部に漏えいしたというもの。本不正アクセスに先立ち、同社以外の外部で入手したと推測されるIDとパスワードを用いた不正ログインが201件のアカウントで発生している。 同社によると、同社システムには事業者の空き状況を表示するための機能に脆弱性があり、第三者は同脆弱性を悪用し、不正ログインしたアカウントから情報を取得している。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによる個人情報漏えいに関するお詫びとお知らせ 関連記事 サイバーセキュリティクラウドの開発環境に不正アクセス、GitHubに保存されていた個人情報が漏えいした可能性 2026.11.19 Thu 8:05 SecureNaviが利用するクラウドサービス「Notion」のAI機能の委託先に不正アクセス、回答を含むやりとりの記録が漏えいした可能性 2026.11.19 Thu 8:05 Notion AIの処理を委託していたFireworks AI社に不正アクセス、LRMのワークスペースでのやり取りが流出した可能性 2026.11.19 Thu 8:05 スリーシェイクが利用するNotion AIの委託先に不正アクセス 2026.11.19 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-aec088604e",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "NCA Annual Conference 2026 にエーアイセキュリティラボが出展・登壇",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/27/56912.html",
+      "publishedAt": "2026-11-26T23:00:07.000Z",
+      "summary": "41 views 株式会社エーアイセキュリティラボは11月18日、一般社団法人日本シーサート協議会が12月2日から4日に開催する「NCA Annual Conference 2026」 に出展・登壇すると発表した。 一般社団法人日本シーサート協議会が主催する「NCA Annual Conference 2026」は、「攻める、守る、そこには人がいる」をテーマに、AI時代における脅威の変化と、それに立ち向かうCSIRTの新たな役割について、多様な立場の実務者とともに考えるイベント。 エーアイセキュリティラボのブースでは、生成AIを活用した「AeyeScan」による脆弱性診断を体感できる。 また、エーアイセキュリティラボの講演「AI時代のセキュリティ対策の要諦「いつでも・誰でも、脆弱性診断」の実現方法」では、同社 事業企画部 ディレクターの阿部一真氏がAIを活用して診断の手間やコストを抑え、「いつでも・誰でも」実施できる環境をつくる方法を紹介するとともに、脆弱性診断を無理なく継続するための考え方と実践方法について解説する。 ・「NCA Annual Conference 2026」概要 日時：12月2日13:00-18:00 12月3日10:00-20:00 12月4日10:00-18:00 会場：12月2日 株式会社インターネットイニシアティブ（飯田橋） 12月3日・4日 赤坂インターシティコンファレンス 形式：展示・リアルセミナー 参加費：無料（事前登録制） 詳細： https://annualconf.nca.gr.jp/ 申込： https://annualconf.nca.gr.jp/register ・「AI時代のセキュリティ対策の要諦「いつでも・誰でも、脆弱性診断」の実現方法」概要 日時：12月3日17:40～18:00 会場：the AIR 講師：エーアイセキュリティラボ 事業企画部 ディレクター 阿部一真氏 《ScanNetSecurity》 一次情報または関連リンク エーアイセキュリティラボ 関連記事 AI 時代の CSIRT のあり方を探る「NCA Annual Conference 2026」12月2日～4日 開催 2026.9.10 Thu 8:00 エーアイセキュリティラボ、「A2B攻撃」に特化した診断ツールを近日中に提供 2026.10.26 Mon 8:00 「AeyeScan」に生成 AI を搭載したモバイルアプリ脆弱性診断機能を追加 2026.10.8 Thu 8:00 12 / 18・12 / 19 開催「NCA Annual Conference 2025」にエーアイセキュリティラボ出展、セミナー登壇 2025.12.4 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-52c959f289",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ITreview Grid Award 2026 Fall 脆弱性管理ツール部門「GMOサイバー攻撃 ネットde診断 ASM」が「Leader」を初受賞",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/27/56911.html",
+      "publishedAt": "2026-11-26T23:00:02.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-f7bb767a40",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Joomla」に58件の脆弱性 - 「クリティカル」は4件",
+      "url": "https://www.security-next.com/193353",
+      "publishedAt": "2026-11-26T00:07:34.000Z",
+      "summary": "「Joomla」に58件の脆弱性 - 「クリティカル」は4件 コンテンツ管理システム「Joomla」に複数の脆弱性が明らかとなった。開発チームでは、脆弱性へ対処したアップデートを提供している。 開発チームは現地時間2026年11月24日、セキュリティアップデートとなる「Joomla 6.2.1」「同5.4.11」を公開した。CVEベースで58件のセキュリティ修正を実施。このうち4件については、共通脆弱性評価システム「CVSSv3.1」のベーススコアによる重要度が4段階中もっとも高い「クリティカル（Critical）」と評価されている。 「CVE-2026-123214」は、インストーラにおける認証回避の脆弱性。すでに運用中のウェブサイトでも、インストール用のディレクトリが残存する場合、認証を必要とすることなく設定を書き換えることが可能だという。 またメディアを取り扱うカスタムフィールドの処理に脆弱性「CVE-2026-129393」が確認された。入力フォームを定義するXML生成時のエスケープ処理に不備が存在。フォームの定義を操作され、リモートよりコードを実行されるおそれがある。 ログの出力処理における「競合状態」の脆弱性「CVE-2026-127297」にも対応。保護用のヘッダがない状態でログファイルが再生成され、リモートよりコードを実行されるおそれがあるという。 （Security NEXT - 2026/11/26 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-e29f2446df",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ビックカメラグループが委託するアララ提供のメール配信システムに不正アクセス、1,520万4,757件の顧客情報漏えいを確認",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/26/56902.html",
+      "publishedAt": "2026-11-25T23:05:03.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-82eeb57b52",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "既存IdPを置き換えずにAIエージェントを安全管理、Oktaが「XAA」ベースの標準サポートを開始",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/26/56901.html",
+      "publishedAt": "2026-11-25T23:00:13.000Z",
+      "summary": "84 views Okta Japan株式会社は11月19日、「Okta for AI Agents」および「Agent SSO」でのサードパーティ製アイデンティティプロバイダ（IdP）の標準サポートを発表した。 サードパーティ製IdPに標準対応することで、従業員とAIエージェントのアイデンティティを、Ping、Descope、OracleなどのCross App Access（XAA）対応IdPに置いたまま運用できるため、企業は既存のアイデンティティ基盤を置き換えることなく活用できる。また、Oktaが保護するアプリやリソースに対しAIエージェントがアクセスできる範囲を安全に保護・監査できる他、利用者がAIエージェントと連携するたびに同意画面を承認する必要がなくなり、一度のサインインで済むようになる。 同機能は、Oktaが主導して策定したオープン標準「XAA」をベースに構築されており、企業がAIエージェントの動作を管理するルールを定義しつつ、アプリケーションとAIエージェントを安全に連携させることが可能で、顧客はAIエージェントのセキュリティに関して単一ベンダーのアプローチに縛られることなく、カスタムコネクタを作成せずにサードパーティ製IdPをOktaへ直接接続できる。 サードパーティ製IdPのサポートは、「Okta for AI Agents」および「Agent SSO」を利用している顧客向けに11月19日から一般提供（GA）を開始している。 Okta AI担当SVP兼GMのHarish Peri氏は「サードパーティ製IdPのサポートにより、企業は数年がかりのアイデンティティ統合を待つことなく、今四半期中にも新しいチームに共有のAIエージェントを導入できるようになります。」とコメントしている。 《ScanNetSecurity》 一次情報または関連リンク Okta Japan 関連記事 2 線部門向けリスク評価クラウド「2線の匠クラウド」が Okta Integration Network に SAML 連携で登録 2026.11.19 Thu 8:00 Okta Blog 第21回「パスキー」って何が安全？ 仕組みと知っておくべきリスクをリージョナルCSO板倉景子が解説 2026.11.16 Mon 8:20 プロンプトインジェクション防止や最小権限適用を実現する「Okta for AI Agents」新機能 2026.7.28 Tue 8:00 「ユーザーができること＝ AI ができること」Okta for AI Agents が目指す統制の形 2026.6.10 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-2c5961d467",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "チーム「GMOイエラエ」が「HITCON Cyber Range 2026」のセキュリティ企業部門で13チーム中1位に",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/26/56900.html",
+      "publishedAt": "2026-11-25T23:00:09.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-52d414ca32",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "クラウドストライク、AI 保護をハードウェア層へ拡張 NVIDIAと連携",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/26/56899.html",
+      "publishedAt": "2026-11-25T23:00:07.000Z",
+      "summary": "100 views クラウドストライク合同会社は11月17日、AIネイティブなセキュリティをソフトウェアからシリコンレベルへ拡張するため、NVIDIAとの連携を強化すると発表した。 「NVIDIA OpenShellリファレンスアーキテクチャ」を基盤として、クラウドストライクはAIDR（AI検知・対応）ソリューションの「CrowdStrike Falcon Guardian」をセキュアなランタイムソフトウェアの「NVIDIA OpenShell」と統合する。また、シリコン内での制御を実現する「NVIDIA Sentry」との統合も予定している。これらの機能でAIエージェントのセキュリティをソフトウェアからシリコンレベルへ拡張し、企業がソフトウェアおよびインフラストラクチャ全体で自律型AIの安全性を確保できるよう支援するという。 両社の連携強化で、CrowdStrike Falcon GuardianのAIDR機能がNVIDIA OpenShellリファレンスアーキテクチャ全体に拡張され、下記が可能になる。 ・自律型AIの安全性を大規模に確保：NVIDIA OpenShellとの統合で、エージェントへのプロンプト、モデルとのインタラクション、ランタイムアクティビティをFalconプラットフォームの広範なセキュリティコンテキストと関連付けることで、企業はAIエージェントのワークフロー全体で悪意のある振る舞いを検出しやすくなる。 ・マシンスピードでの脅威の隔離：今後予定されているBlueField-4 DPU上のNVIDIA Sentryとの統合で、AIDR、アウトオブバンド監視、シリコン内でのポリシー適用が連携し、企業はソフトウェアランタイムを越えて、エージェントの危険な振る舞いを検出して封じ込めやすくなる。 NVIDIAでvice president of enterpriseを務めるJustin Boitano氏は「本番環境で稼働するエージェントの安全性を確保するには、ランタイムから基盤インフラストラクチャまでを保護する必要があります。NVIDIA OpenShellリファレンスアーキテクチャは、ランタイムセキュリティとハードウェアベースの制御を実現するための基盤となります。クラウドストライクのAIDR（AI検知・対応）機能と連携し、AIエージェントに包括的なセキュリティを大規模に提供できるよう取り組んでいます」とコメントしている。 《ScanNetSecurity》 一次情報または関連リンク クラウドストライク 関連記事 シャドー AI からエージェントまで一括保護 ～ クラウドストライクが AIDR「Falcon Guardian」発表 2026.9.25 Fri 8:00 攻撃モデル Red Tempest と防御モデル Blue Solano を統合 ～ 新 AI「CrowdStrike SafeMind」発表 2026.9.16 Wed 8:00 クラウドストライクと AWS が AI セキュリティコンテスト「AI Unlocked: Agents of Chaos」を共同開催、賞金総額10万ドル 2026.8.27 Thu 8:00 Microsoft Marketplace で CrowdStrike Falcon プラットフォームの購入が可能に 2026.3.18 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマ"
+    },
+    {
+      "id": "s-225d71a6c9",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "PHPにセッション処理・リクエスト処理・メモリ管理などに関連する複数の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/26/56898.html",
+      "publishedAt": "2026-11-25T23:00:03.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-a9a0d91dba",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Thunderbird」に深刻な脆弱性 - 署名付メールで詐称可能",
+      "url": "https://www.security-next.com/193277",
+      "publishedAt": "2026-11-24T23:35:02.000Z",
+      "summary": "「Thunderbird」に深刻な脆弱性 - 署名付メールで詐称可能 Mozilla Foundationは、メールクライアント「Thunderbird」のセキュリティアップデートを公開した。電子署名が付いたメールで送信元を詐称できる脆弱性も判明し、対応している。 現地時間2026年11月24日に「Thunderbird 161」および「同153.8」に関するセキュリティアドバイザリを公開したもの。前者では115件、後者では91件の脆弱性を修正した。アドバイザリの重要度はいずれも4段階中もっとも高い「クリティカル（Critical）」とされる。 個別に見ると、今回修正された脆弱性のなかで唯一「クリティカル（Critical）」と評価されているのが、「OpenPGP」による電子署名付きメールの処理に関する脆弱性「CVE-2026-136226」。 メールヘッダの処理に不備があり、電子署名の検証に用いる送信元とは異なる送信元を画面上に表示させることが可能だった。受信者が攻撃者の公開鍵を受け入れている場合、画面上に表示された送信元が正しく署名したメールであるかのように見せかけることができるという。 「同161」では62件、「同153.8」では55件の脆弱性が「高（High）」とされている。細工されたメールを開くと、認証済みの「IMAP」接続を通じて任意のIMAPコマンドを実行される脆弱性「CVE-2026-136227」を修正した。 （Security NEXT - 2026/11/25 ） ツイート 関連リンク PR 関連記事"
+    }
+  ]
+}
