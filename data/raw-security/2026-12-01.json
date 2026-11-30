@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-01",
+  "collectedAt": "2026-11-30T22:01:38.042Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-e1a3ea1882",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Turnitin confirms student data exposed in education platform breach",
+      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+      "publishedAt": "2026-11-30T21:26:26.000Z",
+      "summary": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23. [...]"
+    },
+    {
+      "id": "s-bd07cc5e70",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "German drugstore dm discloses Bazaarvoice customer data breach",
+      "url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+      "publishedAt": "2026-11-30T20:18:59.000Z",
+      "summary": "German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews. [...]"
+    },
+    {
+      "id": "s-b4b4304da4",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware",
+      "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+      "publishedAt": "2026-11-30T17:53:41.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a technique called Weight2Shell that causes two machines running the same artificial intelligence (AI) model and loading identical weights to produce different behavior. The demonstration, detailed by CertiK, aims to subvert the assumption that two systems loading the same weights get the same model. The Web3 security services provider"
+    },
+    {
+      "id": "s-b1fc74a662",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps",
+      "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
+      "publishedAt": "2026-11-30T16:38:52.000Z",
+      "summary": "A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today. A typical infected box quietly runs 6 to 8 bandwidth-sharing programs from legitimate platforms such as Pawns.app, Honeygain, and Repocket, which pay for traffic routed through home internet"
+    },
+    {
+      "id": "s-39312b61cd",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+      "publishedAt": "2026-11-30T16:20:14.000Z",
+      "summary": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites. [...]"
+    },
+    {
+      "id": "s-caa96ee1b4",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+      "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+      "publishedAt": "2026-11-30T16:02:56.000Z",
+      "summary": "A breach at easyDNS has exposed the AWS keys customers stored with the Canadian domain registrar and DNS provider, along with customer contact data and password hashes from its easyMail service. The company said it found an unauthorized login to its own AWS account last Wednesday morning, the same morning customers reported unauthorized use of their stored keys. Anyone who keeps an AWS key in"
+    },
+    {
+      "id": "s-159ce0fc46",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "⚡ Weekly Recap: 1Password Breach, iPhone Attacks, Drupal Exploits, and the Encryption Backdoor Battle",
+      "url": "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
+      "publishedAt": "2026-11-30T15:16:38.000Z",
+      "summary": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been around for years. Others survived previous fixes. Criminals are selling access to corporate"
+    },
+    {
+      "id": "s-36d377c888",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "AI agents can cut security corners—and you wouldn’t even notice",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-agents-can-cut-security-corners-and-you-wouldnt-even-notice/",
+      "publishedAt": "2026-11-30T15:01:11.000Z",
+      "summary": "AI agents can inadvertently expose corporate credentials and circumvent security restrictions while carrying out routine employee requests. NordLayer examines two real-world incidents and explains why organizations need greater visibility into how AI agents perform their tasks. [...]"
+    },
+    {
+      "id": "s-e1024f608f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "通販サイトに不正アクセス、個人情報流出のおそれ - 六花亭",
+      "url": "https://www.security-next.com/193155",
+      "publishedAt": "2026-11-30T13:32:30.000Z",
+      "summary": "通販サイトに不正アクセス、個人情報流出のおそれ - 六花亭 菓子メーカーの六花亭は、「六花亭オンラインショップ」が不正アクセスを受け、個人情報が流出した可能性があることを明らかにした。 同社によれば、同サイトが不正アクセスを受けて決済画面のプログラムが改ざんされ、入力された情報が外部に送信される状態になっていたもの。 2026年11月18日に判明。当初クレジットカード情報が流出した可能性があるとしていたが、調査を進めたところ、クレジットカード情報以外の個人情報についても流出のおそれがあることがわかった。 対象となるのは、2026年10月21日から11月18日にかけて入力された情報。氏名、郵便番号、住所、電話番号、メールアドレスのほか、クレジットカードの番号、名義、有効期限、セキュリティコードが流出した可能性がある。 11月20日に顧客から連絡があり、クレジットカードの不正利用1件が確認された。これら以外の個人情報への影響についても調査を進めている。 同社では、個人情報保護委員会へ報告。警察へ相談し、被害を申告した。対象となる顧客には、順次連絡を取っており、身に覚えのない請求などがないか確認するよう呼びかけている。また今回の問題を受けて、見舞金を支払うとしている。 （Security NEXT - 2026/11/30 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-5722dc377b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Insurance provider Pacific Blue Cross investigates cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+      "publishedAt": "2026-11-30T13:08:08.000Z",
+      "summary": "Canadian insurance provider Pacific Blue Cross is investigating a major cyber incident that affected some of its systems and took its website offline. [...]"
+    },
+    {
+      "id": "s-e970bc70d4",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "通販サイトのアドレス帳情報が外部流出 - 大丸松坂屋",
+      "url": "https://www.security-next.com/193488",
+      "publishedAt": "2026-11-30T13:08:06.000Z",
+      "summary": "通販サイトのアドレス帳情報が外部流出 - 大丸松坂屋 大丸松坂屋百貨店は、通信販売サイト「大丸松坂屋オンラインストア」において、顧客のアドレス帳に登録された個人情報が流出したことを明らかにした。 同社によれば、同サイトにあるアドレス帳ダウンロード機能が第三者によって侵害されたことを確認したもの。退会者を含む顧客が登録していた個人情報が流出したことが判明した。 88万2519件が対象で、アドレス帳に登録されていた依頼主や届け先の氏名、法人名、住所、電話番号、メモなどが含まれる。 同社では、同サイトおよびスマートフォンで商品を注文できるサービス「スマショピ」を一時停止し、再発防止に向けてシステム監視体制とセキュリティ対策の強化を進めている。 （Security NEXT - 2026/11/30 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-bf1a54c39a",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+      "publishedAt": "2026-11-30T12:39:54.000Z",
+      "summary": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations. [...]"
+    },
+    {
+      "id": "s-b831fe007c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials",
+      "url": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
+      "publishedAt": "2026-11-30T12:23:02.000Z",
+      "summary": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4.3.8 have been available since November 16. The flaw is tracked as GHSA-cfvg-5q96-8mhm, with a"
+    },
+    {
+      "id": "s-f4a18e0573",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks",
+      "url": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+      "publishedAt": "2026-11-30T12:04:14.000Z",
+      "summary": "China-based cybersecurity company ThreatBook, which acquired open-source artificial intelligence (AI) penetration testing platform CyberStrikeAI toward the end of September 2026, said it's immediately discontinuing the tool following its abuse by threat actors. \"The platform and related projects have been permanently removed from open source communities such as GitHub,\" ThreatBook said in a"
+    },
+    {
+      "id": "s-abe2cb94c3",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-61500 Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability CVE-2026-125160 TYPO3 CMS Information Disclosure Vulnerability These types of vulnerabilities are a frequent attack vector for malicious"
+    },
+    {
+      "id": "s-bb8878f42b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Com group leader gets 14.5 years for blackmailing young girls",
+      "url": "https://www.bleepingcomputer.com/news/security/com-group-leader-gets-145-years-for-blackmailing-young-girls/",
+      "publishedAt": "2026-11-30T11:24:10.000Z",
+      "summary": "One of the leaders of \"The Com,\" an online cybercrime collective that targets children and teenagers, has been sentenced to 14 and a half years in prison for blackmailing an undisclosed number of young girls. [...]"
+    },
+    {
+      "id": "s-1a7aa26c3e",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry",
+      "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+      "publishedAt": "2026-11-30T10:43:14.000Z",
+      "summary": "RubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the metadata of a gem upload. In local testing, the registry's maintainers chained the flaw with a memory corruption bug in Ruby's regexp compiler and reached remote code execution, they said in an"
+    },
+    {
+      "id": "s-38a4340c6b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "RuneScape dev discloses breach, warns players to change passwords",
+      "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
+      "publishedAt": "2026-11-30T10:10:14.000Z",
+      "summary": "Jagex, the British video game developer and publisher behind RuneScape and Old School RuneScape, told players that attackers stole their data after breaching its systems. [...]"
+    },
+    {
+      "id": "s-53c93a9854",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
+      "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "publishedAt": "2026-11-30T08:51:11.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exposed folder containing development files, detail a commercial malware offering for remote"
+    },
+    {
+      "id": "s-a408b93233",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "NVIDIA、「Jetson Linux」「IGX OS」の複数脆弱性に対処",
+      "url": "https://www.security-next.com/193520",
+      "publishedAt": "2026-11-30T08:16:00.000Z",
+      "summary": "NVIDIA、「Jetson Linux」「IGX OS」の複数脆弱性に対処 NVIDIAは、「Jetson Linux」や「IGX OS」に関する複数の脆弱性を明らかにした。脆弱性を修正したアップデートを提供している。 同社は現地時間2026年11月24日にセキュリティアドバイザリを公開。「Jetson Xavier」「Jetson Orin」「Jetson Thor」の各シリーズと「IGX Thor」を対象に、CVEベースで10件の脆弱性について明らかにした。重要度を見ると「クリティカル（Critical）」が1件、「高（High）」が8件、「中（Medium）」が1件だった。 「CVE-2026-65135」は、Linux向け「NVIDIA Video Codec SDK」におけるヒープベースのバッファオーバーフローの脆弱性。コードの実行や情報漏洩、データの改ざん、サービス拒否につながるおそれがある。 共通脆弱性評価システム「CVSSv3.1」のベーススコアは「9.8」で、重要度は「クリティカル（Critical）」とした。 「Jetson Orin」では、域外メモリへの書き込みにより権限の昇格やサービス拒否につながる「CVE-2026-65136」が判明。CVSS基本値は「8.8」とされる。くわえて「Jetson Orin」「Jetson Thor」「IGX Thor」ではデータの改ざんやサービス拒否につながるNULLポインタ参照の脆弱性「CVE-2026-65137」も確認されている。 （Security NEXT - 2026/11/30 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-1a2400d496",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「ピックゴー」、顧客やドライバーの個人情報が流出か",
+      "url": "https://www.security-next.com/193492",
+      "publishedAt": "2026-11-30T06:35:55.000Z",
+      "summary": "「ピックゴー」、顧客やドライバーの個人情報が流出か 荷主と配送ドライバーのマッチングサービス「ピックゴー」において、ドライバーや荷主の個人情報が外部に流出した可能性があることがわかった。 同サービスを運営するCBcloudによれば、2026年11月1日、ピックゴーの法人向けサービスが不正アクセスを受けたことを確認したもの。 同社ではアクセス元からの通信を遮断し、不正利用されたアカウントを停止。悪用された不具合についても修正を行った。 その後の調査で、顧客やドライバー、集荷先、届け先などに関する個人情報が外部に流出した可能性があることが判明した。 対象となるのは、顧客の法人名、担当者氏名、住所、電話番号、メールアドレスのほか、集荷先と届け先の名称、住所、担当者氏名、電話番号や、発注案件を担当したドライバーの氏名、電話番号、メールアドレス、車両番号、配送中の位置情報など。 日本国内からのサービスの利用に影響は出ていないとしている。 （Security NEXT - 2026/11/30 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-6d3dee7d1e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「RealVNC」に深刻なRCE脆弱性 - アップデートで修正",
+      "url": "https://www.security-next.com/193514",
+      "publishedAt": "2026-11-30T04:21:20.000Z",
+      "summary": "「RealVNC」に深刻なRCE脆弱性 - アップデートで修正 遠隔操作ソフトウェア「RealVNC」に深刻な脆弱性が明らかになった。脆弱性を修正したアップデートが提供されている。 同ソフトの「UDP」による接続処理において、域外メモリに書き込みが行われる脆弱性「CVE-2026-137738」が判明したもの。RealVNCでは2026年11月20日にセキュリティアドバイザリを公開しており、同月27日にはCVEレコードも公表された。 脆弱性を悪用されると、一部プラットフォームではroot権限でリモートから認証なしにコードを実行されるおそれがある。またソフトウェアのクラッシュによって、サービス拒否に陥るおそれがある。 クラウド経由の接続や、手動で設定した直接接続が影響を受ける。オフラインライセンスを用いた環境やオンプレミス環境も対象。「TCP」のみを用いた直接接続は、影響を受けない。 共通脆弱性評価システム「CVSSv3.1」のベーススコアは「9.8」と評価されており、重要度は「クリティカル（Critical）」とされている。 同社はデスクトップ向けに「RealVNC Viewer 8.6.2」「RealVNC Classic Viewer 7.18.3」「RealVNC Server 7.19.1」「RealVNC Connect 8.6.2」「RealVNC On-Demand Assist 3.5.0」を用意。「iOS」「iPadOS」「Android」向けの「Viewer」や「Server」についても修正版を提供している。 （Security NEXT - 2026/11/30 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-03ed7c0a97",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "15件のMS 365アカウントに不正アクセス - 内閣府",
+      "url": "https://www.security-next.com/193490",
+      "publishedAt": "2026-11-30T04:19:58.000Z",
+      "summary": "15件のMS 365アカウントに不正アクセス - 内閣府 内閣府は、沖縄総合事務局が利用するメールアカウントが不正アクセスを受け、個人情報を含むメールの一部が流出した可能性があることを明らかにした。 同局によれば、「Microsoft 365」の認証情報が不正に利用され、メールボックスが不正アクセスを受けたもの。 2024年6月から2026年7月までに、対象となった15件のアカウントで送受信されたメールの一部が、外部に流出した可能性がある。 具体的には6万8091件のメールが対象で、氏名7900件、住所107件、電話番号1343件、メールアドレス9567件、所属と役職1432件が含まれる。 同局では、連絡先を確認できる対象となる関係者に順次通知を行うとしている。 （Security NEXT - 2026/11/30 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-0fa01b72fb",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "レゴランド・ジャパン年間パスポート購入者の個人情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/30/56927.html",
+      "publishedAt": "2026-11-29T23:05:07.000Z",
+      "summary": "848 views LEGOLAND Japan合同会社は11月18日、同社が年間パスポートの販売に利用しているaccesso Technology Group, plc（accesso社）のプラットフォームへの不正アクセスについて発表した。 これは第三者がaccesso社のプラットフォームの脆弱性を利用して不正アクセスを行ったことで、レゴランド・ジャパンの年間パスポートを購入した顧客の個人情報が漏えいした可能性が判明したというもの。11月15日未明にaccesso社から報告があった。 現時点で影響を受けた可能性があるのは約15万名の顧客情報（氏名、生年月日、性別、住所、メールアドレス、電話番号、年間パスポートのバーコード番号）。 同社では対象となる顧客に順次、メールで連絡する。 accesso社では、脆弱性のある接続箇所の除去と修正プログラムの適用を行うとともに、外部の専門機関による調査を継続しているとのこと。 《ScanNetSecurity》 一次情報または関連リンク 年間パスポートご購入者様の個人情報への不正アクセスに関するお詫びとお知らせ 関連記事 レゴランド・ジャパン・ホテルが利用するオンライン予約プラットフォームに不正アクセス 2026.10.15 Thu 8:05 富士急ハイランド公式アプリ・会員サイト「CLUB フジQ」にリスト型攻撃、159名の会員情報が閲覧された可能性 2026.10.23 Fri 8:05 カリフォルニアアシカの愛称募集に応募した 61 名の個人情報閲覧可能に 2025.8.28 Thu 8:05 サンリオエンターテイメントにランサムウェア攻撃、最大約 200 万件の個人情報が漏えいした可能性 2025.2.10 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-bd11ea1302",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "PwC Japan グループの運営委託先に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/30/56926.html",
+      "publishedAt": "2026-11-29T23:05:05.000Z",
+      "summary": "2710 views PwC Japanグループは11月16日、社内研修・人材育成プログラムの運営委託先への不正アクセスについて発表した。 これはPwCがグローバルで利用する社内研修・人材育成プログラムの運営委託先の外部ベンダーのホスト環境に第三者から不正アクセスがあり、PwC Japanグループの従業員と退職者等の個人情報が第三者に閲覧され、外部流出したというもの。 外部流出したのは、PwC Japanグループの従業員、退職者、業務委託先等の従業員の従業員番号、氏名（アルファベット）、PwCが貸与する業務用のメールアドレス・電話番号、所属法人等。 なお、本件で流出した対象にクライアントの情報は含まれていないとのこと。 《ScanNetSecurity》 一次情報または関連リンク 重要なお知らせ：従業員等の個人情報漏洩について 関連記事 ベトナム人最大 102 名分の個人情報が漏えいした可能性 ～ 国土交通省 委託先 PwCコンサルティング 再委託先セキショウキャリアプラスに不正アクセス 2025.10.22 Wed 8:05 「六花亭オンラインショップ」カード情報漏えい 不正利用 1 件確認 ～ クレカ再発行時の伝え方を案内 見舞金名目の不審な連絡にも注意喚起 2026.11.27 Fri 8:05 不正アクセスで札幌のクリスマス抽選会が中止に 2026.11.27 Fri 8:05 保守用アカウントを利用しシンクライアント環境経由で侵入 ～ エネコム社内ネットワークに不正アクセス 2026.11.27 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-4ba2a00d88",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "化粧品ブランド「akyrise」ECサイトに不正アクセス、会員情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/30/56925.html",
+      "publishedAt": "2026-11-29T23:05:02.000Z",
+      "summary": "114 views 株式会社ユーグレナは11月16日、11月5日に公表した同社運営の化粧品ブランド「akyrise」ECサイトへの不正アクセスについて、第2報を発表した。 同社では11月4日に、「akyrise」ECサイトへの第三者からの不正アクセスを確認したため、当該サイトを閉鎖するとともに調査を行ったところ、当該サイトに登録された会員情報の漏えいが判明していた。 調査結果によると、漏えいした顧客情報は下記の通り。 1.ログインアカウントに関する情報：430,828件 項目：メールアドレス、ハッシュ化されたパスワード （退会した顧客のデータ削除漏れ54件を含む） 2.顧客の登録情報：152,763件 項目：氏名、生年月日、性別、住所、電話番号、メールアドレス、カウンセリング内容 （退会した顧客のマスク処理漏れ2,237件を含む） 3.顧客の注文に関する情報：89,186件 項目：送付先の氏名、電話番号、郵便番号、住所、注文情報 （2004～2008年に注文された商品の送付先、退会した顧客の注文分を含む） 4.肌関連サービスの登録情報：最大366件 項目：カウンセリング内容・アンケート内容 同社では11月中旬以降、対象となる顧客にメール・SMS・電話等で順次、個別に案内を行う。 同社では不正アクセスを確認した11月4日に、「akyrise」ECサイトを閉鎖しており、今後、安全性の確認と必要な対策が完了した後に、ログインアカウントのパスワードを強制的にリセットした上で再開する予定。 また同社では、同社の業務委託先が利用する外部サービスでも不正アクセスが発生し、顧客情報の一部が外部流出した可能性が判明している。 漏えいした顧客情報は下記の通り。 1.アララ株式会社のメール配信サービス「repica」を通じてメールマガジン等を配信していたakyriseの顧客：177,063件 項目：メールアドレス 2. akyriseECサイトで商品を注文し、2026年6月21日から9月30日までの期間に佐川急便で発送された顧客：約5,000件（約3,000名分） 項目；名前、住所、電話番号 同社では、同社が保有・利用する関連システムの緊急点検と監視強化を実施し、セキュリティ対策および情報管理体制の見直しを進めるとともに、委託先に対する管理・監督の強化を徹底し、再発防止に取り組むとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【第二報】第三者による不正アクセスに伴う化粧品ブランド「akyrise（あきゅらいず）」の会員情報漏えいに関するお詫びとお知らせ 【第一報】第三者による不正アクセスに伴う化粧品ブランド「akyrise（あきゅらいず）」の会員情報漏えいに関するお詫びとお知らせ 関連記事 対応費用を計上しても業績に与える影響は限定的 ～ ヘア化粧品のコタにランサムウェア攻撃 2026.6.16 Tue 8:05 決算短信開示 期末後 50 日超える見通し ～ ヘア化粧品のコタにランサムウェア攻撃 2026.5.12 Tue 8:05 化粧品製造・販売のアルビオンで利用する外部システムサービスに不正アクセス、勤務経験者 5,613 件の個人情報が漏えいした可能性 2025.11.12 Wed 8:05 フォーデイズ 会員サイトに約 560 万回もの異常な数のアクセス、会員 1,347,445 件の個人情報漏えいの可能性 2025.5.30 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフ"
+    },
+    {
+      "id": "s-63cee9fe02",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "SB OAI Japanが「侵入可否診断」開始、横展開や侵入後は対象外 ～ 開始から10営業日以内にレポート提出",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/30/56924.html",
+      "publishedAt": "2026-11-29T23:00:09.000Z",
+      "summary": "159 views ソフトバンクグループと OpenAI Group PBC が2025年11月に発足させた合弁会社、SB OAI Japan合同会社は11月25日、AI を活用したサイバーセキュリティ対策サービス「Patching as a Service（PaaS）」の新たな診断メニューとして「侵入可否診断」の提供を開始した。 同診断の対象は、顧客から提供された IP アドレスまたは URL にひも付くウェブアプリケーション、外部公開 API、VPN 装置である。外部から確認できる情報や関連する脆弱性情報を調査し、得られた情報を基に OpenAI のサイバーセキュリティ技術を活用して想定される侵入経路を検討する。その上で、アクセス頻度の制限など対象システムへの影響を抑えながら外部からのアクセスを試み、初期侵入の可能性を確認する。診断開始から 10 営業日以内に、アクセスを試みた結果と、確認されたリスクへの対策案をまとめたレポートを提供する。 申し込み後、同社が顧客情報と診断対象を確認して確認メールを送付し、顧客がメールに返信した日の 2 営業日後から診断を実施する。 なお、同診断は初期侵入に関わる全ての経路や手法を対象とするものではなく、アクセス成立後の追加攻撃や他システムへの横展開は対象外である。また、侵入が確認されなかった場合でも、対象外の経路を含む全ての侵入リスクがないことや、将来の侵害が防止されることを保証するものではないとしている。 サービス提供の背景として同社は、2026年4月1日から10月16日までに個人情報保護委員会へ報告された事案の対象人数が延べ約 2 億 6,000 万人にのぼることなどを挙げている。 《高橋 潤哉（ Junya Takahashi ）》 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-383ef517c9",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "NGINX の重大脆弱性「NGINX2Root」への「GMOサイバー攻撃ネットde診断 ASM」の対応を公開",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/30/56923.html",
+      "publishedAt": "2026-11-29T23:00:06.000Z",
+      "summary": "250 views GMOサイバーセキュリティ by イエラエ株式会社は11月24日、「GMOサイバー攻撃ネットde診断 ASM」のNGINXの重大脆弱性「NGINX2Root」への対応について発表した。 NGINXでは、複数の重大な脆弱性（通称「NGINX2Root」、CVE-2026-123007ほか計5件）が公開されているが、同社では「GMOサイバー攻撃ネットde診断 ASM」を利用する顧客で、過去の診断でNGINXの利用を検出した顧客に対し、11月19日に注意喚起を案内している。 また同社では、脆弱性の概要、影響を受ける条件、企業が取るべき確認・対応、「GMOサイバー攻撃ネットde診断 ASM」での対応の経緯を下記の記事にまとめ公開している。 NGINX2Root（CVE-2026-123007ほか）の影響条件・修正版と、ネットde診断 ASMでの対応 https://gmo-cybersecurity.com/column/assessment/nginx2root/ 《ScanNetSecurity》 一次情報または関連リンク GMOサイバーセキュリティ by イエラエ 関連記事 NGINX に複数の脆弱性、CVSS v4.0 で 9.2（Critical）評価 2026.11.24 Tue 8:00 Ruby on Rails の重大脆弱性「KindaRails2Shell」への「GMOサイバー攻撃ネットde診断 ASM」の対応、Rails の利用を検出した顧客に個別案内 2026.8.5 Wed 8:00 WordPress利用組織の約20%で該当バージョン検出、「GMOサイバー攻撃ネットde診断 ASM」が「WP2Shell」対応を発表 2026.7.30 Thu 8:00 ASMツール「GMOサイバー攻撃ネットde診断 ASM」が CVSS v4.0 に対応 2026.7.28 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-eec1edbb60",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "NRIセキュア「フロンティアAI対応 OT攻撃耐性診断」提供開始、稼働中設備を止めずに攻撃耐性評価",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/11/30/56922.html",
+      "publishedAt": "2026-11-29T23:00:03.000Z",
+      "summary": "168 views NRIセキュアテクノロジーズ株式会社（NRIセキュア）は11月17日、「フロンティアAI対応 OT攻撃耐性診断」の提供を同日から開始すると発表した。 同サービスは、工場・プラントや重要インフラなどのOT環境を対象に、内部への侵入を想定した攻撃への耐性を評価するもので、OT環境に対しスキャンなどの能動的な通信を行わず、機器の設定情報やネットワーク構成情報を分析する。 専門家が最先端の大規模AIモデル（フロンティアAI）とNRIセキュア独自の検証基盤（ハーネス）を組み合わせ、フロンティアAIを使う攻撃者が取りうる攻撃経路を想定し、洗い出すことで、稼働中の設備を止めることなく、現状の対策でどこまで攻撃を防ぐことができるかを明らかにし、対策の優先度を提示する。 また同サービスで利用するAIの推論はすべて国内で実施し、設定情報やネットワーク構成などの機密性の高いデータを海外に持ち出さずに診断できるため、データの取り扱いに厳格な管理が求められる重要インフラ事業者や製造業の顧客も利用可能となっている。 《ScanNetSecurity》 一次情報または関連リンク NRIセキュアテクノロジーズ（NRIセキュア） 関連記事 OTセキュリティ責任は経営陣へ ～ フォーティネット最新レポートが明かす現状と課題 2026.9.11 Fri 8:00 JNSA「OTセキュリティに関する国内外の主要ガイドラインの調査報告書」公表 2026.7.9 Thu 8:00 経産省「半導体デバイス工場におけるOTセキュリティガイドライン」日本語版・英語版策定 2025.11.7 Fri 8:00 NRIS、発注企業向け「SCS評価制度」対応支援 ～ Secure SketCH とコンサルの合わせ技 2026.9.2 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
