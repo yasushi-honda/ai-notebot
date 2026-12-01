@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-02",
+  "collectedAt": "2026-12-01T22:01:51.470Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-e2708393d2",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+      "publishedAt": "2026-12-01T21:59:05.000Z",
+      "summary": "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent kits. [...]"
+    },
+    {
+      "id": "s-39e5c7060e",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+      "publishedAt": "2026-12-01T20:35:25.000Z",
+      "summary": "Fake Windows applications disguised as two-factor authentication tools and an AI image upscaler were available on the Microsoft Store between September and November. [...]"
+    },
+    {
+      "id": "s-d1dfacd322",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "UK probes suspected AI-powered cyberattack on pensions department",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "publishedAt": "2026-12-01T19:59:41.000Z",
+      "summary": "The Department for Work and Pensions (DWP) in the UK was compromised last week in a cyberattack that likely relied on artificial intelligence tools. [...]"
+    },
+    {
+      "id": "s-ac72c4a16c",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Canada says AI-driven attack breached its export permit system",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+      "publishedAt": "2026-12-01T18:07:57.000Z",
+      "summary": "Canada says AI-driven attack breached its export permit system By Bill Toulas December 1, 2026 01:07 PM 0 Canada&rsquo;s federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools. Global Affairs Canada (GAC) discovered the attack on November 25 and took steps to contain and mitigate it. The confirmation follows a wave of threat activity detected within the government's networks. &ldquo;Over the course of the past several weeks, the Government of Canada has detected unauthorized activity within its networks that appears to be the result of malicious cyber threat actors using AI-enabled tools,&rdquo; the Canadian government stated . &ldquo;Similar incidents have been detected by other organizations within Canada and around the world.&rdquo; NEXCOL is an online export controls portal operated by GAC that exporters use to submit permit and certification requests, amend existing applications, and track progress. The platform hosts documents submitted by applicants and issued permits available for download. The government&rsquo;s statement does not specify if the NEXCOL breach impacted user records or documents, or if any data was stolen from the system. BleepingComputer has contacted the Canadian government to ask about this possibility, and we will update this post with their response once received. Following the incident, Global Affairs Canada temporarily took NEXCOL offline to implement protective measures an"
+    },
+    {
+      "id": "s-79e5fce23d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Anthropic cryptography disclosure draws backlash after RSA panic",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/",
+      "publishedAt": "2026-12-01T17:50:15.000Z",
+      "summary": "Anthropic is facing criticism over how it handled its latest AI-assisted cryptography research after days of widespread speculation that a frontier AI model had cracked RSA-2048 encryption [...]"
+    },
+    {
+      "id": "s-72366b3fa0",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
+      "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
+      "publishedAt": "2026-12-01T16:50:26.000Z",
+      "summary": "Meta-owned WhatsApp on Monday urged Apple iOS users to update their devices to the latest version following the discovery of malware being used to infect vulnerable iPhones running older versions of the mobile operating system. \"A vulnerability in older versions of iOS allows malware to compromise your iPhone simply by visiting a malicious website, putting all your apps, including WhatsApp, at"
+    },
+    {
+      "id": "s-c91957f115",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+      "publishedAt": "2026-12-01T16:31:45.000Z",
+      "summary": "AI models at Google and Anthropic independently found a critical flaw in EDK II's network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday. The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads. In lab"
+    },
+    {
+      "id": "s-c7e50ee592",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Google lets users opt out of AI training on Search activity without disabling Search history",
+      "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+      "publishedAt": "2026-12-01T16:10:33.000Z",
+      "summary": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely. [...]"
+    },
+    {
+      "id": "s-c19fcf7112",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "カゴヤ・ジャパンのデータセンター電源設備障害についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/02/010355",
+      "publishedAt": "2026-12-01T16:03:55.000Z",
+      "summary": "2026年11月28日、カゴヤ・ジャパンはデータセンターの電源設備に障害が発生し、一部サービスでサーバーに接続できない状態になっていると公表しました。ここでは関連する情報をまとめます。 電源設備の障害でサーバーに接続できない状態 2026年11月28日15時20分頃、カゴヤ・ジャパン株式会社のデータセンターで電源設備に障害が発生し、一部サービスでアクセスできない等の事象が起きた(出典: 1, 8)。 *1 カゴヤはXで16時39分、15時20分頃から同社のサーバーに接続できない障害が発生していると告知。同社のWebページ、サポートサイト、お知らせページにも接続できない状態と明記(出典: 2)。 データセンターの電源設備は同日17時31分に復旧した(出典: 8)。カゴヤはXで17時53分、現時点で不正アクセス等のセキュリティ事象によるものではないことを確認していると告知(出典: 3, 4)。"
+    },
+    {
+      "id": "s-7533c27b71",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys",
+      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "publishedAt": "2026-12-01T15:40:23.000Z",
+      "summary": "A flaw in Docker Sandboxes, which runs AI coding agents inside isolated virtual machines, meant a third-party agent kit could steal the API keys the product is designed to keep out of the agent's reach. After one approval from the developer, a later update to that kit could send their real Anthropic, OpenAI, or GitHub key to a server the attacker controls, with no new prompt, Endor Labs"
+    },
+    {
+      "id": "s-8904f7b963",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Why the Service Desk Must Rethink Identity Verification",
+      "url": "https://www.bleepingcomputer.com/news/security/why-the-service-desk-must-rethink-identity-verification/",
+      "publishedAt": "2026-12-01T15:01:11.000Z",
+      "summary": "AI-powered voice cloning and deepfakes are making traditional identity verification methods increasingly unreliable for IT service desks. Specops Software explains how mandatory identity verification and stronger account recovery controls can help defend against impersonation attacks. [...]"
+    },
+    {
+      "id": "s-306be0b987",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Japan's largest power company JERA hacked, operations unaffected",
+      "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+      "publishedAt": "2026-12-01T14:18:36.000Z",
+      "summary": "Japan's largest power company JERA hacked, operations unaffected By Sergiu Gatlan December 1, 2026 09:18 AM 0 JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data. Founded in April 2015, JERA is a joint venture and wholly owned subsidiary of Chubu Electric Power and the Tokyo Electric Power Company, with an installed power generation capacity of about 67 GW, and produces roughly one-third of the country's electricity supply. In a Sunday statement , the power giant said that threat actors who gained access to its network stole more than 400 and noted that the breach didn't affect its power generation facilities or power supply operations. A follow-up notice on Monday revealed that the stolen data includes business partner information and a number of undisclosed email addresses. The company also added once again that the incident didn't affect its operations and that no financial information was exposed in the breach. \"We are currently investigating the content and scope of the information that has been leaked to the public, but we have not confirmed any information that could have a significant impact on the stable supply of electricity or the operation of power plants,\" JERA said . \"In addition, there is a possibility that some information, such as email addresses and business partners, may have been included, and we are currently investigating the content and scope of this information. No"
+    },
+    {
+      "id": "s-f52106f16b",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "コミュニティサイトで登録情報の改ざんや情報流出 - ミツカン",
+      "url": "https://www.security-next.com/193576",
+      "publishedAt": "2026-12-01T13:59:44.000Z",
+      "summary": "コミュニティサイトで登録情報の改ざんや情報流出 - ミツカン Mizkanは、コミュニティサイト「ミツカン 365」において、登録情報の流出や改ざんが確認されたことを明らかにした。 同社によれば、2026年10月30日、同サイトに対する第三者のアクセスにより、会員情報の改ざんと流出が発生したもの。 勝手にニックネームが変更されたと複数の問い合わせが11月2日にあり、調査を進めたところ不正アクセスや個人情報の流出を確認。サイトを同日停止した。 同サイトの会員情報を変更する機能や、画面に情報を表示するしくみに不備があり、第三者が悪用して登録情報を書き換えた。くわえて、設置された不正プログラムにより個人情報が取得されたという。 501人分の会員情報の改ざんが判明しており、顧客29人に関しては、システム上で識別するために用いるIDやメールアドレスが流出した。このうち26人については、特典交換やキャンペーン応募などの回数も含まれる。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-0ab06658cf",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "個人情報を含む行政文書ファイルが所在不明 - 厚労省",
+      "url": "https://www.security-next.com/193571",
+      "publishedAt": "2026-12-01T13:35:57.000Z",
+      "summary": "個人情報を含む行政文書ファイルが所在不明 - 厚労省 厚生労働省は、研修に関する決裁文書が綴じられたファイルが所在不明となっていることを明らかにした。 同省によれば、2013年度に同省労働基準局の職員が受講した研修に関する行政文書ファイルを紛失したもの。さらにファイルを探す過程で、別の行政文書ファイル3件も見当たらないことがわかった。 問題の行政文書ファイルには、研修実施に関する決裁文書などが綴じられており、文書には約1400人分の個人情報が含まれる。 具体的には、同省職員の氏名や所属部署、役職、住所、電話番号、生年月日、性別、メールアドレス、健康診断結果のほか、講師や関係省庁の職員の氏名、所属部署、役職、勤務先の住所、メールアドレス、性別、研修実施機関の代表者の氏名などが記載されていた。 これら行政文書については保存期限を迎えていたが、法律で必要とされる総理大臣の同意が得られておらず、引き続き適切に管理しておく必要があったという。 連絡が取れる対象者には、経緯を説明し、謝罪するとしている。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-31d74a7dcc",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+      "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+      "publishedAt": "2026-12-01T12:36:27.000Z",
+      "summary": "Attackers have flooded Hugging Face and GitHub with thousands of fake game-cheat pages that steer users toward malware, and the one payload recovered so far is a Windows program built to steal browser passwords, cookies, and gaming sessions. Software supply chain security company JFrog said today it identified 3,501 Hugging Face Spaces, the AI platform's hosted app pages, linked to 1,559"
+    },
+    {
+      "id": "s-f21a6a1257",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "三井ショッピングパークアプリで会員情報が流出",
+      "url": "https://www.security-next.com/193159",
+      "publishedAt": "2026-12-01T12:36:02.000Z",
+      "summary": "三井ショッピングパークアプリで会員情報が流出 三井不動産と三井不動産商業マネジメントは、両社が運営する三井ショッピングパークアプリにおいて、会員情報の一部が流出したことを明らかにした。 両社によれば、2026年11月18日、同アプリに対する第三者のアクセスを確認。同日、被害拡大を防ぐため、同アプリのサービス提供を停止した。 調査の結果、三井ショッピングパークポイント会員情報の一部が流出したことが判明した。対象となるのは、約311万9000人。氏名や生年月日、性別、住所、電話番号、メールアドレス、会員番号などが含まれる。 両社では、個人情報保護委員会へ報告。対象となる顧客に対しては、三井不動産商業マネジメントがメールなどで順次連絡を取るとしている。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-67ac72207b",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "サイバー攻撃で受講者の個人情報が流出 - NHK文化センター",
+      "url": "https://www.security-next.com/193565",
+      "publishedAt": "2026-12-01T12:26:50.000Z",
+      "summary": "サイバー攻撃で受講者の個人情報が流出 - NHK文化センター NHK文化センターは、同社の講座受講者に関する個人情報が外部に流出したことを明らかにした。 同社によれば、2026年11月28日にシステムの保守事業者からの連絡でサイトがサイバー攻撃を受けていることを把握。サイトを停止し、調査を行ったところ、保管していた個人情報が第三者にダウンロードされたことが判明した。 窓口や電話で過去5年間に受講を申し込んだり、ウェブサイトより登録した全受講者約121万人が対象と見られる。氏名、住所、電話番号、生年月日、性別、会員番号、メールアドレス、連絡先などが含まれる。 同社は対策の実施と安全性の確認を終えるまでウェブサイトの公開を一時停止。詳細について確認を進めている。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-9620fa574c",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Nextgen Healthcare Mirth Connect",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+      "publishedAt": "2026-12-01T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack. The following versions of Nextgen Healthcare Mirth Connect are affected: BridgeLink &lt;26.3.1 (CVE-2026-128050, CVE-2026-128061, CVE-2026-128062) CVSS Vendor Equipment v3 9.8 Innovar"
+    },
+    {
+      "id": "s-a46c3832b0",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "OFFIS DCMTK (DICOM Toolkit)",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02",
+      "publishedAt": "2026-12-01T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product. The following versions of OFFIS DCMTK (DICOM Toolkit) are affected: Toolkit &gt;=3.5.4|&lt;=3.7.0 (CVE-2026-125130, CVE-2026-126500) CVSS Vendor Equipment v3 9.1 OFFIS DCMTK Toolkit 2 Vulnerabilities Missing Autho"
+    },
+    {
+      "id": "s-9cd64834af",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "WAGO OS Linux",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+      "publishedAt": "2026-12-01T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings. The following versions of WAGO OS Linux are affected: custom wago_os_linux &lt;4.10.0 (70) installed on CC100 0751-9x01 (CVE-2026-80466, CVE-2026-88"
+    },
+    {
+      "id": "s-ed5681c5cc",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control",
+      "url": "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html",
+      "publishedAt": "2026-12-01T11:33:30.000Z",
+      "summary": "Growth is a double-edged sword in the MSSP business. Every new customer brings recurring revenue but also more alerts, investigations, reporting obligations, and operational expenses. Security leaders face a difficult balancing act: maintaining high detection standards, meeting SLAs, retaining skilled analysts, and protecting profit margins in an increasingly competitive market. Hiring more"
+    },
+    {
+      "id": "s-2f2c25cf89",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
+      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+      "publishedAt": "2026-12-01T10:23:27.000Z",
+      "summary": "ARTEX, the autonomous AI penetration-testing tool that criminals have used this year to break into banks and other organizations worldwide, can be compromised by the systems it is sent to attack. In controlled lab tests published late last week, two security teams separately got it to run code they planted on the systems it was told to scan. In the tested setup, that code ran as root inside"
+    },
+    {
+      "id": "s-31ff07bfe8",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "患者情報含むバックアップHDDを紛失 - 佐久総合病院",
+      "url": "https://www.security-next.com/193454",
+      "publishedAt": "2026-12-01T10:00:00.000Z",
+      "summary": "患者情報含むバックアップHDDを紛失 - 佐久総合病院 佐久総合病院は、患者の個人情報が保存されたバックアップ用ハードディスクが所在不明になっていることを明らかにした。 同院によれば、診療報酬請求に関わる医療情報のバックアップに使用していたポータブルハードディスクが所在不明となっているもの。2026年6月に判明した。 同ハードディスクには、2019年4月1日から2026年2月末までの診療報酬請求に関連する医療情報が保存されていたという。 具体的には、8万7765人に関する氏名、生年月日、性別、保険者番号、病名、検査内容、薬剤、処置内容、病状の詳細などが含まれる。氏名と病状以外はコード化され、解読は困難としている。 同ハードディスクは、外部者の立ち入りが制限された院内の職員専用エリア内で所在不明になったという。同院では、対象となる患者への通知などの対応を行っている。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-73a48b4594",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Political Prisoners",
+      "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
+      "publishedAt": "2026-12-01T09:37:01.000Z",
+      "summary": "Members of Azerbaijani civil society have been the target of a campaign designed to deliver a previously undocumented Windows malware family called Protopterus. According to a joint investigation by Access Now's Digital Security Helpline, the University of Toronto's Citizen Lab, and Qurium's DIE Project, the malware has been distributed via spear-phishing attacks to family members and"
+    },
+    {
+      "id": "s-a9d6daf829",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
+      "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
+      "publishedAt": "2026-12-01T07:38:25.000Z",
+      "summary": "A crafted USB device can make an unpatched Linux machine run an attacker's command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed \"USB2Shell,\" is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in. It was fixed in the kernel in September and published as"
+    },
+    {
+      "id": "s-5a59607141",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Movable TypeにおけるOSコマンドインジェクションの脆弱性",
+      "url": "https://jvn.jp/jp/JVN73624238/",
+      "publishedAt": "2026-12-01T07:30:00.000Z",
+      "summary": "JVN#73624238 Movable TypeにおけるOSコマンドインジェクションの脆弱性 緊急 シックス・アパート株式会社が提供するMovable Typeには、OSコマンドインジェクションの脆弱性が存在します。 なお、Movable Type クラウド版と、すでにサポートが終了しているMovable Type 3.3以降のすべてのバージョンも本脆弱性の影響を受けます。 Movable Type 9.3.1およびそれ以前（9.3.x系、Advancedを含む） 9.0.11およびそれ以前（9.0.x系、Advancedを含む） 8.8.7およびそれ以前（8.8.x系、Advancedを含む） Movable Type Premium 9.3.1およびそれ以前（9.3.x系、Advanced Editionを含む） 9.0.11およびそれ以前（9.0.x系、Advanced Editionを含む） 2.19およびそれ以前（MT8系、Advanced Editionを含む） シックス・アパート株式会社が提供するMovable Typeには、次の脆弱性が存在します。 開発者によると、本脆弱性を悪用した攻撃が既に確認されているとのことです。 mt-wizard.cgi におけるOSコマンドインジェクション（ CWE-78 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 9.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H 基本値 9.8 CVE-2026-125615 mt-wizard.cgi に細工したリクエストを送信された場合、任意のOSコマンドを実行される可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 本脆弱性を修正した次のバージョンがリリースされています。 なお、クラウド版は2026年12月1日のメンテナンスで修正済みです。 ワークアラウンドを実施する 製品のアップデートが行えない場合は、以下の回避策を適用することで本脆弱性の影響を回避できます。 詳細は開発者が提供する情報を確認してください。 Movable Type 9.3.2（9.3.x系、Advancedを含む） 9.0.12（9.0.x系、Advancedを含む） 8.8.8（8.8.x系、Advancedを含む） Movable Type Premium 9.3.2（9.3.x系、Advanced Editionを含む） 9.0.12（9.0.x系、Advanced Editionを含む） 2.20（MT8系、Advanced Editionを含む） mt-wizard.cgi を削除する ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ シックス・アパート株式会社 2026/12/01 この脆弱性情報は、製品利用者への周知を目的に、開発者がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 JPCERT 緊急報告 JPCERT-AT-2026-0036 Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia ［関連文書］を更新しました JVN"
+    },
+    {
+      "id": "s-a3f1f54ae8",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Movable Type」に深刻な脆弱性 - すでに攻撃も",
+      "url": "https://www.security-next.com/193580",
+      "publishedAt": "2026-12-01T06:20:34.000Z",
+      "summary": "「Movable Type」に深刻な脆弱性 - すでに攻撃も シックス・アパートが提供するコンテンツマネジメントシステムの「Movable Type」に深刻な脆弱性が明らかとなった。すでに脆弱性を悪用した攻撃が観測されている。 同社は2026年12月1日、セキュリティアップデートを公開し、OSコマンドインジェクションの脆弱性「CVE-2026-125615」に対処した。「同Premium」も影響を受ける。 同脆弱性は、インストールウィザード「mt-wizard.cgi」に存在。細工したリクエストが送信されると、任意のOSコマンドを実行されるおそれがある。シックス・アパートでは、すでに脆弱性を悪用した攻撃を観測しているという。 脆弱性情報を取り扱うJVNでは、共通脆弱性評価システム「CVSSv4.0」のベーススコアを「9.3」、「同v3.0」においては「9.8」と評価。緊急対応を呼びかけた。 同社は脆弱性を修正した「Movable Type 9.3.2」「同9.0.12」「同8.8.8」および「Movable Type Premium 9.3.2」「同9.0.12」「同2.20」をリリース。クラウド版については、すべての利用者の環境でアップデートを完了している。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-1f57f96de3",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "RSA-2048がAIで破られたとする噂についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/01/141605",
+      "publishedAt": "2026-12-01T05:16:05.000Z",
+      "summary": "2026年11月30日、ドイツ連邦情報セキュリティ庁(BSI)がRSA-2048が破られたとする主張の精査を表明しました。主張はAI研究所の1つが破ったとして11月下旬にX上で広まった噂とみられ、piyokangoはこれまでのところRSA-2048を破ったとする公表や証拠を確認していません。また同時期にAnthropicが公開した論文はRSAではなく、耐量子暗号の主要な方式の基盤である格子暗号を対象にしたものでした。ここでは関連する情報をまとめます。 X上で広まった噂とは何か フロンティアAI研究所の1つが2048ビットのRSAを破ったとする話が、11月下旬にX上で広まった。一方でこれを公に主張したAI研究所はなく、サイバーセキュリティの専門家もそれが達成された可能性に懐疑的としている(出典: 22)。 背景として、2026年9月にCognitionが、AIソフトウェアエンジニアのDevi"
+    },
+    {
+      "id": "s-e16bfd19f0",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Apache Struts 2における複数の脆弱性（2026年11月）",
+      "url": "https://jvn.jp/vu/JVNVU91472227/",
+      "publishedAt": "2026-12-01T05:15:00.000Z",
+      "summary": "JVNVU#91472227 Apache Struts 2における複数の脆弱性（2026年11月） The Apache Software Foundationから、Apache Struts 2の9件の脆弱性に対してアドバイザリが公開されました。 Apache Struts 2のアドバイザリを参照してください。 ベンダ リンク The Apache Software Foundation JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-5d201a890f",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する注意喚起  (公開)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+      "publishedAt": "2026-12-01T04:20:00.000Z",
+      "summary": "JPCERT-AT-2026-0036 JPCERT/CC 2026-12-01 I. 概要 シックス・アパート株式会社は2026年12月1日、Movable TypeにおけるOSコマンドインジェクションの脆弱性（CVE-2026-125615）に関する情報を公表しました。本脆弱性が悪用された場合、遠隔の第三者が、任意のOSコマンドを実行する可能性があります。 シックス・アパート株式会社 [重要] Movable Type 9.3.2 / 9.0.12 / 8.8.8、Movable Type Premium 9.3.2 / 9.0.12 / 2.20 の提供を開始（セキュリティアップデート） https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html シックス・アパート株式会社によると本脆弱性を悪用した攻撃を観測しているとのことです。影響を受けるMovable Typeを使用している場合、シックス・アパート株式会社が公開している情報を確認し、速やかに対策を適用することを推奨します。 II. 対象 本脆弱性の対象となる製品およびバージョンは次のとおりです。詳細は、開発者が提供する最新の情報をご確認ください。 Movable Type ソフトウェア版 - Movable Type 9.3.1およびそれ以前（9.3.x系、Advancedを含む） - Movable Type 9.0.11およびそれ以前（9.0.x系、Advancedを含む） - Movable Type 8.8.7およびそれ以前（8.8.x系、Adv … III. 対策 シックス・アパート株式会社は本脆弱性を修正したバージョンへのアップデートを推奨しています。詳細は、シックス・アパート株式会社が提供する最新の情報を確認してください。 IV. 回避策 本脆弱性への早期対策実施が難しい場合、脆弱性を悪用する攻撃の影響を軽減するため、以下の回避策が公開されています。詳細は、シックス・アパート株式会社が提供する情報をご確認ください。 - mt-wizard.cgiを削除する V. 侵害調査 シックス・アパート株式会社は本脆弱性の侵害調査方法を公開しています。詳細は、シックス・アパート株式会社が提供する情報をご確認ください。 VI. 参考情報 Japan Vulnerability Notes JVN#73624238 Movable TypeにおけるOSコマンドインジェクションの脆弱性 https://jvn.jp/jp/JVN73624238 今回の件につきまして提供いただける情報がございましたら、JPCERT/CCまでご連絡ください。 一般社団法人JPCERTコーディネーションセンター（JPCERT/CC） サイバーセキュリティコーディネーショングループ Email：ew-info@jpcert.or.jp Topへ"
+    },
+    {
+      "id": "s-714cfe6457",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "米空軍のクラウド基盤「Cloud One」への不正侵入についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/01/110744",
+      "publishedAt": "2026-12-01T02:07:44.000Z",
+      "summary": "2026年11月27日、海外メディアが米空軍のクラウド基盤 Cloud One へのハッカーの侵入を、匿名の関係者の話として報じました。ここでは関連する情報をまとめます。 空軍と宇宙軍の業務を支える Cloud One Cloud One は2017年に始まった空軍のクラウド基盤。空軍のIT需要の窓口(one-stop shop)として意図され、以下4つのクラウド事業者の資源を組み合わせて、利用者が任務用のアプリケーションをいずれかに載せる仕組み(出典: 2, 3)。関係者2人は米軍最大級のクラウド基盤の一つと説明している(出典: 2)。 Amazon Web Services Microsoft Azure Google Cloud Platform Oracle Cloud Infrastructure 人事、給与、兵站、整備のアプリが載るほか、北米各地の防空レーダーなどのデータを集約"
+    },
+    {
+      "id": "s-85b00a68f1",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Apache Struts」に複数の脆弱性 - 修正版が公開",
+      "url": "https://www.security-next.com/193563",
+      "publishedAt": "2026-12-01T01:14:22.000Z",
+      "summary": "「Apache Struts」に複数の脆弱性 - 修正版が公開 Javaのウェブアプリケーションフレームワーク「Apache Struts」に複数の脆弱性が明らかとなった。 開発チームが現地時間2026年11月30日、セキュリティアドバイザリを公開し、10件の脆弱性について明らかにしたもの。重要度は1件を「Important」、4件を「Moderate」、5件を「Low」と評価している。 重要度が「Important」とされる「CVE-2026-133642」は、リクエストの処理において、サーブレットコンテナが認可したURLのパスと、同フレームワークが実際に処理するパスに相違が生じる脆弱性。 同フレームワークの外部においてURLパターンに基づくアクセス制御を実施している場合、制限を回避されるおそれがある。同フレームワーク内部で実行対象のアクションに対して認可処理を行っているアプリケーションは認可回避の影響を受けないとしている。 重要度が「Moderate」とされる「CVE-2026-133637」は、プラグイン「Bean Validation」における式言語インジェクションの脆弱性。入力値を含む検証エラーメッセージが式として評価され、リモートよりコードを実行されるおそれがある。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-8afe53ff9f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ネットワーク監視ツール「Cacti」に脆弱性 - 攻撃試行も観測",
+      "url": "https://www.security-next.com/193556",
+      "publishedAt": "2026-11-30T23:55:12.000Z",
+      "summary": "ネットワーク監視ツール「Cacti」に脆弱性 - 攻撃試行も観測 Cacti Groupが開発するオープンソースのネットワーク監視ツール「Cacti」に脆弱性が明らかとなった。すでに脆弱性を悪用する試みが観測されている。 開発チームは2026年11月29日、セキュリティアドバイザリを公開。同日の時点で最新版となる「同1.2.31」および以前のバージョンが影響を受けるSQLインジェクションの脆弱性について明らかにした。アドバイザリの公開時点でCVE番号については言及しておらず、「GHSA-5x85-g4vc-gq53」を識別子としている。 同脆弱性は、ユーザー設定に存在し、細工した設定値を入力することでデータベースの操作が可能。通常のユーザー権限から管理者権限を奪取し、OSコマンドを実行できる。 ゲストアクセスを有効にしている環境では、認証を必要とせずにOSコマンドを実行することが可能。概念実証（PoC）コードが公開されており、同脆弱性を悪用する攻撃手法「4HTTP2SHELL」についても11月26日に公開されている。 開発チームは共通脆弱性評価システム「CVSSv3.1」のベーススコアを「8.8」、重要度を「高（High）」と評価している。セキュリティ企業のPrevidianは、容易に脆弱性を悪用できると指摘。同月27日にハニーポットに対するSQLインジェクション攻撃の試みを観測したとしている。 コードリポジトリでは同月28日に修正パッチが公開されており、今後リリースする「同1.2.32」にて修正が反映される予定。開発チームでは、ゲストアクセスの無効化やウェブインタフェースへのアクセス制限、不審な設定値の有無の確認など、緩和策の実施を呼びかけている。 （Security NEXT - 2026/12/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-29f10b7bab",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AI が攻めてくる時代、勝負を決めるのはモデルではなくコンテキスト ～ Cloudbase の AI ペンテスト",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56942.html",
+      "publishedAt": "2026-11-30T23:10:02.000Z",
+      "summary": "341 views ある企業の開発環境に複数の API が存在していた。そのほとんどは固定の IP アドレスで接続元が制限されていたが、ひとつだけ IP 制限も認証もないままインターネットに公開されているものがあった。 最初にこれを見つけたのは AI だった。ただし AI は、この時点で環境に一切アクセスはしていない。読み取ったのは構成情報だけで、他の API との違いから「この 1 本は異質ではないか」という仮説を立てたにすぎない。セキュリティ専門家がこの仮説を妥当と判定し、顧客と検証の合意を結んだうえで実際に試してみた。その結果、内部サービスへ到達できることが確かめられた。実環境へのアクセスを伴う検証は、この一回に限られた。 開発環境で API が公開されていること自体は、珍しくも違反でもない。ルールに照らして設定の良し悪しを判定する従来のツールでは、この API は問題として浮かび上がらない。それでも AI はなぜ気付けたのか。 これは、Cloudbase株式会社が 2026 年 9 月に提供を開始した AI ペンテストの一場面である。同社 VP of Engineering／セキュリティ事業責任者の成瀬 真は、Security Days Fall 2026 の大阪会場（10 月 14 日）と東京会場（10 月 21 日）で「AI が攻撃してくる時代に、我々はどう戦うのか」と題して講演した。 ● 勇者に届ける「武器」を作る企業 成瀬は京都大学工学部情報学科を卒業後、メルカリで開発に従事し、2022 年に 5 人目のメンバーとして Cloudbase に入社した。2026 年 8 月の DEF CON 34 では、Cloud Village CTF で準優勝した同社チームの一員でもある。 Cloudbase は、企業や組織のセキュリティ担当者を「勇者」と呼ぶ。たとえ 100 回攻撃を防いでも称賛されることはなく、たった 1 回の事故で厳しく責任を問われる。それでも組織の安全と当たり前の日常を支え続ける人々を勇者と言わずして何と呼ぶのか、これが同社の考えだ。 注目したいのは、その勇者に届ける技術やツールを同社が「武器」と呼んでいる点だ。セキュリティ製品は一般に、組織を守る盾や鎧、つまり「防具」として語られることが多いが、Cloudbase は製品を、勇者が戦うための武器と位置付けている。これは従来の、発生した攻撃に後手で対応する受け身の体制ではなく、能動的なセキュリティ対策や運用があり得るという価値提案でもある。 AI を悪用した攻撃は、すでに現実のものになりつつある。成瀬は講演の冒頭で、サイバー攻撃による不正アクセスが多発する状況に触れたうえでこう前置きした。 「ニュースでは、生成 AI が危ない、サイバー攻撃が増えているという話がたくさん流れています。しかし我々は今日、恐怖をあおりに来たわけではありません。この時代に何をすべきかをお話しに来ました」 ● 止まらない、手順を知っている、並列に動く とはいえ、成瀬が描いた脅威の姿は生易しいものではない。偵察から侵入、権限昇格、横展開まで、これまで人間の攻撃者が数週間をかけていた工程を、いまは AI エージェントが担う事例が報告されている。 Anthropic は 2025 年 11 月、中国の国家支援グループと同社が評価する攻撃者が、同社の AI を悪用し、約 30 の組織への侵入を試みて少数のケースで成功したと公表した。その際は戦術的な作業の 80～90％を AI が実行していたという。202"
+    },
+    {
+      "id": "s-f8e178ce6d",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "複数のパスワードリセット通知を検知したことを契機に調査 ～ テリロジーサービスウェアの「CloudTriage」に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56941.html",
+      "publishedAt": "2026-11-30T23:05:11.000Z",
+      "summary": "936 views 株式会社テリロジーサービスウェアは11月18日、同社が提供するクラウドサービス「CloudTriage」への不正アクセスについて発表した。 これは11月9日夜から10日未明にかけて、「CloudTriage」の管理基盤に第三者からの不審なアクセスが行われていたというもので、11月10日午前8時55分頃に複数のパスワードリセット通知を検知したことを契機に調査し、発覚した。 同社のこれまでの調査では、顧客の監視情報や登録メールアドレス等が不正に閲覧・取得された事実や設定改ざんは確認されていないが、ログの記録上の制約から、情報の閲覧・取得が行われなかったことを完全に裏付けることができず、情報漏えいの可能性を否定できない状況という。 同社によると、現時点で不審なセッション記録が確認された顧客用アカウントは6件で、対象となる顧客は6社。 同社では、対象となる6社に個別に連絡を行っている。 同社では本件の判明後に、下記の対策を実施している。 1.不審なアクセス元からの通信遮断および管理者アカウントの無効化 2.対象アカウントの認証情報の変更および多要素認証の必須化 3.管理基盤へのセキュリティパッチ適用および監視エージェントの更新 4.関連ログの調査および不審なアクセスの継続監視 同社では引き続き、サービスの開発元と連携して原因究明、情報漏えいおよび設定改ざんの有無を含む影響範囲の確認と再発防止に取り組むとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社が提供するクラウドサービスへの不正アクセスに関するお知らせ 当社が提供するクラウドサービスへの不正アクセスに関するお知らせ 関連記事 ソースネクスト、IR問い合わせフォーム設定不備で137件の個人情報が閲覧可能に ～ 10 / 15 の不正アクセスとは別事案 2026.11.20 Fri 8:05 「ONE cosme」に不正アクセス、最大1,154名の会員情報が取得された可能性 2026.11.20 Fri 8:05 楽天証券に不正アクセス、最大約1,125万口座の情報が漏えいした可能性 2026.11.20 Fri 8:05 理研が運用するスーパーコンピュータ「富岳」の運用系システムに不正アクセス、利用者の認証システムに登録された情報が持ち出された可能性 2026.11.20 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-bc9a026c98",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "みずほ銀行の一部顧客情報が漏えい ～ プレイド提供の「KARTE」に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56940.html",
+      "publishedAt": "2026-11-30T23:05:10.000Z",
+      "summary": "1192 views 株式会社みずほ銀行は11月26日、同行の業務委託先への不正アクセスについて発表した。 これは同行がWebサイトやスマートフォンアプリでの顧客向けの案内やメール配信等で利用している株式会社プレイド提供のサービス「KARTE」に第三者から不正アクセスがあり、同行の保有する一部顧客の情報の外部に漏えいしたというもの。 同行では11月13日に、プレイドから第三者による不正アクセスが発生した旨の連絡があり、プレイドから提供された情報を元にその時点で顧客情報は含まれていないことを確認していたが、11月25日に新たに提供された情報を元に調査した結果、同行の顧客情報の一部が外部に漏えいしたことを確認したという。 漏えいしたのは、最大33,224件の同行内システム用の顧客管理番号。 同行では、対象となった顧客に順次、個別の連絡を予定している。 同行では既に、漏えいの対象となった番号の無効化を行っている。 同行ではプレイドと連携し、不正アクセスの発生時期や発生経緯等の詳細について確認を進めるとともに、関係当局への報告を行うとのこと。 《ScanNetSecurity》 一次情報または関連リンク 業務委託先への不正アクセスによる情報漏えいについて 関連記事 窃取した認証情報を用いたアカウント乗っ取りも ～「KARTE」不正アクセス調査結果 2026.11.26 Thu 8:05 「KARTE」への不正アクセス、ZOZOの顧客情報も漏えい 2026.11.26 Thu 8:05 「KARTE」への不正アクセス、「コミックシーモア」・「MangaPlaza」の顧客情報が流出 2026.11.26 Thu 8:05 「KARTE」への不正アクセス、「JINSオンラインショップ」等で会員登録を行った最大 約1,829万件の個人情報が漏えいした可能性 2026.11.26 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-fdd97fe710",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "SBCメディカルグループに不正アクセス、顧客の情報を不正取得",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56939.html",
+      "publishedAt": "2026-11-30T23:05:07.000Z",
+      "summary": "372 views SBCメディカルグループホールディングスは11月19日、同社の日本子会社であるSBCメディカルグループ株式会社（SBC社）への不正アクセスについて発表した。 これはSBC社が保有している一部データベースに外部の第三者からサイバー攻撃があり、顧客の個人情報が不正に取得されたというもの。第三者は深夜の時間帯に、当該システムに対し海外から77万回にわたる継続的な攻撃を行っていた。 SBC社では11月16日に当該データベースへの不正アクセスを確認し、該当サーバをネットワークから隔離し、その後、ログの保全と解析を行い、不正に取得された情報の範囲と対象となる顧客の特定を進めている。 SBC社のシステムから不正に取得された情報は下記の通り。 1.不正に取得された情報に含まれる顧客の利用先の医療機関 湘南美容クリニック、湘南美容外科クリニック、表参道Oculus、MAME、イテウォンビューティークリニック、Regno、MEN’S LABO、SBCスキンクリニック、SBC NEO Skin Clinic、湘南美容クリニックスキンLab、湘南美容皮フ科、SBC湘南美容皮膚科、湘南皮膚科クリニック、湘南内科皮フ科クリニック、SBC御茶ノ水こどもレーザークリニック、御茶ノ水こどもレーザークリニック、湘南AGAクリニック、RSクリニック、大阪レーザークリニック、ルネッサンスクリニック、湘南歯科クリニック、湘南美容歯科、SBC新宿近視クリニック、新宿近視クリニック、LASIK新宿院、SBC整形外科クリニック、西新宿整形外科クリニック、六本木レディースクリニック、神奈川レディースクリニック、神奈川ウィメンズクリニック、湘南内科クリニック、湘南メディカル記念病院、湘南メディカルクリニック、横浜静脈瘤クリニック、湘南美容オンラインクリニック 2.不正に取得された情報と該当する顧客の人数 ・個人情報（予約・施術情報含まず）：1,624,000人 該当期間：2010年～2023年 項目：氏名、性別、電話番号、メールアドレス、パスワード、住所、生年月日、診察券番号、会員ID、アンケート回答 ・アフィリエイト広告および特定のページを通したウェブ予約申込情報：255,416人 該当期間：2007年～2026年 項目：氏名、性別、電話番号、メールアドレス、パスワード、住所、生年月日、診察券番号、会員ID、アンケート回答、予約申込情報 ・SBCメディカルグループのウェブサイト上の各種問い合わせフォーム経由の相談内容：217,769人 該当期間：2004年～2026年 項目：氏名、性別、電話番号、メールアドレス、パスワード、住所、生年月日、診察券番号、会員ID、アンケート回答、ウェブフォームにおける記載内容（14名分のクレジットカード情報含む） ・モニター施術に関する情報：4,513人 該当期間：2013年～2026年 項目：氏名、性別、電話番号、メールアドレス、パスワード、住所、生年月日、診察券番号、会員ID、アンケート回答、施術内容、画像データの保存ファイル名 ・SBCメディカルグループ宛に直接送られた口コミ情報：15,007人 該当期間：2015年～2018年 項目：氏名、性別、電話番号、メールアドレス、パスワード、住所、生年月日、診察券番号、会員ID、アンケート回答、施術名、口コミ本文 なお、上記とは別に、不正に取得された情報が、診察券番号のみ、氏名に関する文字列を含まないメールアドレスのみ、SBCメディカルグループが管理する他の情報と照合しない限り個人の特定が困難な"
+    },
+    {
+      "id": "s-ac4f2bc16f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「リサーチパネル」に不正アクセス、退会者含む会員情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56938.html",
+      "publishedAt": "2026-11-30T23:05:05.000Z",
+      "summary": "245 views 株式会社リサーチパネルは11月26日、同社が運営するアンケートサイト「リサーチパネル」への不正アクセスについて発表した。 これは11月20日午後11時10分頃に、「リサーチパネル」のサーバで不審な処理を検知したため調査したところ、サイト内の検索機能の脆弱性を突いた不正アクセスにより会員の個人情報の一部が外部に漏えいしたというもの。その後の調査で、別の入口からの不正アクセスも新たに判明している。 11月20日に判明した漏えいした個人情報は、6,955人の会員情報（ログインメールアドレス、ログインパスワード、氏名、性別、郵便番号、リサーチパネル会員ID、ECナビ会員ID）。 同社では11月24日に、対象となる会員にメールで個別に連絡を行っている。 同社では11月20日午後11時36分にサービスを停止し、外部からのアクセスを遮断、原因となった脆弱性を修正したうえで、翌11月21日午前5時15分にサービスを再開している。 同社ではその後、11月20日の不正アクセスの影響を調べるなかで、同社が以前運営していた別サービスのWebサイトを経由した不正アクセスが11月24日に判明している。同サイトにも同じ種類の脆弱性が残っており、11月20日から22日にかけて、リサーチパネルの情報が参照されていたという。同社では11月24日午後4時頃に、同サイトへのアクセスを遮断している。 新たに判明した漏えいの可能性がある情報は下記の通り。 退会者（退会から1年以内）の会員情報：最大47,367人 項目：会員ID、メールアドレス、パスワード、氏名（カナ）、住所、電話番号、生年月日、性別など ・リサーチパネルが業務用に保管していた会員（退会者含む）：最大62,550件 項目：メールアドレスの一部 同社では対象者に、11月26日から順次、個別に連絡を行うとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【重要】不正アクセスによる個人情報の漏えい等に関するお詫びとお知らせ（第2報） 関連記事 GMOリサーチ&AI 運営のアンケートサイト「infoQ」に不正アクセス、計643件・計295万5,000円のポイント不正交換確認 2026.11.19 Thu 8:05 GMOリサーチ&AI 運営のアンケートサイト「infoQ」に不正アクセス、89万4,082件の個人情報外部持ち出しを確認 2026.10.19 Mon 8:05 アンケートサイト「Qzoo」にSQLインジェクション攻撃 2026.11.17 Tue 8:05 「ベネワン・プラットフォーム」のアンケート機能で他企業・団体の個人情報がダウンロード可能に、不具合を認知するも解消作業が適切に実施されず 2026.10.6 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-d75cb81181",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "児童扶養手当の支給停止通知書を誤って別人に送付",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56937.html",
+      "publishedAt": "2026-11-30T23:05:02.000Z",
+      "summary": "125 views 長崎県長崎市は11月18日、児童扶養手当の支給停止通知書の誤送付について発表した。 これは10月28日の児童扶養手当業務の現況届決定結果（約3,000人）の発送時に、本来A氏に送付すべき文書（支給停止通知書）を、誤ってB氏への送付文書に同封して発送したことで、A氏の個人情報がB氏に流出したというもの。11月2日にB氏から電話があり、発覚した。 漏えいしたのは1人の郵便番号、住所、氏名、証書番号、支給停止期間、支給停止額、支給停止理由、支給手当額を含む個人情報。 同市では11月2日に、A氏及びB氏に電話で謝罪し、後日、面会し謝罪している。 同市では、年に1回の児童扶養手当現況届に伴う手当証書等の送付について、業務システムから受給者の住所・氏名等が印字された文書を紙で出力後、窓あき封筒に封入し発送しており、1人の受給者につき送付文書は1～3枚で、まずは受給者ごとに書類を組み合わせて封入し、次に組み合わせた書類に誤りがないかチェックをした上で封を閉じることとしているが、チェックが不十分であったことが原因という。 同市では引き続き、複数人のチェック体制をとりながら確実なチェックの意識を徹底するとのこと。 《ScanNetSecurity》 一次情報または関連リンク 重大な個人情報の漏えい等事案 関連記事 TOPPAN 受託の「保険料控除証明書 発行サービス 」運用業務で 177,426 名分のデータ誤送付 2026.10.16 Fri 8:05 保育上の不適切な対応も確認 ～ 鎌倉市児童発達支援センターあおぞら園で個人情報を誤送付 2026.9.30 Wed 8:05 宛名と住所が 1 行ズレた状態で発送データ作成 ～ 学校法人でダイレクトメール誤送付 2026.9.8 Tue 8:05 名前の漢字が一文字異なる別人を同一人物と思い込む ～ 大阪府、個人情報が記載された書類を誤送付 2026.9.7 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-c35a9088a7",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Okta Japan「さわってみようAuth0！～ ゼロからわかる、はじめての Auth0 ハンズオン ～」を 12/3 にオンライン開催",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/01/56936.html",
+      "publishedAt": "2026-11-30T23:00:02.000Z",
+      "summary": "89 views Okta Japan株式会社は12月3日に、「さわってみようAuth0！～ゼロからわかる、はじめての Auth0 ハンズオン～」をオンライン開催すると発表した。 同イベントでは、Oktaの認証基盤サービス「Auth0」を、実際にハンズオンで体験できるセッションで、参加者は用意したシナリオに沿ってハンズオンを進め、途中Auth0 エンジニアによる解説を行う。 アジェンダは下記の通り。 ・Auth0 の概要紹介 ・Auth0 のハンズオン ・Q&A ・概要 日時：12月3日15:00～17:00 形態：オンライン開催 申込： https://hi.okta.com/20261203auth0devcamponline 《ScanNetSecurity》 Sponsored by Okta Japan 一次情報または関連リンク Okta Japan 関連記事 Okta「Auth0」が新機能を発表、AI エージェント活用や B2C / B2B アイデンティティを強化 2026.9.7 Mon 8:00 Auth0 が「Stripe Projects Developer Preview」で利用可能に 2026.6.3 Wed 8:00 既存IdPを置き換えずにAIエージェントを安全管理、Oktaが「XAA」ベースの標準サポートを開始 2026.11.26 Thu 8:00 2 線部門向けリスク評価クラウド「2線の匠クラウド」が Okta Integration Network に SAML 連携で登録 2026.11.19 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-7d62418b69",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "「Movable Type」におけるOSコマンドインジェクションの脆弱性について（JVN#73624238）",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html",
+      "publishedAt": "2026-11-30T15:00:00.000Z",
+      "summary": "「Movable Type」におけるOSコマンドインジェクションの脆弱性について（JVN#73624238） 公開日：2026年12月1日 最終更新日：2026年12月1日 注釈：最新情報は、JVN( JVN#73624238 )をご覧ください。 概要 シックス・アパート株式会社が提供する「Movable Type」は、コンテンツ管理システムです。 「Movable Type」には、OSコマンドインジェクションの脆弱性が存在します。 本脆弱性を悪用された場合、任意のOSコマンドを実行される可能性があります。 開発者が提供する情報をもとに、最新版へアップデートしてください。 開発者によると、本脆弱性を悪用した攻撃が既に確認されているとのことです。 本脆弱性の深刻度 脆弱性の深刻度は共通脆弱性評価システムCVSS v3に基づいて定めている。 CVSS v3に基づいた深刻度と基本値について 脆弱性のCVSS v3深刻度 脆弱性のCVSS v3基本値 CVE-2026-125615 本脆弱性のCVSS v3深刻度 緊急 本脆弱性のCVSS v3基本値 9.8 対象 次の製品が対象です。 Movable Type 9.3.1およびそれ以前（9.3.x系、Advancedを含む） Movable Type 9.0.11およびそれ以前（9.0.x系、Advancedを含む） Movable Type 8.8.7およびそれ以前（8.8.x系、Advancedを含む） Movable Type Premium 9.3.1およびそれ以前（9.3.x系、Advanced Editionを含む） Mo … 対策 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 なお、クラウド版は2026年12月1日のメンテナンスで修正済みとのことです。 詳しくは、開発者が提供する下記サイトの情報をご確認ください。 [重要] Movable Type 9.3.2 / 9.0.12 / 8.8.8、Movable Type Premium 9.3.2 / 9.0.12 / 2.20 の提供を開始（セキュリティアップデート） ワークアラウンドを実施する 製品のアップデートが行えない場合は、以下の方法により本脆弱性の影響を緩和できます。 mt-wizard.cgiを削除する 詳細は開発者が提供する情報を確認してください。 参考情報 [重要] Movable Type 9.3.2 / 9.0.12 / 8.8.8、Movable Type Premium 9.3.2 / 9.0.12 / 2.20 の提供を開始（セキュリティアップデート） 「情報セキュリティ早期警戒パートナーシップ」について この脆弱性情報は、製品利用者への周知を目的に、開発者が JPCERT/CC に報告し、JPCERT/CC が開発者との調整を行いました。詳細は、下記の URL を参照ください。 脆弱性関連情報の届出受付 お問い合わせ先 IPA セキュリティセンター E-mail 注釈：個別製品の脆弱性情報の詳細につきましては、製品開発者にお問い合わせください。 更新履歴 2026年12月1日 掲載"
+    },
+    {
+      "id": "s-cf153f4c07",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "summary": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to automate stages of offensive cyber activitie"
+    }
+  ]
+}
