@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-04",
+  "collectedAt": "2026-12-03T21:28:37.402Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-3b430939e2",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Critical vBulletin flaw lets attackers run commands without logging in",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
+      "publishedAt": "2026-12-03T21:04:26.000Z",
+      "summary": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server. [...]"
+    },
+    {
+      "id": "s-175842816a",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Critical 21-year-old Linux flaw lets hackers bypass firewall rules",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+      "publishedAt": "2026-12-03T19:21:39.000Z",
+      "summary": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets. [...]"
+    },
+    {
+      "id": "s-958f70a8eb",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "publishedAt": "2026-12-03T17:43:10.000Z",
+      "summary": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of the 26 affected products have a fixed version"
+    },
+    {
+      "id": "s-a6e8cbd7c6",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware",
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "publishedAt": "2026-12-03T17:24:41.000Z",
+      "summary": "An \"active and evolving\" campaign targeting the Python Package Index (PyPI) repository has been found to employ a novel technique dubbed DevGating that uses the victim's Python dependencies as a key to unlock the payload. The campaign, according to Island, has been active since September 25, 2026, and spans four waves and eight packages, with the attacker progressively iterating its evasion"
+    },
+    {
+      "id": "s-e1d559ef09",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "publishedAt": "2026-12-03T17:04:49.000Z",
+      "summary": "Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week. The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the"
+    },
+    {
+      "id": "s-6ae8a11f2d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "How Attackers Are Adapting ClickFix Into Longer Attack Chains",
+      "url": "https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/",
+      "publishedAt": "2026-12-03T15:01:11.000Z",
+      "summary": "ClickFix is no longer just a script download. See how attackers use it for malvertising lures, lateral movement, and RATS, and how to break the chain. [...]"
+    },
+    {
+      "id": "s-9998d6f06f",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Device-code phishing campaign plants rogue devices in 305 Entra tenants",
+      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+      "publishedAt": "2026-12-03T14:14:17.000Z",
+      "summary": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations. [...]"
+    },
+    {
+      "id": "s-91ce0a2644",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension",
+      "url": "https://thehackernews.com/2026/12/lunex-stealer-targets-european.html",
+      "publishedAt": "2026-12-03T14:13:09.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a new delivery chain that has been used to deliver an information stealer and malware-as-a-service (MaaS) platform known as Lunex in attacks targeting the hospitality sector in Europe. \"Instead of a bogus MSI installer, the infostealer now arrives as a heavily obfuscated JScript file that unpacks a PowerShell stager, a small loader, a"
+    },
+    {
+      "id": "s-631f88bf45",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Zero-Click attacks in Microsoft 365 Copilot enabled data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+      "publishedAt": "2026-12-03T13:30:00.000Z",
+      "summary": "Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target. [...]"
+    },
+    {
+      "id": "s-156251f804",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "飲食チェーンの顧客や従業員の個人情報流出 - 安楽亭",
+      "url": "https://www.security-next.com/193696",
+      "publishedAt": "2026-12-03T13:23:57.000Z",
+      "summary": "飲食チェーンの顧客や従業員の個人情報流出 - 安楽亭 焼肉やステーキなどの飲食チェーンを展開する安楽亭は、第三者によってサーバが侵害され、顧客や従業員の個人情報が外部に流出したことを明らかにした。 同社によれば、2026年11月28日に不審な通信記録を確認。調査を行ったところ、同月27日にサーバを侵害され、内部に保存されていた個人情報の一部を窃取されたことがわかった。 対象件数は約56万件にのぼる。具体的には、同社チェーン店舗を予約した顧客やウェブサイトよりテイクアウト商品を購入した顧客の氏名、電話番号、メールアドレスなど。また安楽亭アプリの会員のうち、店舗でチェックインの機能を使用した顧客のメールアドレス、生年、性別なども流出した。 同社ウェブサイトや電話で問い合わせや意見を寄せた顧客の氏名、住所、電話番号、メールアドレス、年齢、意見の内容や、子会社アークミールのメールマガジン会員のメールアドレスなども含まれる。 さらに退職者を含む同社グループの従業員の氏名、住所、電話番号、生年月日、性別、社用メールアドレス、入社日、退職日なども流出した。 同社ではアクセス経路を遮断。個人情報保護委員会へ報告するとともに、対象となる顧客に順次メールで連絡を取るとしている。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-e3a15fa83a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks",
+      "url": "https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html",
+      "publishedAt": "2026-12-03T12:34:55.000Z",
+      "summary": "Having multi-factor authentication (MFA) in place doesn't mean your organization is safe from account takeover. Attackers are using AI to create phishing kits, carry out voice phishing attacks, and trick users into giving up access to their accounts. These aren't necessarily new techniques. AI is simply making them faster and easier to scale. Even organizations using phishing-resistant MFA can"
+    },
+    {
+      "id": "s-ce0c4fb600",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Patches Take Weeks, Here's What to Do Until Then",
+      "url": "https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html",
+      "publishedAt": "2026-12-03T12:03:32.000Z",
+      "summary": "When a new vulnerability comes out, most teams wait for the patch. The problem is that’s usually still weeks away, and exposure starts long before then. Today, that waiting time matters more and more, because attackers are increasingly breaking in through vulnerabilities. Verizon's 2026 Data Breach Investigations Report found that exploiting a vulnerability is now the most common entry point"
+    },
+    {
+      "id": "s-2d0677088b",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedAt": "2026-12-03T12:00:00.000Z",
+      "summary": "CISA has added one new vulnerability to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-87887 Acronis Backup Incorrect Authorization Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing"
+    },
+    {
+      "id": "s-c9d2f44c8b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "UK announces ransomware payment ban for public sector orgs",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
+      "publishedAt": "2026-12-03T11:33:14.000Z",
+      "summary": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks. [...]"
+    },
+    {
+      "id": "s-37c81d7b37",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "不正アクセスで受託業務の個人情報が流出 - プレステージ関連会社",
+      "url": "https://www.security-next.com/192755",
+      "publishedAt": "2026-12-03T11:32:05.000Z",
+      "summary": "不正アクセスで受託業務の個人情報が流出 - プレステージ関連会社 BPO事業を手がけるプレステージ・インターナショナルは、グループ会社であるプレステージ・コアソリューションの業務システムが不正アクセスを受けたことを明らかにした。受託事業に関連する個人情報が流出したという。 同社によれば、流出したのはプレステージ・コアソリューションが取引先から受託しているロードサービスを利用した顧客に関する重複を含めて最大約550万件の個人情報。 氏名や住所、電話番号、メールアドレス、車両の登録番号や車台番号、事故や故障に関する情報、金融機関の口座に関する情報などが含まれる。またクレジットカード番号についても3件含まれていたという。 2026年10月29日に業務システムで不正アクセスを検知。不正利用された認証情報を無効化した。その後も不正アクセスが継続したため、同月30日に同システムを停止したという。 同社は警察へ相談するとともに個人情報保護委員会へ報告。外部協力のもと、原因や影響範囲など詳細について調査を進めている。ロードサービスなどの業務については継続している。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-6c38d75cea",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft: November Windows updates break Autodesk cloud sync",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/",
+      "publishedAt": "2026-12-03T10:20:08.000Z",
+      "summary": "Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043). [...]"
+    },
+    {
+      "id": "s-7314e865e7",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+      "publishedAt": "2026-12-03T09:33:45.000Z",
+      "summary": "A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server. The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have"
+    },
+    {
+      "id": "s-2761d56751",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+      "publishedAt": "2026-12-03T09:08:34.000Z",
+      "summary": "Port of Rotterdam Authority discloses data breach after cyberattack By Sergiu Gatlan December 3, 2026 04:08 AM 0 IMAGE: KEES TORN/PORT OF ROTTERDAM AUTHORITY The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack. As the entity that manages and operates Europe's largest seaport, the Port of Rotterdam Authority is owned by the Municipality of Rotterdam and the Dutch State, maintains the port's infrastructure, and leases land to private terminal operators, logistics firms, and industrial companies. The Port Authority employs over 1,400 people and reported a turnover of approximately &euro;940 million. In a Monday statement, the company said it secured its systems immediately after detecting the breach and informed affected people that the exposed information includes the names, job titles, business telephone numbers, and email addresses of affected employees. \"Following the initial indications of a cyber incident, measures were immediately taken to protect internal systems and inform employees. Experts from the Port Authority are investigating the incident together with external specialists,\" the Port Authority said . While it has yet to share further details about the incident, including when it was detected, who was behind the attack, and how many employees had their data stolen, the Port Authority said that its operations were not impacted and the attackers didn't gain access to customer data. \"Th"
+    },
+    {
+      "id": "s-b504084c2a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies",
+      "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+      "publishedAt": "2026-12-03T08:56:46.000Z",
+      "summary": "Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven agent in late October and early November 2026 with an aim to harvest cloud and AI-service credentials. \"In attempting to breach our systems, the malicious agent rotated through disposable accounts and proxies,"
+    },
+    {
+      "id": "s-dd5dbc18a1",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "就職支援サイトで個人情報が閲覧可能に - 福井県",
+      "url": "https://www.security-next.com/193495",
+      "publishedAt": "2026-12-03T08:50:31.000Z",
+      "summary": "就職支援サイトで個人情報が閲覧可能に - 福井県 福井県は、県内への就職を希望する学生や社会人向けの就職支援サイト「291JOBS」において個人情報が漏洩したことを明らかにした。 同県によれば、保守業務の委託先事業者において設定ミスがあり、外部から個人情報が閲覧できる状態となっており、流出したことが判明したもの。 閲覧可能となっていたのは、登録者がアップロードした職務経歴書や履歴書など368人分のファイル864件。氏名や住所、電話番号、性別、生年月日、メールアドレス、職務経歴、顔写真などが含まれる。そのうち10人分の14ファイルが実際にアクセスされていたという。 2026年10月29日、過去の登録者から、インターネットを検索したところ自身がアップロードした職務経歴書が閲覧できると連絡があり、問題が発覚。同サイトを停止するとともに、個人情報を外部からアクセスできない領域へ移行させた。 対象となる登録者に、委託業者を通じて書面で謝罪を行っている。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-e277761bb7",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「TeamCity」に深刻な脆弱性 - ビルド成果物改ざんのおそれ",
+      "url": "https://www.security-next.com/193718",
+      "publishedAt": "2026-12-03T06:17:19.000Z",
+      "summary": "「TeamCity」に深刻な脆弱性 - ビルド成果物改ざんのおそれ JetBrainsが提供する継続的インテグレーション、継続的デリバリー（CI/CD）ツール「TeamCity」に脆弱性が明らかとなった。機密情報の漏洩や成果物の改ざんが生じるおそれがある。 同社は現地時間2026年12月2日、脆弱性「CVE-2026-136858」について注意喚起を行った。ビルドエージェントの登録処理において認証を回避し、正規のビルドエージェントになりすますおそれがある。 HTTP経由でサーバにアクセスできる場合、認証を必要とすることなく脆弱性を悪用することが可能。ビルド処理を乗っ取り、処理に用いる機密情報にアクセスしたり、ビルドの結果、成果物を改ざんできる。 同社は、脆弱性の重要度を「クリティカル（Critical）」とレーティング。共通脆弱性評価システム「CVSSv3.1」のベーススコアを「9.1」と評価した。 同社は脆弱性に対処した「TeamCity 2026.3」「同2026.2.3」「同2026.1.7」をリリース。アップデートが難しい利用者に対して、「TeamCity 2021.2」以降に対応するセキュリティパッチをプラグインとして用意している。 クラウドサービス「TeamCity Cloud」については、すでに脆弱性への対策を終えており、悪用された痕跡は確認されていないとしている。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-6de88edb7d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "WatchGuardのエンドポイント保護製品に深刻な脆弱性",
+      "url": "https://www.security-next.com/193697",
+      "publishedAt": "2026-12-03T05:42:24.000Z",
+      "summary": "WatchGuardのエンドポイント保護製品に深刻な脆弱性 WatchGuard Technologiesのエンドポイント保護製品「WatchGuard Endpoint Security」に29件の脆弱性が明らかとなった。リモートより任意のコードを実行されるおそれがある。 同社は現地時間2026年12月2日、Windows向けの同製品に関するセキュリティアドバイザリを公開。7件については重要度を「クリティカル（Critical）」としており、21件を「高（High）」、1件を「中（Medium）」としている。 メールの受信に用いられる「POP3」の通信を解析する処理において、任意のコード実行につながるおそれのある4件の脆弱性が判明した。 「CVE-2026-138715」は、通信の終了時に解放されたメモリを解析処理で引き続き参照する脆弱性。「POP3」の解析処理では、スタックベースのバッファオーバーフローの脆弱性「CVE-2026-138716」も確認されている。 認証なしに任意のコードを実行されるおそれもあり、共通脆弱性評価システム「CVSSv4.0」のベーススコアをそれぞれ「9.5」「9.0」としている。重要度は「高」となるが、「POP3」通信に関しては、検査処理やプロキシドライバにおいてバッファオーバーフローの脆弱性「CVE-2026-138717」「CVE-2026-138718」も明らかとなっている。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-262587c852",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: SHIRASAGIにおけるサーバサイドリクエストフォージェリの脆弱性",
+      "url": "https://jvn.jp/jp/JVN12986769/",
+      "publishedAt": "2026-12-03T05:00:00.000Z",
+      "summary": "JVN#12986769 SHIRASAGIにおけるサーバサイドリクエストフォージェリの脆弱性 SHIRASAGI Projectが提供するSHIRASAGIには、サーバサイドリクエストフォージェリの脆弱性が存在します。 SHIRASAGI v1.21.1およびそれ以前のバージョン SHIRASAGI Projectが提供するSHIRASAGIには、次の脆弱性が存在します。 サーバサイドリクエストフォージェリ（ CWE-918 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N 基本値 4.3 CVE-2026-137283 認証済みの攻撃者により、当該製品が動作するサーバから到達可能な内部ネットワークの情報が取得される可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 本脆弱性は次のバージョンで修正されています。 SHIRASAGI v1.21.2 ベンダ リンク SHIRASAGI Project この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：東京理科大学 創域理工学部 経営システム工学科 佐藤勇斗 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-0524d8c092",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「109シネマズ」で個人情報流出か - チケット販売にも影響",
+      "url": "https://www.security-next.com/193709",
+      "publishedAt": "2026-12-03T02:19:59.000Z",
+      "summary": "「109シネマズ」で個人情報流出か - チケット販売にも影響 東急レクリエーションは、映画館「109シネマズ」の公式ウェブサイトが侵害され、個人情報が流出した可能性があることを明らかにした。チケットの販売にも影響が出ている。 同社によれば、2026年12月1日未明、同サイトの映画情報ページに第三者がアクセスし、サイト関連システムが侵害されたもの。 同社では映画情報ページを停止し、ログ調査と証拠保全を実施。当初、チケット販売ページへの影響は確認されておらず販売を継続していたが、影響を調査するため、同日夕方にチケット販売ページを含むすべてのウェブサービスを停止した。 流出の可能性があるのは、同社が実施した一部のウェブキャンペーンに、2014年8月3日から2024年2月22日までの間に応募した顧客の個人情報最大9万1364件。氏名、住所、電話番号、職業、年齢、メールアドレス、シネマポイント会員番号が含まれる。 同社では外部協力のもと、引き続き事実関係や影響範囲を調べている。顧客に対し、同社を装った不審なメールや連絡に注意するよう呼びかけた。 12月3日の上映分については、オンライン販売を停止。各劇場の窓口や自動券売機でチケットを販売。翌4日から6日までの上映分については、新規のチケット販売を停止することを決めた。すでにチケットを購入している場合は映画を鑑賞できるという。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-ae7a9897fb",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Django」に「Django4Shell」など7件の脆弱性 - 修正版公開",
+      "url": "https://www.security-next.com/193690",
+      "publishedAt": "2026-12-03T01:33:11.000Z",
+      "summary": "「Django」に「Django4Shell」など7件の脆弱性 - 修正版公開 Pythonのウェブアプリケーションフレームワーク「Django」に複数の脆弱性が明らかとなった。Django Software Foundation（DSF）はセキュリティアップデートを提供しており、できるだけ早く更新するよう求めている。 開発チームが現地時間2026年12月2日にセキュリティアップデートをリリースし、7件の脆弱性に対処したもの。重要度は2件を「High」、1件を「Moderate」、4件を「Low」と評価している。 重要度が「High」とされる「CVE-2026-132092」は、データベースを操作するオブジェクト関係マッピング（ORM）機能におけるSQLインジェクションの脆弱性。特定の条件を満たす場合に検索処理で本来想定されていないデータベースの操作が可能となる。 同じく「High」とされる「CVE-2026-124827」は、地理空間情報を取り扱う機能「GeoDjango」に存在。別名「Django4Shell」とも呼ばれている。 「PostgreSQL」の地理空間情報を扱う拡張機能「PostGIS」を利用するラスター処理機能が影響を受ける。ファイル名を制御できる状態で、データ定義でデフォルト以外のドライバが指定された場合に、攻撃者が意図する場所にファイルを作成できる脆弱性で、ドライバによってはリモートよりコードを実行されるおそれがあるという。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-90e360a54e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Gemini CLI」の自動トリアージに深刻な脆弱性 - 5月に修正",
+      "url": "https://www.security-next.com/193685",
+      "publishedAt": "2026-12-03T00:59:25.000Z",
+      "summary": "「Gemini CLI」の自動トリアージに深刻な脆弱性 - 5月に修正 Google Cloudは、Googleが提供する「Gemini CLI」などを利用した「GitHub Actions」上の自動トリアージ処理に深刻な脆弱性が存在したことを明らかにした。 Google Cloudが、「Gemini CLI」や「run-gemini-cli GitHub Action」を利用した自動トリアージ処理に関連する脆弱性「CVE-2026-85259」について明らかにしたもの。2026年12月1日にCVE情報が公開された。 今回明らかとなったのは、ソースリポジトリにおける不具合の報告や機能追加の要望などに用いる「Issue」への入力を処理する際に影響を受ける「コードインジェクション」の脆弱性。細工した入力を通じて、認証を必要とすることなく任意のコマンドの実行や機密ファイルの読み取りが可能となる。 Google Cloudでは、共通脆弱性評価システム「CVSSv4.0」のベーススコアを最高値の「10.0」、重要度を「クリティカル（Critical）」と評価している。 同脆弱性は2026年5月12日より前のバージョンのワークフローに影響するという。両プロジェクトでは、ソースコードを取得する際に認証情報を保持しないよう、ワークフローの設定を変更した。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-9488dc6656",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AI が法律の「脆弱性」を大規模に洗い出せばソフトウェアのような混乱が法制度にも ～ スタンフォードの研究者が指摘",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56958.html",
+      "publishedAt": "2026-12-02T23:10:03.000Z",
+      "summary": "576 views AI がプログラムのコードに潜む欠陥を見つけ出せるのなら、法律という「コード」についても、同じことができるはずだ。それは、社会の混乱につながりかねない。 スタンフォード大学ロースクールの研究機関「 liftlab 」（法律業務への AI の活用を研究している）で客員フェローを務める法学者のフェリックス・リンゲ（ Felix Ringe ）は、大規模言語モデル（ LLM ）はすでに、悪用できる法の矛盾を大規模に見つけ出し、法制度を壊しかねないほど強力になっていると指摘している。 「法制度は、社会秩序の土台を自然言語で記述している」。リンゲと共同研究者のリーナス・フォルカーツ（ Linus Folkerts ）は、先週（編集部註：11 月 第 1 週）公開した ブログ記事 でこう主張した。「コンピューターシステムと同様に、成文法にも、悪用を招く脆弱性が含まれうる」 リンゲは、裁判所が法令の解釈によってこうした条文上の脆弱性を事実上埋めてきたと指摘する。だが、攻撃する側に使える法の矛盾を自動で発見できるようになれば、法制度が穴を埋める力では追いつかなくなるおそれがあるという。 自説の裏付けとして、リンゲは、法律を脆弱なコードになぞらえた、ほかの法学者による最近の研究を挙げている。「 Legal Zero-Days: A Novel Risk Vector for Advanced AI Systems 」（法のゼロデイ脆弱性：高度な AI システムがもたらす新たなリスク）や、「 Hardware and Software Bugs in the Legal System 」（法制度におけるハードウェアとソフトウェアのバグ）などだ。 法律とプログラムのコードを重ねて考える見方（類比）は、少なくとも 1999 年にさかのぼる。ローレンス・レッシグ（ Lawrence Lessig ）の『 Code and Other Laws of Cyberspace 』（邦題『 CODE ―インターネットの合法・違法・プライバシー 』翔泳社）や、「 Code Is Law: On Liberty in Cyberspace 」（コードは法である：サイバースペースにおける自由について）がそれにあたる。レッシグは、「コードはサイバースペースの法である」という考え方の源は、ウィリアム・J・ミッチェル（ William J. Mitchell ）が 1995 年に著した『 City of Bits: Space, Place, and the Infobahn 』（ビットの都市：空間、場所、情報ハイウェー）にあるとしたうえで、「この比喩は、ほかの人々からも借りたものだ」と付け加えている。 リンゲは、この図式をひっくり返し、「法はコードである」と提唱している。 《The Register誌特約記事》 関連記事 ヒトではなく AI が特許を取る日 ～ 元米特許庁長官「国家安全保障上不可欠」 2022.8.30 Tue 8:10 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-20e8172e45",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Dynabook「保守パック Web」に不正アクセス、契約企業など約23万件の担当者情報・パスワードが漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56957.html",
+      "publishedAt": "2026-12-02T23:05:10.000Z",
+      "summary": "486 views Dynabook株式会社は11月20日、同社の「保守パック Web」サーバへの不正アクセスについて発表した。 これは11月10日午後10時30分頃に、「保守パック Web」サーバへの外部からの不正アクセスを検知したというもので、その後の調査で同社が保有する顧客情報の一部が外部に漏えいした可能性を確認している。 漏えいした可能性があるのは、同社「保守パックサービス」を契約した約23万件の顧客の会社名、郵便番号、住所、電話番号、FAX番号、連絡先メールアドレス、担当者氏名・所属部署名、商品情報（商品名・営業型番・製造番号）、設置場所、ログインID・パスワード。 同社では不正アクセス検知後に、不正アクセスを受けた箇所の隔離と「保守パック Web」サイトを閉鎖し、必要なセキュリティ対策を実施している。 同社では引き続き、被害拡大の防止と再発防止に向けて対応するとのこと。 《ScanNetSecurity》 一次情報または関連リンク サーバご登録情報の流出の可能性に関するお詫びとお知らせ 関連記事 九州電力送配電に不正アクセス、使用電力量や発電電力量が漏えいした可能性 2026.11.25 Wed 8:05 山善コーポレートサイトに不正アクセス、「お問い合わせフォーム」への登録データ延べ1万508件の個人情報が漏えいした可能性 2026.11.25 Wed 8:05 ヤマダデンキのリフォーム管理システムに不正アクセス、最大350万件の顧客情報が影響を受けた可能性 2026.11.25 Wed 8:05 旅行会社向け予約手配システム「Rikisha Easy REZ!」に不正アクセス 2026.11.25 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-b158fcbf28",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「エコ・アクション・ポイント」に不正アクセス、最大9.8万人の会員情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56956.html",
+      "publishedAt": "2026-12-02T23:05:06.000Z",
+      "summary": "160 views ティーエムエルデ株式会社は11月24日、同社が運営する「エコ・アクション・ポイント」への不正アクセスについて発表した。 これは11月10日から11月15日にかけて、「エコ・アクション・ポイント」のシステムに第三者から多数の攻撃があり、一部はデータベース内の情報にアクセスされた可能性が判明したというもの。 同社では11月16日に、同社システム担当者および同社システムの開発・保守を担当する事業者（委託先）で、同社システムへの第三者からの不正アクセスを確認しており、同日午後3時40分頃にサービスを停止し、委託先による調査を開始している。 対象となる可能性があるのは、エコ・アクション・ポイントに登録したことがある最大9.8万人の会員（退会者等を含む）の個人情報（氏名、メールアドレス、生年月日、性別、住所、電話番号）。一部の会員については、商品交換時に入力した発送先情報（氏名、住所、電話番号、メールアドレス等）が含まれる可能性がある。 同社では今後の調査の結果、個別の連絡が必要と判断した会員に対し、改めて連絡を行う。 同社ではサービスの再開について、必要な対策の実施と安全性の確認が完了した後を予定しているという。 同社ではシステムの脆弱性対策やセキュリティ設定の見直しを実施するとともに、委託先の管理・監督の強化を含む再発防止策を講じているとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【お知らせ】エコ・アクション・ポイントにおける不正アクセス及び個人情報漏えいの可能性に関するご報告とお詫び 【お知らせ】エコ・アクション・ポイントサービス緊急停止のお知らせ 関連記事 GMOリサーチ&AI 運営のアンケートサイト「infoQ」に不正アクセス、計643件・計295万5,000円のポイント不正交換確認 2026.11.19 Thu 8:05 「ポイントインカム」と「CoinTrade」で個人情報が流出 2026.11.9 Mon 8:05 CNポイントのサテライトシステムに不正アクセス 2026.11.9 Mon 8:05 メトロポイントクラブ会員向けサービスに不正アクセス、約5万9,000件のメールアドレスが漏えいした可能性 2026.10.2 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-38326b79d9",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "USEN NETWORKSでメール誤送信、顧客情報を含むファイルを添付（リンク送信）",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56955.html",
+      "publishedAt": "2026-12-02T23:05:02.000Z",
+      "summary": "285 views 株式会社USEN NETWORKSは11月24日、メール誤送信による個人情報の漏えいについて発表した。 これは同社担当者が業務上のメールを送信した際に、誤って顧客情報を含む社内ファイルを添付（リンク送信）したというもの。 誤送信されたのは4,548件の個人情報（顧客（企業および個人事業主）の氏名・名称、連絡先、契約および請求に関する情報）。 同社では、対象となる顧客に個別にメール、SMS、郵送で案内を進めている。 同社では誤送信先である販売代理店4社に対し、該当ファイルの完全な削除と情報の複製、第三者への共有および二次利用の禁止を要請し、全社からデータの完全削除が完了した旨の回答を受領している。 同社では今後、ファイル送信ルールの強化と複数名での承認プロセスの厳格化等、情報管理体制を抜本的に見直し、再発防止に努めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【重要】メール誤送信による個人情報漏えいに関するお詫びとご報告 関連記事 住民記録システム移行作業でテストデータを誤送信しマイナンバーカード失効 2026.11.17 Tue 8:05 京都パープルサンガでメール誤送信、ファンクラブ会員情報1万5,612件が漏えい 2026.9.25 Fri 8:05 内定者 96 名のアドレス流出 ～ 江戸川区「採用内定式」開催案内のメール誤送信 2026.10.14 Wed 8:05 上司に報告せず発覚遅れる ～ 大阪市立美術館でメール誤送信 2026.10.14 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-225045aeb3",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "2026年新gTLD募集における最終的な申請文字列確定、日本からの「.anime」と「.manga」が単独申請者に",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56954.html",
+      "publishedAt": "2026-12-02T23:00:13.000Z",
+      "summary": "57 views 株式会社日本レジストリサービス（JPRS）は11月20日、2026年新gTLD募集における最終的な申請文字列が確定したと発表した。同社の虎本純也氏が執筆している。 ICANN（Internet Corporation for Assigned Names and Numbers）によると、152件の申請が代替文字列への変更を実施したことで、競合状態にある申請は891件から705件に減少、また、9件の申請が取り下げられ、現在審査が進められている申請は1,606件となった。 日本国内からの申請である「.anime」（東映アニメーションが申請）と「.manga」（講談社が申請）は、それぞれ1件ずつ競合する申請が存在していたが、どちらもReplacement Stringに変更され、それぞれが単独の申請者となり、競合のリスクは激減している。この結果について、虎本純也氏は国内から申請された「.anime」および「.manga」が、コミュニティgTLDとして申請されていたことが一因と考えられるとしている。 String Confirmation Dayと同時に、申請された文字列そのものを審査するString Evaluationが開始となり、審査期間は180日を予定しており、完了は2027年5月半ばとなる見込み。そのため、実際の申請内容の審査は2027年5月以降に開始されるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 日本レジストリサービス（JPRS） 関連記事 Webとメールのドメイン同一化ほか「フィッシング対策ガイドライン（2026年度版）」が求める 5 つの要件 2026.6.11 Thu 8:00 JPRS が終了プロジェクトのドメイン乗っ取り問題の対策資料を公開 2025.7.9 Wed 8:00 サブドメイン乗っ取り 注意呼びかけ ～ サービス終了後に残る DNS 設定 2025.2.4 Tue 8:00 JPRSがJPドメインのレポートを公開、JPドメインは170万件を超える 2023.4.5 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-09f135f665",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Okta、AIエージェントの安全な買い物を実現する「Auth for Personal Agents」発表",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56953.html",
+      "publishedAt": "2026-12-02T23:00:11.000Z",
+      "summary": "views Okta Japan株式会社は11月25日、Auth0のエージェンティックコマース向けの新ソリューション「Auth for Personal Agents」を発表した。 同ソリューションは、AIエージェントによるアクション（会員ステータスの確認から実際の購入に至るまで）を安全に保護するために不可欠なアイデンティティと同意フレームワークを提供する。 SierraとMetaが、Oktaを含む初期のデザインパートナーのエコシステムとともに発表した「Personal Agent Protocol（Poppy）」は、OAuthをベースに構築したオープンスタンダードで、パーソナルエージェントにパスワード入力欄の代わりとなる正規の「正面玄関」を提供する。Poppyに準拠したエージェントは、人間のユーザーになりすますのではなく、顧客から検証済みの限定的な同意を得た「認識されたクライアント」としてブランドのデジタル店舗にアクセスすることで、パーソナルエージェントがユーザーの生の認証情報（パスワードなど）を見たり扱ったりしないように保護する。 企業は「Auth for Personal Agents」を活用することで、自社サイトを巡回するAIエージェントを識別し、タスク実行に対する顧客の明示的な同意があるかを確認したうえで、きめ細かく期限付きの権限を適用できる。 消費者は「Auth for Personal Agents」により下記のメリットを得られるという。 ・パスワード不要のダイレクトな認可：消費者は標準のサインインフローと同意画面を通じて、お気に入りのパーソナルエージェントに安全にアクセス権を付与できる。 ・パーソナルエージェントのアクションに対するきめ細かな制御：消費者と加盟店の双方が、どのような権限が付与されているかを明確に把握できる。 ・安全なマルチステージのインタラクション：消費者はパーソナルエージェントに「ゲスト」の買い物客としてブランドのWebサイトを巡回させ、匿名状態で安全にカートを作成したり商品を探したりさせることが可能になる。 Okta 最高製品責任者（CPO）のガレス・デイビス氏は「悪意あるボットを阻止するのと全く同じアイデンティティ制御こそが、顧客の信頼するエージェントによる安全な取引を可能にするのです。パーソナルエージェント向けに安全な『正面玄関』を構築し、顧客の取引を歓迎するブランドこそが、将来的に莫大な収益増を手にすることになるでしょう」とコメントしている。 《ScanNetSecurity》 一次情報または関連リンク Okta Japan 関連記事 既存IdPを置き換えずにAIエージェントを安全管理、Oktaが「XAA」ベースの標準サポートを開始 2026.11.26 Thu 8:00 2 線部門向けリスク評価クラウド「2線の匠クラウド」が Okta Integration Network に SAML 連携で登録 2026.11.19 Thu 8:00 AI エージェントの安全活用へ、Okta や AWS、Google Cloud ら「Blueprint Alliance」結成 2026.10.14 Wed 8:05 Okta、アイデンティティガバナンスと特権アクセスの新機能を発表 ～ ITDR 強化で統制力を向上 2026.9.24 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocke"
+    },
+    {
+      "id": "s-62e7a4b955",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "依然として75%以上のドメインがnone設定 ～ 日経225企業のDMARC導入実態調査",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56952.html",
+      "publishedAt": "2026-12-02T23:00:07.000Z",
+      "summary": "148 views 株式会社TwoFiveは11月26日、なりすましメール対策実態調査の最新結果（2026年11月版）を発表した。 同調査では、日経225企業が管理・運用する9,399ドメインを対象に、送信ドメイン認証技術DMARCの導入実態について調査している。また、ブランドアイコンを表示するためのBIMIレコード及びVMCを設定しているドメインを調査している。 日経225企業では、全225社のうち215社（95.6%）が少なくとも1つのドメインでDMARCを導入しており、1年前の2025年11月（94.2%）から1.4ポイントの増加となっている。なお、Googleメール送信ガイドラインの改定発表前である2023年5月と比較すると33.4ポイント増となっている。ドメインベースで見ると、全9,399ドメインのうち8,426ドメイン（89.6%）がDMARCを導入しており、1年前から0.7ポイント増となっている。 DMARC導入済み215社のうち少なくとも1つのドメインで強制力のあるポリシー（quarantine、reject）を設定しているのは168社（全体の74.7%）で、1年前の63.6%から進展が見られた。 ドメインベースで見ると、215社が運用するDMARC設定済みの3,686ドメインの内、強制力のあるポリシーに設定しているのは、1,121ドメイン（30.4%）で、1年前（22.0%）から増加したが、実質のドメイン数（DMARC未設定で組織ドメインの設定を継承するサブドメインを含む）にすると22.7%となり、依然として75%以上のドメインがnone設定でモニタリングされているだけで、強制力のあるポリシーで保護されていない。 TwoFiveが観測したBIMIレコードを設定しているドメインは、2026年11月時点で25,210で、前年の19,614から28.5%増加、2022年11月の調査開始時の2,525ドメインと比較すると約10倍に拡大している。 ブランドの正当性を証明するVMCを取得しているドメインは6,956で、前年の4,630から約50%増加している。BIMI設定ドメイン全体に占めるVMC設定ドメインの割合も、前年の23.6%から27.6%へと4.0ポイント上昇している。 VMCを設定している国内組織数は400組織で、前年の236組織から約70%増加、国内のVMC設定ドメイン数も、前年の535から938へと約75%増加している。 TwoFiveでは、VMC設定ドメインの増加率がBIMI設定ドメイン全体の増加率を上回っていることから、BIMIの普及に加え、証明書によってブランドの正当性を証明し、メールの信頼性向上につなげようとする取り組みが広がっていると考えられるとしている。 《ScanNetSecurity》 一次情報または関連リンク TwoFive 関連記事 DMARC設定しても届く「正規」のフィッシングメール、DKIM replay attack の仕組みと対策 ～ TwoFive 解説 2026.11.11 Wed 8:00 TwoFive、2026年上半期のフィッシングトレンドを公開 ～ Azure の悪用拡大 2026.7.28 Tue 8:00 quarantine, reject 設定は157社 69.8% ～ 日経225企業のDMARC導入実態調査 2026.5.26 Tue 8:00 DMARC適用率 日本証券業協会が日経225上回る ～ TwoFive調査 2025.11.17 Mon 8:00 ScanNetS"
+    },
+    {
+      "id": "s-046d34d154",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "大塚商会「たよれーる HENNGE One メールセキュリティ」提供開始、PPAP対策や誤送信対策を備え情報漏えいリスクを低減",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/03/56951.html",
+      "publishedAt": "2026-12-02T23:00:03.000Z",
+      "summary": "111 views HENNGE株式会社は11月24日、株式会社大塚商会が「たよれーる HENNGE One メールセキュリティ」の提供を同日より開始したと発表した。 大塚商会では現在、企業活動を総合的に支援するサービス「たよれーる」のラインナップとして、クラウドセキュリティサービス「HENNGE One」のシングルサインオン（SSO）による認証・アクセス管理機能をベースとした「たよれーる HENNGE One SSO」を提供している。 今回、提供を開始する「たよれーる HENNGE One メールセキュリティ」では、添付ファイルを自動的にクラウド上にアップしてダウンロードURLとして安全に送信する機能（PPAP対策）、メールの一時保留や承認などによる誤送信対策機能、メールでは送信できない大容量ファイルの転送機能など、メール利用における情報漏えいリスクの低減と業務効率化を支援する。 《ScanNetSecurity》 一次情報または関連リンク HENNGE 関連記事 HENNGE One、SSO連携検証済みSaaSが500サービス突破 契約社4,000社超 2026.11.19 Thu 8:00 HENNGE One、メールDXプラットフォーム「yaritori」とSSO連携 2026.11.17 Tue 8:00 筑波銀行、2,400のIDをHENNGE Oneで一元管理 2026.11.11 Wed 8:00 AssetView Cloud ＋を経由してHENNGE Oneの端末認証用証明書を一括配布 2026.11.10 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
