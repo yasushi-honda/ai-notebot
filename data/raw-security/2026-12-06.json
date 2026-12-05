@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-06",
+  "collectedAt": "2026-12-05T22:01:31.377Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-e155253755",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Mixpanel discloses new security breach impacting customers",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "publishedAt": "2026-12-05T20:33:30.000Z",
+      "summary": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems. [...]"
+    },
+    {
+      "id": "s-4af130fd36",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "publishedAt": "2026-12-05T19:29:11.000Z",
+      "summary": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet. [...]"
+    },
+    {
+      "id": "s-50afcaf81d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "publishedAt": "2026-12-05T18:12:30.000Z",
+      "summary": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weaknesses are in the underlying mathematics and have always existed,\" the companies said. According to"
+    },
+    {
+      "id": "s-adfec11ac3",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "publishedAt": "2026-12-05T17:28:53.000Z",
+      "summary": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them."
+    },
+    {
+      "id": "s-67a2369584",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "GL.iNet admits using reverse shells on routers during breach response",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+      "publishedAt": "2026-12-05T15:05:15.000Z",
+      "summary": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious. [...]"
+    },
+    {
+      "id": "s-5207b68248",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+      "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+      "publishedAt": "2026-12-05T14:10:19.000Z",
+      "summary": "CTM360: Fake Google Play and App Store pages push casino scams Sponsored by CTM360 December 5, 2026 09:10 AM 0 CTM360&rsquo;s FameBait report found that scam ads impersonating MrBeast, Jake Paul, and Post Malone led users to copycat app store pages promoting casino web apps. Team CTM360 has uncovered a global casino scam running on more than 36,000 fake web pages. The operation, which CTM360 calls FameBait, combines three tricks: ads that borrow famous faces, pages that copy the look of Google Play and the Apple App Store, and a web-based app known as a Progressive Web App (PWA). Scam ads using celebrity likenesses (left) and fake app store pages (right). Images: CTM360. Famous faces sell the click The campaign runs sponsored social media ads with AI-generated images of celebrities such as MrBeast, Jake Paul and Post Malone. The ads claim the stars have &ldquo;just launched&rdquo; their own online casinos and promise $450 welcome bonuses. None of these celebrities has any connection to the casinos being promoted. Spot copycat sites, ads, and apps Fake listings and impersonation ads can send customers to scams before your team hears about them. See how CTM360 helps teams detect brand impersonation and coordinate a response. Talk to CTM360 Copycat Google Play and App Store pages Tapping an ad opens a page that looks like an official store listing, with copied logos, a fake verified tick, inflated star ratings and scripted reviews. CTM360 counted more than 35,000 fake Google Pla"
+    },
+    {
+      "id": "s-615036abdf",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "The State of Cybersecurity in the Age of AI",
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "publishedAt": "2026-12-05T11:16:48.000Z",
+      "summary": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to exploit identities, vulnerabilities, and gaps in visibility. At the same time, organizations"
+    },
+    {
+      "id": "s-d4d78b4095",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "publishedAt": "2026-12-05T11:04:59.000Z",
+      "summary": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which"
+    },
+    {
+      "id": "s-bf5b1116b5",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+      "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+      "publishedAt": "2026-12-05T05:55:22.000Z",
+      "summary": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics"
+    },
+    {
+      "id": "s-a1ce6eda0f",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "publishedAt": "2026-12-05T05:51:09.000Z",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)"
+    },
+    {
+      "id": "s-b9864cb227",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Woolworths discloses data breach affecting up to 14 million Australians",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+      "publishedAt": "2026-12-04T08:38:40.000Z",
+      "summary": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians. [...]"
+    },
+    {
+      "id": "s-5651d18fc9",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "publishedAt": "2026-12-04T07:37:14.000Z",
+      "summary": "Hackers exploit new Acronis Backup vulnerability in the wild By Sergiu Gatlan December 4, 2026 02:37 AM 0 Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. The Acronis Backup plugin connects cPanel, WHM , and Plesk web-hosting control panels to Acronis Cyber Protect Cloud for easy disaster recovery of websites, databases, mailboxes, and hosting accounts. Tracked as CVE-2026-87887 , this high-severity flaw stems from an incorrect authorization weakness that lets unprivileged remote attackers access sensitive information. According to an advisory issued by Acronis on Thursday, threat actors are now abusing the security issue in attacks targeting the cPanel and WHM backup plugin. \"Exploitation of this vulnerability has been detected in the wild in limited, targeted attacks against Acronis Backup plugin for cPanel & WHM deployments,\" Acronis warned . The company urged users of the Acronis Backup extension for Plesk to upgrade their plugin to build 1.8.12-659 as soon as possible. However, while a hotfix is already available for Acronis Backup 1.9.3 for cPanel & WHM, users of version 1.9.4 are advised to downgrade to the previous version and upgrade to Acronis Backup 1.9.3.1031 using the following command: rpm -Uvh --oldpackage 'https://dl.acronis.com/u/ci/cpanel/stable/rpm/acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm' Acronis also advised customers to check for unexpected changes to protection"
+    },
+    {
+      "id": "s-9413be869f",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "publishedAt": "2026-12-04T01:08:48.000Z",
+      "summary": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]"
+    },
+    {
+      "id": "s-c95af91deb",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Acronisのバックアップ製品に脆弱性 - 標的型攻撃で悪用も",
+      "url": "https://www.security-next.com/193746",
+      "publishedAt": "2026-12-03T23:33:56.000Z",
+      "summary": "Acronisのバックアップ製品に脆弱性 - 標的型攻撃で悪用も Acronisがウェブホスティング環境向けに提供するバックアップ製品に脆弱性が明らかとなった。すでに標的型攻撃で悪用されている。 同社は2026年12月3日にセキュリティアドバイザリを公開し、Linux向けの「Acronis Backup plugin for cPanel & WHM」および「Acronis Backup extension for Plesk」が影響を受ける脆弱性「CVE-2026-87887」を明らかにした。 認可処理に不備があり、機密情報を取得されるおそれがある脆弱性で、共通脆弱性評価システム「CVSSv3.0」のベーススコアを「7.5」、重要度を「高（High）」と評価している。 同社は修正版となる「Acronis Backup plugin for cPanel & WHM 1.9.3.1031」および「Acronis Backup extension for Plesk 1.8.12-659」を提供。早急に更新するよう呼びかけている。 「Acronis Backup plugin for cPanel & WHM 1.9.4」については修正版を準備しており、提供するまで修正済みの同1.9.3系へダウングレードするよう求めている。 （Security NEXT - 2026/12/04 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-0fb16d58da",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "OpenSSLに脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56967.html",
+      "publishedAt": "2026-12-03T23:00:30.000Z",
+      "summary": "1187 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月2日、OpenSSLにおける脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。 OpenSSL Projectでは12月1日に、OpenSSL Security Advisory [1st December 2026]を公開している。 JVNでは影響を受けるシステム、想定される影響、対策方法についてはOpenSSLのアドバイザリを参照するよう案内している。 OpenSSL Security Advisory [1st December 2026] https://openssl-library.org/news/secadv/20261201.txt 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 OpenSSL に脆弱性 2026.8.28 Fri 8:00 OpenSSL の OCSPレスポンス検証にクライアント側のメモリリークの脆弱性 2026.8.10 Mon 8:00 OpenSSL Security Advisory [9th June 2026] を公開 2026.6.17 Wed 8:00 OpenSSL に複数の脆弱性 2026.4.14 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-54acd0fe23",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "EasyCTF 機能改善版に権限チェックの欠如の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56966.html",
+      "publishedAt": "2026-12-03T23:00:26.000Z",
+      "summary": "53 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月2日、EasyCTF 機能改善版における権限チェックの欠如の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。高知工業高等専門学校の立川崇之氏が報告を行っている。影響を受けるシステムは以下の通り。 EasyCTF 機能改善版 1.4pから1.4p2 pmakinoが提供するEasyCTF 機能改善版には、権限チェックの欠如の脆弱性（CVE-2026-129346）が存在し、競技開始前の問題が漏えいする可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。なお本脆弱性は、EasyCTF 機能改善版 1.4p3で修正されている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Movable Type に権限チェックの欠如の脆弱性 2026.5.25 Mon 8:00 GROWI の OpenAI スレッド・メッセージ API に権限チェック欠如の脆弱性 2026.3.19 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-6967882280",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "WTW-NEKOにハードコードされた認証情報の使用の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56965.html",
+      "publishedAt": "2026-12-03T23:00:24.000Z",
+      "summary": "61 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月2日、WTW-NEKOにおけるハードコードされた認証情報の使用の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。東京理科大学工学部機械工学科のイドンヒョン氏が報告を行っている。影響を受けるシステムは以下の通り。 WTW-NEKO バージョン 4.9.63.0およびそれ以前 株式会社 塚本無線が提供するペットみまもりカメラ WTW-NEKO（みてるちゃん猫）には、ハードコードされた認証情報の使用の脆弱性（CVE-2026-136666）が存在し、攻撃者によって当該製品の管理者権限を取得される可能性がある。 JVNでは、開発者が提供する情報をもとにファームウェアを最新版へアップデートするよう呼びかけている。なお本脆弱性は、バージョン4.9.67.1で修正されている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 古野電気製 FA-50（簡易型船舶自動識別装置）にハードコードされた認証情報使用および認証欠如の脆弱性 2026.8.27 Thu 8:00 プラネックス製 MZK-DP300N にハードコードされた認証情報の使用の脆弱性 2025.10.31 Fri 8:00 ゼクセロン製 ZWX-2000CSW2-HN、ZWX-2000CS2-HN にハードコードされた認証情報の使用の脆弱性 2025.7.22 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-0977ea2e6d",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Androidアプリ「東京消防庁公式アプリ」にパストラバーサルの脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56964.html",
+      "publishedAt": "2026-12-03T23:00:20.000Z",
+      "summary": "20 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は11月26日、Androidアプリ「東京消防庁公式アプリ」におけるパストラバーサルの脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。キヤノンITソリューションズ株式会社の長谷川智久氏が報告を行っている。影響を受けるシステムは以下の通り。 Androidアプリ「東京消防庁公式アプリ」 バージョン1.3.12およびそれ以前 東京消防庁が提供するAndroidアプリ「東京消防庁公式アプリ」には、パストラバーサルの脆弱性（CVE-2026-133530）が存在し、ユーザのAndroid端末にインストールされた悪意あるアプリにより、当該アプリ内の機微な情報が窃取される可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。なお開発者は、2026年11月6日に本脆弱性を修正したAndroidアプリ「東京消防庁公式アプリ」 バージョン1.3.13を公開している。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 a-blog cms にパストラバーサルの脆弱性 2026.9.16 Wed 8:00 Langflow の files API における任意のファイルが作成可能となるパストラバーサルの脆弱性（Scan Tech Report） 2026.8.18 Tue 8:10 Lhaz および Lhaz+ にパストラバーサルの脆弱性 2026.5.18 Mon 8:00 Ziostation2 にパストラバーサルの脆弱性 2026.4.27 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-8fbe19f18c",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "源内Webにサーバサイドリクエストフォージェリの脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56963.html",
+      "publishedAt": "2026-12-03T23:00:16.000Z",
+      "summary": "5 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は11月25日、源内Webにおけるサーバサイドリクエストフォージェリの脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。株式会社ラックの辻井貴大氏が報告を行っている。影響を受けるシステムは以下の通り。 源内Web v1.3.4より前のバージョン デジタル庁が提供する源内Webには、サーバサイドリクエストフォージェリの脆弱性（CVE-2026-131916）が存在し、当該製品と同じネットワーク上の機器のポート開放状態が取得される可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Apache Allura にサーバサイドリクエストフォージェリの脆弱性 2026.8.20 Thu 8:00 定番コマンド「GNU Wget」に脆弱性、意図しないリクエストを強制されるサーバサイドリクエストフォージェリに注意 2026.7.16 Thu 8:00 Sonatype Nexus Repository にサーバサイドリクエストフォージェリの脆弱性 2026.2.4 Wed 8:00 Gitlab にサーバサイドリクエストフォージェリの脆弱性 2022.6.20 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-5ed9201df4",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Zoraxyに複数の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56962.html",
+      "publishedAt": "2026-12-03T23:00:13.000Z",
+      "summary": "34 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は11月24日、Zoraxyにおける複数の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。株式会社ラックの池田大樹氏が報告を行っている。影響を受けるシステムは以下の通り。 Zoraxy v3.3.5-rc1およびそれ以前のバージョン Zoraxy Projectが提供するZoraxyには、下記の影響を受ける可能性がある複数の脆弱性が存在する。 ・管理画面のログビューア機能における格納型クロスサイトスクリプティング（CVE-2026-105303） →管理者のブラウザ上で任意のスクリプトを実行される ・セッションCookieにHttpOnly属性を設定していない（CVE-2026-129544） →CVE-2026-105303により、実行されたスクリプトによってセッションCookieを取得される ・ACMEチャレンジ用のルーティング処理におけるサーバサイドリクエストフォージェリ（CVE-2026-105304） →当該製品を経由して内部ネットワーク上のサービスへ任意のリクエストを送信される JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。Docker版ユーザも最新版へアップデートするよう呼びかけている。なお本脆弱性は、v3.3.5-rc2で修正されている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 ブラウザ拡張機能「Win Bird 授業支援」に XSS の脆弱性 2026.11.25 Wed 8:00 LIFF SDK に XSS の脆弱性 2026.10.27 Tue 8:00 スマートフォンアプリ「日本科学未来館アシストアプリ」に XSS の脆弱性 2026.8.24 Mon 8:00 F-RevoCRM に XSS の脆弱性 2026.8.20 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-4711383199",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "baserCMSに複数の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56961.html",
+      "publishedAt": "2026-12-03T23:00:11.000Z",
+      "summary": "47 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は11月26日、baserCMSにおける複数の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。臼井翔大氏、三井物産セキュアディレクション株式会社の松瀬椋介氏、株式会社ナインステクノロジーズの吉丸亨氏、株式会社IHIの碓氷真之氏が報告を行っている。影響を受けるシステムは以下の通り。 ・CVE-2026-116089、CVE-2026-120268 baserCMS 5.4.0から5.4.1までのバージョン ・CVE-2026-120962、CVE-2026-134903 baserCMS 5.4.1およびそれ以前のバージョン baserCMSユーザー会が提供するbaserCMSには、下記の影響を受ける可能性がある複数の脆弱性が存在する。 ・サーバサイドリクエストフォージェリ（CVE-2026-116089） →当該製品が稼働するサーバから到達可能な内部ネットワーク上のシステムに関する情報が漏えいする ・信頼できない入力値に依存したセキュリティ判断（CVE-2026-120268） →認証済みの攻撃者により、操作ログに記録される操作者IDが任意の利用者IDに偽装される ・サイト内検索結果におけるクロスサイトスクリプティング（CVE-2026-120962） →当該製品を使用しているサイトにアクセスしたユーザのWebブラウザ上で任意のスクリプトが実行される ・メールフォームの送信後リダイレクトURLにおけるクロスサイトスクリプティング（ CVE-2026-134903） →当該製品を使用しているサイトにアクセスしたユーザのWebブラウザ上で任意のスクリプトが実行される JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 baserCMS 用プラグイン「アドオンマイグレーター」 に信頼できない制御領域からの機能の組み込みに関する脆弱性 2026.9.29 Tue 8:00 baserCMS に複数の脆弱性 2026.9.28 Mon 8:00 baserCMS用プラグイン「BurgerEditor」に複数の脆弱性 2026.9.11 Fri 8:00 baserCMS に複数の脆弱性 2026.4.2 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-c8d166a1fc",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "VMware vCenter Server にVMware Directory Serviceにおける認証回避の脆弱性、脅威アクターによる悪用を確認",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/04/56960.html",
+      "publishedAt": "2026-12-03T23:00:08.000Z",
+      "summary": "105 views 独立行政法人情報処理推進機構（IPA）は11月24日、VMware製品の脆弱性対策について発表した。影響を受けるシステムは以下の通り。 VMware vCenter Server 9.1.1.0200より前の9.1.x系 VMware vCenter Server 9.0.2.0200より前の9.0.x系 VMware vCenter Server 8.0 U3mより前の8.0系 VMware vCenter Server 5.2.5より前の5.x系 ※その他、VMware vCenter Server 7.0、Telco Cloud PlatformおよびVMware Telco Cloud InfrastructureのvCenterコンポーネントにも影響があると公表されている。 Broadcomが提供する仮想化環境の管理運用ツール VMware vCenter Server には、VMware Directory Serviceにおける認証回避の脆弱性（CVE-2026-123890）が存在し、本脆弱性を悪用された場合、vCenter Serverへのネットワークアクセスが可能な攻撃者によって認証を回避され、システムへの不正なアクセスが実施される可能性がある。 IPAでは、製品開発者が提供する情報をもとに更新プログラムを適用するよう呼びかけている。製品開発者は、本脆弱性を修正した下記の修正プログラムをリリースしている。 VMware vCenter Server 9.1.1.0200 VMware vCenter Server 9.0.2.0200 VMware vCenter Server 8.0 U3m VMware vCenter Server 5.2.5 なお、Google Threat Intelligence Groupでは、CVE-2026-123890について、脅威アクターによる悪用がみられると明らかにしている。現地時間11月20日には、CISAのKEVカタログ（Known Exploited Vulnerabilities Catalog）に、悪用された脆弱性として掲載されている。 《ScanNetSecurity》 一次情報または関連リンク 情報処理推進機構（IPA） 関連記事 VMware 製品に複数の脆弱性 2024.9.25 Wed 8:00 VMware 製品にヒープベースのバッファオーバーフローの脆弱性や複数のローカル権限昇格の脆弱性 2024.6.24 Mon 8:00 複数の VMware 製品にログファイルからの情報漏えいに関する脆弱性 2023.11.14 Tue 8:00 トレンドマイクロ、VMware製品での脆弱性Log4Shellの悪用による攻撃事例を確認 2022.8.24 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-bfc8b50758",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+      "publishedAt": "2026-12-03T18:23:43.000Z",
+      "summary": "A critical flaw in the Linux kernel's Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel."
+    },
+    {
+      "id": "s-8ec3d30069",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+      "publishedAt": "2026-12-03T17:45:35.000Z",
+      "summary": "It takes months to build trust with a business. It takes a few minutes for a bot to find a vulnerable server. Criminals are making money at both speeds, and this week's stories show just how differently they go about it. Some are using AI to collect and sort stolen credentials. Others are hiding malicious code in places few people think to check. Even security checks are being used as bait,"
+    },
+    {
+      "id": "s-03d32e5e34",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "AI自動化でサイバー攻撃が高速大規模化 - 米当局が警鐘",
+      "url": "https://www.security-next.com/193679",
+      "publishedAt": "2026-12-03T00:24:53.000Z",
+      "summary": "AI自動化でサイバー攻撃が高速大規模化 - 米当局が警鐘 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、「AIエージェント」を活用したサイバー攻撃について注意喚起を行った。攻撃手法などは従来と大きく変わらないものの、攻撃が高速化、大規模化しており、多層防御の徹底やインシデント対応の準備を求めている。 同庁が現地時間2026年11月30日に注意喚起を行ったもの。これまでも米国内の連邦政府機関や地方政府、重要インフラ組織などにおいて、「Agentic Offensive Framework（AOF）」が用いられたインシデントを多数確認し、対応にあたっているという。 攻撃者によって悪用されているのは、大規模言語モデル（LLM）を活用したAIエージェントにより、サイバー攻撃の工程を自動化するフレームワーク。「ARTEX」「Cairn」「PentAGI」「HexStrike」「Cyber Strike AI」などの悪用が確認されている。 同庁では、フレームワークの利用によって攻撃者の戦術や手法、標的となる脆弱性が変化するわけではないと説明。その一方で攻撃の自動化により侵入速度が増し、規模も拡大しており、標的となる組織の増加や攻撃経路の多様化につながっていると指摘した。 同庁は、多層防御の重要性が増しているとし、インターネットに公開するIT資産の削減、リスクに応じた脆弱性への対応、フィッシング耐性を備えた多要素認証の導入、最小権限による運用、ネットワークの分離などを呼びかけている。 （Security NEXT - 2026/12/03 ） ツイート 関連リンク PR 関連記事"
+    }
+  ]
+}
