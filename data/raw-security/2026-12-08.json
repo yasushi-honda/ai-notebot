@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-08",
+  "collectedAt": "2026-12-07T22:01:38.841Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-3e1dceda88",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "LG Energy Solution cyberattack disrupts global production",
+      "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+      "publishedAt": "2026-12-07T20:30:40.000Z",
+      "summary": "LG Energy Solution cyberattack disrupts global production By Bill Toulas December 7, 2026 03:30 PM 0 LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. The incident occurred in the early hours of December 6, and after identifying it, the company ran a full system verification and started assessing the impact on business performance. LG Energy Solution is the world's third-largest electric vehicle battery manufacturer and the largest non-Chinese battery maker in the sector, supplying major automakers including Toyota, Tesla, General Motors, Hyundai, and Volkswagen. The company employs over 32,000 people, ope … Solution as a victim on their extortion portals. It is unclear whether the incident involved data encryption, whether customer or LG data has been compromised, which systems were compromised, and how initial access was achieved. BleepingComputer has contacted LG Energy Solution for additional details about the incident, and a spokesperson shared the following statement: \"As of 3:00 PM today (Dec. 7 KST), 7 of our 15 global production facilities have completed system inspection and resumed production. The remaining facilities are expected to resume production in phases following safety checks, and we will provide an update on the timing of full resumption once it is confirmed.\" The representative said that the company is working closely with \"relevant authorities to investigate the preci"
+    },
+    {
+      "id": "s-65a68fdd9b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "HashiCorp GitHub breach exposes keys used to publish software",
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+      "publishedAt": "2026-12-07T18:25:28.000Z",
+      "summary": "Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. [...]"
+    },
+    {
+      "id": "s-d045c31613",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+      "publishedAt": "2026-12-07T17:50:04.000Z",
+      "summary": "An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack \"faster and more technically complex than the last.\" According to CrowdStrike Counter Adversary Operations (CAO), the \"human guided agentic attack\" took place between October 4 and 9, 2026, and involved the attacker compromising the Apereo"
+    },
+    {
+      "id": "s-2859342fb0",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+      "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "publishedAt": "2026-12-07T16:12:42.000Z",
+      "summary": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get"
+    },
+    {
+      "id": "s-d4c9551921",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+      "url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/",
+      "publishedAt": "2026-12-07T15:00:10.000Z",
+      "summary": "Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions. [...]"
+    },
+    {
+      "id": "s-c1f1a6b542",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "DoorDash hack allegedly exposed 274 million email addresses",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+      "publishedAt": "2026-12-07T14:51:42.000Z",
+      "summary": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week. [...]"
+    },
+    {
+      "id": "s-138887a2ef",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It",
+      "url": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+      "publishedAt": "2026-12-07T13:44:30.000Z",
+      "summary": "Attackers using AI only have to change one thing to beat a single-stage detection. An AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics mid-intrusion, move low and slow, or distribute activity across alerts that nobody has time to review. Detection needs to account for how these behaviors relate, across"
+    },
+    {
+      "id": "s-96c0b2e9be",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "publishedAt": "2026-12-07T12:56:26.000Z",
+      "summary": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. \"Successful exploitation could allow an attacker to execute code on affected devices over a network."
+    },
+    {
+      "id": "s-947cf5368d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "共育推進事業サイトで個人情報流出の可能性 - 厚労省",
+      "url": "https://www.security-next.com/193759",
+      "publishedAt": "2026-12-07T12:55:39.000Z",
+      "summary": "共育推進事業サイトで個人情報流出の可能性 - 厚労省 厚生労働省は、「共働き・共育て推進事業（共育プロジェクト）」の再委託先が運営するウェブサイトが侵害され、個人情報が流出した可能性があることを明らかにした。 同省によれば、事業の委託先である博報堂と再委託先で同サイトを運営するコクーンエイトより、同サイトが第三者によりアクセスされ、個人情報が流出した可能性があるとの報告を受けたという。 対象となる個人情報は、投稿型コンテンツの利用や各種イベントの申し込みを行った個人のメールアドレスと電話番号、および企業担当者の氏名と連絡先など、あわせて6508人分としている。 個人情報の悪用や二次被害は確認されていない。問題の発覚を受けて、同省では対象となる関係者に個別に連絡するとしている。 ウェブサイトに関しては、不正アクセスの発信元となったIPアドレスからの通信を遮断。不正なプログラムの除去や一部機能の改修などを実施し、安全を確認したという。 引き続き、委託事業者などと連携して原因について検証を進め、セキュリティ対策の強化など再発防止に取り組むとしている。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-b4b6966f0f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Apache OpenMeetings」に脆弱性18件 - 「クリティカル」も複数",
+      "url": "https://www.security-next.com/193832",
+      "publishedAt": "2026-12-07T12:35:21.000Z",
+      "summary": "「Apache OpenMeetings」に脆弱性18件 - 「クリティカル」も複数 オープンソースのウェブ会議システム「Apache OpenMeetings」に複数の脆弱性が明らかとなった。「クリティカル（Critical）」とされる脆弱性も複数含まれる。 開発チームは、CVEベースで18件の脆弱性について明らかにした。いずれも2026年11月25日に公開した「Apache OpenMeetings 9.2.0」で修正済みだという。 3件については、重要度を4段階中もっとも高い「クリティカル（Critical）」と評価。「CVE-2026-80257」は、招待用URLを生成する機能に判明した認証回避の脆弱性。他の利用者になりすますことが可能となる。 認可処理に不備があり、認証済みの一般利用者がアクセス権限を持たない非公開の会議室からファイルを取得できる「CVE-2026-80232」や、任意の会議室を変更できる「CVE-2026-134747」が明らかとなった。 また6件を「重要（Important）」、8件を「中（Moderate）」、1件を「低（Low）」としている。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-bbf24016da",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "TeamViewer urges customers to patch max severity RCE chain",
+      "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "publishedAt": "2026-12-07T12:21:42.000Z",
+      "summary": "Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]"
+    },
+    {
+      "id": "s-13730fa1db",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "summary": "CISA has added one new vulnerability to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the fede"
+    },
+    {
+      "id": "s-ec95402e44",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
+      "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+      "publishedAt": "2026-12-07T11:39:40.000Z",
+      "summary": "Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family. \"Poland was ruled for years by an organized criminal group,\" Tusk wrote in an X post, referring to the Law and Justice ("
+    },
+    {
+      "id": "s-1d7f5690f8",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "NRG Energy discloses data breach exposing customer information",
+      "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+      "publishedAt": "2026-12-07T11:18:27.000Z",
+      "summary": "NRG Energy discloses data breach exposing customer information By Sergiu Gatlan December 7, 2026 06:18 AM 0 Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers. NRG Energy generates wholesale electricity and sells power and natural gas to eight million customers across the United States and Canada. In a Friday filing with the US Securities and Exchange Commission (SEC), the company said that the incident didn't affect its power plants or customer service and that no financial information was compromised. According to NRG, the exposed information includes the names, addresses, and dates of birth of a limited number of current and prospective customers. \"NRG Energy, Inc.[..] recently became aware that an unauthorized third party had obtained company data, including certain customer information [..]. In response, the Company promptly activated its cybersecurity incident response protocols, initiated an investigation with the assistance of third-party cybersecurity experts, and took steps to further protect the Company's systems,\" NRG said . \"The Company believes that other highly sensitive personal or financial information remains secure and was not compromised. The Company is continuing to work with third-party experts to assess the scope and impact of the Incident.\" NRG has reported the incident to law enforcement and regulatory authorities and is still investigating the breach's full scope"
+    },
+    {
+      "id": "s-78c878530d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Veeam Backup & Replication」関連の脆弱性20件を追加公表",
+      "url": "https://www.security-next.com/193772",
+      "publishedAt": "2026-12-07T10:48:00.000Z",
+      "summary": "「Veeam Backup &#038; Replication」関連の脆弱性20件を追加公表 Veeam Softwareは現地時間2026年12月1日、バックアップソフト「Veeam Backup & Replication」と関連製品に関する脆弱性について明らかにした。 10月27日に公開した「同13.1.2」で24件の脆弱性に対処したが、当初公表の4件にくわえて、20件の脆弱性をアドバイザリにて明らかにした。6件が重要度「クリティカル」、9件が「高」、5件が「中」とされる。 「CVE-2026-108144」は、Windows版のバックアップサーバが「Enterprise Manager」への登録待ちの状態である場合に、認証なしで「Backup Administrator」権限を取得される脆弱性。 証明書の更新処理に問題があり、悪意ある証明書を登録されるおそれがある。共通脆弱性評価システム「CVSSv4.0」のベーススコアは、今回の追加分で最も高い「9.5」と評価されている。 「CVE-2026-93027」は、SSH接続処理における権限チェックの欠如に起因。「Backup Viewer」ロールの利用者は、バックアップサービスに保存されたSSH認証情報を使って攻撃者のサーバに対して認証を行わせることが可能。「Backup Operator」ロールの利用者は、管理対象のLinuxホスト上でroot権限による任意のコマンド実行が可能となる。以前の脆弱性に対する修正が不十分だったという。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-4c2cfaa1a4",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+      "publishedAt": "2026-12-07T09:34:17.000Z",
+      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]"
+    },
+    {
+      "id": "s-c57acc81a8",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ランサム被害で音声放送システムが一時停止 - 甲賀市",
+      "url": "https://www.security-next.com/193816",
+      "publishedAt": "2026-12-07T08:58:17.000Z",
+      "summary": "ランサム被害で音声放送システムが一時停止 - 甲賀市 滋賀県甲賀市は、音声放送システムのサーバがランサムウェアによるサイバー攻撃を受け、音声放送端末機や屋外拡声器が使用できなくなったことを明らかにした。仮復旧を行い、放送を再開している。 同市によれば、音声放送システムのサーバがランサムウェアによるサイバー攻撃を受けたもの。2026年11月12日以降、音声放送端末機や屋外拡声器が一時使用できない状況となっていた。 音声放送端末機の設置者の氏名や事業所名など個人情報が流出した可能性があり、原因や攻撃経路などを含めた詳細について調査を進めている。 同市では、11月26日6時から仮復旧による運用を再開。緊急情報や安全安心情報、ページング放送、生活情報、地域情報、おくやみ情報、定時メロディなどの放送を行っている。 本復旧については、原因調査の結果を踏まえ、十分なセキュリティを確保して再構築を進めるとしており、時期については未定としている。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-6bc3eb69a2",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+      "publishedAt": "2026-12-07T08:30:41.000Z",
+      "summary": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]"
+    },
+    {
+      "id": "s-a4330164b8",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
+      "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "publishedAt": "2026-12-07T08:28:10.000Z",
+      "summary": "Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications"
+    },
+    {
+      "id": "s-97521fee35",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "通販サイトで個人情報流出か、メールの不正配信も - オートバックス",
+      "url": "https://www.security-next.com/193813",
+      "publishedAt": "2026-12-07T06:43:22.000Z",
+      "summary": "通販サイトで個人情報流出か、メールの不正配信も - オートバックス オートバックスセブンが運営する通信販売サイト「オートスタイル」が不正アクセスを受け、会員の個人情報が流出した可能性があることがわかった。 同社によれば、2026年11月28日から同月30日にかけて同サイトが不正アクセスを受け、会員の個人情報が流出した可能性があることを確認したもの。 対象となるのは、同サイト会員の氏名や住所、電話番号、メールアドレスなど3万8510件および配送先の氏名や住所、電話番号などのべ11万7170件。 さらに第三者によって、同サイトのメール送信機能が悪用され、11月28日から同月30日にかけて、約3万2700件の顧客に対し、「パスワード再設定の案内」や「退会完了の連絡」「メール受信の確認」などの通知メールが送信された。 同サイトの脆弱性が悪用されたことが原因としており、同社では対象サーバにおける外部接続を遮断。同サイトのサービスを停止した。 同社では12月4日より、対象となる会員に順次通知するとしており、身に覚えのないメールは削除するよう求めている。同サイトの安全性が確認でき次第、再開時期について公表するとしている。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-21cec63788",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "publishedAt": "2026-12-07T06:16:21.000Z",
+      "summary": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects"
+    },
+    {
+      "id": "s-a8d91b3007",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "publishedAt": "2026-12-07T05:42:14.000Z",
+      "summary": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication. At a high level, the issue allows authorization rules on the API to be bypassed,"
+    },
+    {
+      "id": "s-ade6feb8b1",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 会計帳簿・収支報告書等作成ソフトにおけるクロスサイトスクリプティングの脆弱性",
+      "url": "https://jvn.jp/jp/JVN63837644/",
+      "publishedAt": "2026-12-07T05:00:00.000Z",
+      "summary": "JVN#63837644 会計帳簿・収支報告書等作成ソフトにおけるクロスサイトスクリプティングの脆弱性 総務省が提供する会計帳簿・収支報告書等作成ソフトには、クロスサイトスクリプティングの脆弱性が存在します。 会計帳簿・収⽀報告書等作成ソフト（Windows版）1.0.2およびそれ以前 会計帳簿・収⽀報告書等作成ソフト（macOS版）1.0.2およびそれ以前 総務省が提供する会計帳簿・収支報告書等作成ソフトには、次の脆弱性が存在します。 クロスサイトスクリプティング（ CWE-79 ） CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N 基本値 4.6 CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N 基本値 5.0 CVE-2026-131907 ファイル名にスクリプトが記載された画像ファイルや、スクリプトが記載されたxmlファイルを読み込んだ場合、任意のスクリプトが実⾏される可能性があります。 アップデートする 開発者が提供する情報をもとに、最新バージョンにアップデートしてください。 本脆弱性は次のバージョンで修正されています。 会計帳簿・収⽀報告書等作成ソフト（Windows版）1.0.3 会計帳簿・収⽀報告書等作成ソフト（macOS版）1.0.3 ベンダ リンク 総務省 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：チームみらい 中原道智 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-d513a94bfa",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 複数のセイコーエプソン製インクジェットプリンターにおけるNULLポインタ参照の脆弱性",
+      "url": "https://jvn.jp/vu/JVNVU97751833/",
+      "publishedAt": "2026-12-07T04:00:00.000Z",
+      "summary": "JVNVU#97751833 複数のセイコーエプソン製インクジェットプリンターにおけるNULLポインタ参照の脆弱性 セイコーエプソン株式会社が提供する複数のインクジェットプリンターには、NULLポインタ参照の脆弱性が存在します。 本脆弱性の影響を受ける機器は広範囲に及びます。詳細は開発者が提供する情報を確認してください。 セイコーエプソン株式会社が提供する複数のインクジェットプリンターには、次の脆弱性が存在します。 NULLポインタ参照（ CWE-476 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N 基本値 6.9 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L 基本値 5.3 CVE-2026-129340 当該製品に対して特定のPJLコマンドが送信された場合、サービス運用妨害（DoS）状態が引き起こされる可能性があります。 アップデートする 開発者が提供する情報をもとに、ファームウェアを最新版へアップデートしてください。 ベンダ リンク セイコーエプソン株式会社 この脆弱性情報は、milCERT ATが製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-c36b140de3",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Exchange Server」にゼロデイ脆弱性 - 修正プログラムを準備",
+      "url": "https://www.security-next.com/193839",
+      "publishedAt": "2026-12-07T03:19:32.000Z",
+      "summary": "「Exchange Server」にゼロデイ脆弱性 - 修正プログラムを準備 マイクロソフトのメールサーバ製品「Exchange Server」に脆弱性が明らかとなった。ゼロデイ攻撃が検出されており、同社はセキュリティアップデートの準備を進めるとともに緩和策をアナウンスしている。 同社は現地時間2026年12月6日、ウェブメール機能「Outlook on the web（OWA）」におけるクロスサイトスクリプティング（XSS）の脆弱性「CVE-2026-145693」について明らかにした。 細工したメールを攻撃対象となるユーザーに送信することで認証を必要とすることなく攻撃することが可能。利用者が「OWA」でメールを開き、一定の操作条件を満たすと、利用者のセッション内でスクリプトを実行されるおそれがある。 同社は脆弱性の重要度を4段階中もっとも高い「緊急（Critical）」とレーティング。共通脆弱性評価システム「CVSSv3.1」のベーススコアを「9.3」と評価した。 「Exchange Server Subscription Edition」の更新状況にかかわらず、脆弱性の影響を受けるという。またすでにサポートを終了した「Exchange Server 2019」「同2016」も対象。ただし、「Exchange Online」は影響を受けない。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-38cf82ae0d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "SSO基盤「Shibboleth SP」に深刻な脆弱性 - 修正版を提供",
+      "url": "https://www.security-next.com/193829",
+      "publishedAt": "2026-12-07T01:50:00.000Z",
+      "summary": "SSO基盤「Shibboleth SP」に深刻な脆弱性 - 修正版を提供 シングルサインオン（SSO）環境の構築などに用いられる「Shibboleth Service Provider（SP）」に深刻な脆弱性が明らかとなった。認証情報を偽造され、アクセス制御を回避されるおそれがあるという。 開発チームは2026年11月30日にセキュリティアドバイザリを公開。同ソフトウェアで利用しているライブラリ「OpenSAML C++」に関連する脆弱性を明らかにした。12月6日には「CVE-2026-145755」が公開されている。 メッセージ処理とセキュリティ機能の組み合わせに問題があり、一定の条件下で認証を必要とせず、リモートより悪用が可能。信頼するIDプロバイダー（IdP）が発行したように見せかけ、認証結果などを含む「SAMLアサーション」を偽造できる。 デフォルトで有効となっている「Enhanced Client/Proxy（ECP）」において、任意の情報を含むセッションを確立し、保護対象のリソースへ不正にアクセスできる。「SOAPエンドポイント」にも同様の問題が存在しており、ログアウト要求の偽造などに悪用されるおそれがあるが、セッションは確立できないとしている。 開発チームは重要度を「クリティカル（Critical）」と評価。CVE番号を採番したMITREでは、共通脆弱性評価システム「CVSSv4.0」のベーススコアを「9.1」としている。 （Security NEXT - 2026/12/07 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-4696da25cd",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "先週注目された記事（2026年11月29日〜2026年12月5日）",
+      "url": "https://www.security-next.com/193826",
+      "publishedAt": "2026-12-07T00:11:00.000Z",
+      "summary": "先週注目された記事（2026年11月29日〜2026年12月5日） 2026年11月29日から2026年12月5日までの1週間にSecurity NEXTにおいて注目度が高かった上位10記事は以下のとおり。 1位： 「Chrome」が脆弱性229件を修正 - 21件が「クリティカル」 2位： 「Movable Type」に深刻な脆弱性 - すでに攻撃も 3位： 「Apache Struts」に複数の脆弱性 - 修正版が公開 4位： 「Django」に「Django4Shell」など7件の脆弱性 - 修正版公開 5位： 15件のMS 365アカウントに不正アクセス - 内閣府 6位： 「ESX」「vCenter」などVMware製品に23件の脆弱性 7位： ネットワーク監視ツール「Cacti」に脆弱性 - 攻撃試行も観測 8位： AI自動化でサイバー攻撃が高速大規模化 - 米当局が警鐘 9位： 「Red Hat OpenShift」にクラスタ管理権限を奪われる脆弱性 10位： 「Gemini CLI」の自動トリアージに深刻な脆弱性 - 5月に修正 （Security NEXT - 2026/12/07 ） ツイート PR 関連記事"
+    },
+    {
+      "id": "s-a6bcdabe0d",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「ベンダー気質が抜けない」と言われた男の一蓮托生 ～ JSOL 板宮吉宏の CSIRT 構築と運用支援",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56985.html",
+      "publishedAt": "2026-12-06T23:15:03.000Z",
+      "summary": "798 views インタビューに先立って編集部に共有された株式会社JSOL 板宮吉宏（写真、敬称略）の事前ヒアリングシートの「大切にしている価値観」の項目には、「お客様と一蓮托生（いちれんたくしょう）の覚悟を持つ」と書かれていた。 記者は取材やインタビューで、セキュリティの仕事に携わる上での座右の銘や心構えなどを、それこそ 100 も 200 も各社のセキュリティプロフェッショナルから聞いてきたが、そのどれとも違っていた。 株式会社JSOL は 2006 年に設立。IT コンサルティングに始まり、システムの導入やその後の保守運用のほか、ソフトウェアの開発などを事業領域とする。ほぼ半々の出資比率である株式会社NTTデータの技術力と SMBC グループである株式会社日本総合研究所の金融・ビジネス知見を生かして、金融や製造などの領域で、自社ハードに縛られない中立の立場からシステムの構築と導入運用を行う、尖ったシステムインテグレータである。 同社は現在、板宮が所属するサイバーセキュリティ事業でキャリア採用を募集している。しかし、セキュリティ業務経験を積んだ本誌読者の少なくない比率が、そもそも JSOL がセキュリティ領域でどんな事業を行っているか詳しくは知らないのではと思う。 そういう人にこそ読んでほしいのが今回の記事である。セキュリティの仕事の本質的価値に近づける職場であることを、インタビューを通じて記者は実感した。 取材は 10 月の快晴の朝、JSOL 本社オフィスのある九段会館テラスで行われた。歴史的建造物である旧九段会館に近代的オフィスビルが一体化した建物で、ビルのエントランスからは、床から天井までそびえるガラスの壁の向こうに、皇居のお堀の一つである「牛ヶ淵」の鮮烈な緑が目に飛び込んでくる。こんな眺望を見ながら出社したら仕事もはかどることだろう。うっかりそんな会社案内めいたことを書いてしまうほど美しい借景だった。 取材の現場には常に、大なり小なり緊張感が漂う。複数の立場の関係者が同席することも多く、その大半は初対面である。時間進行もタイトだ。ましてやメディア取材である。「どんな記事を書かれるのか」という期待と不安のバランスが、不安の方に傾くこともあるだろう。 あまつさえ今回の取材では、カメラ機材をクルマで持ち込む段取りだったのだが、運悪く朝の都心の大渋滞に巻き込まれ、時間が 5 分ほど押してしまった。たった 5 分というかもしれないが、10 分前行動が当たり前のビジネスマナーの世界で、このピリピリした緊張感をどう解消するか、何らいいアイデアも浮かばないところに、今回インタビュー対応してくれる板宮吉宏が会議室に入ってきた。 株式会社JSOL サイバーセキュリティ＆インテリジェント・オペレーション事業本部の板宮吉宏（いたみや よしひろ）は 2014 年新卒入社。少し緊張したような、もの静かな雰囲気のこの青年が部屋に入ったとたんに、室内の空気が柔らかいものに一瞬で変わった。約十年も CSIRT 構築と運用に携わってきた板宮の人間力の一端を垣間見た気がした。 JSOL は CSIRT の構築だけではなく、その後の運用フェーズまで顧客と伴走する。昭和じみた言い方はあまりしたくないが、CSIRT の存在意義から考えて、板宮がいくつも「修羅場」を経験していることはまず間違いないだろう。だが、そんなタフな現場をくぐり抜けてきたことを微塵も感じさせない、謙虚ではにかむような表情を浮かべた青年へのインタビューが始まった。 株式会社JSOL 板宮吉宏（撮影：宮川舞子"
+    },
+    {
+      "id": "s-f36c06e2c0",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Cloudbase、ポジショントークなしで大手企業とホンネ討論 2026年総括＆2027年「先手」セミナー 12/14開催",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56984.html",
+      "publishedAt": "2026-12-06T23:10:03.000Z",
+      "summary": "61 views Cloudbase株式会社は12月14日(月)14:00～16:00、「 【歳末特別セミナー】激動の2026年を振り返り＆2027年の『セキュリティの在り方』を徹底議論 」をオンライン（Zoom）で開催する。 同セミナーでは、AIの進化でサイバー脅威が大きく変わった2026年を振り返り、2027年に向けた企業のセキュリティ対策を考える。 第一部「2026年のセキュリティニュースの振り返り」では、2026年の主な出来事を月ごとの年表にまとめる。そのうえで、AIモデルの進化、国内のインシデント、重大な脆弱性、政府・公的機関の動向などを振り返る。登壇者は、株式会社ドコモSMTBネット銀行 システムリスク管理部の勝田 嵐士 氏と、同社 VPoE/セキュリティ事業責任者の成瀬 真 氏。 第二部「2027年のセキュリティ対策の考え方」では、攻撃前に備える「先制型サイバーセキュリティ」を軸に、2027年に向けた対策のあり方を議論する。同社の今後の取り組みも紹介する。登壇者は、同社 代表取締役CEOの岩佐 晃也 氏と成瀬 氏。 対象は、企業のセキュリティ担当者や、2027年のセキュリティ方針・対策計画を検討している人など。参加費は無料。後援は一般社団法人日本経済団体連合会。 《ScanNetSecurity》 Sponsored by Cloudbase 一次情報または関連リンク Cloudbase 関連記事 AI が攻めてくる時代、勝負を決めるのはモデルではなくコンテキスト ～ Cloudbase の AI ペンテスト 2026.12.1 Tue 8:10 Cloudbase は、もう「クラウド」のためだけのセキュリティ製品ではない ～ Lead Product Engineer 佐藤琢斗 2026.9.14 Mon 8:15 夢を売るセキュリティプロダクト Cloudbase のタイムマシン経営戦略 ～ 大峠和基が出発するセキュリティ諸国漫遊の旅 2025.11.26 Wed 8:15 Cloudbase が DEF CON Cloud Village CTF 挑戦二年目で準優勝 日本チーム首位 2026.8.21 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-843bbbc2fe",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ファイアウォールに第三者が作成したとみられる不審な設定 ～ MJS M&Aパートナーズに不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56983.html",
+      "publishedAt": "2026-12-06T23:05:13.000Z",
+      "summary": "382 views 株式会社ミロク情報サービス子会社の株式会社MJS M&Aパートナーズは11月24日、同社の社内ネットワークへの不正アクセスについて発表した。 これは11月6日に、同社のファイアウォール機器に第三者が作成したとみられる不審な設定（管理者アカウント等）があることを同社社員が発見したというもの。 同社によると、同社役職員の認証情報の一部が不正に取得されたことを確認しているが、情報を保存しているサーバの認証情報が取得された事実は確認されていない。同社では現時点で、当該サーバへの不正なログインが成功した事実や、当該サーバ内の情報が外部流出したことを示す事実は確認されていないが、一部の期間の記録が残っていないため、情報が漏えいした可能性を否定できない状況という。 漏えいした可能性が否定できない情報は下記の通り。 1.個人情報 ・顧客、取引先（会計事務所、金融機関など）の担当者の氏名、連絡先（電話番号、メールアドレスなど） ・M&Aの検討・支援のために預かった資料に含まれる顧客の役員、従業員、株主などの個人情報 ・MJS M&Aパートナーズ従業員などの個人情報 2.M&Aに関する情報（対象となる顧客・取引先は最大で数千社） ・M&Aの検討・支援のために顧客から預かった資料 ・MJS M&Aパートナーズが作成した、案件の検討・支援に関する資料 ・MJS M&Aパートナーズの社内資料 同社では、個人情報が漏えいした可能性を否定できない対象者に個別に連絡を行う。 同社は11月6日に不正なアクセスの経路を遮断し、不審な設定の無効化、全役職員の認証情報の変更などを行うとともに、外部の専門機関とともに不正アクセスの時期や手口の詳細について調査を進める。 同社では今後、外部の専門機関によるデジタルフォレンジック調査を近日中に開始するとともに、認証と監視の強化などの情報セキュリティ体制の強化を図るとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによる情報漏えいの可能性に関するお詫びとお知らせ 弊社子会社への不正アクセスによる情報漏えいの可能性に関するお詫びとお知らせ 関連記事 複数のパスワードリセット通知を検知したことを契機に調査 ～ テリロジーサービスウェアの「CloudTriage」に不正アクセス 2026.12.1 Tue 8:05 みずほ銀行の一部顧客情報が漏えい ～ プレイド提供の「KARTE」に不正アクセス 2026.12.1 Tue 8:05 SBCメディカルグループに不正アクセス、顧客の情報を不正取得 2026.12.1 Tue 8:05 「リサーチパネル」に不正アクセス、退会者含む会員情報が漏えい 2026.12.1 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-f4f8c56dee",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "IIJ「ISP向けMailSaaSソリューション」に不正アクセス、最大13事業者のメールアドレス・パスワードが漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56982.html",
+      "publishedAt": "2026-12-06T23:05:11.000Z",
+      "summary": "449 views 株式会社インターネットイニシアティブ（IIJ）は11月30日、同社が一部のISP・ケーブルテレビ事業者に提供している「ISP向けMailSaaSソリューション」への不正アクセスについて発表した。 これは11月19日に、「ISP向けMailSaaSソリューション」を利用する事業者からメールサービスの不審な利用記録について相談があり、調査を進めた結果、11月26日に同サービスを構成するサーバの1台への不正アクセスの痕跡を確認したというもの。 同社では当該サーバをネットワークから切り離し、その後の調査で情報が外部から参照されたことを確認している。 漏えいした可能性があるのは、最大13事業者の最大309,342件のメールアドレスおよびメールパスワード情報。 同社では、本件の対象となる事業者に個別に状況を報告している。 同社では、影響範囲の特定と再発防止策の策定を進めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 「ISP向けMailSaaSソリューション」への不正アクセスについて 関連記事 公開サーバのファイルと同じ ～ サイバー攻撃グループ名乗る人物が「IIJ からソースコードを盗み出した」とファイルを添付し投稿 2025.11.18 Tue 8:05 総務省、再発防止策徹底と業界全体のセキュリティ水準向上へ向けた取組み求め指導「IIJセキュアMXサービス」への不正アクセス 2025.7.31 Thu 8:05 総務省から書面による指導、「IIJセキュアMXサービス」への不正アクセス 2025.7.24 Thu 8:00 「IIJセキュアMXサービス」への不正アクセス、「Active! mail」に存在するスタックベースのバッファオーバーフローの脆弱性を悪用 2025.4.24 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-6777c68c54",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ビューカード会員サイト「VIEW’s NET」に不正アクセス、4,838件の個人情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56981.html",
+      "publishedAt": "2026-12-06T23:05:09.000Z",
+      "summary": "2045 views 株式会社ビューカードは12月2日、同社の会員サイト「VIEW’s NET」への不正アクセスについて発表した。 これは11月30日に「VIEW’s NET」に外部から不正アクセスがあり、一部顧客の氏名や住所等の個人情報が漏えいしたことが、翌12月1日に判明したというもの。 漏えいしたのは、4,838件の顧客の個人情報（氏名、性別、生年月日、電話番号、住所）。 同社では準備でき次第、対象の顧客に個別に案内と謝罪の連絡を行う。 同社では、同社会員サイト「VIEW’s NET」と「ビューカードアプリ」の利用を停止している。なお、クレジットカードによる買い物や「VIEW ALTTE」等は、通常通り利用可能となっている。 同社では専門のセキュリティ会社とともに、セキュリティ対策について検討するとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスに伴う個人情報漏えいについて 関連記事 今日もどこかで情報漏えい 第3回「クレジットカード情報漏えい顛末記」 2022.8.3 Wed 8:10 JR東日本グループ「VIEW’s NET」に不正ログイン被害 2022.7.8 Fri 8:05 えきねっと会員・大人の休日倶楽部会員の漏えいはなかったと判断 ～ IDCフロンティアへの不正アクセス 2026.10.19 Mon 8:05 ガーラ湯沢にランサムウェア攻撃、リフト券発券システムで障害 2026.2.18 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-80647c21d2",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "チャットでの問い合わせ受付を停止 ～ ヤマトホールディングスで利用するチャットサービスに不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56980.html",
+      "publishedAt": "2026-12-06T23:05:05.000Z",
+      "summary": "2445 views ヤマトホールディングス株式会社は11月25日、同社サービスでの問い合わせ対応に利用しているチャットサービスへの不正アクセスについて発表した。 これは11月13日に、同社が顧客からの問い合わせ対応に利用しているチャットプラス株式会社提供のチャットサービスに第三者からの不正アクセスが判明したというもの。11月17日に、チャットプラスから連絡があった。 ヤマトホールディングスでは11月17日に、同サービスを利用した下記チャットでの問い合わせ受付を停止している。 ・荷物の転送の依頼を受け付けるチャット ・荷物を営業所で受け取りする依頼を受け付けるチャット ・異なる顧客の荷物が届いた際の回収の依頼を受け付けるチャット ・外国語での各種依頼を受け付けるチャット チャットプラスからのその後の報告によると、上記4種のうち「外国語での各種依頼を受け付けるチャット」に関する顧客情報のうち、名前・住所・電話番号が漏えいした可能性が判明している。 チャットプラスでは詳細について、専門機関と連携し確認を続けている。 ヤマトホールディングスでは、チャットの停止中は問い合わせフォームまたは電話を利用するよう案内している。 なお、宅急便をはじめとする同社のサービスは、通常通り利用できるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社サービスでお問い合わせ対応に利用しているチャットサービスへの不正アクセスに伴う個人情報漏洩の可能性について（2026年11月25日 11:30時点） 関連記事 「クロネコ代金後払いサービス」に不正アクセス 2026.10.1 Thu 8:05 流出先での営業活動が新たに判明 ～ ヤマト運輸の元従業員による情報不正持ち出し 2025.12.1 Mon 8:05 刑事告訴検討 ～ ヤマト運輸の元従業員が取引先企業に関する情報の一部を不正に持ち出し 2 社に流出 2025.10.20 Mon 8:05 シンガポールヤマト運輸に不正アクセス、個人情報の不正持ち出しが判明 2024.11.18 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-7b034b123d",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ゴルフダイジェスト・オンラインにリスト型攻撃、1,001件のアカウント情報閲覧",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56979.html",
+      "publishedAt": "2026-12-06T23:05:02.000Z",
+      "summary": "134 views 株式会社ゴルフダイジェスト・オンラインは11月25日、同社が運営するサービスへの不正ログインについて発表した。 これは11月21日午前7時頃に、同社サービスに対し「リスト型アカウントハッキング（リスト型攻撃）」によるとみられる第三者からの不正ログインを確認したというもの。 不正ログインされた1,001件のアカウントでは、会員情報変更画面が第三者に閲覧されている。表示される項目は下記の通り。 ・メールアドレス、ログインID ・氏名、ふりがな、性別、生年月日 ・住所、電話番号、携帯電話番号 ・世帯年収 ・クレジットカード情報の一部（カード番号の先頭4桁および末尾4桁、有効期限、カード名義人）※決済時に使用するカードを「通常使うカード」として設定している顧客のみ なお、会員情報が変更された履歴は確認されておらず、現時点で会員情報の改ざんの可能性は極めて低いとしている。また、不正なサービス利用（購入・予約）も現時点で確認されていない。 同社では対象の顧客に順次、個別に連絡を行う。 同社では11月23日に、不正ログインが確認されたアカウントをロックし、一時的にログイン制限を行っている。 同社では、セキュリティ体制のさらなる強化に努めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正ログインによるお客様情報の流出に関するお詫びとお知らせ 関連記事 ゴルフダイジェスト・オンラインに不正アクセス、攻撃者にファイルがダウンロードされたことを確認 2026.10.20 Tue 8:05 ゴルフダイジェスト・オンラインにリスト型攻撃 2024.9.12 Thu 8:05 ゴルフダイジェスト・オンラインのサーバに不正アクセス、ホームページやアプリには影響なし 2024.3.21 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-2566882c3a",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "CODE BLUE 2026閉幕、37の国と地域から1,000名超来場 ～ 次回2027/11/30(火)～12/1(水) TAKANAWA GATEWAY",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/07/56978.html",
+      "publishedAt": "2026-12-06T23:00:11.000Z",
+      "summary": "25 views CODE BLUE実行委員会は12月2日、サイバーセキュリティ国際会議「CODE BLUE 2026」の開催レポートを発表した。 開催 14 回目となる今回は、トレーニングを11月11日(水)から15日(日)まで、カンファレンスを11月17日(火)から18日(水)まで東京都新宿区で開催し、1,000 名を超える来場者があった。来場者の 2 割は海外からで、37 の国と地域から集まった。 講演公募（CFP）には国内外から 640 件超の応募があり、技術、サイバー犯罪、法と政策などの分野から選ばれた 27 セッションが 2 日間にわたり行われた。基調講演には、欧州ネットワーク・情報セキュリティ機関（ENISA）能力構築ユニット副責任者のクリスチャン・ヴァン・ホーク氏と、オックスフォード大学のヤニス・アグラフィオティス氏が登壇した。 特に注目を集めた講演として、2 つが挙げられている。1 つは Ikotas Labs の辻 知希氏による、AI コーディングエージェントにおいてプロンプト処理や信頼確認の前に任意コードが実行される脆弱性（Pre-Prompt RCE）の解説。もう 1 つは法と政策分野のクリストファー・ブラッチャ氏によるもので、国家を背景とするアクターが東南アジアを足場に、世界各国の重要インフラへ長期間潜伏する脅威を解説した。 若手技術者・研究者の支援を目的に、25 歳以下の研究者へ講演の機会を提供するユーストラック（U25 枠）では、本年は 2 名が講演した。川杉 倫太郎氏の演題は「No Context, No Consent：Firefox の内部リクエストパスにおける LNA バイパスの体系的分析」、リン・ホンテン氏の演題は「Out of LINE：『二次元コード』から LINE クライアントにおけるワーム型 RCE へ」である。レビューボードはいずれの講演も高く評価し、審査の結果、リン・ホンテン氏に研究開発奨励金が授与された。奨励金は、レビューボードリーダーの中島 明日香氏から贈呈された。 このほか、カンファレンスでは計 12 本のコンテスト・ワークショップが、トレーニングでは全 5 コースが実施された。 次回の「CODE BLUE 2027」は、2027年11月30日(火)から12月1日(水)まで、TAKANAWA GATEWAY Convention Center で開催される予定である。 《高橋 潤哉（ Junya Takahashi ）》 一次情報または関連リンク CODE BLUE ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
