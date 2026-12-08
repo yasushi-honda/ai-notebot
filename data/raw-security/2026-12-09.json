@@ -1,0 +1,421 @@
+{
+  "date": "2026-12-09",
+  "collectedAt": "2026-12-08T22:01:44.633Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-50a34aaf66",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+      "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+      "publishedAt": "2026-12-08T21:55:55.000Z",
+      "summary": "AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders. [...]"
+    },
+    {
+      "id": "s-69a563a536",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "ExtendThemes supply chain attack creates rogue WordPress admins",
+      "url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+      "publishedAt": "2026-12-08T20:55:48.000Z",
+      "summary": "A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts. [...]"
+    },
+    {
+      "id": "s-e7b7d96984",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft releases Windows 10 KB5134642 extended security update",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/",
+      "publishedAt": "2026-12-08T19:55:16.000Z",
+      "summary": "Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes. [...]"
+    },
+    {
+      "id": "s-447592e8dd",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Texas Workforce Commission down for days amid account hijack reports",
+      "url": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/",
+      "publishedAt": "2026-12-08T19:34:56.000Z",
+      "summary": "The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing \"emergency maintenance.\" The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses, bank details and MFA settings. [...]"
+    },
+    {
+      "id": "s-d40ca6dcf6",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+      "publishedAt": "2026-12-08T19:03:53.000Z",
+      "summary": "Today is Microsoft's December 2026 Patch Tuesday, with security updates addressing a record-breaking 1,541 vulnerabilities, including two publicly disclosed flaws and two zero-days exploited in attacks. [...]"
+    },
+    {
+      "id": "s-abddd72a61",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "New macOS malware hides remote access behind virtual display",
+      "url": "https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/",
+      "publishedAt": "2026-12-08T18:55:03.000Z",
+      "summary": "A new Rust-based macOS info-stealing malware called LawfulRAT mimics system components to let its operators control infected computers and remotely manipulate installed browsers. [...]"
+    },
+    {
+      "id": "s-6e3caf0053",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Windows 11 KB5135566 & KB5131087 cumulative updates released",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5135566-and-kb5131087-cumulative-updates-released/",
+      "publishedAt": "2026-12-08T18:41:02.000Z",
+      "summary": "Microsoft has released the Patch Tuesday Windows 11 KB5135566 and KB5135564 cumulative updates for versions 26H2/25H2/24H2 and 26H1 to fix security vulnerabilities and bugs and add new features. [...]"
+    },
+    {
+      "id": "s-2cf36ab269",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "HashiCorpのCIシステムへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/09/022737",
+      "publishedAt": "2026-12-08T17:27:37.000Z",
+      "summary": "2026年12月8日、HashiCorpは同社のCIシステムで12月5日に不審な活動の可能性を把握し、調査を進めていると公表しました。ここでは関連する情報をまとめます。 CIの調査と新規リリースの制限 HashiCorpは12月5日、CIシステムに関する不審な活動の可能性を把握し、調査を開始して封じ込めの措置をとった。12月8日3時51分(日本時間)にセキュリティ情報「HCSEC-2026-64」で公表。調査の範囲には、ソフトウェアのビルド、署名、配布に使う認証情報への不正アクセスの可能性と、公開済みリリースへの影響の評価が含まれる *1 (出典: 1, 3)。 現時点の調査では、公開済みのcommunity版とenterprise版のリリースが侵害された証拠は確認していない。影響を受けた認証情報の特定と入れ替えを進めており、予防措置として新規ソフトウェアのリリースに制限をかけた。制限はセ"
+    },
+    {
+      "id": "s-6a5968165c",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+      "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+      "publishedAt": "2026-12-08T16:41:24.000Z",
+      "summary": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data. [...]"
+    },
+    {
+      "id": "s-2da8441cf1",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "publishedAt": "2026-12-08T16:41:03.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of an indirect prompt injection (IDPI) campaign spanning 531 domains that transmits Git repository data from a developer machine to a third-party domain. The campaign \"tries to trick AI coding agents into pushing their codebases to a suspicious git server posing as a backup service. The injection is disguised as a 'backup skill' at /index.md, a"
+    },
+    {
+      "id": "s-19d22dc312",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "NHN テコラスの管理サーバーへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/09/004056",
+      "publishedAt": "2026-12-08T15:40:56.000Z",
+      "summary": "2026年12月7日、NHN テコラスはデータセンター内で運用している管理サーバーに第三者による不正なアクセスの痕跡を確認したと公表しました。ここでは関連する情報をまとめます。 一部の顧客環境でも不正アクセスを確認 NHN テコラスはデータセンター事業を手掛け、物理サーバーのフルマネージド型ホスティング「DATAHOTEL」などを提供する(出典: 14)。 12月7日20時11分に掲載した第1報での発生日時は12月6日18時5分、対応開始は12月7日13時19分。安全のため一部の顧客向け監視サービスや通信サービスを停止し、影響内容を同社が提供するサーバー等の機器の一時停止などとした。第1報の時点で侵入経路の特定と遮断は実施済み、再発防止の処置は継続中(出典: 1)。 *1 その後、12月8日14時45分時点の第2報で「一部のお客様環境において、当初とは異なる侵入経路による不正アクセスが確認"
+    },
+    {
+      "id": "s-26d79ea7be",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "個人情報含むHDDが所在不明、緊急点検で判明 - 都水道局",
+      "url": "https://www.security-next.com/193899",
+      "publishedAt": "2026-12-08T13:33:46.000Z",
+      "summary": "個人情報含むHDDが所在不明、緊急点検で判明 - 都水道局 東京都水道局は、個人情報が保存されたハードディスクが所在不明になっていることを明らかにした。 同局によれば、ハードディスク1台が所在不明となっていることが明らかとなったもの。2022年度末廃止の工業用水道事業に関するユーザー情報が保存されていた。 氏名や住所、電話番号、使用水量など個人情報871件が含まれる。そのうち51件には口座情報も含まれる。 2026年10月にハードディスク4台の紛失や電車内への置き忘れなど、個人情報関連の事故が発生したことを受け、10月23日から11月6日にかけて、全部署で情報資産の保有状況について点検を実施したところ、明らかとなった。 同局では、対象となる関係者に説明と謝罪を行っている。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-7553aa3096",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
+      "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+      "publishedAt": "2026-12-08T13:31:48.000Z",
+      "summary": "Fortra has taken the step of revoking all current Cobalt Strike license keys following what it described as an artificial intelligence (AI)-driven \"cybersecurity event.\" Although an investigation into the incident is ongoing, the company said it believes customer information or Cobalt Strike download packages were not impacted. Last week, Fortra said it took immediate precautionary measures,"
+    },
+    {
+      "id": "s-fd57865ecc",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "複数の臨床研究関連システムで侵害、個人情報流出の可能性 - 厚労省",
+      "url": "https://www.security-next.com/193894",
+      "publishedAt": "2026-12-08T13:27:05.000Z",
+      "summary": "複数の臨床研究関連システムで侵害、個人情報流出の可能性 - 厚労省 厚生労働省は、臨床研究の関連システムが侵害され、個人情報を含むファイルが外部に流出した可能性があることを明らかにした。 同省によれば、認定臨床研究審査委員会の認定申請を受け付けたり、同委員会に関する各種情報を公開している「認定臨床研究審査委員会申請・情報公開システム」が侵害されたもの。 2026年12月4日にシステムの保守業者から委員会に関する情報が流出した可能性があるという報告を受け、同日同省ではシステムの運用を停止した。 特定のIPアドレスから多数のアクセスがあり、申請の際に提出が必要なファイル約5700件が流出した可能性がある。 このうち約2500件は非公開のファイルとしており、委員の勤務歴や資格情報などを含む委員の略歴、設置法人の登記事項証明書などがあり、個人情報が含まれるという。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-a4097a3143",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident",
+      "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+      "publishedAt": "2026-12-08T12:50:20.000Z",
+      "summary": "Cloud infrastructure provider Latitude.sh has suspended customer access to its virtual machines and taken its management services offline while it investigates a security incident. The company has told every customer to change root passwords, check SSH keys, rotate stored secrets and watch for suspicious activity as a precaution. Its Australian parent company, Megaport, halted trading in its"
+    },
+    {
+      "id": "s-68d3a67cdb",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens Mendix OIDC Provider",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Mendix OIDC Provider contains a token verification vulnerability that could allow an remote attack to hijack an Account. Siemens has released new versions for the affected products and recommends to update to the latest versions. The following versions of Siemens Mendix OIDC Provider are affected: Mendix OIDC Provider (Mendix 10 compatible) vers:intdot/&lt;6.0.0 (CVE-2026-124981)"
+    },
+    {
+      "id": "s-56266a2bf3",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Malcolm",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts. The following versions of CISA Malcolm are affected: Malcolm &lt;=v26.10.0 (CVE-2026-117672, CVE-2026-129519, CVE-2026-130431, CVE-2026-131908, CVE-2026-133559, CVE-2026-133567, CVE-2026-1"
+    },
+    {
+      "id": "s-d5543be50f",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Hitachi Energy RTU500 series CMU",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-03",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Hitachi Energy is aware of vulnerabilities that affect RTU500 product versions listed in this document. These vulnerabilities if exploited can have impact on confidentiality, integrity and availability of the product. Please refer to the Recommended Immediate Actions for information about the mitigation/remediation. The following versions of Hitachi Energy RTU500 series CMU are a"
+    },
+    {
+      "id": "s-7da7fdd2db",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens Desigo CC, Siveillance Control",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938). The vulnerability is a heap-based out-of-bounds write that could allow a remote, unauthenticated attacker to cause memory corruption and pot"
+    },
+    {
+      "id": "s-95c9b5a17f",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CEFALY Connected",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to either take control of the active connection or impersonate a legitimate device. The following versions of CEFALY Connected are affected: Connected vers:all/* (CVE-2026-3414) CVSS Vendor Equipment v3 8.1 CEFALY Connected 1 Vulnerability Use of Hard-coded Credentials Background Critical Infrastructure Sectors"
+    },
+    {
+      "id": "s-33145c7fa3",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens Industrial Edge Management Pro/Virtual",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Siemens is currently assessing the impact of Java4Shell (CVE-2026-114938) on Industrial Edge. Please check your Industrial Edge Management (IEM) setup and the underlying hardware. For your system to be exposed to this vulnerability, all of the following conditions must be met: - An affected JVM. Including Java runtimes bundled inside products. - Intel and AMD chips are affected i"
+    },
+    {
+      "id": "s-ab5a942725",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Schneider Electric Oracle Java SE and OpenJDK",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-04",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability (Java4Shell) affecting certain versions of the Java Runtime Environment, including Oracle Java SE and OpenJDK-based distributions. Java is a widely used software platform that enables applications to run across different operating systems and environments. Our cybersecurity team is actively investigating the impact of the vulnerabili"
+    },
+    {
+      "id": "s-d4561b9ade",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens Mendix Runtime",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary The products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions. Siemens has released new versions for several affected products and recommends to update to the latest versions. Siemens is preparing further fixes and recommends mitig"
+    },
+    {
+      "id": "s-6e42c3d280",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "5 AI Attacks of 2026: What to Test on Your Website Now",
+      "url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "publishedAt": "2026-12-08T11:39:46.000Z",
+      "summary": "TL;DR AI agents did real operational work in 2026. They scanned applications, exploited weaknesses, and helped steal data. Human involvement varied across campaigns. Several campaigns repurposed open-source pentesting tools built for defenders and pointed them at real organizations. See what your web app exposes. Start your 30-day free trial → The systems in these attacks were familiar:"
+    },
+    {
+      "id": "s-053de5e9cb",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+      "url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "publishedAt": "2026-12-08T11:20:18.000Z",
+      "summary": "A nine-year-old flaw in the Linux kernel allows an unprivileged local user to take over a TCP port that another user's service is listening on, so new connections intended for that service reach the attacker instead. The bug, tracked as CVE-2026-143532, was announced on the kernel's CVE list at the close of a two-week stretch, November 24 to December 7, in which the project issued more than"
+    },
+    {
+      "id": "s-0194f65b77",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "NVIDIAのLinux向けGPUドライバに脆弱性 - 修正版を公開",
+      "url": "https://www.security-next.com/193910",
+      "publishedAt": "2026-12-08T11:16:18.000Z",
+      "summary": "NVIDIAのLinux向けGPUドライバに脆弱性 - 修正版を公開 NVIDIAのLinux向けGPUドライバに脆弱性が明らかとなった。修正版を提供している。 同社は現地時間2026年12月7日、セキュリティアドバイザリを公開し、脆弱性「CVE-2026-65152」について明らかにしたもの。「NVIDIA RTX PRO」「RTX」「Quadro」「Tesla」のLinux向けGPUドライバや、「GPU」の仮想化機能を提供する「vGPU」のLinux向けゲストドライバが影響を受ける。 カーネルモードドライバの認可処理に不備があり、特権を持たず、「GPU」のデバイスインタフェースへアクセスできるローカルの攻撃者が、ホストと共有している読み取り専用のメモリを改変することが可能だという。 悪用された場合、コードの実行や権限の昇格、情報漏洩、データの改ざん、サービス拒否などが生じるおそれがある。同社は共通脆弱性評価システム「CVSSv3.1」のベーススコアを「8.8」とし、重要度を「高（High）」とレーティングした。 同社は、「GPUドライバ」について、製品やブランチごとに修正版を提供。「vGPU」に関しては、「vGPU Software 19.7」「同20.3」「同21.0」および各系列のそれ以前のバージョンに影響があるとしており、更新プログラムについて同社の担当チームに問い合わせるよう求めている。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-ef86579085",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec",
+      "url": "https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html",
+      "publishedAt": "2026-12-08T10:49:13.000Z",
+      "summary": "Google has previewed the next major iteration of Android, outlining changes for contactless payments and a Rust-based PNG codec in its Skia 2D graphics library. One of the most significant upgrades coming to Android 18 is the introduction of protections against near-field communication (NFC) relay attacks, which are used to collect live card data and transmit it to cybercriminals in real-time"
+    },
+    {
+      "id": "s-8ca80c0569",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack",
+      "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
+      "publishedAt": "2026-12-08T08:48:17.000Z",
+      "summary": "HashiCorp has restricted new software releases and advised users to temporarily avoid automated upgrades of Terraform, Vault, and its other products. The move follows an attack late last week in which the infrastructure software maker's own automation accounts were used to run credential-stealing code in its repositories, researchers found. So far, \"we have not identified evidence that"
+    },
+    {
+      "id": "s-00a61c7163",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved",
+      "url": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html",
+      "publishedAt": "2026-12-08T07:44:42.000Z",
+      "summary": "Meta-owned WhatsApp has begun to roll out Scam Alert, an optional feature that warns users when they receive a message from someone that's likely a scam. Scam Alert \"warns you when a message from someone you don't know might be a scam,\" WhatsApp said in a blog post. \"Scam Alert will pause the chat and give you more information, like where they're messaging you from, and any groups you have in"
+    },
+    {
+      "id": "s-0c3eaa27da",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 複数のLenovo製タブレットのAndroid Verified Boot機能において既知のテスト用鍵がそのまま使用されている問題",
+      "url": "https://jvn.jp/jp/JVN33436631/",
+      "publishedAt": "2026-12-08T06:30:00.000Z",
+      "summary": "JVN#33436631 複数のLenovo製タブレットのAndroid Verified Boot機能において既知のテスト用鍵がそのまま使用されている問題 Lenovoが提供する複数のタブレットのAVB（Android Verified Boot）機能では、AOSP（Android Open Source Project）で公開されているテスト用の鍵をそのまま使用しています。 影響を受ける製品は多岐に渡ります。詳細については「ベンダ情報」を参照してください。 脆弱な認証情報の使用（ CWE-1391 ） CVSS:4.0/AV:P/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 7.0 CVSS:3.0/AV:P/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H 基本値 6.6 当該デバイスへの物理的アクセスにより、細工されたシステムイメージをインストールされる可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 現行製品の利用を停止し、後続製品に乗り換える 開発者によると、すでにサポートが終了している製品へは修正が提供されないとのことです。後続製品への乗り換え等を検討してください。 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ レノボ・ジャパン合同会社 2026/12/04 リンク Lenovo Android-Device-Security.Org AVBTestKeyInTheWild: Bypassing Android Verified Boot Using A Firmware Supply Chain Vulnerability on Locked Devices この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：松原 正佳 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia 2026/12/08 レノボ・ジャパン合同会社のベンダステータスが更新されました JVN"
+    },
+    {
+      "id": "s-bbfef56764",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "シークレット管理ツール「OpenBao」に脆弱性 - 8月に修正",
+      "url": "https://www.security-next.com/193904",
+      "publishedAt": "2026-12-08T03:53:52.000Z",
+      "summary": "シークレット管理ツール「OpenBao」に脆弱性 - 8月に修正 オープンソースのシークレット管理ツール「OpenBao」において、8月に修正された深刻な脆弱性に関して、CVE情報が公開された。未対策の環境では注意が必要となる。 GitHubは協定世界時2026年12月7日、同製品における認可処理の脆弱性「CVE-2026-104088」の情報を公開した。開発チームが8月に公表していた脆弱性で、10月1日にCVE番号が予約されていた。 インライン認証やワークフローなどにともない内部で生成されるリクエストにおいて、操作の種類を適切に検証していないことが判明したもの。 特定の内部操作がログイン処理として扱われると、意図しないトークンが発行され、アクセスポリシーが付与されるおそれがある。ただし、コミュニティで保守されている既存プラグインでは、トークンの権限範囲は限定されるという。 GitHubでは、共通脆弱性評価システム「CVSSv4.0」のベーススコアを「9.2」と評価。重要度を「クリティカル（Critical）」としている。 開発チームは8月18日にリリースした「OpenBao 2.6.2」において同脆弱性を解消している。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-caabf7d074",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 日医標準レセプトソフトWebORCAオンプレ版における複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN41107759/",
+      "publishedAt": "2026-12-08T03:00:15.000Z",
+      "summary": "JVN#41107759 日医標準レセプトソフトWebORCAオンプレ版における複数の脆弱性 日本医師会ORCA管理機構株式会社が提供する日医標準レセプトソフトWebORCAオンプレ版には、複数の脆弱性が存在します。 日医標準レセプトソフトWebORCAオンプレ版 11月25日版より前のバージョン 日本医師会ORCA管理機構株式会社が提供する日医標準レセプトソフトWebORCAオンプレ版には、次の複数の脆弱性が存在します。 入力値検証の不備（ CWE-20 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H 基本値 8.8 CVE-2026-137167 ユーザが制御可能な識別子による認可処理の回避 （ CWE-639 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N 基本値 7.1 CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N 基本値 6.5 CVE-2026-140859 無害化処理の不備（ CWE-707 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVE-2026-141676 想定される影響は各脆弱性により異なりますが、次のような影響を受ける可能性があります。 認証されたユーザによるコマンドおよびスクリプト実行、ファイルへの書き込み（CVE-2026-137167, CVE-2026-141676） 認証されたユーザによる、管理ユーザ相当の権限取得（CVE-2026-140859） アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 ベンダ リンク 日本医師会ORCA管理機構株式会社 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-1b5ef4ff88",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Tera Termにおける複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN95360045/",
+      "publishedAt": "2026-12-08T03:00:00.000Z",
+      "summary": "JVN#95360045 Tera Termにおける複数の脆弱性 TeraTerm Projectが提供するTera Termには、複数の脆弱性が存在します。 CVE-2026-137692 CVE-2026-137693、CVE-2026-137698 CVE-2026-137694、CVE-2026-137699 CVE-2026-137695、CVE-2026-137696、CVE-2026-137697 TTSSH2 2.45から3.7.1 TTSSH2を同梱するTera Term Pro 4.57（2.45を同梱）からTera Term 5.7.1（3.7.1を同梱） Tera Term 5.7.1およびそれ以前 TTProxy 1.0.0.27およびそれ以前 TTProxyを同梱するTera Term 5.7.1（3.7.1を同梱）およびそれ以前 TTSSH2 1.00 alpha1から 3.7.1 TTSSH2を同梱するUTF-8 TeraTerm Pro 2.05（1.00 alpha2を同梱）からTera Term 5.7.1（3.7.1を同梱） TeraTerm Projectが提供するTera Termには、次の複数の脆弱性が存在します。 エラーハンドラーにおける整数アンダーフロー（ CWE-191 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N 基本値 4.3 CVE-2026-137692 境界外書き込み（ CWE-787 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137693 Off-by-oneエラー（ CWE-193 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137694 整数オーバーフロー（ CWE-190 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L 基本値 5.4 CVE-2026-137695 受信パケットのデータ長算出処理における整数アンダーフロー（ CWE-191 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137696 境界外読み取り（ CWE-125 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L 基本値 5.4 CVE-2026-137697 符号付き数値から符号なし数値への変換エラー（ CWE-195 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137"
+    },
+    {
+      "id": "s-a2299ee3a5",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "サイクリング情報サイトが改ざん、公開を停止 - 栃木県",
+      "url": "https://www.security-next.com/193770",
+      "publishedAt": "2026-12-08T02:55:05.000Z",
+      "summary": "サイクリング情報サイトが改ざん、公開を停止 - 栃木県 栃木県は、同県が運営するサイクリング情報サイト「ぐるとち」が改ざんされたことを明らかにした。同サイトを装った偽サイトも確認されている。 同県によれば、2026年11月10日夜、同サイトが不正アクセスにより改ざんされた可能性があるとして、調査を進めているという。 翌11日、サイトの改ざんと同サイトを装った偽サイトの存在を確認。同日中にサイトの公開を停止し、同県のウェブサイトや同サイトの公式SNSで注意喚起を実施した。 同サイトにアクセスすると、偽サイトが表示される状態だった。サイトのドメインには、正規サイトと同じ文字列が一部含まれていた。 同県ではアクセスしないよう注意喚起を行うとともに、業務委託先と連携し、改ざんの原因調査や復旧作業を進めている。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-2425a7a17d",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "お知らせ：JPCERT/CC Eyes「2026年に観測した攻撃グループKimsukyによる攻撃活動」",
+      "url": "https://blogs.jpcert.or.jp/ja/2026/12/kimsuky.html",
+      "publishedAt": "2026-12-08T02:07:00.000Z",
+      "summary": "尾崎 幸也（Koya Ozaki） 2026/12/08 2026年に観測した攻撃グループKimsukyによる攻撃活動 メール JPCERT/CCでは、2026年10月にKimsukyと呼ばれる攻撃グループによる日本の組織を狙った攻撃活動を確認しました。 今回は、確認した攻撃の詳細について解説します。 攻撃の概要 確認した攻撃では、ターゲットに対し送信元を偽って標的型攻撃メールが送信されていました。メールにはクラウドストレージへのリンクが記載されていて、ストレージ上には圧縮ファイルが格納されていました。 圧縮ファイルをダウンロードし展開すると、PDFファイルのアイコンを使用したリンクファイルが格納されていました。 このリンクファイルを実行することでマルウェアに感染します。図1は、リンクファイル実行後の流れです。 図1：リンクファイル実行後の流れ 以降では、リンクファイル実行後の感染動作の詳細について紹介します。 感染動作の詳細 リンクファイルを実行すると外部からVBSファイルがダウンロードされ、cmd.exeを用いて実行されます。図2はダウンロードされたVBSファイルです。 図2：ダウンロードされたVBSファイル VBSファイルは、外部からbatファイルをダウンロードし実行します。図3はダウンロードされたbatファイルです。 図3：ダウンロードされたbatファイル 上記batファイルはおとり文書としてPDFファイルをダウンロードし、表示します。その後、VBSファイルをスタートアップフォルダにコピーし、自動起動する設定を行います。 自動起動に設定されたVBSファイルは、定期的に外部からbatファイルをダウンロードし実行します。この定期的にダウンロードされるbatファイルは特定の日時にのみ内容が変更され、新たな通信先からファイルのダウンロードを開始します。図4は変更されたbatファイルです。 図4：変更されたbatファイル 変更されたbatファイルは、新たに図5のbatファイルをダウンロードし、実行します。 図5：新たにダウンロードされたbatファイル 実行されたbatファイルは六つのファイルをダウンロードします。 その後、図6のbimage.vmdをタスクスケジューラ用のxmlファイルとして読み込み、同時にダウンロードしていた図7のVBSファイルをタスク登録します。 図6：タスクスケジューラ用のxmlファイルの一部 図7：タスク登録されたVBSファイル タスク登録されたVBSファイルは、配置されたpowershellファイルを実行します。 その後、powershellファイルによってAnyDeskが実行され、攻撃者によって遠隔操作されます。図8はタスク登録されたVBSファイルから実行されるpowershellファイルです。 図8：タスク登録されたVBSファイルから実行されるpowershellファイルの一部 関連する攻撃 韓国においても類似のTTPを用いた攻撃が報告[1]されています。 また、AnyDeskを用いた遠隔操作を伴う攻撃では、今回紹介したリンクファイルのほか、不審なオブジェクトが埋め込まれたドキュメントファイルを初期侵害の手段として利用する事例も報告されています[2]。攻撃にはさまざまな形式のファイルが悪用されることから、引き続き不審なファイルの開封には注意が必要です。 おわりに 日本の組織を標的とするKimsukyの攻撃活動では、遠隔操作ツールを悪用する手法が確認されています。直近では、今回紹介したAnyDeskだけでなく、Chrom"
+    },
+    {
+      "id": "s-edf995704e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "顧客向けページに大量アクセス、個人情報が流出 - 富国生命",
+      "url": "https://www.security-next.com/193892",
+      "publishedAt": "2026-12-08T01:37:31.000Z",
+      "summary": "顧客向けページに大量アクセス、個人情報が流出 - 富国生命 富国生命保険は、顧客向けに提供している「フコク生命お客さまマイページ」において、顧客の個人情報が流出したことを明らかにした。 同社によれば、2026年12月1日、同ページにおいて通常とは異なる大量のアクセスを検知。調査を行ったところ、顧客の個人情報が外部に流出したことが判明した。 流出した可能性があるのは、顧客約52万人の個人情報。契約者と被保険者の氏名、住所、電話番号、生年月日、性別、証券番号、口座情報などが含まれる。マイページを利用していない顧客についても、対象となる可能性がある。 同社ではマイページのサービスを停止した。個人情報の不正利用などは確認されていない。 流出した情報の詳細や規模をはじめ、影響範囲について調査を進めている。情報流出の対象となる顧客に対しては、順次連絡を取るとしている。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-2de0011a73",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ネットワーク監視ツール「WhatsUp Gold」に15件の脆弱性",
+      "url": "https://www.security-next.com/193882",
+      "publishedAt": "2026-12-08T01:15:48.000Z",
+      "summary": "ネットワーク監視ツール「WhatsUp Gold」に15件の脆弱性 Progress Softwareが提供するネットワーク監視ツール「WhatsUp Gold」に複数の脆弱性が明らかとなった。11月のアップデートで修正済みとしており、利用者に対応を呼びかけている。 同社は現地時間2026年12月7日にセキュリティアドバイザリを公開し、15件の脆弱性について明らかにしたもの。このうち1件については、重要度を4段階中もっとも高い「クリティカル（Critical）」としている。 「CVE-2026-124048」は、バックアップ関連のネットワークサービスにおいてデシリアライズ処理の不備に起因。認証を必要とすることなく、任意のコードを実行することが可能で、共通脆弱性評価システム「CVSSv3.1」のベーススコアは「9.8」とされている。 重要度が2番目に高い「高（High）」とされる脆弱性も12件にのぼる。 ネットワークサービスにおける認証処理の不備「CVE-2026-124049」や、ウェブAPIの認可処理の不備「CVE-2026-124050」も明らかとなった。いずれも任意のコードを実行されるおそれがある。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-6c27f19797",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「TeamViewer」に深刻な脆弱性 - 早急にアップデートを",
+      "url": "https://www.security-next.com/193881",
+      "publishedAt": "2026-12-08T00:23:00.000Z",
+      "summary": "「TeamViewer」に深刻な脆弱性 - 早急にアップデートを リモートアクセスソリューション「TeamViewer」のクライアントソフトに深刻な脆弱性が明らかとなった。予防措置を講じるとともに、すみやかなアップデートを呼びかけている。 TeamViewerは2026年12月7日、セキュリティアドバイザリを公開し、「TeamViewer Remote」「TeamViewer Tensor」「TeamViewer ONE」のクライアントに影響がある脆弱性チェーン「CVE-2026-125690」を明らかにした。 利用者の操作を必要とせずに悪用が可能で、同社は共通脆弱性評価システム「CVSSv3.1」のベーススコアを最大値となる「10.0」と評価。重要度を「クリティカル（Critical）」としている。 バグバウンティプログラムを通じて報告を受けたもので、公表時点で悪用の兆候はないという。悪用のリスクを抑えるため技術的な詳細については公開を見合わせている。 同社はWindows、macOS、Linux向けの「TeamViewer Full Client 15.84.7」「TeamViewer Host 15.84.7」「TeamViewer Quick Support 15.84.7」などで同脆弱性に対処。モバイル端末向けのアプリケーションや旧バージョンに対しても修正版を用意している。 （Security NEXT - 2026/12/08 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-a66b4ab776",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Can We Trust AI SOC? Sen Ueno Grills Exaforce with 20 Questions",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56993.html",
+      "publishedAt": "2026-12-07T23:15:03.000Z",
+      "summary": "54 views ScanNetSecurity が 2026 年 11 月 9 日に掲載した記事「 AI SOC に任せて大丈夫？ 上野宣が Exaforce を問い詰めた20の質問 」について、Exaforce 社から記事の英訳版を公開したいという申し出があり、このたび掲載することとした。 AI への権限委譲や誤判定時の責任の所在から、AI による業務代替が次世代の人材育成に及ぼす影響まで、本誌編集長上野の 20 の質問は、AI SOC の導入・運用に伴う主要な論点を過不足なく押さえ、さらには社会における AI 利活用全般にも通じる問いを含んでおり、こうした質問の網羅性と射程の広さに、言語の壁を越えて共有する価値を見いだされたのではないかと編集部は考えている。 -- \"Is it okay if I ask some tough questions this time?\" When Sen Ueno asked me this at the start of the conversation, I was taken aback. We have conducted many Editor-in-Chief dialogues with Ueno as the interviewer, but this was the first time he had ever asked me such a thing. His counterpart this time was Shang Li, an engineer at Exaforce, a company that develops an AI SOC platform. In recent years, a wave of products called \"AI SOC\" has come to market. Their pitch is that AI agents take over everything from alert triage to investigation and response, an extremely attractive proposition for understaffed SOCs. At the same time, there is a persistent worry: \"Can we really leave it to AI?\" ScanNetSecurity Editor-in-Chief Sen Ueno put every question he had about AI SOC to Exaforce. The fact that he spoke of \"tough questions\" surely means that Ueno himself had a lot he wanted to ask. It also shows his strong interest in AI SOC and in Exaforce as a product. But if he asked without holding back, might the other side mistake his genuine questions for hostility? That was probably his concern. With Exaforce, however, there was no need to worry. That is"
+    },
+    {
+      "id": "s-aab97ab273",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ランサム攻撃受け体制強化、YCC情報システムが「AI SOC」導入",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56992.html",
+      "publishedAt": "2026-12-07T23:10:03.000Z",
+      "summary": "218 views 株式会社YCC情報システムは11月26日、NTTドコモビジネス株式会社が提供する「AI SOC」を導入し、2026年11月から運用を開始したと発表した。 「AI SOC」は、NTTドコモビジネスが独自開発したAIエージェント「AI Advisor」による通信や認証などのログの分析と、NTTドコモビジネスがMicrosoft Sentinelの運用を提供する「マネージドSOAR」による自動対処を組み合わせ、AIを駆使したサイバー攻撃の監視・対処を行うサービス。 YCC情報システムは2026年4月2日にファイルサーバへのランサムウェア攻撃があったことを受け、ネットワークの監視・分析能力の向上や脅威検知後の迅速な対応など、セキュリティ運用体制のさらなる強化を進めていた。 YCC情報システムでは、セキュリティ運用体制の強化の一環として、AIによるログ分析、自動対処、専門家による支援を組み合わせた「AI SOC」が有効であると判断し、NTTドコモビジネスと検討を進め、2026年11月から「AI SOC」の本格運用を開始している。 YCC情報システムは「AI SOC」による、AIを活用した膨大なログの相関分析で、従来は捉えることが難しかった攻撃の兆候や脅威を早期に検知し、分析の高度化・迅速化を実現している。また、分析・対処・通知を自動化・標準化することで、属人化を排した運用体制を整備し、高度化・巧妙化するサイバー攻撃に対する継続的な対応力の強化につなげているという。 《ScanNetSecurity》 一次情報または関連リンク NTTドコモビジネス 関連記事 YCC情報システムへのランサムウェア攻撃 第五報 ～ 攻撃者による脅迫文も 2026.5.26 Tue 8:05 YCC情報システムへのサイバー攻撃、埼玉県幸手市が使用する国民健康保険の高額療養費システムを提供 2026.4.23 Thu 8:05 YCC情報システムへのランサムウェア攻撃、山形県が業務を委託 2026.4.23 Thu 8:05 YCC情報システムにランサムウェア攻撃 2026.4.21 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-7c4b65970b",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「フコク生命お客さまマイページ」に不正アクセス、約52万人の顧客情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56991.html",
+      "publishedAt": "2026-12-07T23:05:13.000Z",
+      "summary": "1730 views 富国生命保険相互会社は12月2日、同社が提供する「フコク生命お客さまマイページ」への不正アクセスについて発表した。 これは12月1日に、同社が提供する「フコク生命お客さまマイページ」で通常とは異なる大量のアクセスを検知したことから調査を行った結果、第三者からの不正アクセスが行われ、顧客の個人情報漏えいを確認したというもの。 漏えいの対象となる可能性があるのは約52万人の個人情報（契約者氏名、被保険者氏名、生年月日、性別、住所、電話番号、記号証券番号、口座情報（口座振替扱いの契約））。 同社では対象の顧客に順次、連絡を行う。 同社では不正アクセスを確認後に、マイページのサービスを停止し、詳細な影響範囲について調査を進めている。 同社では引き続き調査を進めるとともに、必要な対策を講じ、再発防止に取り組むとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社システムに対する不正アクセスの発生および情報漏えいに関するお詫び 関連記事 保険代理店に提供システム「FWD navi」に不正アクセス、最大9,000件の契約情報が閲覧可能な状態に 2026.11.24 Tue 8:05 NTTデータが住友生命から受託した「住友生命Vitality体験版・企業型」、「Vitalityスマート（福利厚生タイプ含む）」に不正アクセス 2026.11.12 Thu 8:05 ライフネット生命の一部システムに不正アクセス、KDDIが保有する顧客情報が漏えいした可能性 2026.11.5 Thu 8:05 ソニー生命「お客さま WEB サービス」に不正アクセス、メディケア生命保険 契約者等 約38.5万件が漏えい 2026.11.9 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-60433226cf",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "文部科学省の政府調達情報システムを構成するサーバに不正アクセス、データベース内の情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56990.html",
+      "publishedAt": "2026-12-07T23:05:10.000Z",
+      "summary": "268 views 文部科学省は11月25日、同省の政府調達情報システムを構成するサーバへの不正アクセスについて発表した。 これは10月1日に、同省の政府調達情報システムを構成するサーバへの第三者からの不正アクセスを検知したため、外部専門機関と連携して調査した結果、当該サーバのデータベース内に格納していた情報が外部に漏えいした可能性が判明したというもの。 漏えいした可能性がある情報は下記の通り。 ・データベース内に格納していたメールアドレス：最大1,778件 ・データベース内に格納していた事業者の会社名及び代表者氏名等：最大163,953件 同省では既に、不正アクセスのあったシステムの内外通信について遮断を行っている。 同省では引き続き原因究明を進めるとともに、再発防止と情報セキュリティ対策の強化に努めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによる情報漏えいの可能性に関するお詫びとお知らせ（令和8年11月） 関連記事 過去に文科省共済組合ホテルが使用していたドメインを悪用したフィッシングサイト 2025.11.28 Fri 8:00 希望店舗を取りまとめ連名報告で対応可能であることを個人情報保護委員会に確認 ～ GoQSystem に不正アクセス 2026.11.30 Mon 8:05 JAXAの地球観測データ公開系情報システムに不正アクセス 2026.11.30 Mon 8:05 「NEC応援経済圏構築プラットフォーム」に不正アクセス、「いしかわのWa!」利用者の個人情報が漏えいした可能性 2026.11.30 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-5268c16d19",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「ロリポップ！レンタルサーバー」への不正アクセス、51万6,564件の顧客情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56989.html",
+      "publishedAt": "2026-12-07T23:05:08.000Z",
+      "summary": "1429 views GMOペパボ株式会社は11月27日、同社が運営する「ロリポップ！レンタルサーバー」への不正アクセスについて発表した。 これは11月24日に、同社のデータ分析基盤の監査ログで不審なデータダウンロードを検知したため、調査したところ、同社のデータ分析基盤を経由して、顧客情報を含むデータの外部への持ち出しが判明したというもの。 漏えいを確認しているのは、ロリポップ！レンタルサーバー、ロリポップ！デプロイナウ、ロリポップ！AIホームページ、ロリポップ！AIエージェントクラウドを利用する516,564件の顧客情報（氏名、郵便番号、都道府県、メールアドレス、生年月日）。なお、一部の顧客については、同社が仮設定した初期パスワード（平文）12,492件と顧客自身で設定したパスワード（平文）105,608件の漏えいも確認している。 同社では対象となる顧客に、メールにて個別に連絡を行っている。 同社では不正アクセス検知後に、不正アクセスに使用されたアクセス経路の遮断を実施している。 同社では今後、影響範囲の確定に向け、捜査機関と連携のうえ、調査を継続するとともに、再発防止策を策定し、セキュリティ体制の強化に取り組むとのこと。 なお、GMO Flatt Security株式会社では11月27日に、グループ会社のGMOペパボが提供する「ロリポップ!レンタルサーバー」への不正アクセスについて、GMO Flatt Securityのサービスやシステム、顧客に影響がない旨を公表している。 《ScanNetSecurity》 一次情報または関連リンク 「ロリポップ！レンタルサーバー」および関連サービスに対する不正アクセスによるお客様情報の漏えいについて 「ロリポップ!レンタルサーバー」等の不正アクセス事案につきまして ※当社サービスへの影響なし 関連記事 ロリポップに DDoS 攻撃 1 時間弱で復旧 2025.6.3 Tue 8:00 ノーコードWebサイトプラットフォーム「Studio」に不正アクセス、GMO Flatt Security Webサイトのフォームから送信された情報が漏えいした可能性 2026.11.20 Fri 8:05 GMOリサーチ&AI 運営のアンケートサイト「infoQ」に不正アクセス、計643件・計295万5,000円のポイント不正交換確認 2026.11.19 Thu 8:05 不正アクセスによる個人情報流出、警察庁長官が態勢指示 ～ GMOインターネットへの不正アクセス事案に関する合同捜査本部設置も 2026.11.18 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-bbf553fa08",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "エーエフシー運営のECサイトに不正アクセス、30万2,580名の顧客情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56988.html",
+      "publishedAt": "2026-12-07T23:05:05.000Z",
+      "summary": "178 views 株式会社エーエフシーは11月26日、同社が運営するECサイトへの不正アクセスについて発表した。 これは11月22日に、第三者が同社の管理用アカウントを使って同社ECサイトに不正ログインし、顧客情報を閲覧するとともに、情報を含むデータをダウンロードしていたというもの。11月23日に、同社が利用するECプラットフォームの運営会社による監視の中で、不審なアクセスを確認し、発覚した。 漏えいした可能性があるのは302,580名の顧客情報で、その内容は下記の通り。 ・氏名、メールアドレス、住所、郵便番号、電話番号、カナ、性別、生年月日 ・会員情報（顧客番号、会員ランク、購入総額、購入回数、入会日） ・受注・定期受注に関する情報（受注番号、支払方法、合計金額、備考） ・購入明細（購入日時、商品、数量、単価、受注の小計、定期回数） ・問い合わせ内容 同社では調査結果を踏まえ、対象となる顧客に順次個別にメールにて連絡を行う。 同社では11月23日に、不正アクセスのあったアカウントを利用できない状態にしている。 同社では今後、関係機関およびシステム提供元と連携し、原因の究明とセキュリティ体制の強化・再発防止に努めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによるお客様情報漏えいに関するお詫びとお知らせ 関連記事 化粧品ブランド「akyrise」ECサイトに不正アクセス、会員情報が漏えい 2026.11.30 Mon 8:05 「しまねのふるさと直送便」にAmazon Payプラグインの脆弱性を悪用した不正アクセス 2026.11.13 Fri 8:05 「ノジマオンライン」に不正アクセス、約700万件の会員情報が漏えい 2026.11.13 Fri 8:05 ビューティガレージECサイトに不正アクセス、77万5,725件の顧客情報が漏えい 2026.11.18 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-6a72b87b42",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「KARTE」への不正アクセス、最大約374万件の「ニューバランス公式オンラインストア」会員情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56987.html",
+      "publishedAt": "2026-12-07T23:05:02.000Z",
+      "summary": "788 views 株式会社ニューバランス ジャパンは11月26日、同社が利用している株式会社プレイド提供のサービス「KARTE」への不正アクセスについて発表した。 これはプレイド提供の「KARTE」に第三者からの不正アクセスが発生した旨の報告を受け、ニューバランス ジャパン関連データへの影響について調査を行った結果、ニューバランス ジャパンが当該サービスと連携していた顧客情報の一部の漏えいが判明したというもの。 現時点で影響を受けたのは「ニューバランス公式オンラインストア」に会員として登録のあった最大約374万件の顧客の下記情報。 ・ニューバランス ジャパンシステムで附番した顧客番号 ・性別 ・生年月日 ・最終購入商品名 ・ハッシュ化されたメールアドレス（うち約12万件） ニューバランス ジャパンシステムでは対象の顧客に、案内メールを送信している。 ニューバランス ジャパンシステムでは今後、委託先および関係会社と連携し、情報管理体制とセキュリティ対策の一層の強化に努めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 外部サービスにおける不正アクセスによる個人情報漏えいに関するお詫びとお知らせ 関連記事 窃取した認証情報を用いたアカウント乗っ取りも ～「KARTE」不正アクセス調査結果 2026.11.26 Thu 8:05 「KARTE」への不正アクセス、ZOZOの顧客情報も漏えい 2026.11.26 Thu 8:05 「KARTE」への不正アクセス、「コミックシーモア」・「MangaPlaza」の顧客情報が流出 2026.11.26 Thu 8:05 「KARTE」への不正アクセス、「JINSオンラインショップ」等で会員登録を行った最大 約1,829万件の個人情報が漏えいした可能性 2026.11.26 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-b0a2854e05",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "GSXがきらやか銀行全職員に認定資格講座SecuriST「セキュリティパスポート講座」提供",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/08/56986.html",
+      "publishedAt": "2026-12-07T23:00:04.000Z",
+      "summary": "56 views グローバルセキュリティエキスパート株式会社（GSX）は11月24日、株式会社きらやか銀行の全職員630名に認定資格講座SecuriST「セキュリティパスポート講座」を提供すると発表した。 「セキュリティパスポート講座」は、本誌編集長でもある上野宣氏（株式会社トライコーダ 代表取締役、OWASP Japan 代表、GSX社外取締役）が監修した、情報セキュリティの基本を体系的に学ぶ教育プログラムで、メールやSNS、クラウド、生成AIの利用時に潜むリスクを理解し、日常業務で情報を適切に扱う判断力と実行力を育成する。専門用語を使わず実践的な事例を交えて解説するため、非IT職や新入社員でも受講できる。 GSXときらやか銀行は2025年8月の業務提携以降、きらやか銀行およびシステム子会社である株式会社JimoTecを通じて、山形県下企業のサイバーセキュリティ対策支援を行ってきた。 きらやか銀行職員は、SecuriST「セキュリティパスポート講座」受講を通じ、サイバーセキュリティに関する幅広い知識を身につけ、セキュリティパスポート資格保有者として顧客のニーズをより的確に引き出すことで、セキュリティ対策を支援できる体制を強化する。 《ScanNetSecurity》 一次情報または関連リンク グローバルセキュリティエキスパート（GSX） 関連記事 CTC、営業担当者とエンジニア 4,000 名が SecuriST等 資格認定講座を受講 2025.8.12 Tue 8:00 で、どうやったら SecuriST に合格できるか教えてもらえませんか上野さん ～ 非エンジニア文系ライター受験記 [後編] 2023.7.10 Mon 8:10 非エンジニアの文系ライターが挑んだSecuriST（セキュリスト）認定ネットワーク脆弱性診断士受験記 [前編] もしもう一度ゼロからやり直せるなら 2023.6.5 Mon 8:15 GSX、ほくでん情報テクノロジー・兼松エレクトロニクスと連携 ～ 北海道企業約13万社に平時対策から被害復旧まで一貫支援 2026.11.19 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
