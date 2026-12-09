@@ -1,0 +1,403 @@
+{
+  "date": "2026-12-10",
+  "collectedAt": "2026-12-09T22:01:30.505Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-b271350c08",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Bare metal host Latitude.sh breach led to customer server hacks",
+      "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+      "publishedAt": "2026-12-09T20:57:15.000Z",
+      "summary": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines. [...]"
+    },
+    {
+      "id": "s-d409afe476",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
+      "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "publishedAt": "2026-12-09T20:11:08.000Z",
+      "summary": "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems. [...]"
+    },
+    {
+      "id": "s-9bb4bb039a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
+      "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
+      "publishedAt": "2026-12-09T17:28:54.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus. The activity, tracked by Check Point Research (CPR) under the moniker Caspian Raven, is assessed to be a Russian state-aligned operation targeting Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye."
+    },
+    {
+      "id": "s-7ca3096001",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+      "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+      "publishedAt": "2026-12-09T15:52:58.000Z",
+      "summary": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. [...]"
+    },
+    {
+      "id": "s-a4bb17d84d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "What Social Engineering Attacks in 2026 Taught Us About Identity Security",
+      "url": "https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/",
+      "publishedAt": "2026-12-09T15:01:11.000Z",
+      "summary": "Social engineering attacks in 2026 exposed weaknesses in employee identity verification, from IT support impersonation to fraudulent recruitment. Specops Software examines lessons from these attacks and how organizations can strengthen identity security across onboarding and account recovery. [...]"
+    },
+    {
+      "id": "s-948d6f5b32",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
+      "publishedAt": "2026-12-09T14:54:01.000Z",
+      "summary": "A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library's maintainers disclosed yesterday. glibc ships with major Linux distributions, and fixed packages are already out for Ubuntu and Debian. Tracked as CVE-2026-136270 (CVSS score: 7.8), the issue affects glibc versions 2.2 through"
+    },
+    {
+      "id": "s-8723576118",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs",
+      "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
+      "publishedAt": "2026-12-09T14:27:04.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of the tenth Industrial Control Systems (ICS)-focused malware that has been used to target internet-exposed Rockwell Automation programmable logic controllers (PLCs) at water, wastewater, oil and gas, and manufacturing sites at scale. The malware has been codenamed TURNTAG by Dragos, which attributed the artifact to a threat group it calls"
+    },
+    {
+      "id": "s-c0c6ae4c03",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "複数高校で教職員や生徒のメルアカに不正アクセス - 千葉県",
+      "url": "https://www.security-next.com/193234",
+      "publishedAt": "2026-12-09T13:02:36.000Z",
+      "summary": "複数高校で教職員や生徒のメルアカに不正アクセス - 千葉県 千葉県は、県立高校7校でメールアカウントが不正アクセスを受けたことを明らかにした。大量の迷惑メールが送信されたという。 同県によれば、2026年10月16日、高校から生徒1人のアカウントでメール送信ができないと連絡があり、調査を行ったところ、同アカウントを含め6件のアカウントが第三者に不正利用されていたことが判明。 同月19日、別のアカウント1件でも不正利用を確認。教職員1人、生徒6人のメールアカウントが侵害を受けた結果、これらアカウントから28万7251件の宛先に、48万5446件の迷惑メールが送信されたという。 海外から生徒アカウントへのアクセスを遮断するとともに、侵害されたアカウントの利用を停止した。 同県では迷惑メールの送信先を特定しており、個別に注意喚起を実施。調査を行った結果、個人情報の流出は確認されていないとしている。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-a097dcf4f0",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "LGエネルギーソリューションへのサイバー攻撃についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/09/215225",
+      "publishedAt": "2026-12-09T12:52:25.000Z",
+      "summary": "2026年12月7日、LGエネルギーソリューションは6日未明に外部からのサイバー攻撃を確認し、国内外の全生産施設で生産活動を中断したと公表しました。ここでは関連する情報をまとめます。 検知後にネットワークを先制遮断 LGエネルギーソリューション(LGES)による検知から遮断、再開に向けた対応は次の流れ。 6日未明(午前4時30分ごろ)に外部からのサイバー攻撃を確認(出典: 1, 8, 9)。 *1 被害拡大を防ぐため、約2時間30分後に国内外のシステムを先制的に遮断し、グローバルの生産ラインにつながるシステムの電源を落とした(出典: 1, 3, 6)。 対応ソリューションを用意し、全システムへの適用を完了(出典: 1)。 全システムのセキュリティ検証を行い、その結果に応じて法人ごとに順次再開する方針(出典: 1)。 LGESの工場は生産設備の制御、欠陥の検出、品質管理を電算システムに頼って"
+    },
+    {
+      "id": "s-5c89b66aa0",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
+      "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
+      "publishedAt": "2026-12-09T12:40:00.000Z",
+      "summary": "Four vulnerabilities in gVisor, the open-source sandbox created by Google to run untrusted code, let a malicious container image break out and run code as root on the host machine, researchers at the vulnerability discovery platform Xint said yesterday. The escape worked in gVisor's default configuration, and the last fix was shipped last week. Operators who run untrusted containers on gVisor"
+    },
+    {
+      "id": "s-1701dd0e6d",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "「ARTEX」に架空企業を攻撃させた検証報告についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/09/213656",
+      "publishedAt": "2026-12-09T12:36:56.000Z",
+      "summary": "2026年12月7日、セキュリティ研究サイトのAgentic Incident Responseは侵入を自ら計画し実行するAIエージェントのフレームワーク「ARTEX」に自作の架空の企業を攻撃させた検証の第1回を公表しました。ここでは関連する情報をまとめます。 Azure上に構築した架空のフィンテック企業 ARTEXそのものと、ARTEXを使った攻撃の観測はこれまでも以下記事で取り上げ済み。 piyolog.hatenadiary.jp piyolog.hatenadiary.jp 検証者は従業員約20人のフィンテック企業「Mizan Chain」をMicrosoft Azure上に架空の企業として構築した。社内の業務ファイルと個人の記録はすべて合成。最終実行は12月6日(UTC)の18:42、ARTEXのチャットエージェントへ1段落のプロンプトを送って始まった。条件は次のとおり(出典: "
+    },
+    {
+      "id": "s-1f2abc905e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "商品取寄システムに不正アクセス、個人情報が流出 - ダイソー",
+      "url": "https://www.security-next.com/193808",
+      "publishedAt": "2026-12-09T12:19:20.000Z",
+      "summary": "商品取寄システムに不正アクセス、個人情報が流出 - ダイソー 100円ショップ「DAISO」を運営する大創産業は、商品の店舗取り寄せ受付システムが不正アクセスを受け、顧客の個人情報が流出したことを明らかにした。 同社によれば、第三者がシステムの管理者権限を取得し、不正アクセスを行っていたことが判明したもの。顧客の個人情報が閲覧、取得されたという。 対象となるのは、2021年2月18日から2026年11月30日までに、店舗へ商品の取り寄せを申し込んだ顧客の個人情報26万6080件。氏名や電話番号、注文内容で一部にはメールアドレスも含まれる。 2026年11月30日、商品の店舗取り寄せ受付システムにおいて一時的なアクセス障害が発生。調査を行ったところ、不正アクセスを受けていたことがわかった。 同社では被害拡大を防ぐため、12月1日に同システムを停止。同月3日に個人情報保護委員会へ報告した。対象となる顧客に順次連絡するとしている。 同社店舗の営業や通信販売サイト「ダイソーネットストア」「ダイソーオンラインショップ」への影響については否定している。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-59bc80f471",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft resolves SQL Server issues caused by Windows updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
+      "publishedAt": "2026-12-09T11:56:28.000Z",
+      "summary": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday. [...]"
+    },
+    {
+      "id": "s-e1edf236ba",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "The Top 5 Predictions for AI Penetration Testing in 2027",
+      "url": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
+      "publishedAt": "2026-12-09T11:30:00.000Z",
+      "summary": "For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true. As the gap between discovery and exploitation narrows to three days or less, that mismatch shows why security teams need greater validation capabilities and continual"
+    },
+    {
+      "id": "s-738d16ee7a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+      "publishedAt": "2026-12-09T11:26:24.000Z",
+      "summary": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core"
+    },
+    {
+      "id": "s-1726a447b5",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts",
+      "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
+      "publishedAt": "2026-12-09T11:07:42.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. \"The attackers did not modify plugin source code on WordPress.org. Instead, the threat actors poisoned the remote notification feeds"
+    },
+    {
+      "id": "s-22c162ba89",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Emperador ransomware uses new SystemKiller tool to disable security",
+      "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
+      "publishedAt": "2026-12-09T11:00:00.000Z",
+      "summary": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files. [...]"
+    },
+    {
+      "id": "s-62fc593eb4",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Ivanti warns of max-severity ITSM remote code execution flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
+      "publishedAt": "2026-12-09T10:50:25.000Z",
+      "summary": "​Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems. [...]"
+    },
+    {
+      "id": "s-0c52d77506",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft fixes boot issues caused by recent Windows updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/",
+      "publishedAt": "2026-12-09T09:44:22.000Z",
+      "summary": "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026. [...]"
+    },
+    {
+      "id": "s-6348a63569",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers",
+      "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
+      "publishedAt": "2026-12-09T07:04:21.000Z",
+      "summary": "A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server's memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application's cryptographic keys, allowing an attacker to run commands without logging in. Microsoft fixed the flaw, tracked as"
+    },
+    {
+      "id": "s-bccadaa647",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: PowerCMSにおけるOSコマンドインジェクションの脆弱性",
+      "url": "https://jvn.jp/jp/JVN47533099/",
+      "publishedAt": "2026-12-09T05:00:00.000Z",
+      "summary": "JVN#47533099 PowerCMSにおけるOSコマンドインジェクションの脆弱性 アルファサード株式会社が提供するPowerCMSには、OSコマンドインジェクションの脆弱性が存在します。 なお、PowerCMS クラウドと、すでにサポートが終了しているPowerCMS 4 系以前のバージョンも本脆弱性の影響を受けます。 PowerCMS 7.2およびそれ以前のバージョン（PowerCMS 7系） PowerCMS 6.84およびそれ以前のバージョン（PowerCMS 6系） PowerCMS 5.44およびそれ以前のバージョン（PowerCMS 5系） アルファサード株式会社が提供するPowerCMSには、次の脆弱性が存在します。 mt-wizard.cgi におけるOSコマンドインジェクション（ CWE-78 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 9.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H 基本値 9.8 CVE-2026-125615 mt-wizard.cgi に細工したリクエストを送信された場合、任意のOSコマンドを実行される可能性があります。 mt-wizard.cgi を削除する mt-wizard.cgi を削除することで本脆弱性の影響を回避できます。 なお、PowerCMS クラウドは2026年12月4日までのメンテナンスで mt-wizard.cgi を無効化済みです。 詳細は 開発者が提供する情報 を確認してください。 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ アルファサード株式会社 2026/12/09 この脆弱性情報は、製品利用者への周知を目的に、開発者がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-b6fb03fed4",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Adobe ColdFusion」に深刻な脆弱性 - 修正版を公開",
+      "url": "https://www.security-next.com/193961",
+      "publishedAt": "2026-12-09T04:18:21.000Z",
+      "summary": "「Adobe ColdFusion」に深刻な脆弱性 - 修正版を公開 Adobeは、ウェブアプリケーション基盤「Adobe ColdFusion」のセキュリティアップデートを公開した。クリティカルとされる脆弱性を含む19件に対処している。 同社は現地時間2026年12月8日、セキュリティアドバイザリを公開した。CVEベースであわせて19件の脆弱性を解消したという。4件については、重要度が4段階中もっとも高い「クリティカル（Critical）」とレーティングされている。 なかでもXML外部実体参照（XXE）に関する脆弱性「CVE-2026-130526」は、共通脆弱性評価システム「CVSSv3.1」のベーススコアが最大値となる「10.0」と評価されている。攻撃者は事前の権限や利用者の操作を必要とすることなく、任意のコードを実行することが可能。 反射型クロスサイトスクリプティング（XSS）により権限の昇格が可能となる「CVE-2026-138008」については、CVSS基本値を「9.3」とした。 リモートより任意のコードを実行されるおそれがあるコードインジェクションの脆弱性「CVE-2026-136785」や、入力値の検証不備「CVE-2026-136790」などへ対応。CVSS基本値はいずれも「9.0」としている。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-396d29eb16",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: Adobe AcrobatおよびReaderの脆弱性（APSB26-204）に関する注意喚起  (公開)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260038.html",
+      "publishedAt": "2026-12-09T03:11:00.000Z",
+      "summary": "JPCERT-AT-2026-0038 JPCERT/CC 2026-12-09 I. 概要 アドビからPDFファイル作成・変換ソフトウェアAdobe AcrobatおよびPDFファイル閲覧ソフトウェアAdobe Acrobat Readerにおける脆弱性に関する情報（APSB26-204）が公開されました。脆弱性を悪用したコンテンツをユーザーが開いた場合、任意のコードが実行されるなどの可能性があります。詳細については、アドビの情報を確認してください。 アドビ Security update available for Adobe Acrobat and Reader | APSB26-204 https://www.adobe.com/trust/security/products/acrobat/apsb26-204.html II. 対象 対象となる製品とバージョンは次のとおりです。 - Adobe Acrobat Continuous（26.003.22182）およびそれ以前（Windows、macOS） - Adobe Acrobat Reader Continuous（26.003.22182）およびそれ以前（Windows、macOS） - Adobe Acrobat 2024 Classic 2024（24.001.30429）およびそれ以前（Windows、macOS） III. 対策 Adobe AcrobatおよびAdobe Acrobat Readerを次の最新のバージョンに更新してください。 - Adobe Acrobat Continuous（26.003.22210）（Windows、macOS） - Adobe Acrobat Reader Continuous（26.003.22210）（Windows、macOS） - Adobe Acrobat 2024 Classic 2024（24.001.30529）（Windows、macOS） 更新は、Adobe AcrobatおよびAdobe Acrobat Readerの起動後、メニューの「ヘルプ」から「アップデートの有無をチェック」をクリックすることで実施できます。メニューからの更新が不可能な場合は、以下のURLから最新のAdobe AcrobatおよびAdobe Acrobat Readerをダウンロードしてください。詳細は、アドビの情報をご確認ください。 アドビ Acrobat Pro または Acrobat Standard をダウンロード https://helpx.adobe.com/jp/download-install/kb/download-install-acrobat-subscription.html アドビ Acrobat Pro 2024 をダウンロード https://helpx.adobe.com/jp/acrobat/kb/download-acrobat-pro-2024.html IV. 参考情報 アドビ Adobe Security Bulletins and Advisories https://www.adobe.com/trust/security/bulletins-and-advisories.html アドビ Adobe Acrobat を手動で更新する https://helpx.adobe.com/jp/acrobat/kb/install-updates-reader-acrobat.html 今回の件に"
+    },
+    {
+      "id": "s-ab88095a4a",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: 2026年12月マイクロソフトセキュリティ更新プログラムに関する注意喚起  (公開)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260037.html",
+      "publishedAt": "2026-12-09T03:11:00.000Z",
+      "summary": "JPCERT-AT-2026-0037 JPCERT/CC 2026-12-09 I. 概要 マイクロソフトから同社製品の脆弱性を修正する2026年12月のセキュリティ更新プログラムが公開されました。これらの脆弱性が悪用された場合、リモートから任意のコードを実行されたり、権限昇格されたりするなどの可能性があります。マイクロソフトが提供する最新の情報をご確認の上、「II. 対策」を実施してください。 マイクロソフト株式会社 2026 年 12 月のセキュリティ更新プログラム (月例) https://www.microsoft.com/msrc/blog/2026/12/202612-security-update また、マイクロソフトは、12月の月例セキュリティ更新プログラムとは別に、悪用が確認されている次の脆弱性に関する情報を公表しています。対策の実施状況について、あわせてご確認ください。 CVE-2026-139934 Azure API Management における権限昇格の脆弱性 https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934 CVE-2026-145693 Microsoft Exchange Server のなりすましの脆弱性 https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 ※本脆弱性の修正は今後公開される予定です。それまでの間は緩和策を実施してください。 II. 対策 Microsoft Update、もしくはWindows Updateなどを用いて、セキュリティ更新プログラムを適用してください。 Microsoft Update カタログ https://www.catalog.update.microsoft.com/ Windows Update: よくあるご質問 https://support.microsoft.com/ja-JP/help/12373/windows-update-faq III. 参考情報 マイクロソフト株式会社 2026年12月のセキュリティ更新プログラム https://msrc.microsoft.com/update-guide/ja-jp/releaseNote/2026-Dec マイクロソフト株式会社 セキュリティ更新プログラム ガイド https://msrc.microsoft.com/update-guide/ 今回の件につきまして提供いただける情報がございましたら、JPCERT/CCまでご連絡ください。 一般社団法人JPCERTコーディネーションセンター（JPCERT/CC） サイバーセキュリティコーディネーショングループ Email：ew-info@jpcert.or.jp Topへ"
+    },
+    {
+      "id": "s-249aa24c70",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Apache OpenOfficeのインストーラにおけるDLL読み込みに関する脆弱性",
+      "url": "https://jvn.jp/jp/JVN72414978/",
+      "publishedAt": "2026-12-09T03:00:00.000Z",
+      "summary": "JVN#72414978 Apache OpenOfficeのインストーラにおけるDLL読み込みに関する脆弱性 Apache OpenOfficeのインストーラには、DLL読み込みに関する脆弱性が存在します。 Apache OpenOffice 4.1.16およびそれ以前 Apache OpenOfficeのインストーラには、DLLを読み込む際の検索パスに問題があり、同一ディレクトリに存在する特定のDLLを読み込んでしまう次の脆弱性が存在します。 ファイル検索パスの制御不備（ CWE-427 ） CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.4 CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H 基本値 7.8 細工されたDLLファイルを同じディレクトリに置いた状態でインストーラを実行すると、インストーラを実行している権限で任意のコードが実行される可能性があります。 最新のインストーラを使用する 製品をインストールする際は最新版のインストーラを使用してください。 ベンダ リンク The Apache Software Foundation Japan Vulnerability Notes JVNTA#91240916 Windows アプリケーションによる DLL 読み込みやコマンド実行に関する問題 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMOサイバーセキュリティ byイエラエ株式会社 松本 一真 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-41985fc8e6",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "NVIDIAの量子コンピューティング向け開発基盤に脆弱性 - 修正版は提供済み",
+      "url": "https://www.security-next.com/193958",
+      "publishedAt": "2026-12-09T02:13:13.000Z",
+      "summary": "NVIDIAの量子コンピューティング向け開発基盤に脆弱性 - 修正版は提供済み NVIDIAは、量子コンピューティング向けの開発基盤「CUDA-Quantum」における深刻な脆弱性について明らかにした。すでに修正版を提供しており、未対策の環境では注意が必要となる。 同社は現地時間2026年12月8日、セキュリティアドバイザリを公開した。「CUDA-Quantum」は、CPUやGPU、量子処理装置（QPU）を組み合わせたコンピューティング環境向けにプログラムの開発などを支援するソフトウェア。 OSコマンドインジェクションの脆弱性「CVE-2026-24224」が明らかとなった。悪用されるとコードの実行や権限の昇格、情報漏洩、データの改ざん、サービス拒否などが生じるおそれがある。 同社は共通脆弱性評価システム「CVSSv3.1」のベーススコアを「9.8」、重要度を「クリティカル（Critical）」と評価している。 「CUDA-Quantum 0.14.2」以前が影響を受けるとしており、7月にリリースした「同0.15.0」や9月にリリースした「同0.16.0」において脆弱性は解消されているという。 利用者に対して最新版へアップデートするよう呼びかけている。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-d5ef4bd426",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Chrome 159」が公開、脆弱性273件を修正 - 6件がクリティカル",
+      "url": "https://www.security-next.com/193953",
+      "publishedAt": "2026-12-09T00:39:57.000Z",
+      "summary": "「Chrome 159」が公開、脆弱性273件を修正 - 6件がクリティカル Googleは、同社ブラウザ「Chrome」のセキュリティアップデートを公開した。あわせて273件の脆弱性に対処しており、重要度がもっとも高い「クリティカル」とされる脆弱性も含まれる。 同社は現地時間2026年12月8日、WindowsとmacOS向けに「Chrome 159.0.8154.59」「同159.0.8154.58」、Linux向けに「同159.0.8154.58」をリリースした。今後数日から数週間かけて順次展開していく。 今回修正した脆弱性のうち、重要度が4段階中もっとも高い「クリティカル（Critical）」とされる脆弱性は6件。 具体的には、グラフィックス関連の処理を担う「ANGLE」におけるバッファオーバーフローの脆弱性「CVE-2026-147933」や、解放後のメモリを使用する脆弱性「CVE-2026-147913」を修正した。 また「Dawn」におけるバッファオーバーフロー「CVE-2026-148045」や、初期化されていない変数を使用する脆弱性「CVE-2026-147989」に対処。「WebAudio」における解放後のメモリ使用「CVE-2026-147937」や、「ShapeDetection」におけるバッファオーバーフロー「CVE-2026-147970」に対応した。 重要度が「高（High）」とされる脆弱性や、重要度が「中（Medium）」とされる脆弱性はそれぞれ100件としており、「低（Low）」とされる67件についても修正した。今回のアップデートで対応した脆弱性は以下のとおり。 CVE-2026-147913（Critical） CVE-2026-147933（Critical） CVE-2026-147937（Critical） CVE-2026-147970（Critical） CVE-2026-147989（Critical） CVE-2026-148045（Critical） CVE-2026-147852（High） CVE-2026-147856（High） CVE-2026-147857（High） CVE-2026-147862（High） CVE-2026-147863（High） CVE-2026-147864（High） CVE-2026-147866（High） CVE-2026-147871（High） CVE-2026-147873（High） CVE-2026-147874（High） CVE-2026-147878（High） CVE-2026-147881（High） CVE-2026-147882（High） CVE-2026-147884（High） CVE-2026-147885（High） CVE-2026-147890（High） CVE-2026-147894（High） CVE-2026-147895（High） CVE-2026-147903（High） CVE-2026-147905（High） CVE-2026-147907（High） CVE-2026-147910（High） CVE-2026-147911（High） CVE-2026-147915（High） CVE-2026-147916（High） CVE-2026-147922（High） CVE-2026-147926（High） CVE-2026-147927（High） CVE-2026-147930（Hi"
+    },
+    {
+      "id": "s-e2a73818e5",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "Weekly Report: JetBrains TeamCity（オンプレミス版）に認証回避の脆弱性",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261209.html#1",
+      "publishedAt": "2026-12-09T00:30:00.000Z",
+      "summary": "JetBrains TeamCityのオンプレミス版には、認証回避の脆弱性があります。JPCERT/CCでは、本脆弱性の悪用を試みる通信が観測されたとする情報が公表されていることを確認しています。この問題は、当該製品を修正済みのバージョンに更新することで解決します。詳細は、開発者が提供する情報を参照してください。"
+    },
+    {
+      "id": "s-3806b04191",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Firefox 162」がリリース - 114件の脆弱性を修正",
+      "url": "https://www.security-next.com/193949",
+      "publishedAt": "2026-12-09T00:16:12.000Z",
+      "summary": "「Firefox 162」がリリース - 114件の脆弱性を修正 Mozilla Foundationは、ウェブブラウザ「Firefox」のセキュリティアップデートを公開した。延長サポート版（ESR）についても更新を行っている。 現地時間2026年12月8日、最新版となる「Firefox 162」をリリースし、CVEベースで114件の脆弱性に対処したことを明らかにした。 重要度が4段階中もっとも高い「クリティカル（Critical）」とされる脆弱性は含まれていないが、上から2番目にあたる「高（High）」とされる脆弱性61件に対処している。 具体的には、ブラウザの内部処理を担う「XPCOM」やプロセス間通信（IPC）、ネットワーク通信のキャッシュ処理、グラフィックス処理などにおいて、サンドボックスからの脱出が可能となる脆弱性10件に対応した。 またグラフィックス処理で解放後のメモリを使用する「Use After Free」の脆弱性「CVE-2026-147061」をはじめ、権限の昇格が可能となる脆弱性5件を修正。サイト分離に関する脆弱性や、同一生成元ポリシーを回避される脆弱性「CVE-2026-147063」なども解消した。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-3ed0c44505",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Ivanti、「ITSM」「VTM」で深刻な脆弱性を修正",
+      "url": "https://www.security-next.com/193944",
+      "publishedAt": "2026-12-09T00:02:04.000Z",
+      "summary": "Ivanti、「ITSM」「VTM」で深刻な脆弱性を修正 Ivantiは、現地時間2026年12月8日、同社製品に関するセキュリティアドバイザリ2件を公開した。深刻な脆弱性に対処したことを明らかにしている。 同社は各社が定例のセキュリティアップデートを公開する米時間毎月第2火曜日、いわゆる「パッチチューズデー」にあわせ、セキュリティアドバイザリを公開したもの。 ITサービス管理製品「Ivanti IT Service Management（ITSM）」における脆弱性4件、トラフィック管理製品「Ivanti Virtual Traffic Manager（VTM）」における脆弱性2件に対応した。 「ITSM」では、信頼できないデータのデシリアライズに関する脆弱性「CVE-2026-126124」に対応。認証なしにリモートよりコードを実行されるおそれがある。共通脆弱性評価システム「CVSSv3.0」のベーススコアは最大となる「10.0」で重要度は4段階中もっとも高い「クリティカル（Critical）」とレーティングされている。 ほかにも「SQLインジェクション」の脆弱性3件に対処。いずれも悪用には認証が必要で、CVSS基本値は「8.8」で重要度は2番目に高い「高（High）」とされている。「同2026.2」「同2026.1」「同2025.4」「同2025.3」を対象にセキュリティパッチを提供。クラウドサービスも11月8日にアップデート済みとしている。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-115177d52d",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: orjsonにおける複数のヒープベースバッファオーバーフローの脆弱性",
+      "url": "https://jvn.jp/vu/JVNVU94173034/",
+      "publishedAt": "2026-12-09T00:00:15.000Z",
+      "summary": "JVNVU#94173034 orjsonにおける複数のヒープベースバッファオーバーフローの脆弱性 CERT/CCから本件に関するアドバイザリが公表されました。 CERT/CCのアドバイザリを参照してください。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-3860664b48",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: CISA ICS Advisory / ICS Medical Advisory（2026年12月08日）",
+      "url": "https://jvn.jp/vu/JVNVU94133454/",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "summary": "JVNVU#94133454 CISA ICS Advisory / ICS Medical Advisory（2026年12月08日） 米国CISAがCISA ICS Advisory / ICS Medical Advisoryを公表しました。 ICS Advisory / ICS Medical Advisoryを参照してください。 新規：9件 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-840710b5c7",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "MS、2026年最後の月例パッチを公開 - 100件超が「クリティカル」",
+      "url": "https://www.security-next.com/193939",
+      "publishedAt": "2026-12-08T23:39:48.000Z",
+      "summary": "MS、2026年最後の月例パッチを公開 - 100件超が「クリティカル」 マイクロソフトは現地時間2026年12月8日、12月の月例セキュリティ更新を公開した。1300件以上の脆弱性に対処しており、重大な脆弱性も多数含まれる。 同日あらたにリリースしたセキュリティ更新の対象となる脆弱性は、CVEベースで1327件にのぼる。「Windows」や「Microsoft Office」「SQL Server」「Exchange Server」「Visual Studio」、クラウドサービスの「Azure」など、幅広い製品やサービスを対象にセキュリティ更新プログラムをリリースしたもの。 影響を見ると、権限昇格が564件と最多。リモートよりコードを実行されるおそれがある脆弱性が394件で続く。「情報漏洩」が224件、「サービス拒否」が76件、「セキュリティ機能のバイパス」が28件、「なりすまし」が26件、「改ざん」が15件だった。 重要度が4段階中もっとも高い「緊急（Critical）」とされる脆弱性も105件にのぼる。次に高い「重要（Important）」が1222件だった。共通脆弱性評価システム「CVSS」のベーススコアが「9.0」以上の脆弱性は28件となっている。 もっともCVSS基本値が高かったのは、「Azure Center for SAP Solutions」においてリモートコードの実行が可能となる「CVE-2026-133300」で、スコアは最大値となる「10.0」。ただし、マイクロソフト側で対策を講じており、利用者側での対応は必要ないとしている。 （Security NEXT - 2026/12/09 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-3fd854aa6b",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AI 攻撃基盤が消防・救急システムに不正アクセスし出動情報取得 ほか [Scan PREMIUM Monthly Executive Summary 2026年10月度]",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/57003.html",
+      "publishedAt": "2026-12-08T23:15:02.000Z",
+      "summary": "445 views Scan PREMIUM Monthly Executive Summary は、大企業やグローバル企業、金融、社会インフラ、中央官公庁、ITプラットフォーマなどの組織で、情報システム部門や CSIRT、SOC、経営企画部門などで現場の運用管理にたずさわる方々や、事業部長、執行役員、取締役、経営管理、セキュリティコンサルタントやリサーチャーに向けて毎月上旬に配信しています。 前月に起こったセキュリティ重要事象のふり返りを行う際の参考資料として活用いただくことを目的としており、分析を行うのは 株式会社サイント 代表取締役 兼 脅威分析統括責任者 岩井 博樹 氏です。Monthly Executive Summary の全文は昨日朝 6 時 1 分に配信した Scan PREMIUM 会員向けメールマガジンに掲載しています。 ＞＞ Scan PREMIUM Monthly Executive Summary 執筆者に聞く内容と執筆方針 ＞＞ 岩井氏 インタビュー記事「軍隊のない国家ニッポンに立ち上げるサイバー脅威インテリジェンスサービス」 【1】前月総括 小説や映画の SF 作品では、AI がサイバー空間で活動し、情報を盗み、時には相手を欺く世界がたびたび描かれてきました。かつては近未来の物語と思われていましたが、最近のサイバー攻撃事案や研究動向を見ていると、その世界に少しずつ近づいているように感じます。 世界各国でAIエージェントを悪用したサイバー攻撃が報告されています。日々の攻撃観測においても、VPN などのネットワーク境界機器に加え、API やクラウドサービスの設定不備、認証・アクセス制御などの実装や運用上の弱点を狙った攻撃が目立つようになり、アタックサーフェスの変化を肌で感じています。 こうした中、AI エージェントを利用したサイバー攻撃が、従来の犯罪活動や違法ビジネスに組み込まれる事例も報告されるようになりました。 ● AI 攻撃基盤の普及と犯罪ビジネスの変化 台湾の「自由時報」は 11 月、葬祭業者がハッカーと共謀し、消防・救急システムに不正アクセスして出動情報を取得していた事件を報じました。この業者は、通報時刻、現場の所在地、事案の種別などをリアルタイムで把握し、いち早く現場に赴き、遺族に葬儀の契約を持ちかけていたといいます。さらに、同業者は中古無線機器の販売業者から、桃園市消防局の救急・救災専用チャンネルが設定された無線機器を購入し、出動指令の無線通信も傍受していた疑いが持たれています。 この事件に関連するとみられる攻撃活動については、11 月 4 日に Acronis 社も調査結果を公表しています。桃園地方検察署が公表したハッカーのハンドル名「bossjy」やチーム名「Jy技術團隊」が、同社の調査した攻撃基盤でも確認されていることから、同一の攻撃者による活動と考えられます。 Acronis 社の報告によれば、この攻撃者は 12 体の AI エージェント（調査時点で 9 体が稼働）で構成される AI 攻撃基盤「BOSSAI」を運用していたといいます。同社は、わずか 12 日間の観測で、前述の台湾の消防・救急機関をはじめ、11 カ国の大学、金融機関、軍関連システムなどが偵察や攻撃の対象となっていたことを確認しています。また、3 カ国の約 10 の標的で、システムへのアクセスまたはデータ窃取が確認されたと報告しています。 興味深いのは、AI エージェント間の直接的な通信が実装されておらず、攻撃者自身が各エージェントの作"
+    },
+    {
+      "id": "s-4c7e7d9a92",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "SMS認証の必須化で締め出された利用者を、誰がどう救うのか ─ 同人誌即売会サイトの事例から考える「セキュリティ強化の副作用」 株式会社七夕研究所 代表取締役 北島哲郎",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/57002.html",
+      "publishedAt": "2026-12-08T23:10:03.000Z",
+      "summary": "150 views 不正アクセスや情報漏えいの事案が相次ぎ、政府は2026年11月6日、「サイバーセキュリティ緊急対策パッケージ」を決定しました。政府・自治体・企業を問わず、基本的な対策を「当たり前」に講じることを求めています。各社が対策を急ぐなかで、二要素認証は代表的な選択肢の1つであり、方向として正しい対策です。その2つ目の要素には、専用のアプリや機器がなくても導入できるSMSがしばしば使われます。 SMS認証は、電話番号とその人が結びついているという前提に立っています。この結びつきは、番号の解約や変更で崩れます。登録した番号でSMSを受け取れなくなった利用者は、自分のアカウントから締め出されます。逆に、番号を引き継いだ別の人に、認証用のSMSが届く可能性もあります。 この記事では、私自身が締め出された事例をもとに、SMS認証の必須化と同時に回復の経路を設計すべきだという点を考えます。特定の事業者を責める意図はありません。なお、私はこの件の当事者であり、利害関係のある立場からの見方を含みます。 ● 何が起きたか 同人誌即売会は、漫画や小説などの冊子（同人誌）を個人やグループが自分で作り、会場に持ち寄って読者に直接売るイベントです。「COMIC CITY」は、株式会社ケイ・コーポレーション（屋号は赤ブーブー通信社）が主催し、東京や大阪などで定期的に開いている同人誌即売会のシリーズです。同人誌の世界では、作品を売ることを「頒布」と呼ぶのが一般的ですが、本稿では読者にわかりやすいよう「売る」「販売」と書きます。以下、作品を作って売る側の参加者を「出展者」と呼びます。 同社は、出展 … 対策の導入から救済方針の訂正までの時系列 ● 評価すべき点 - 二要素認証を導入したこと ：氏名、住所、決済の情報が集まるサイトで、パスワードだけに頼る状態から一歩進めたのは正しい判断です。 - パスワードの長さを重視したこと ：15文字以上への再設定は、構成ルールより長さを重視するNIST SP 800-63B-4（2025年7月公開。以下、NISTのガイドライン）の考え方と共通します。 - 予告と個別通知をしたこと ：11月9日に予告し、必須化の後には申し込み履歴のある利用者に個別に通知したと公式Xで説明しています。 - 持つ情報を減らそうとしていること ：過去の申し込み履歴を保持しない方向で準備しているとしています。緊急対策パッケージも、保有する情報を必要な範囲に絞ることを求めています。 - 無償の付け替えを期限なしに改めたこと ：当初は12月15日までとしていた無償の付け替えを、12月4日に期限を設けない形に改めました。混乱を招いた案内を3日で訂正し、謝罪も添えています。 論点は対策そのものではなく、対策に伴って必ず生じる「締め出された人」をどう救うかにあります。 ● 当事者として経験したこと 私は以前、出展者としてCOMIC CITYに参加したことがあります。b2-onlineに登録していたのは、すでに使っていない古い電話番号でした。12月2日の朝、問い合わせフォームで種別「ログイン解決/アカウント回復有料依頼」を選び、現在の登録番号と新しい番号を書いて付け替えを依頼しました。 約1時間後に返信があり、暫定対応として事務局が更新を代行すると案内され、次の手順が示されました。 1. 事務局が、登録を新しい携帯電話番号に書き換える 2. 事務局が、新しい番号にSMSで4桁の番号を送る 3. 利用者が、受け取った4桁の番号をメールで事務局に返信する 4. 12時間"
+    },
+    {
+      "id": "s-37b0e11e97",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "チームみらい 中原道智氏報告 ～ 総務省が提供する会計帳簿・収支報告書等作成ソフトに XSS の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/57001.html",
+      "publishedAt": "2026-12-08T23:05:15.000Z",
+      "summary": "346 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月7日、会計帳簿・収支報告書等作成ソフトにおけるクロスサイトスクリプティングの脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。チームみらいの中原道智氏が報告を行っている。影響を受けるシステムは以下の通り。 会計帳簿・収支報告書等作成ソフト（Windows版）1.0.2およびそれ以前 会計帳簿・収支報告書等作成ソフト（macOS版）1.0.2およびそれ以前 総務省が提供する会計帳簿・収支報告書等作成ソフトには、クロスサイトスクリプティングの脆弱性（CVE-2026-131907）が存在し、ファイル名にスクリプトが記載された画像ファイルや、スクリプトが記載されたxmlファイルを読み込んだ場合、任意のスクリプトが実行される可能性がある。 JVNでは、開発者が提供する情報をもとに最新バージョンにアップデートするよう呼びかけている。なお本脆弱性は、下記のバージョンで修正されている。 会計帳簿・収支報告書等作成ソフト（Windows版）1.0.3 会計帳簿・収支報告書等作成ソフト（macOS版）1.0.3 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 ブラウザ拡張機能「Win Bird 授業支援」に XSS の脆弱性 2026.11.25 Wed 8:00 JetBrains製YouTrackにXSSの脆弱性 2026.11.16 Mon 8:00 LIFF SDK に XSS の脆弱性 2026.10.27 Tue 8:00 スマートフォンアプリ「日本科学未来館アシストアプリ」に XSS の脆弱性 2026.8.24 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-a92bc9e7cf",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "セキュリティ対策強化の一環「さくらのレンタルサーバ」でのコンパイル・ビルド関連コマンド等を停止",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/57000.html",
+      "publishedAt": "2026-12-08T23:05:11.000Z",
+      "summary": "106 views さくらインターネット株式会社は11月26日、セキュリティ対策強化の一環として「さくらのレンタルサーバ」でコンパイル・ビルド関連コマンド等を停止すると発表した。 同社では、セキュリティ対策強化の一環として、「さくらのレンタルサーバ」等で、サーバ上でのコンパイル・ビルドに関連する一部コマンドの利用を、2026年12月3日から12月10日にかけて、順次停止する。 なお、適用前にコンパイル・ビルド済みのプログラムについて、利用を停止することはないが、本対応後にサーバ上で新たにプログラムをコンパイル・ビルドすることおよび既存のプログラムを再ビルドすることはできなくなる。 該当サービスは下記の通り。 ・さくらのレンタルサーバ ライト スタンダード プレミアム ビジネス ビジネスプロ ・さくらのマネージドサーバ スモール ミディアム ラージ ・さくらのレンタルサーバ リセール向けサービス ウェブ・CLASSIC ウェブ・SPEED また、不正利用対策の一環として「crontab」コマンドについても利用を停止する。 《ScanNetSecurity》 一次情報または関連リンク さくらインターネット 関連記事 Cloudbase とさくらインターネット、クラウドセキュリティ領域で業務提携 2026.5.1 Fri 8:00 HENNGE One、パブリッククラウド「さくらのクラウド」と SSO 連携 2026.3.10 Tue 8:00 安心安全 日本社会と調和する国産生成 AI エコシステム構築に向け基本合意 ～ PFN・さくらインターネット・NICT 2025.10.2 Thu 8:00 acmailer の脆弱性の確認と対応方法、さくらインターネット公開 2023.9.13 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-f6a5185b87",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "警察庁「法人専用相談・通報窓口サイバー被害110番」を12/1付で開設",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/56999.html",
+      "publishedAt": "2026-12-08T23:05:09.000Z",
+      "summary": "123 views 警察庁は12月1日、サイバー警察局便りR8Vol.23「事業者向けの通報窓口を開設」を公開した。 同便りでは、全ての都道府県警察のサイバー部門に、事業者等からサイバー攻撃による被害通報を受け付ける「法人専用相談・通報窓口サイバー被害110番」を12月1日付で開設した旨を案内している。 「法人専用相談・通報窓口サイバー被害110番」では、警察本部サイバー部門の専門人材が通報を受け付け、被害発生直後の初期対応や適切な措置等を教示し、早期の現場対応による被害企業の負担等を軽減する。 また同庁では、全国共通専用ダイヤルも年度内に整備予定とのこと。 《ScanNetSecurity》 一次情報または関連リンク サイバー警察局便りR8Vol.23「事業者向けの通報窓口を開設」 関連記事 警察庁「サイバー警察局便り」で情報流出への注意を呼びかけ 企業から個人まで基本的対策の再点検を呼びかけ 2026.10.13 Tue 8:00 ランサムウェア被害件数が過去最多の123件に、警察庁が対策情報を紹介 2026.9.30 Wed 8:00 警察庁「パスワードだけの認証はもう限界です」パスキー導入検討を呼びかけ 2026.9.7 Mon 8:00 ランサムウェアの被害報告件数が過去最多に ～ 警察庁 サイバー警察局便り 2026.9.25 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-9ee30edba6",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "沖縄総合事務局が利用する Microsoft365 に不正アクセス、6万8,091件のメールに含まれていた個人情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/56998.html",
+      "publishedAt": "2026-12-08T23:05:05.000Z",
+      "summary": "631 views 内閣府沖縄総合事務局は11月27日、同局が利用するMicrosoft365への不正アクセスについて発表した。 これは同局がクラウド上で利用するMicrosoft365（M365）の認証情報が第三者に不正利用され、M365内のメールボックスに不正アクセスされたことで、2024年6月から2026年7月までの間に、対象となった15アカウントで送受信したメールアドレス等の個人情報を含むメールの一部が、外部に漏えいした可能性が判明したというもの。 漏えいした可能性があるのは2024年6月から2026年7月までの間に、対象となった15アカウントで送受信した68,091件のメールに含まれていた個人情報で、その内容は下記の通り。 ・氏名：7,900件 ・所属・役職：1,432件 ・メールアドレス：9,567件（うち勤務先以外：193件） ・電話番号：1,343件 ・住所：107件（うち勤務先以外：31件） 同局では対象者に順次、通知を行う。 同局では外部専門機関等による調査を実施するとともに、セキュリティの専門家や関係機関とも連携し、必要なセキュリティ対策を講じているとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによる個人情報漏えいの可能性について 関連記事 教育産業のメールアカウントに不正アクセス、フィッシングメールで Microsoft365 アカウントの認証情報が窃取されたことが原因 2026.10.13 Tue 8:05 TEIKOKU のシンガポール販売子会社の Microsoft365 アカウントに不正アクセス、セキュリティシステムに不審メール報告が集中し発覚 2026.5.15 Fri 8:05 日本エネルギー経済研究所にフィッシング攻撃、所員6名のMicrosoft 365 アカウントに不正アクセス 2026.10.2 Fri 8:05 富山県立大学の Microsoft 365 学生アカウントから大量の迷惑メール送信 2026.7.23 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-825a22d9d1",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "メディカルノートに不正アクセス、すべてのサービスを一時停止",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/56997.html",
+      "publishedAt": "2026-12-08T23:05:03.000Z",
+      "summary": "350 views 株式会社メディカルノートは12月1日、同社サービスへの不正アクセスについて発表した。 これは11月25日から26日にかけて、同社サービスのシステムに第三者が不正にアクセスし、情報を取得したというもの。その後の調査で、同社の会員サービス「Medical Note ID」への不正アクセスも判明している。 漏えいした情報（漏えいの恐れがあるものを含む）は下記の通り。なお、予約の際に添付した健康保険証などの画像は漏えいしていないことを確認しているが、医師向けサービスの医師免許証等の画像は漏えいした事実は確認されていないが、取得された可能性があるものとして扱っている。 ・Hospital Manager（医療機関向け予約システム）：12,428件 項目：予約者の氏名、連絡先、予約内容等 ・メディカルノート医療相談：5,858件、3,684名 項目：非公開の相談内容（氏名・連絡先は含まない） ・Medical Note ID（会員サービス）：約57.7万件 項目：主にメールアドレス、登録のある場合はプロフィール（任意入力） ・メディカルノート宛ての受信メール：14,624通 項目：送信者の名前、連絡先、メール本文等 ※メディカルノートと取引先との業務上のメールのやり取りは含まれない ・その他 項目：法人向けサービスの利用者のメールアドレス等 同社では12月1日以降、対象者にメールで順次連絡を行う。 同社では、「Medical Note ID」の一部のアカウントにて、第三者によるパスワードの不正な変更などを確認している。 同社では12月1日午前0時から、被害の拡大を防ぐためにすべてのサービスを一時停止している。 同社では今後、外部の専門調査会社によるフォレンジック調査を実施し、その結果を踏まえて再発防止策を講じるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社サービスへの不正アクセスによる個人情報の漏洩に関するお詫びとお知らせ 関連記事 SBCメディカルグループに不正アクセス、顧客の情報を不正取得 2026.12.1 Tue 8:05 学研メディカルサポート管理の Web サイトに WordPress の脆弱性を狙った不正アクセス 2026.8.24 Mon 8:05 富士フイルムメディカルに不正アクセス、約 59 万人分の医療従事者等の個人情報が漏えい 2026.1.15 Thu 8:05 オオサキメディカルへのランサムウェア攻撃、個人情報の一部が外部に漏えいした可能性 2025.12.17 Wed 8:10 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-2b20502c4c",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "複数のセイコーエプソン製インクジェットプリンタに NULL ポインタ参照の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/56996.html",
+      "publishedAt": "2026-12-08T23:00:11.000Z",
+      "summary": "76 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月7日、複数のセイコーエプソン製インクジェットプリンタにおけるNULLポインタ参照の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。milCERT ATが報告を行っている。影響を受けるシステムは以下の通り。 PX-S382/PX-S383L/PX-M382F PX-M8000FX/PX-M8010FX/PX-S8010X PX-M7120FP/PX-S7120P セイコーエプソン株式会社が提供する複数のインクジェットプリンタには、NULLポインタ参照の脆弱性（CVE-2026-129340）が存在し、当該製品に対して特定のPJLコマンドが送信された場合、サービス運用妨害（DoS）状態が引き起こされる可能性がある。 JVNでは、開発者が提供する情報をもとにファームウェアを最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 複数のセイコーエプソン製プリンタおよびスキャナに失効したルート証明書が残存している問題 2026.8.25 Tue 8:00 複数のセイコーエプソン製プリンタおよびスキャナの Web Config に CSRF の脆弱性 2026.7.10 Fri 8:00 複数のセイコーエプソン製プリンタの Web Config にスタックベースのバッファオーバーフローの脆弱性 2025.12.19 Fri 8:00 複数のセイコーエプソン製品に脆弱な認証情報の使用の脆弱性 2025.8.14 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-6cfc350dd4",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "Adobe Acrobat および Reader の脆弱性対策について(2026年12月)",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/1209-adobereader.html",
+      "publishedAt": "2026-12-08T15:00:00.000Z",
+      "summary": "Adobe Acrobat および Reader の脆弱性対策について(2026年12月) 公開日：2026年12月9日 注釈： 追記すべき情報がある場合には、その都度このページを更新する予定です。 概要 2026年12月9日（日本時間）に Adobe Acrobat および Reader に関するセキュリティ更新プログラムが公表されています。 これらの脆弱性を悪用された場合、アプリケーションプログラムが異常終了する、攻撃者によってパソコンを制御される、といった様々な被害が発生するおそれがあります。 攻撃が行われた場合の影響が大きいため、早急にセキュリティ更新プログラムを適用してください。 対象 Adobe Acrobat (Continuous) 26.003.22182 およびそれ以前のバージョン (Windows) 26.003.22182 およびそれ以前のバージョン (macOS) Acrobat Reader (Continuous) 26.003.22182 およびそれ以前のバージョン (Windows) 26.003.22182 およびそれ以前のバージョン (macOS) Acrobat 2024 (Classic 2024) 24.001.30429 およびそれ以前のバージョン (Windows) 24.001.30429 およびそれ以前のバージョン (macOS) 対策 脆弱性の解消 - セキュリティ更新プログラムの適用 アドビ社から提供されている最新版のソフトウェアに更新します。 ソフトウェアは通常自動でアップデートが行われ、重要な更新が自動的にダウンロードされインストールされます。 ソフトウェア更新の制御を行っている組織や IT 管理者はアドビのセキュリティ更新プログラムの情報を参照の上、早期に更新の対応をしてください。 自動アップデートの利用方法については以下のサイトを参照してください。 Acrobat を自動的に更新します。 Acrobat のアップデートを手動でチェックし、インストールする方法は以下のサイトを参照してください。 Adobe Acrobat を手動で更新する 参考情報 Security update available for Adobe Acrobat and Reader | APSB26-204 [セキュリティ緊急度(英語)] [セキュリティ緊急度(日本語)] Acrobat Enterprise Release Notes お問い合わせ先 IPA セキュリティセンター E-mail 注釈 個別のシステムおよび環境に関するご質問を頂いても回答ができない場合があります。 詳しくは製品ベンダなどにお問合せください。 更新履歴 2026年12月9日 掲載"
+    },
+    {
+      "id": "s-83b658a43e",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "Microsoft 製品の脆弱性対策について(2026年12月)",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/1209-ms.html",
+      "publishedAt": "2026-12-08T15:00:00.000Z",
+      "summary": "Microsoft 製品の脆弱性対策について(2026年12月) 公開日：2026年12月9日 注釈： 追記すべき情報がある場合には、その都度このページを更新する予定です。 ---2026年12月9日更新--- Microsoft 社で悪用の事実を確認済みと公表した、「CVE-2026-139934 - Azure API Management における権限昇格の脆弱性」、「CVE-2026-145693 - Microsoft Exchange Server のなりすましの脆弱性」について、本脆弱性に対する修正プログラムは12月のセキュリティ更新プログラム（月例）に含まれていません。 概要 2026年12月9日（日本時間）に Microsoft 製品に関するセキュリティ更新プログラムが公表されています。 これらの脆弱性を悪用された場合、アプリケーションプログラムが異常終了する、攻撃者によってパソコンを制御される、といった様々な被害が発生するおそれがあります。 攻撃が行われた場合の影響が大きいため、早急にセキュリティ更新プログラムを適用してください。 対策 脆弱性の解消 - セキュリティ更新プログラムの適用 セキュリティ更新は通常自動で行われます。Windows Update を通じて、セキュリティ更新プログラムや重要な更新が自動的にダウンロードされインストールされます。 また、更新管理を行っている組織は Microsoft 社のセキュリティ更新プログラムの情報を参照の上、早期に更新の展開をしてください。 Windows Update からセキュリティ更新プログラムを確認いただけます。また、セキュリティ更新プログラムの適用は再起動が必要になることがあります。 Windows Update の利用方法については以下のサイトを参照してください。 Windows Update:よくあるご質問 参考情報 Microsoft Microsoft Blog Japan Security Team 2026 年 12 月のセキュリティ更新プログラム CVE-2026-139934 - Azure API Management における権限昇格の脆弱性 CVE-2026-145693 - Microsoft Exchange Server のなりすましの脆弱性 CISA Known Exploited Vulnerabilities Catalog CVE-2026-139934 - Microsoft Azure API Management Incorrect Authorization Vulnerability CVE-2026-145693 - Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability お問い合わせ先 IPA セキュリティセンター E-mail 注釈 個別のシステムおよび環境に関するご質問を頂いても回答ができない場合があります。 詳しくは製品ベンダなどにお問合せください。 更新履歴 2026年12月9日 掲載 2026年12月9日 12月の月例セキュリティ更新プログラムにCVE-2026-139934、CVE-2026-145693の修正が含まれていないため、概要から当該CVE番号に関する記載を削除。"
+    },
+    {
+      "id": "s-d3b1f6b9d9",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens Industrial Edge",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-06",
+      "publishedAt": "2026-12-08T12:00:00.000Z",
+      "summary": "View CSAF Summary Siemens is currently assessing the impact of NGINX2Root (CVE-2026-123007, CVE-2026-123633, CVE-2026-123634, CVE-2026-121810, CVE-2026-113425) on Industrial Edge. Siemens is preparing fixes and recommends specific mitigations for products where fixes are not or not yet available. The following versions of Siemens Industrial Edge are affected: Industrial Edge Cloud Device (IECD) ve"
+    }
+  ]
+}
