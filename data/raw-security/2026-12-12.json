@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-12",
+  "collectedAt": "2026-12-11T22:01:42.742Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-d2a535e8b5",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+      "publishedAt": "2026-12-11T20:16:48.000Z",
+      "summary": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. [...]"
+    },
+    {
+      "id": "s-afdce9ebb4",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
+      "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+      "publishedAt": "2026-12-11T19:28:28.000Z",
+      "summary": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices. [...]"
+    },
+    {
+      "id": "s-bfe8e9b0ff",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Czech government shuts down IT systems to contain cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+      "publishedAt": "2026-12-11T18:20:25.000Z",
+      "summary": "The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as \"very serious and powerful.\" [...]"
+    },
+    {
+      "id": "s-0e1a722937",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Unpatched critical orjson Python library flaws allow code execution",
+      "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "publishedAt": "2026-12-11T17:48:35.000Z",
+      "summary": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]"
+    },
+    {
+      "id": "s-f0eab43f5d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "FL Studio tells users 'please update' to fix code execution flaw",
+      "url": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/",
+      "publishedAt": "2026-12-11T17:30:58.000Z",
+      "summary": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026. [...]"
+    },
+    {
+      "id": "s-15d4f5244b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+      "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+      "publishedAt": "2026-12-11T17:09:20.000Z",
+      "summary": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown. [...]"
+    },
+    {
+      "id": "s-ebb69547bd",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "publishedAt": "2026-12-11T16:41:37.000Z",
+      "summary": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve"
+    },
+    {
+      "id": "s-8d9822e97a",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "Amadeus のシステム障害による多数の国内線欠航についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/12/012155",
+      "publishedAt": "2026-12-11T16:21:55.000Z",
+      "summary": "2026年12月9日、日本航空(JAL)と全日本空輸(ANA)で空港のシステムに不具合が発生し、国内線に遅延や欠航が相次ぎました。ここでは関連する情報をまとめます。 保安検査場と搭乗口で搭乗券の読み取りエラー 12月9日12時30分ごろ、羽田空港や福岡空港など国内の複数の空港でJALの保安検査場と搭乗口の端末に不具合が発生した。搭乗券の読み取りでエラーが発生し、一部では端末を使わず係員の手作業の確認に切り替えたことから乗客の通過に時間がかかった(出典: 5, 9, 10, 18)。 12時45分ごろにはANAでも羽田空港などで手荷物受託システムや搭乗ゲートの改札機など一部の旅客システムに不具合が発生した(出典: 7, 9, 17)。手荷物の受託や搭乗口のシステムは動いていたものの応答が通常より遅くなった(出典: 8, 13)。 羽田発福岡行きのJL319便は乗客の話では12時40分に始まっ"
+    },
+    {
+      "id": "s-2822a23779",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot",
+      "url": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
+      "publishedAt": "2026-12-11T15:01:11.000Z",
+      "summary": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot. Learn why businesses need to treat mobile connectivity as critical infrastructure and how to defend against threats at the carrier level. [...]"
+    },
+    {
+      "id": "s-a4e7036aee",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「BIG-IP APM」に深刻な脆弱性 - すでに悪用を確認",
+      "url": "https://www.security-next.com/194087",
+      "publishedAt": "2026-12-11T14:53:38.000Z",
+      "summary": "「BIG-IP APM」に深刻な脆弱性 - すでに悪用を確認 F5は、同社のアクセス管理製品「BIG-IP Access Policy Manager（APM）」に深刻な脆弱性が明らかになったとして、修正プログラムを公開した。すでに悪用を確認しており、注意を呼びかけている。 同社は現地時間2026年12月9日、セキュリティアドバイザリを公開し、仮想デスクトップ基盤（VDI）に関連する脆弱性「CVE-2026-145717」について明らかにした。 「APM」が有効化されており、「VDIプロファイル」が設定されている場合に影響があり、認証を必要とせず、リモートより攻撃者が用意したコードを実行されるおそれがある。 同社は共通脆弱性評価システム「CVSSv4.0」におけるベーススコアを「9.3」、「CVSSv3.1」のベーススコアを「9.8」と評価しており、重要度を「クリティカル（Critical）」とレーティングしている。 同社は「BIG-IP 21」「同17」ブランチに向けて、脆弱性を解消するホットフィックスを用意した。 同社は、侵害を受けた機器から得られた情報をもとに侵害指標（IoC）を公開している。ただし、攻撃者が痕跡を消去している可能性もあり、侵害を受けたすべての機器で同様の兆候が確認されるとは限らないとして注意を呼びかけている。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-84420e3b9d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "publishedAt": "2026-12-11T13:37:18.000Z",
+      "summary": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read in the Windows HTTP.sys driver that could be exploited to leak the contents"
+    },
+    {
+      "id": "s-6337151c22",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "信用情報センターで個人情報流出の可能性 - 全銀協",
+      "url": "https://www.security-next.com/194095",
+      "publishedAt": "2026-12-11T13:18:19.000Z",
+      "summary": "信用情報センターで個人情報流出の可能性 - 全銀協 全国銀行協会は、全国銀行個人信用情報センターの関連システムがサイバー攻撃を受けたことを明らかにした。個人情報が外部に流出した可能性があるという。 同団体によれば、2026年12月9日にインターネット経由で「本人申告」や「本人開示」を受け付けるシステムでの侵害を検知したもの。 同年9月14日以降にインターネット経由で本人申告を申し込んだ約11万2000人、および本人開示を申し込んだ約1万2000人、あわせて約12万4000人の個人情報が外部に流出した可能性がある。 「本人申告」は、運転免許証をはじめとする本人確認書類の紛失や盗難などにより名義を悪用されるおそれが生じた場合に、金融機関向けの信用情報として登録する制度。「本人開示」制度では、住宅ローンやカードローン、クレジットカードなどの契約内容や返済状況などを確認できる。 今回の侵害にともない、氏名や住所、生年月日、電話番号、メールアドレス、一部利用者の勤務先名や勤務先の電話番号などが流出したおそれがある。さらに「本人開示」の申込者のうち、約8000人については借入情報などを含む「登録情報開示報告書」も対象としている。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-890cda0046",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
+      "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "publishedAt": "2026-12-11T12:40:00.000Z",
+      "summary": "Everything looked right. A television was listed at $599.99, the shopping cart showed the correct price, and checkout worked the way it should. But an AI agent testing the retail site challenged whether checkout would accept a different price supplied by the customer. It placed an order for 1 cent, and the store confirmed it. The investigation was part of a 202-minute assessment by Pentera"
+    },
+    {
+      "id": "s-b3ddc07874",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "publishedAt": "2026-12-11T12:00:03.000Z",
+      "summary": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers were notified yesterday, when the Microsoft-owned developer platform published the findings of its completed review. That information sat in the company's"
+    },
+    {
+      "id": "s-ba3f53ba5b",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedAt": "2026-12-11T12:00:00.000Z",
+      "summary": "CISA has added one new vulnerability to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-140097 &nbsp;Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04:"
+    },
+    {
+      "id": "s-c5123ab9cd",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "業務システムで情報流出か、放送への影響は確認されず - テレ朝",
+      "url": "https://www.security-next.com/194064",
+      "publishedAt": "2026-12-11T11:13:10.000Z",
+      "summary": "業務システムで情報流出か、放送への影響は確認されず - テレ朝 テレビ朝日は、業務システムが侵害され、個人情報を含む情報が外部に流出した可能性があることを明らかにした。 同社によれば、2026年12月8日、第三者が業務システムにアクセスしたことを確認したもの。外部からの通信を遮断し、関係するシステムを停止した。 外部協力のもと原因や影響範囲の調査を進めているが、個人情報を含む一部情報が外部に流出した可能性があることが明らかとなった。 問題の判明を受けて、同社では個人情報保護委員会などの関係機関に報告。同社を装った連絡などに注意するよう呼びかけている。 放送への影響については、12月10日の時点で確認されていないとしている。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-ba0f6b1ffd",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "GitHub says hackers breached 4,300 internal repos in May incident",
+      "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+      "publishedAt": "2026-12-11T10:58:58.000Z",
+      "summary": "GitHub says hackers breached 4,300 internal repos in May incident By Sergiu Gatlan December 11, 2026 05:58 AM 0 In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident. GitHub's cloud-based platform is used by more than 180 million developers who contribute to over 420 million code repositories, as well as more than 4 million organizations, including 90% of the Fortune 100. In late May, the company said threat actors used a GitHub CLI OAuth token stolen from an employee's laptop via a malicious version of the Nx Console third-party Visual Studio Code extension that was compromised in the TanStack npm supply-chain attack . GitHub disclosed the security breach on May 20, four days after the hackers gained access to the employee's laptop, saying it was investigating claims of unauthorized access to its internal repositories. The same day, the company confirmed that roughly 3,800 GitHub-internal repositories were breached in the attack and revoked potentially exposed credentials and a private key used to sign GitHub Enterprise Server (GHES) updates. On Thursday, GitHub CISO Alexis Wales said a follow-up investigation found that the attackers copied \"approximately 4,300 internal repositories\" and \"ran unauthorized GitHub Actions workflows in 11 internal repositories to extract the secrets available to those workflows.\" \"The activity was assessed as limited to the exfiltration of GitHub-internal repositor"
+    },
+    {
+      "id": "s-1108d4cb65",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "publishedAt": "2026-12-11T09:19:37.000Z",
+      "summary": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting"
+    },
+    {
+      "id": "s-9fb44d8c93",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "F5のAIセキュリティ製品に脆弱性 - 悪用を確認",
+      "url": "https://www.security-next.com/194082",
+      "publishedAt": "2026-12-11T09:08:54.000Z",
+      "summary": "F5のAIセキュリティ製品に脆弱性 - 悪用を確認 F5は、同社のAIセキュリティ製品「F5 AI Guardrails」「F5 AI Red Team」の脆弱性に対処した。すでに悪用されていることが判明している。 同社は現地時間2026年12月9日、定例外でセキュリティアドバイザリを公開し、両製品のウェブインタフェースにおける「サーバサイドリクエストフォージェリ（SSRF）」の脆弱性「CVE-2026-144435」について明らかにした。 高い管理権限を持つ攻撃者が、同製品を経由してローカルネットワーク上のHTTPサービスにアクセスできるおそおれがある。 同社は共通脆弱性評価システム「CVSSv4.0」におけるベーススコアを「8.5」とし、「高（High）」と評価。「CVSSv3.1」ではベーススコアを「6.5」とし、重要度を「中（Medium）」とレーティングしている。 同社は「F5 AI Guardrails 10.160.5.1」「F5 AI Red Team 10.160.5.1」で脆弱性を修正した。信頼できないユーザーのアクセス権限を取り消す以外に、有効な緩和策はないという。 脆弱性の悪用を受け、米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）も同月9日に同脆弱性を「悪用が確認された脆弱性カタログ（KEV）」へ追加し、注意を呼びかけている。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-7f6d60c761",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「GitLab」に脆弱性30件 - パイプラインの認可不備などを修正",
+      "url": "https://www.security-next.com/194076",
+      "publishedAt": "2026-12-11T08:13:29.000Z",
+      "summary": "「GitLab」に脆弱性30件 - パイプラインの認可不備などを修正 GitLabは、ソフトウェア開発プラットフォーム「GitLab」のセキュリティアップデートを公開した。 同社は2026年12月9日、「GitLab Community Edition（CE）」「GitLab Enterprise Edition（EE）」向けに「同19.6.3」「同19.5.10」「同19.4.12」をリリースし、30件の脆弱性に対処したもの。利用者に対して早急にアップデートを実施するよう求めている。 今回修正したなかで、重要度が4段階中もっとも高い「クリティカル（Critical）」とされる脆弱性はなかった。重要度が「高（High）」とされる脆弱性は2件あった。 マージリクエストのパイプラインにおける認可処理に脆弱性「CVE-2026-109113」が判明。認証が必要だが、特定条件下では、保護されたブランチ向けのシークレットやジョブの実行環境である「Runner」にアクセス可能な状態のコードを実行できるという。 また複合IDのトークンを持つ認証済みの攻撃者が、特定条件下でサービスアカウントに許可されていない保護ブランチやタグでパイプラインを実行できる脆弱性「CVE-2026-137111」を修正した。共通脆弱性評価システム「CVSSv3.1」のベーススコアは、それぞれ「8.5」「7.6」としている。 このほか、セキュリティスキャンの強制実行を回避できる脆弱性や、ポリシーにより強制されるジョブを改変できる脆弱性、クライアント証明書による認証の回避、AI支援機能「GitLab Duo」における認可処理の不備など、重要度「中（Medium）」とされる22件に対応。さらに「低（Low）」とされる6件に対処している。 CVE-2026-109113（High） CVE-2026-137111（High） CVE-2026-137112（Medium） CVE-2026-1006（Medium） CVE-2026-13349（Medium） CVE-2026-18735（Medium） CVE-2026-92884（Medium） CVE-2026-100167（Medium） CVE-2026-102431（Medium） CVE-2026-102494（Medium） CVE-2026-107339（Medium） CVE-2026-108091（Medium） CVE-2026-108294（Medium） CVE-2026-110942（Medium） CVE-2026-135063（Medium） CVE-2026-137125（Medium） CVE-2026-137740（Medium） CVE-2026-137811（Medium） CVE-2026-140331（Medium） CVE-2026-141181（Medium） CVE-2026-141365（Medium） CVE-2026-144707（Medium） CVE-2026-145260（Medium） CVE-2026-146781（Medium） CVE-2026-19227（Low） CVE-2026-103689（Low） CVE-2026-104903（Low） CVE-2026-139868（Low） CVE-2026-144986（Low） CVE-2026-144987（Low） （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-a10399d12c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "publishedAt": "2026-12-11T08:13:21.000Z",
+      "summary": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent that reads an issue on an organization's own server and follows that link"
+    },
+    {
+      "id": "s-3e2cef1b3e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「FortiManager」「FortiAnalyzer」に複数脆弱性 - 悪用も確認",
+      "url": "https://www.security-next.com/194056",
+      "publishedAt": "2026-12-11T07:39:06.000Z",
+      "summary": "「FortiManager」「FortiAnalyzer」に複数脆弱性 - 悪用も確認 Fortinetは、ネットワーク機器の管理製品「FortiManager」やログ分析製品「FortiAnalyzer」に関する複数の脆弱性を明らかにした。うち1件はすでに悪用が確認されているという。 同社は現地時間2026年12月9日、両製品に関するセキュリティアドバイザリ5件を公開した。共通脆弱性評価システム「CVSSv3.1」のベーススコアを見ると、3件が重要度のもっとも高い「クリティカル（Critical）」相当とされる。 「CVE-2026-147577」は、管理インタフェースにおける認証処理の不備に起因。細工したHTTPリクエストによって認証を回避し、コードやコマンドの実行が可能だという。 クラスタリング機能では、パストラバーサルの脆弱性「CVE-2026-149137」が判明。細工したパケットにより認証を必要とせず任意のコードやコマンドを実行されるおそれがある。いずれもCVSSベーススコアは「9.8」とされる。 また通信プロトコル「OFTP」における認証処理の不備「CVE-2026-149136」も明らかとなった。細工したリクエストを用いることで「OFTPポート」に対する認証を回避できる。CVSS基本値は「9.1」。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-b8d2019336",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+      "url": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
+      "publishedAt": "2026-12-11T07:19:57.000Z",
+      "summary": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and iOS updates. The lab has not attributed the attacks to any customer of the"
+    },
+    {
+      "id": "s-a51ebae2e5",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
+      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "publishedAt": "2026-12-11T07:06:30.000Z",
+      "summary": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced, AI-assisted code analysis to proactively identify and remediate potential"
+    },
+    {
+      "id": "s-9b4fa72c09",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "お知らせ：CyberNewsFlash「F5 BIG-IP Access Policy Managerにおけるリモートコード実行につながる脆弱性（CVE-2026-145717）について」",
+      "url": "https://www.jpcert.or.jp/newsflash/2026121101.html",
+      "publishedAt": "2026-12-11T05:23:00.000Z",
+      "summary": "CyberNewsFlash一覧 I. 概要 F5は2026年12月9日、BIG-IP Access Policy Manager（APM）におけるリモートコード実行につながる脆弱性（CVE-2026-145717）に関するアドバイザリを公表しました。本脆弱性は、BIG-IP APMが有効化され、Virtual Desktop Infrastructure（VDI）プロファイルが設定されている場合に影響します。本脆弱性が悪用された場合、認証されていない遠隔の第三者によって、細工したリクエストを送信され、Traffic Management Microkernel（TMM）上で任意のコードを実行される可能性があります。F5によると、本脆弱性は、VDIプロファイルが設定された仮想サーバー宛ての通信をデータプレーンで処理する際に悪用される可能性があり、管理・制御機能を担うコントロールプレーンは直接影響を受けないとのことです。 F5 K000163963: BIG-IP APM vulnerability CVE-2026-145717 https://my.f5.com/manage/s/article/K000163963 F5は、本脆弱性が悪用されたことを把握しているとのことです。 II. 対象 本脆弱性の対象となる製品およびバージョンは次のとおりです。詳細は、開発元が提供する最新の情報をご確認ください。 BIG-IP APM 21.1.0 BIG-IP APM 17.5.0から17.5.1 BIG-IP APM 17.1.0から17.1.3 III. 対策 F5が提供する最新の情報を確認の上、影響を受けるバージョンを使用している場合、脆弱性を修正するホットフィックスの適用を検討してください。 IV. 侵害調査 F5は、侵害調査の観点として次の事項を示しています。侵害が疑われる痕跡を確認した場合、当該製品が侵害された可能性を踏まえ、さらなる調査の実施を推奨します。確認方法などの詳細は、開発者が提供する最新の情報を確認してください。 起動スクリプトの改変有無の確認 iControlの動作記録とファイルの変更との関連性の確認 TclエラーとTMMの異常終了との関連性の確認 BIG-IP以外の機器に記録されたDNSおよびSSH通信の痕跡の確認 V. 関連情報 CISA CISA Adds Six Known Exploited Vulnerabilities to Catalog https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog CyberNewsFlashは、注意喚起とは異なり、発行時点では注意喚起の基準に満たない脆弱性の情報やセキュリティアップデート予告なども含まれます。今回の件を含め、提供いただける情報がありましたら、JPCERT/CCまでご連絡ください。 一般社団法人JPCERTコーディネーションセンター（JPCERT/CC） サイバーセキュリティコーディネーショングループ Email：ew-info@jpcert.or.jp Topへ"
+    },
+    {
+      "id": "s-d3ddae5129",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 東芝テック製複合機における安全ではない初期設定の問題",
+      "url": "https://jvn.jp/vu/JVNVU95465400/",
+      "publishedAt": "2026-12-11T04:00:00.000Z",
+      "summary": "JVNVU#95465400 東芝テック製複合機における安全ではない初期設定の問題 東芝テック株式会社が提供する複数の複合機には、安全ではない初期設定の問題が存在します。 本脆弱性の影響を受ける機器は広範囲に及びます。詳細は開発者が提供する情報を確認してください。 東芝テック株式会社が提供する複数の複合機には、安全ではない初期設定（ CWE-1188 、 CVE-2026-78700 ）の脆弱性が存在します。 当該製品を初期設定のまま使用している場合、認証されていない攻撃者により、複合機にセットされた原稿の内容がモバイルスキャン(eSCL)機能を介して読み取られる可能性があります。 ワークアラウンドを実施する 開発者は次の回避策の適用を推奨しています。 モバイルスキャン(eSCL)機能を利用する場合は、モバイルスキャン認証設定を有効化する モバイルスキャン(eSCL)機能を利用しない場合は、当該機能を無効化する ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ 東芝テック株式会社 2026/12/11 この脆弱性情報は、Rajat Srivastava 氏が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-ae09c0c78b",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: GROWIにおける権限チェックの欠如の脆弱性",
+      "url": "https://jvn.jp/jp/JVN08613919/",
+      "publishedAt": "2026-12-11T03:00:00.000Z",
+      "summary": "JVN#08613919 GROWIにおける権限チェックの欠如の脆弱性 株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。 GROWI v3.1.2からv8.0.9までのバージョン 株式会社GROWIが提供するGROWIには、次の脆弱性が存在します。 権限チェックの欠如（ CWE-862 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N 基本値 4.3 CVE-2026-144686 当該製品にログイン可能なユーザによって、閲覧権限のないテンプレートページの本文およびタグが取得される可能性があります。また、取得された内容は新規作成されたページを通じて、当該製品の他のユーザにも閲覧される可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 本脆弱性は次のバージョンで修正されています。 GROWI v8.0.10 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ 株式会社GROWI 2026/12/11 この脆弱性情報は、下記の方が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。 報告者：木部 昌平 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-5d9eaefa01",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「PAN-OS」に複数の脆弱性、悪用も - 修正版を順次提供",
+      "url": "https://www.security-next.com/194051",
+      "publishedAt": "2026-12-11T01:00:08.000Z",
+      "summary": "「PAN-OS」に複数の脆弱性、悪用も - 修正版を順次提供 Palo Alto Networksは、同社ファイアウォールなどで稼働する「PAN-OS」の脆弱性2件について明らかにした。うち1件は認証を必要とせず攻撃が可能で、すでに悪用の試みが確認されているという。 同社は現地時間2026年12月9日、セキュリティアドバイザリ2件を公開した。ファイアウォールの「PAシリーズ」「VMシリーズ」や、一元管理製品「Panorama」が脆弱性の影響を受ける。 「CVE-2026-0342」は、シングルサインオン（SSO）などに用いられる「SAML」の認証機能における署名検証の不備。VPN機能「GlobalProtect」や管理インタフェースなどでSAML認証を利用している場合に影響を受けるという。 細工した「SAMLレスポンス」を送りつけることで、認証を必要とすることなく、サービス拒否を生じさせることが可能。ファイアウォールより内部サービスに対して不正なリクエストを送信させることができる。繰り返し悪用されると、ファイアウォールが再起動し、メンテナンスモードへ移行するおそれもある。 同社は共通脆弱性評価システム「CVSSv4.0」のベーススコアを「8.3」、重要度を「高（High）」とした。脆弱性の悪用を試みる攻撃も観測されており、対応の緊急度をもっとも高い「最高（Highest）」とし、利用者に早急な対応を求めている。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-d87904e963",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "お知らせ：2027年度「リース（機材）契約の業者選定」に関する入札のご案内",
+      "url": "https://www.jpcert.or.jp/solicitation/",
+      "publishedAt": "2026-12-11T00:32:00.000Z",
+      "summary": "公募・入札 公開日 タイトル WORD EXCEL PDF 受付状況 2026-12-11 2027年度「リース（機材）契約の業者選定」に関する入札のご案内 - - 512KB 受付中 提出書類の様式 23KB 15KB - 受付中 2026-10-08 2026年度「フィッシング対策協議会 報告受け付け用メールサーバー構築」に関する入札のご案内 - - 611KB 終了 提出書類の様式 - - - 終了 2026-06-25 2026年度「フィッシング対策協議会 技術・制度検討WG」運営支援業務 入札のご案内 - - 485KB 終了 提出書類の様式 - - - 終了 2026-06-22 2026年度「JSAC2027運営業務」入札のご案内 - - 567KB 終了 提出書類の様式 - - - 終了 2025-12-12 2026年度「機材リース契約の業者選定」入札のご案内 - - 481KB 終了 提出書類の様式 - - - 終了 2025-07-11 2025年度「JSAC2026運営業務」入札のご案内 - - 1.11MB 終了 提出書類の様式 - - - 終了 2025-02-20 2025年度「機材リース契約の業者選定」に関する入札 - - 719KB 終了 提出書類の様式 - - - 終了 2024-07-29 2024年度「JSAC2025運営業務」入札のご案内 - - 1.09MB 終了 提出書類の様式 - - - 終了 2024-07-02 2024年度「フィッシング対策協議会 技術・制度検討WG運営支援」に関する入札 - - 630KB 終了 提出書類の様式 - - - 終了 2024-06-27 2024年度「制御システムセキュリティカンファレンス2025」運営業務入札のご案内 - - 1.26MB 終了 提出書類の様式 - - - 終了 2024-06-05 2024年度「Rustで作成されたマルウェアの分析手法の調査」に関する入札 - - 593KB 終了 提出書類の様式 - - - 終了 2023-08-07 2023年度「JSAC2024運営業務」に関する入札のご案内 - - 574KB 終了 提出書類の様式 - - - 終了 2023-07-31 2023年度「JPCERT/CC Webサイトリニューアル企画提案等業務」に関する入札のご案内 - - 471KB 終了 提出書類の様式 - - - 終了 2023-07-28 2023年度「昨今のAndroid OSをターゲットにしたマルウェアの分析手法および悪性判定手法に関する調査研究」に関する入札のご案内 - - 527KB 終了 提出書類の様式 - - - 終了 2023-07-03 2023年度「制御システムセキュリティカンファレンス2024」運営業務入札のご案内 - - 535KB 終了 提出書類の様式 - - - 終了 2023-06-30 2023年度「産業制御システムを対象としたSIRT（制御系SIRT）の実態に関する調査事業」に関する入札のご案内 - - 544KB 終了 提出書類の様式 - - - 終了 2023-06-26 2023年度「脆弱性対応時の製品開発者における実態に関する調査事業」に関する入札のご案内 - - 573KB 終了 提出書類の様式 - - - 終了 2022-08-18 2022年度「ネットワークログ分析システムの開発業務」に関する入札のご案内 - - 617KB 終了 提出書類の様式 - - - 終了 2022-08-1"
+    },
+    {
+      "id": "s-d27160c99f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「IIS」にあらたな脆弱性、MSが定例外パッチ - 悪用も確認",
+      "url": "https://www.security-next.com/194044",
+      "publishedAt": "2026-12-11T00:18:44.000Z",
+      "summary": "「IIS」にあらたな脆弱性、MSが定例外パッチ - 悪用も確認 マイクロソフトは現地時間2026年12月10日、定例外でセキュリティアドバイザリを公開し、 ウェブサーバ「Internet Information Services（IIS）」の脆弱性へ対処したことを明らかにした。すでに悪用が確認されているという。 同社は「IIS」に関する脆弱性「CVE-2026-105519」をあらたに公表した。「Windows Server 2025」「同2022」「同2019」「同2016」のほか、「Windows 11」「Windows 10」なども影響を受ける。 パスの処理における不備に起因する脆弱性で、「ASP.NET」のフォーム認証を利用し、設定によってアクセスを制限しているアプリケーションにおいて、認証を必要とすることなくリモートよりコードを実行されるおそれがある。 共通脆弱性評価システム「CVSSv3.1」のベーススコアは「8.1」とされるが、同社は脆弱性の重要度を4段階中もっとも高い「緊急（Critical）」とレーティングしている。 マイクロソフトでは12月8日に月例セキュリティ更新を公開したばかりだが、定例外で更新プログラムを用意しており、月例パッチを適用済みでも注意が必要。また「CVE-2026-105519」に関する情報がすでに公開されており、悪用も確認されている。 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）では、同脆弱性を「悪用が確認された脆弱性カタログ（KEV）」に登録。米行政機関に対して脆弱性への対応にくわえて、3日後にあたる12月13日までに侵害状況の確認なども実施するよう求めている。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-e40359e6d7",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: CISA ICS Advisory / ICS Medical Advisory（2026年12月10日）",
+      "url": "https://jvn.jp/vu/JVNVU95366678/",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "summary": "JVNVU#95366678 CISA ICS Advisory / ICS Medical Advisory（2026年12月10日） 米国CISAがCISA ICS Advisory / ICS Medical Advisoryを公表しました。 ICS Advisory / ICS Medical Advisoryを参照してください。 新規：7件 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-13906dd174",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "6割が「AIがやった作業の確認は自分でやるより手間」と回答 ～ EY 2万1,500人調査",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57024.html",
+      "publishedAt": "2026-12-10T23:15:08.000Z",
+      "summary": "200 views コンサルティング会社 EY によると、従業員の 6 割近くが、AI エージェントが仕上げた作業を検証するのは、そもそも自分でその作業をするよりも、かえって手間がかかると答えている。 同社は、この結果が「AI の導入が進めば、生産性も自動的に上がるという前提」に疑問を投げかけるものだと説明している。もっとも、我々の上に君臨するボットたちが、実際にどれほど有効なのかについては、すでに多くの調査が疑問を示している。 この調査は、70 か国以上、19 業種の従業員 2 万 1,500 人を対象にしたものだ。調査では、自社の AI のビジョンや戦略を理解している従業員も、半数に満たなかった（46 ％）。 この調査からは、AI が広く導入されているにもかかわらず、組織がそのリスクを管理し、価値を引き出すのに、依然として苦労している様子がうかがえる。 EY の調査によると、仕事で AI を使う従業員は 95 ％で、2024 年の 75 ％から増えた。ところが、自分の組織が AI に合わせて業務の流れ（ワークフロー）を見直したと答えた従業員は、35 ％にとどまる。 AI の推進派でさえ、AI が間違える可能性は認めている。そのため、人間が確認役として関わり続ければ、誤りによるリスクを抑えられる。冒頭の「6 割近く」にあたる 58 ％という数字は、こうした事情から出てきたものだ。 「AI の価値は、組織がその利用への信頼をどう築くかで決まる。AI はすでに職場に組み込まれているが、導入しただけでは、持続的な事業成長にはつながらない」と、EY のグローバルおよび米州地域のピープル・コンサルティング担当リーダー、キム・ビレター（ Kim Billeter ）は述べた。 《The Register誌特約記事》 関連記事 AI が法律の「脆弱性」を大規模に洗い出せばソフトウェアのような混乱が法制度にも ～ スタンフォードの研究者が指摘 2026.12.3 Thu 8:10 AI がランサムウェア攻撃全工程を実行、被害企業に 80 ページにわたる“セキュリティ監査報告書”まで提出 2026.9.8 Tue 8:20 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-619b516949",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "社長を名乗るLINEの指示から15分足らずで4,500万円送金、調査報告書が示す「どの会社にも起こり得る」7つの原因",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57023.html",
+      "publishedAt": "2026-12-10T23:15:06.000Z",
+      "summary": "427 views 株式会社ジェリービーンズグループは9月30日、2026年6月に発生した不正な送金指示による資金流出事案について、調査委員会の調査報告書（要約版）と再発防止策を公表した。記者は仕事柄、かなりの数のこの手の報告書に目を通すのだが、デジタル庁が逆立ちをしてもマネができない、まれに見る素晴らしい報告書だったので、要旨を簡潔にこうして記事としてまとめたくなった。 -- すべては一通のメールからはじまった。 同社では6月2日(火)、取締役会長を名乗る第三者から、業務連絡の効率化を名目に個人のLINEのQRコードの送付を求めるメールが、問い合わせ窓口として公開しているアドレスに届いた。件名には「SPAM::」の識別タグが付いていた。 しかし、前日の6月1日(月)に入社したばかりだった総務部部長は、このタグを、迷惑メールだからではなく外部アドレスから届いたために付いた表示にすぎないと自分で判断したという。 さらに直前の会議で会長が「関係者で密に連絡をとって業務を進める」という趣旨の発言をしていたことから、ますます正当な指示だと思い込み、自身のLINEのQRコードを返信した。同社は1月頃から役員を騙るなりすましメールを複数受信しており、1月と2月に全社へ向けて注意喚起していたのだが、6月入社の同部長はこれを知るすべはなかった。 翌6月3日(水)朝の時系列順の攻撃プロセスは次のとおりである。 ・8時43分頃～8時49分頃：総務部部長が、代表取締役社長を名乗るLINEアカウントによって突然LINEグループに追加され、同社の振込先口座情報を共有するよう指示された ・8時58分～9時36分頃：同部長は総務部課長に相談し、口座情報は管理本部長しか分からないと言われたため、管理本部長に電話で確認して伝えた。続けて、指示どおり管理本部長をグループに追加した ・9時45分～9時59分：管理本部長が、同社と取引実績のない企業名義の口座へ4,500万円を至急送金するよう指示された。何の案件かを尋ねると「前払金である」「詳細は後ほど案内する」という趣旨の返答があった。管理本部長は経理規程で定められた支払手続を経ず、取引名を「社長案件」として、インターネットバンキングで自分を「送金登録者」と「最終承認者」の両方に登録して送金した https://ssl4.eir-parts.net/doc/3070/tdnet/2889393/00.pdf ・10時10分以降：総務部課長が、なぜ社長が同部長の個人のLINEを知っているのかを確かめたことで、ビジネスメール詐欺の可能性が浮上した。課長が社長に対面で確認し、虚偽の指示だと判明した。管理本部長は送金の取消を試みたができず、銀行に組戻しを依頼した。追加で届いていた1億円の送金指示には応じずに済んだ 管理本部長は説明が不十分だと感じたものの指示に従っている。これは、過去にもLINEで業務連絡を受けた案件や迅速な対応を求められた案件があったこと、正式な請求書がないまま先に送金し後から稟議を紐付ける運用があったこと、社長の指示に異論を挟みにくいと感じていたことなどが理由だという。流出した資金は、口座凍結が完了する前に二次口座や海外口座などへ分散された可能性が高い。 調査委員会は、社内関係者の不正関与や重要ファイルの持ち出しは認められなかったとして、外部からのソーシャルエンジニアリング型詐欺（ビジネスメール詐欺）による被害と判断した。 報告書は原因として次の点を挙げた。 《高橋 潤哉（ Junya Takahashi ）》 一次情報ま"
+    },
+    {
+      "id": "s-9bc6d92842",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "スペースデータ、カメラ映像から猫の異変に気づく見守り技術を開発",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57022.html",
+      "publishedAt": "2026-12-10T23:15:03.000Z",
+      "summary": "51 views （ScanNetSecurity は 永世名誉編集長りく君 に敬意を表して猫ニュースを積極配信しています） 株式会社スペースデータは11月24日、カメラ映像から猫の普段どおりの行動と異常な行動を見分ける見守り技術を開発したと発表した。ロボットの現場実装基盤「RobotBrain」の活用例として開発した。 同技術は「見張る・気づく・判定する」の3段階で動く。まず、カメラ映像から猫の位置・骨格・姿勢をとらえ続ける。次に、寝たまま手足が大きく動き続ける、止まっていたあと急に動くといった気になる場面を、骨格の動きから見つける。元気に歩いているときなど、いつもどおりの場面は判定に回さない。最後に、気になる場面の前後数秒の映像をAIが見直し、「正常」「注意」「異常」の3段階で判定して、その理由を示す。 自宅のWebカメラの映像から、ほぼリアルタイムで猫の姿勢をとらえている画面 検証には社員の飼い猫の映像を使った。避妊手術のあと麻酔が残ってふらつく約2分の映像から、気になる場面を6回見つけて判定した。寝返りして周りを見る場面は「正常」、頭を布に押し付けて起き上がらない場面は「注意」、起き上がろうとして頭が落ち、横倒しに戻る場面は「異常」と判定した。 同社は今後、自宅のWebカメラで撮ったほぼリアルタイムの映像から、判定までを自動で行えるよう開発を進める。また、部屋をデジタルツインとして再現し、高い場所からの転落など危険な行動や場所の判定にも広げる。将来は、次世代型のペット見守りサービスに加え、介護や医療の現場で人の転倒や容体の変化に気づく見守りへの応用も目指す。 《ScanNetSecurity》 一次情報または関連リンク スペースデータ 関連記事 りく君 永世名誉編集長就任のお知らせ 2024.10.21 Mon 8:20 WTW-NEKO（みてるちゃん猫）にハードコードされた認証情報の使用の脆弱性 2026.12.4 Fri 8:00 LanScope Catのブランドを刷新、猫の目はロシアンブルーに（エムオーテックス） 2014.4.8 Tue 17:43 「クロネコ代金後払いサービス」に不正アクセス 2026.10.1 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-896add3faf",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "109シネマズ、12/11上映・営業再開、オンライン販売は復旧未定",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57021.html",
+      "publishedAt": "2026-12-10T23:05:09.000Z",
+      "summary": "125 views 東急レクリエーションが運営する109シネマズは12月9日、不正アクセスへの対応で休止していた劇場の上映・営業を、12月11日（金）に再開すると発表しました。公式サイトでのオンラインチケット販売は再開の目途が立っておらず、当面は劇場の窓口と自動券売機でチケットを販売します。 同社は、調査と復旧作業を現在も継続していると説明しています。そのうえで、安全性を確認できた範囲から段階的に営業を再開する方針を示しました。 12月10日（木）は、109シネマズプレミアム新宿が『VR FEST 2026』のみを上映し、それ以外の上映は全て休止します。プレミアム新宿以外の18劇場は全ての上映回を休止し、映画館内での飲食物やグッズの販売も休止します。一方、全19劇場が同日、11日から13日（日）までの上映回のチケットを窓口と自動券売機で販売します。販売時間は劇場ごとに異なり、開始は8時から10時、終了は全劇場とも21時です。 ＜12月10日（木）のチケット販売時間＞ 劇場名 翌日以降のチケットの販売時間 １０９シネマズ富谷 9:00～21:00 １０９シネマズプレミアム新宿 8:30～21:00 １０９シネマズ佐野 10:00～21:00 １０９シネマズ菖蒲 10:00～21:00 １０９シネマズ木場 10:00～21:00 １０９シネマズ二子玉川 8:00～21:00 １０９シネマズグランベリーパーク 8:30～21:00 １０９シネマズ港北 9:30～21:00 １０９シネマズ川崎 8:30～21:00 １０９シネマズ湘南 8:30～21:00 １０９シネマズゆめが丘 9:00～21:00 １０９シネマズ名古屋 8:00～21:00 １０９シネマズ四日市 9:00～21:00 １０９シネマズ明和 8:30～21:00 １０９シネマズ大阪エキスポシティ 8:00～21:00 １０９シネマズ箕面 8:30～21:00 １０９シネマズHAT神戸 9:00～21:00 １０９シネマズ広島 9:00～21:00 １０９シネマズ佐賀 9:30～21:00 11日から13日の上映回のチケットは、10日と各上映日の当日のみ劇場で販売する予定です。同社は、オンライン販売の復旧に想定以上の時間を要した場合、11日以降は窓口と自動券売機が混雑し、希望する上映回の開始時刻までに購入できない場合があると案内しています。このため10日の事前購入を呼びかけ、10日に来館して事前購入した利用者には「お持ち帰りポップコーン」を配布します。 オンライン販売は、11日以降に販売システムが復旧次第、再開します。同社は、再開の告知が直前になる可能性があるとしています。劇場での販売で完売した上映回は、オンラインでは販売しません。また、作品や上映回によっては劇場で販売せず、外部のチケット販売サービスのみで取り扱います。11日以降の上映スケジュールは、確定次第、劇場ごとに順次公開します。 同社は12月1日未明に公式ウェブサイトへの不正アクセスを検知し、同日、チケット販売ページを含む全てのウェブサービスを停止しました。12月5日の第2報では、シネマポイントカード会員の情報約170万件が漏えいした可能性が高いと公表しています。対象項目は、会員番号とログインID、氏名、生年月日、性別、住所、電話番号、メールアドレス、パスワードです。 休館に伴う措置として、同社は12月8日、各種サービスの有効期限の延長も発表しました。2026年12月末に期限を迎えるシネマポイントは2027年12月末まで、12月中"
+    },
+    {
+      "id": "s-ab759f24d7",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "109シネマズ公式ウェブサイトに不正アクセス、12//8～9は全劇場を休館",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57020.html",
+      "publishedAt": "2026-12-10T23:05:07.000Z",
+      "summary": "173 views 株式会社東急レクリエーションは12月5日、12月1日に公表した同社運営の109シネマズの公式ウェブサイトへの不正アクセスについて、第2報を発表した。 同社では12月1日未明に、109シネマズ公式ウェブサイトの映画情報ページへの第三者からの不正アクセスを検知したため、映画情報ページを停止する封じ込めを実施し、ログ調査・証拠保全を開始したが、この時点では当該サイトのチケット販売ページへの影響は確認されていなかったため、チケット販売は継続をしていた。 同社ではその後、チケット販売ページについても影響を調査するため、12月1日夕方にチケット販売ページを含む全てのウェブサービスを停止し、現在も調査を継続している。 漏えいの可能性がある個人情報は下記の通り。 ・東急レクリエーションが実施をしていた各種WEBキャンペーンのうちの一部のキャンペーンに、2014年8月3日から2024年2月22日の期間に応募した顧客：最大91,364件 項目：氏名、メールアドレス、電話番号、住所、職業、年齢、シネマポイント会員番号 ・109シネマズ シネマポイント会員：約170万件 項目：会員番号およびログインID、氏名、生年月日、性別、住所、電話番号、メールアドレス、パスワード 同社では現在、外部専門機関の協力のもと、事実関係の確認と原因究明、不正アクセスによる影響範囲の調査を進めるとともに、再発防止に向けたセキュリティ対策を実施するとのこと。 なお109シネマズでは12月3日に、12月4日から12月6日上映分の新規チケットを販売停止する旨を公表している。また12月4日には、12月7日は一部上映を除き休館にする旨を、翌12月5日には、12月8日から9日は全劇場を休館する旨を公表している。 《ScanNetSecurity》 一次情報または関連リンク １０９シネマズ公式ウェブサイトへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ（第２報） １０９シネマズ公式ウェブサイトへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ 【１０９シネマズ】システムへの不正アクセスの可能性に関するお知らせ 【１０９シネマズ】12月8日（火）～9日（水）休館に関するお知らせ 【１０９シネマズ】12月7日（月）休館に関するお知らせ 【１０９シネマズ】12月4日（金）～12月6日（日）上映分の新規チケット販売停止に関するお知らせ 関連記事 今日もどこかで情報漏えい 第3回「クレジットカード情報漏えい顛末記」 2022.8.3 Wed 8:10 映画「さとこはいつも」公式アカウント騙る詐欺で高額金銭被害発生、マイナンバーカード画像含む個人情報も詐取 2026.8.26 Wed 8:03 メタップスペイメントへの不正アクセス、インサイダー情報に抵触する恐れで利用者へ報告できず 2022.4.5 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-f93762764f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "アイ・エス・ビーが提供するMDMやデジタルサイネージに不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57019.html",
+      "publishedAt": "2026-12-10T23:05:05.000Z",
+      "summary": "240 views 株式会社アイ・エス・ビーは11月30日、11月24日に公表した同社提供のモバイルデバイス管理（MDM）サービス「FiT SDM」および「FiT サイネージ」への不正アクセスについて、第二報を発表した。 同社では11月24日に、同社が運用する両サービスのサーバにて外部からの不正アクセスの痕跡を確認しており、被害の拡大を防止するために同日午前10時30分から両サービスを一時停止し、対象サーバを外部ネットワークから遮断している。 同社では社内に緊急対策本部を設置し、外部のセキュリティ専門機関の支援のもとで侵入経路、影響範囲、情報流出の有無について調査を進めている。 同社では現在、安全性の確認を最優先とし環境の再構築を進めているとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社サービス「FiT SDM」および「FiT サイネージ」への不正アクセスに関するお知らせ（第二報） 当社MDMサービス「FiT SDM」および「FiT サイネージ」への不正アクセス発生、サービス一時停止に関するお知らせとお詫び 関連記事 情報流出の可能性は極めて低いと判断 ～ アイ・エス・ビーのホームページ改ざん被害 2025.7.8 Tue 8:05 アイ・エス・ビーのホームページが改ざん被害、閲覧者が不正なサイトへ誘導される可能性 2025.5.19 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-ab1f51a453",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ZOZOシステムに不正アクセス、開発環境のシステムの脆弱性を悪用",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57018.html",
+      "publishedAt": "2026-12-10T23:05:02.000Z",
+      "summary": "362 views 株式会社ZOZOは12月4日、11月27日に公表した同社システムへの不正アクセスについて、第二報を発表した。 同社では10月21日に、同社のセキュリティ監視システムが異常を検知したことを受け、同社セキュリティチームが調査した結果、同社がZOZOTOWNのシステム開発に使用する「開発環境」、実際のサービス提供に使用する「本番環境」の一部（クラウド上で運用しているシステムおよび自社サーバ上のデータベース）、WEAR by ZOZOのシステムの動作確認に使用する「検証環境」に対する第三者からの不正アクセスが判明している。 ZOZOTOWNでは、第三者が認証によるアクセス制限が設けられていた「開発環境」のシステムの脆弱性を悪用し、データベース上の情報を閲覧・取得していたことを確認している。「開発環境」のデータベースには、システム開発のために、過去時点の本番環境のデータを複製し、顧客の氏名や連絡先などをマスクしたものを保存していた。 また、第三者は「開発環境」の管理用ページに不正にアクセスし、「本番環境」で利用しているクラウドサービスの認証情報も取得し、これを用いてクラウド上の「本番環境」に不正にアクセスし、そこで管理されていた別の認証情報を取得したうえで、「本番環境」のうち、自社サーバ上のデータベースの一部にも不正にアクセスし、情報を閲覧・取得していたことを確認している。 WEAR by ZOZOでは、第三者が認証によるアクセス制限が設けられていた「検証環境」に不正にアクセスし、会員情報を閲覧・取得していたことを確認している。「検証環境」には、2019年4月時点の「本番環境」のデータを複製したものを保存していた。 同社では不正アクセスを検知した10月21日に、対象となる認証情報の無効化と再設定を行い、攻撃元からの通信の遮断を実施、さらに侵入口となった管理用ページの削除、「開発環境」への外部からのアクセス経路の遮断、システムの脆弱性の修正を実施している。 漏えいした情報は下記の通り。 ・ZOZOTOWN 本番環境（自社サーバ上のデータベース） 顧客：1人 項目：ログイン名、メールアドレス、郵便番号、電話番号、登録年 ・ZOZOTOWN 開発環境 取引先：3,324社 会社名（個人事業主は屋号または氏名）、住所、電話番号・FAX番号、支払条件など ZOZOからの支払い先の情報（金融機関コード・支店コード・口座番号・口座名義など。一部の取引先（1,506社）のみ） 漏えいした可能性がある情報は下記の通り。 ・ZOZOTOWN 本番環境（クラウド上の画像保管領域） 顧客：最大約45.6万人 項目：ギフトラッピングサービスのメッセージカードの添付画像（対象期間2018年8月22日～2026年10月21日） ・ZOZOTOWN 開発環境 顧客：最大約594万人 取引に関する情報（注文内容、注文日・発送日、金額など） サービス利用に関する情報（ポイント残高・利用履歴など） その他会員に関する情報（性別、郵便番号、都道府県、靴のサイズなど） 取引先：最大約2.8万人 氏名（取引先向けの管理画面のユーザー名） 従業員：最大約3.8万人 氏名、社員番号 ・WEAR by ZOZO 検証環境 顧客：最大2,020人 ニックネーム、プロフィール画像、WEAR ID、性別、年齢などのプロフィール情報 投稿したコーディネート情報 お気に入り、フォロー、通知設定などの登録情報 ランキング情報 ZOZOが管理する会員ID・会員登録日時 同社では対象者に順次、連絡を行"
+    },
+    {
+      "id": "s-f5e97dac83",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Tera Termに複数の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57017.html",
+      "publishedAt": "2026-12-10T23:00:11.000Z",
+      "summary": "384 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月8日、Tera Termにおける複数の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。Kio Hirokawa氏、株式会社IHIの碓氷真之氏、岩井良樹氏が報告を行っている。影響を受けるシステムは以下の通り。 ・CVE-2026-137692 TTSSH2 2.45から3.7.1 TTSSH2を同梱するTera Term Pro 4.57（2.45を同梱）からTera Term 5.7.1（3.7.1を同梱） ・CVE-2026-137693、CVE-2026-137698 Tera Term 5.7.1およびそれ以前 ・CVE-2026-137694、CVE-2026-137699 TTProxy 1.0.0.27およびそれ以前 TTProxyを同梱するTera Term 5.7.1（3.7.1を同梱）およびそれ以前 ・CVE-2026-137695、CVE-2026-137696、CVE-2026-137697 TTSSH2 1.00 alpha1から 3.7.1 TTSSH2を同梱するUTF-8 TeraTerm Pro 2.05（1.00 alpha2を同梱）からTera Term 5.7.1（3.7.1を同梱） TeraTerm Projectが提供するTera Termには、下記の影響を受ける可能性がある複数の脆弱性が存在する。 ・エラーハンドラーにおける整数アンダーフロー（CVE-2026-137692） →プロセスが停止したり、環境によっては任意のコードが実行される ・境界外書き込み（CVE-2026-137693） →メモリが破壊され、環境によってはプロセスが停止したり任意のコードが実行されたりする ・Off-by-oneエラー（CVE-2026-137694） →メモリが破壊され、環境によってはプロセスが停止する ・整数オーバーフロー（CVE-2026-137695） →内部情報が破壊されたり、プロセスが停止したりする ・受信パケットのデータ長算出処理における整数アンダーフロー（CVE-2026-137696） →内部情報が破壊されたり、プロセスが停止したりする ・境界外読み取り（CVE-2026-137697） →内部情報が漏えいしたリ、プロセスが停止したりする ・符号付き数値から符号なし数値への変換エラー（CVE-2026-137698） →内部情報が漏えいしたリ、プロセスが停止したりする ・戻り値のチェック欠如（CVE-2026-137699） →プロセスが停止する JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。なお本脆弱性は、Tera Term 5.7.2で修正されている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Tera Term の TTSSH2 プラグインに複数の脆弱性 2026.7.21 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-a248d9f05f",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "summary": "Update December 11, 2026 : CISA has updated this Alert to include CVE-2026-105519 and reflect its addition to the Known Exploited Vulnerabilities (KEV) Catalog on Dec. 10, 2026. Purpose CISA strongly urges organizations to patch critical vulnerabilities affecting ASP.NET on Microsoft .NET Framework hosted on Internet Information Services (IIS). CVE-2026-142748 , known as “NemesIIS,” is a code-inje"
+    },
+    {
+      "id": "s-9a9bff58e7",
+      "source": "JVN",
+      "sourceType": "official",
+      "title": "Apache HTTP Server 2.4における複数の脆弱性（2026年12月09日）",
+      "url": "https://jvn.jp/vu/JVNVU94419353/",
+      "publishedAt": "2026-12-10T01:00:00.000Z",
+      "summary": "JVNVU#94419353 Apache HTTP Server 2.4における複数の脆弱性（2026年12月09日） The Apache Software Foundationから、Apache HTTP Server 2.4系における複数の脆弱性に対応したApache HTTP Server 2.4.72が公開されました。 Apache HTTP Serverのアドバイザリを参照してください。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-3748abd0ec",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-09T12:00:00.000Z",
+      "summary": "CISA has added six new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-23871 Meta Platforms WhatsApp Improper Input Validation Vulnerability CVE-2026-52910 Linux Kernel BPF Reuseport Race Condition Vulnerability&nbsp; CVE-2026-131530 &nbsp;Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evalua"
+    }
+  ]
+}

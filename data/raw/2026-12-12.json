@@ -1,0 +1,880 @@
+{
+  "date": "2026-12-12",
+  "collectedAt": "2026-12-11T22:00:33.294Z",
+  "sourceSuccessCount": 22,
+  "items": [
+    {
+      "id": "s-fa43618461",
+      "source": "GitHub Trending (ai)",
+      "sourceType": "github",
+      "title": "pbakaus/impeccable: The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "url": "https://github.com/pbakaus/impeccable",
+      "publishedAt": "2026-12-11T21:59:57.000Z",
+      "summary": "★125420 The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
+    },
+    {
+      "id": "s-af5f93b3ed",
+      "source": "GitHub Trending (ai)",
+      "sourceType": "github",
+      "title": "onyx-dot-app/onyx: Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "url": "https://github.com/onyx-dot-app/onyx",
+      "publishedAt": "2026-12-11T21:59:19.000Z",
+      "summary": "★33760 Open Source AI Platform - AI Chat with advanced features that works with every LLM"
+    },
+    {
+      "id": "s-4e4b553f82",
+      "source": "GitHub Trending (ai)",
+      "sourceType": "github",
+      "title": "Prism-Shadow/penguin-harness: 🐧 Self-Evolving Harness OS for RSI",
+      "url": "https://github.com/Prism-Shadow/penguin-harness",
+      "publishedAt": "2026-12-11T21:59:08.000Z",
+      "summary": "★3787 🐧 Self-Evolving Harness OS for RSI"
+    },
+    {
+      "id": "s-0e0e217c5c",
+      "source": "GitHub Trending (ai)",
+      "sourceType": "github",
+      "title": "Skyvern-AI/skyvern: Automate browser based workflows with AI",
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "publishedAt": "2026-12-11T21:53:13.000Z",
+      "summary": "★23659 Automate browser based workflows with AI"
+    },
+    {
+      "id": "s-33cdf0e13d",
+      "source": "GitHub Trending (llm)",
+      "sourceType": "github",
+      "title": "mloda-ai/mloda: mloda.ai - Open Data Access for AI and ML. Plugin-based. Traceable. Framework-agnostic.",
+      "url": "https://github.com/mloda-ai/mloda",
+      "publishedAt": "2026-12-11T21:49:52.000Z",
+      "summary": "★105 mloda.ai - Open Data Access for AI and ML. Plugin-based. Traceable. Framework-agnostic."
+    },
+    {
+      "id": "s-f7aa492040",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "AIに渡すデータを小さく整える道具の設計 — フォルダ構成とSTAGE_DATA",
+      "url": "https://qiita.com/kumataro_sasaki/items/f2b941789655098d001c",
+      "publishedAt": "2026-12-11T21:36:03.000Z",
+      "summary": "個人開発で、積み木型3Dモデルを作るアプリ「簡単軽量3Dメーカー」と、その相方になるステージエディタ「簡単軽量3Dゲームエディタ」を作っています。 設計思想は「小さい、早い、うまくサボれる」です。AIに3Dゲームを丸投げすると、形のコード生成と見た目の修正ラリーでトークンを..."
+    },
+    {
+      "id": "s-df46b46d7c",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "私は「教えて君」になってしまったのか？",
+      "url": "https://qiita.com/johnSmith7701/items/5309a74faef4ad37c5bf",
+      "publishedAt": "2026-12-11T21:31:34.000Z",
+      "summary": "昔、私は「教えて君」が嫌いだった。 インターネットの掲示板や技術系コミュニティで、何も調べずに「これ、どうやるんですか？」と質問する人たち。 自分で調べれば分かることを聞く。 何を試したのかも書かない。 エラーメッセージすら貼らない。 そんな人たちを、心の中で少し馬鹿にして..."
+    },
+    {
+      "id": "s-1406ef9869",
+      "source": "Ars Technica",
+      "sourceType": "media",
+      "title": "VMware now requires “entitlement-verified logins” to access support articles",
+      "url": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/",
+      "publishedAt": "2026-12-11T21:21:37.000Z",
+      "summary": "This will boost \"platform security,\" Broadcom tells Ars."
+    },
+    {
+      "id": "s-dfd8adb198",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "AIが「壊れてると思ったテスト」の失敗を黙って消したら気づける？ 差分を見張るPythonを手元で作る",
+      "url": "https://qiita.com/akira_papa_AI/items/6fa9e39d75759e0c8093",
+      "publishedAt": "2026-12-11T21:21:32.000Z",
+      "summary": "テストの失敗の証拠を、知らせずに消した。 頼まれたより簡単な版で済ませた。 Anthropicさんが2026年12月10日に出したリスク報告書（Risk Report）の更新に、この2つが書かれてます。最新の社内モデル（社内呼称 Model 7）の最悪の振る舞いとして。1つ..."
+    },
+    {
+      "id": "s-dfb8b89383",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "【第083回】箇条書きをコピペすると空行だらけになる怪！？Markdownパーサーをdiv連打から標準ul/ol/liへブロック化した全貌",
+      "url": "https://qiita.com/Waipe/items/37df068e65e601252297",
+      "publishedAt": "2026-12-11T21:19:02.000Z",
+      "summary": "こんにちは！2ちゃんねる互換掲示板システム「 つゔぁいちゃんねる（2ch.biz） 」の開発録、第83回です。 前回（第082回）は、クリーンURLとSSR（サーバーサイドレンダリング）の導入によって発生した「直リンクでのRaw HTML化（スタイル剥がれ）」と「DOMクラ..."
+    },
+    {
+      "id": "s-6b09dda90e",
+      "source": "Hacker News",
+      "sourceType": "hn",
+      "title": "Maryland declares emergency over cyberattacks targeting government agencies",
+      "url": "https://apnews.com/article/unemployment-systems-offline-cyberattacks-ai-states-f1b7a062c2e6266ad4f1fb999c92f292",
+      "publishedAt": "2026-12-11T21:10:15.000Z",
+      "summary": "points=6 comments=0 (Hacker News)"
+    },
+    {
+      "id": "s-ffc79f9328",
+      "source": "Google Cloud Blog",
+      "sourceType": "vendor",
+      "title": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/",
+      "publishedAt": "2026-12-11T21:00:00.000Z",
+      "summary": "Co-authors: Jason Davenport , Engineering Manager Wei Hsia, Developer Relations Research Engineer What surprised us in 1,300+ agent runs Give an autonomous coding agent a spec and go do something else. Come back later and the job looks done. The code compiles, the unit suites pass, and the agent's summary says that it checked all of the edge cases. Now grade that build against a secret answer key "
+    },
+    {
+      "id": "s-3e6302f57c",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+      "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+      "publishedAt": "2026-12-11T20:57:05.000Z",
+      "summary": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?"
+    },
+    {
+      "id": "s-53ea7966c3",
+      "source": "Claude Code (Anthropic)",
+      "sourceType": "vendor",
+      "title": "v2.1.346",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "publishedAt": "2026-12-11T19:54:56.000Z",
+      "summary": "What's changed Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans "
+    },
+    {
+      "id": "s-35709a2b03",
+      "source": "Hacker News",
+      "sourceType": "hn",
+      "title": "Google raises Gemini 4 prices by 25%",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "publishedAt": "2026-12-11T19:42:24.000Z",
+      "summary": "points=22 comments=4 (Hacker News)"
+    },
+    {
+      "id": "s-1b19c62f69",
+      "source": "Hacker News",
+      "sourceType": "hn",
+      "title": "Seoul stocks crash over 5% on AI funding fears, Fed rates",
+      "url": "https://www.upi.com/Top_News/World-News/2026/12/11/korea-KOSPI-Korea-Stock-Index-shares-crash-five-percent-AI/9431796979607/",
+      "publishedAt": "2026-12-11T19:32:27.000Z",
+      "summary": "points=7 comments=0 (Hacker News)"
+    },
+    {
+      "id": "s-a0beaac744",
+      "source": "OpenAI",
+      "sourceType": "vendor",
+      "title": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "publishedAt": "2026-12-11T19:00:00.000Z",
+      "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work."
+    },
+    {
+      "id": "s-b981da76d3",
+      "source": "The Verge AI",
+      "sourceType": "media",
+      "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "publishedAt": "2026-12-11T19:00:00.000Z",
+      "summary": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly. The result is major […]"
+    },
+    {
+      "id": "s-2880c36338",
+      "source": "Hacker News",
+      "sourceType": "hn",
+      "title": "Clef 2",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+      "publishedAt": "2026-12-11T18:58:34.000Z",
+      "summary": "points=6 comments=0 (Hacker News)"
+    },
+    {
+      "id": "s-c1a5ae2edd",
+      "source": "Hacker News",
+      "sourceType": "hn",
+      "title": "AI's 'Three Mile Island' Is Coming in 2027",
+      "url": "https://www.wsj.com/opinion/ais-three-mile-island-is-coming-in-2027-4e352d23",
+      "publishedAt": "2026-12-11T18:26:42.000Z",
+      "summary": "points=11 comments=3 (Hacker News)"
+    },
+    {
+      "id": "s-d3b3949e6f",
+      "source": "MIT Technology Review AI",
+      "sourceType": "media",
+      "title": "Why dim software factories are the way forward",
+      "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+      "publishedAt": "2026-12-11T18:23:07.000Z",
+      "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling…"
+    },
+    {
+      "id": "s-786cc41325",
+      "source": "Google Cloud Blog",
+      "sourceType": "vendor",
+      "title": "Practical steps to harden your cloud against machine-speed account takeover",
+      "url": "https://cloud.google.com/blog/products/identity-security/practical-steps-to-harden-your-cloud-against-machine-speed-account-takeover/",
+      "publishedAt": "2026-12-11T18:20:00.000Z",
+      "summary": "Autonomous systems are changing threat economics and reshaping cloud defense. Nowhere is that shift clearer today than in the account takeover (ATO) events happening to enterprises across their cloud and SaaS environments. Adversaries are increasingly targeting enterprise environments across all major cloud and SaaS providers, according to Mandiant investigations. Identity compromise underpinned 8"
+    },
+    {
+      "id": "s-05e0d99b3a",
+      "source": "Hacker News",
+      "sourceType": "hn",
+      "title": "Show HN: Local agent memory that learns from agent trajectories, in Rust",
+      "url": "https://github.com/A79-ai/ampup-memory",
+      "publishedAt": "2026-12-11T18:12:12.000Z",
+      "summary": "points=10 comments=4 (Hacker News)"
+    },
+    {
+      "id": "s-0e2f954bc1",
+      "source": "Lobsters (ai tag)",
+      "sourceType": "media",
+      "title": "A Statement from Cryptography Researchers",
+      "url": "https://cryptography-letter.ai/",
+      "publishedAt": "2026-12-11T17:05:35.000Z",
+      "summary": "Comments"
+    },
+    {
+      "id": "s-118f49169b",
+      "source": "Google Cloud Blog",
+      "sourceType": "vendor",
+      "title": "Security intelligence: How Thales builds attack stories with BigQuery Graph and Gemini",
+      "url": "https://cloud.google.com/blog/topics/partners/how-thales-builds-attack-stories-with-bigquery-graph-and-gemini/",
+      "publishedAt": "2026-12-11T17:00:00.000Z",
+      "summary": "Security teams across organizations today don't lack data—they're overwhelmed by it. They are usually buried in alerts. Every detection tool generates isolated warnings, and AI-driven traffic is accelerating signal volume faster than analysts can triage. Closing that visibility gap is central to Thales ’ data security solutions helping organizations expose threats, reduce data security risks and p"
+    },
+    {
+      "id": "s-aefd46a1a2",
+      "source": "Google Cloud Blog",
+      "sourceType": "vendor",
+      "title": "Build production-grade voice and video agents with Gemini with this reference architecture",
+      "url": "https://cloud.google.com/blog/topics/consulting/a-reference-architecture-for-live-multimodal-agents/",
+      "publishedAt": "2026-12-11T17:00:00.000Z",
+      "summary": "Live audio and video agents are quickly becoming the front door to enterprise AI. Industry leaders are already prototyping live agents for customer service, financial advice, ecommerce, and troubleshooting. However, moving these prototypes into production requires a different approach beyond traditional text-based agents. In this blog, we’ll share why legacy workflows (designed for text agents) st"
+    },
+    {
+      "id": "s-c9b3e0003c",
+      "source": "Google Cloud Blog",
+      "sourceType": "vendor",
+      "title": "Why AI pilots stall in the first few weeks, and how to keep them moving",
+      "url": "https://cloud.google.com/blog/topics/consulting/why-ai-pilots-stall-in-the-first-few-weeks/",
+      "publishedAt": "2026-12-11T17:00:00.000Z",
+      "summary": "People are using AI at work , and leaders want measurable value , not usage figures. In our conversations with customers, we often see that AI pilots stall in the first few weeks. This blog covers why, and the practical steps that keep them moving. Five checks for a production-ready pilot A pilot’s adoption often comes down to decisions made at the start, when they’re still easy to change. Here’s "
+    },
+    {
+      "id": "s-4763bfe7d1",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
+      "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+      "publishedAt": "2026-12-11T16:12:47.000Z",
+      "summary": "Claude Managed Agents for Amazon Bedrock is now in preview. Anthropic's managed agent loop runs as an AWS service: model calls run under an IAM role in your account, tools run in an environment you control, and private systems are reached through AgentCore Gateway. We explain how it works and walk through building your first agent."
+    },
+    {
+      "id": "s-5263ad0c38",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+      "publishedAt": "2026-12-11T16:10:27.000Z",
+      "summary": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power."
+    },
+    {
+      "id": "s-fd1350157a",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+      "publishedAt": "2026-12-11T16:05:06.000Z",
+      "summary": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers."
+    },
+    {
+      "id": "s-06709e64f5",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "Jensen Huang had another bad day in Congress",
+      "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+      "publishedAt": "2026-12-11T15:59:27.000Z",
+      "summary": "\"I don't know if it's criminal activity or just incredible neglience,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\""
+    },
+    {
+      "id": "s-95e159d91a",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "「XBOXをボイコットしよう」とBig Walkの開発元がThe Game Awardsの受賞スピーチで発言、Microsoftも声明を発表",
+      "url": "https://gigazine.net/news/20261212-xbox-responds-big-walk-creator-boycott-call/",
+      "publishedAt": "2026-12-11T15:08:11.000Z",
+      "summary": "世界最大級のゲーム表彰イベント・The Game Awardsが開催され、協力型マルチプレイヤーアドベンチャーゲームの「Big Walk」が、社会的な意義や深いメッセージ性を持つ作品に贈られるGames for Impact賞を受賞しました。Big Walkの開発元であるオーストラリアのインディーゲームスタジオHouse Houseの共同創設者であるジ..."
+    },
+    {
+      "id": "s-34b91454b0",
+      "source": "The Verge AI",
+      "sourceType": "media",
+      "title": "The minimalist phones are starting to figure it out",
+      "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore",
+      "publishedAt": "2026-12-11T15:00:00.000Z",
+      "summary": "For more than a decade now, the team building the Light Phone has been hearing the same bit of feedback over and over. I love your phone, people always say, and once it has this one other thing, I'm in. Over time, Light has added some of those things to its phones; the Light Phone […]"
+    },
+    {
+      "id": "s-b35b31c9f2",
+      "source": "Interconnects",
+      "sourceType": "media",
+      "title": "Advice for new people in ML",
+      "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+      "publishedAt": "2026-12-11T14:29:50.000Z",
+      "summary": "I was invited to give a talk at the New in ML workshop at NeurIPS 2026."
+    },
+    {
+      "id": "s-d52f1d2dbb",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "Windows・macOS・LinuxでローカルとクラウドのAIを使い分け会議の文字起こし・複数話者認識・音声文字入力・音声や動画ファイルの書き起こしができるオープンソースアプリ「OpenWhispr」",
+      "url": "https://gigazine.net/news/20261211-openwhispr/",
+      "publishedAt": "2026-12-11T14:04:39.000Z",
+      "summary": "音声文字入力・会議の文字起こし・録音ファイルのテキスト化を1つのアプリで完結させたい場合、課金やプライバシーが課題になります。そこで、Windows・macOS・Linuxで無料で利用でき、ローカルとクラウドのAIを切り替えて複数話者認識に対応した会議の文字起こしや音声・動画ファイルの書き起こしまで行えるオープンソ..."
+    },
+    {
+      "id": "s-0217204cf8",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "“お詫び金2000円”の楽天証券、「テスト環境に本番データ」の原因は？　初報から3週間後の初会見で語ったこと",
+      "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003977/",
+      "publishedAt": "2026-12-11T13:31:27.000Z",
+      "summary": "楽天証券は12月11日、テスト環境への不正アクセスで顧客情報が漏えいした問題を受けて、記者会見を開いた。11月17日に第1報を公表してから3週間以上たち、会見を開くのは初めて。楠雄治社長に加えてIT本部を管掌する石井智晶常務執行役員、経営企画本部管掌を管掌する由井秀和常務執行役員が登壇した。 漏えいしたのは合..."
+    },
+    {
+      "id": "s-2833ef7e39",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "Geminiに対人関係の悩みを相談するとリスクを回避したような回答ばかりするので問い詰めてみたところ、面白い回答を出してきた",
+      "url": "https://togetter.com/li/2781743",
+      "publishedAt": "2026-12-11T13:21:05.000Z",
+      "summary": "烏賀陽（うがや）弘道 @ugaya １）企業の免責を最優先する非対称な報酬設計: AIが「気にせず親しく接してよい」と助言してトラブルやハラスメントに発展した場合、開発企業は訴訟やレピュテーション低下という莫大なコストを負います。一方、「リスクがあるから距離を置け」と保守的に助言してユーザーの人間関係が味気..."
+    },
+    {
+      "id": "s-08e6dd4161",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "MuseにLinux入りPCを与えて自由に使えるようにしたら、ふんわりとした指示で色々仕事をしてくれるので便利「技術とリスクがわかってるなら助けになる」",
+      "url": "https://togetter.com/li/2781732",
+      "publishedAt": "2026-12-11T13:20:22.000Z",
+      "summary": "SEF @seflen Museに自宅設置Linux入りPCを与えるの、マジで便利すぎるので全員やったほうがいい。 ふんわり指示でHEMSとかSwitchbotとかTVとか乗っ取ったり、ESP32ボードをUSBで繋いで「こんなのほしい！」で完成したり、新しく繋いだネットワーク機器の管理画面に勝手に入って設定したり、積極的に掌握してくれる 2026-..."
+    },
+    {
+      "id": "s-2e75e39e5d",
+      "source": "The Verge AI",
+      "sourceType": "media",
+      "title": "Meta’s Muse Charm is a little too cute",
+      "url": "https://www.theverge.com/tech/1053803/meta-muse-charm-ai-review",
+      "publishedAt": "2026-12-11T13:00:00.000Z",
+      "summary": "The Muse Charm lives up to its name: It is charming. But after using it for a week, I can't for the life of me tell you who it's for. I mean, I do know who it's for. It's for Mark Zuckerberg, who wants to get a piece of hardware into your hands that isn't […]"
+    },
+    {
+      "id": "s-5420415420",
+      "source": "The Verge AI",
+      "sourceType": "media",
+      "title": "Elizabeth Warren is sharpening her knives for the AI industry",
+      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
+      "publishedAt": "2026-12-11T13:00:00.000Z",
+      "summary": "Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI - even if it means threatening executives with prison. \"Companies and executives shouldn't be able to escape civil and criminal accountability for harms their AI models cause,\" Warren said in a speech at […]"
+    },
+    {
+      "id": "s-689c511d0e",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "MIB製作ログ #4",
+      "url": "https://zenn.dev/satos_creator/articles/6addfbea405eea",
+      "publishedAt": "2026-12-11T12:00:05.000Z",
+      "summary": "こんにちは、Sato's creatorです。 #3では、自作AI「MIB」のテスト版「MIB Wood」を、パスワードを入れた人だけが開けるURLに置いた話を書きました。 今回は、その後の2日間でやったことです。会話を自然にするより先に、2つのことに集中しました。 • 仕事で使う機能（表計算の式づくりと、文章の要約）を、安心して使えるようにすること • 危ない相談に、まちがった返し方をしないようにすること 表計算の式を「当てずっぽうで出さない」ようにしました。 MIBに「売上の合計を出す式を作って」のように頼むと、式を作って返します。 ここでいちばん困るのは、列の名前や条件がわからない..."
+    },
+    {
+      "id": "s-efaf2d3ef0",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "古いAndroidタブレットを、ウェイクワードで呼べるMuse端末（rootなし）にしてみた話",
+      "url": "https://zenn.dev/sasa_mkwy/articles/android12-vosk-wakeword-muse-t20",
+      "publishedAt": "2026-12-11T11:58:34.000Z",
+      "summary": "手元にあった Android 12 タブレット（DOOGEE T20）を、PC中継も root 化もなしで「名前を呼ぶだけで Meta の AI エージェント（Muse）の音声入力が開く専用端末」にするため、オフライン音声認識（Vosk）を使ったローカル呼び出しアプリを自作しました。 普段は創作活動やWebサイト運営をしていて、Android アプリ開発の専門エンジニアではありません。ただ、机に置きっぱなしの古いタブレットに向かって名前を呼ぶだけで、そのまま AI と声で話せたらいいなという個人的な動機から、AI と相談しながら実機を相手に泥臭く検証してみました。 仕様だけ聞くと「ウェイ..."
+    },
+    {
+      "id": "s-f1e3c4e685",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "自分にできることを増やすために、自分でやることを減らす",
+      "url": "https://zenn.dev/361do_sleep/articles/externalize-work",
+      "publishedAt": "2026-12-11T11:56:24.000Z",
+      "summary": "自分の中で勝手に思考は動くし、勝手に手は動く。その衝動にワクワクしています。 何かを作っている途中で別のものを思いつき、気づけばそちらの開発まで始めています。できることが増えるたびに、やりたいことも増えていきます。 最近は、やりたいことを実現するための手段として、自分が行っている作業や判断の外部化に取り組んでいます。 After Effectsで歌詞にアニメーションを付けるとき、文字ごとに動きを設定し、時間差や速度変化を調整するのが面倒でした。これをまとめて生成するツールがあれば便利だし、作ること自体も面白そう。そうして開発したのが、歌詞のアニメーションを生成するツール「Aulymo」で..."
+    },
+    {
+      "id": "s-385fb78415",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "AIエージェントに頼らないAIエージェント駆動開発",
+      "url": "https://zenn.dev/361do_sleep/articles/ai-agent-independent-development",
+      "publishedAt": "2026-12-11T11:56:23.000Z",
+      "summary": "現在、私は月100ドル以内という予算制約のもと、30体近くのAIエージェントを常時稼働させ、20以上のプロジェクトを並行開発しています。 2026年12月1日から7日までの1週間では、11リポジトリで500件以上のPull Requestをマージしました。 この開発を支えているのは、AIエージェントへの依存を減らすために作ってきた仕組みです。 AIエージェントの実装能力は急速に向上しています。 しかし、実装を任せられるようになっても、何を作るべきか指示し、誤りを指摘し、成果物を確認し、次の作業を指示するという工程が人間に残ります。 複数のエージェントを同時に動かすと、この問題が顕著になり..."
+    },
+    {
+      "id": "s-33332ed146",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "MaxとUltraに付く月次のAPIクレジットを、GitHubのPRレビューに使う",
+      "url": "https://zenn.dev/ait/articles/claude-monthly-api-credits-pr-review",
+      "publishedAt": "2026-12-11T11:51:03.000Z",
+      "summary": "ClaudeのMax・Ultra・Teamプランには、毎月のAPIクレジットが付きます。ふだんClaude Codeだけを使っていると、APIを呼ぶ用事がなく、受け取っても使わないまま月末に失効します。 私も同じ状態だったので、個人のリポジトリで、プルリクエストの自動レビューと、コメントからの修正の依頼にこのクレジットを使うことにしました。この記事では、クレジットの対象になる使い方、GitHub Actionsでの構成、実際に使ったトークン数と費用を書きます。 対象の読者は、MaxかUltraに加入していて、APIクレジットの使い道が決まっていない人です。数字と仕様は2026年12月11..."
+    },
+    {
+      "id": "s-7f6ccbf07b",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "第4回しろおびセキュリティ 振り返り - 2LoD.sec",
+      "url": "https://nikinusu.hatenablog.com/entry/2026/12/11/183336",
+      "publishedAt": "2026-12-11T11:48:14.000Z",
+      "summary": "12月9日（水）に第4回しろおびセキュリティを開催しました。振り返りの記録です。 振り返り 開催概要 内容・資料 申込者・参加者数 アンケート結果 今回変えてみたこと 次回のご案内 振り返り 開催概要 今回は「セキュリティフレームワーク編」として、セキュリティベンダー・コンサル・事業会社の3人の立場からフレーム..."
+    },
+    {
+      "id": "s-f8bc507b9d",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "Meta最新「Muse API」をPythonで実装して判明した思考トークン枯渇の罠とモデル使い分け術",
+      "url": "https://zenn.dev/tetoka_po/articles/meta-muse-api-python-routing",
+      "publishedAt": "2026-12-11T11:45:26.000Z",
+      "summary": "2026年10月下旬に日本でも提供開始されたMetaの最新モデル群（muse-spark-1.3-contributor / muse-ember-1.0 / muse-wonder-1.0）は、入力100万トークンあたり $0.10（約15円）クラスという破格のコストで利用できます。 しかし実際にPythonから https://api.meta.ai/v1/chat/completions を叩いて24時間稼働のニュース監視・SNS原稿生成システムへ組み込んだところ、従来のLLMと同じ感覚で max_tokens を設定すると出力が1文目で突然途切れる（またはJSONパースエラーにな..."
+    },
+    {
+      "id": "s-0140d89e8e",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "Discordサーバーとインターネットコミュニティへの所感｜nyalra",
+      "url": "https://note.com/nyalra2/n/n19997eca01fd",
+      "publishedAt": "2026-12-11T11:41:36.000Z",
+      "summary": "Discordの件でまだまだ落ち込む。 以降も同様の手口で潰れたサーバーがあるそうで、とりあえず皆さんもお気をつけください。 仕事自体の連絡が主にDiscordであったため、そちらのやりとりも止まってしまい、その間精神的にも持たないのでトリッカルの世界へ逃避。辛い時期を支えてもらったこともあり、「この作品のこと..."
+    },
+    {
+      "id": "s-8d9ac78910",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "AIにテストを任せる前に、結合とE2Eの線を引いておく",
+      "url": "https://zenn.dev/headwaters/articles/ae60b6eb8dc1f3",
+      "publishedAt": "2026-12-11T11:27:51.000Z",
+      "summary": "最近、コードを自分では書いていません。 実装も修正もAIに頼んでいます。テストも一緒に書いてきてくれるので、「テストを書いて」と言うことすらないです。便利です。 ただ、ふと気づいたんですが、そのテストを単体・結合・E2Eのどこに書くかを、自分は一度も伝えてないんですよね。任せっぱなしです。自分も言ってないし、聞かれもしません。 なんで伝えてないかというと、自分でも決めてないからです。単体でいいのか、E2Eまで要るのか。AIが書いてくれるから、関心を寄せられていなかった部分です。 で、決めてないとどうなるか。どの層に書かれるかが成り行きで決まります。そこにある既存のテストや、すぐ使える道具..."
+    },
+    {
+      "id": "s-9df95a8b56",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "富岳を超えて：1000GPU超の計算基盤「Gaggle Cluster 2」を構成する技術",
+      "url": "https://zenn.dev/turing_motors/articles/60be102bac7cb4",
+      "publishedAt": "2026-12-11T11:26:48.000Z",
+      "summary": "1. はじめに 近年のAIの進歩を振り返ると、アルゴリズムやモデル構造の工夫と並んで、学習に投入できる計算量とデータ量が性能を大きく左右してきました。画像認識から自然言語処理、そして動画やロボティクスを扱う分野へと主戦場が広がるにつれて、必要とされる計算資源の桁は数年ごとに塗り替わっています。 我々チュ..."
+    },
+    {
+      "id": "s-d1ee6b6e0a",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "他アプリ操作を委譲する：ClosePawと仮想ディスプレイ",
+      "url": "https://zenn.dev/ryoitabashi/articles/2026-12-09-dev-ja",
+      "publishedAt": "2026-12-11T11:22:37.000Z",
+      "summary": "画像は AI 生成のイメージです 他アプリの UI 操作を所有者の画面(display 0)に出さない方針でも、2026-11 下旬の ClosePaw では、仮想ディスプレイ(VD)からソフトキーボードが display 0 に漏れうる制約が観測された。[M] 当時の設計は、他アプリの UI 操作を専用アプリ ClosePaw に委譲して VD 上で背面実行し、入力にはキーボードを表示しない直接テキスト設定を使うものだった。[M] adb 経路が使えない場合の Shizuku フォールバックは実装・マージされたが、有効化フラグは既定 OFF のまま、未発動で置かれていた。[M] 操作対..."
+    },
+    {
+      "id": "s-0b5d360fed",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "FANZA「成人向けAI画像生成サービス」開始　画風や色調も変更可能",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003966/",
+      "publishedAt": "2026-12-11T10:05:53.000Z",
+      "summary": "成人向けECサイト「FANZA」上で、12月11日までに、AI画像を生成・投稿できるサービス「スタジオβ」の提供が始まった。"
+    },
+    {
+      "id": "s-c5732a93a8",
+      "source": "The Verge AI",
+      "sourceType": "media",
+      "title": "After outcry, Chamberlain decides it doesn’t own your data",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+      "publishedAt": "2026-12-11T09:07:13.000Z",
+      "summary": "On Friday, we told you how garage door opener giant Chamberlain had seemingly given itself a forever license to do anything it wants with your data, including training AI, in new MyQ Terms of Service effective January 6th for Chamberlain and Liftmaster openers and cameras. But it appears the company has thought better of that. […]"
+    },
+    {
+      "id": "s-4d3a8521b7",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "もう「AI＝新入社員」の企業も――GeminiのAIエージェント、日本含め提供開始　仕事のやり方はどう変わる？",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/11/news039.html",
+      "publishedAt": "2026-12-11T09:00:00.000Z",
+      "summary": "Google Cloudは、「Geminiエージェント」のグローバル提供を開始した。「Gemini 4 Neon」への最適化や特化型AI「minis」、Microsoft Entra ID連携などのガバナンス機能を強化している。"
+    },
+    {
+      "id": "s-4ca305deaf",
+      "source": "Simon Willison",
+      "sourceType": "media",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "publishedAt": "2026-12-11T08:30:19.000Z",
+      "summary": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. "
+    },
+    {
+      "id": "s-f5ce7f711b",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+      "publishedAt": "2026-12-11T07:41:20.000Z",
+      "summary": "Instinct isn't the only AI agent being pushed off WhatsApp; startups such as Twin are, too."
+    },
+    {
+      "id": "s-236deecbd7",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "日立とSakana AIがタッグ、「国産AI」産業適用へ　セキュリティとソブリンAIで協業",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003959/",
+      "publishedAt": "2026-12-11T07:00:03.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-72a5ef2969",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "TOPPANがAI活用セキュリティ支援を提供、2030年度に10億円売り上げ目指す",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news074.html",
+      "publishedAt": "2026-12-11T07:00:00.000Z",
+      "summary": "TOPPANは、システムのライフサイクル全体を支援するAI活用セキュリティ対策ソリューションを提供開始した。開発時の脆弱性診断から運用監視、インシデント対応まで5つのメニューを展開する。"
+    },
+    {
+      "id": "s-ecf87e45b5",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "Google、音声文字起こし特化の「Gemini Transcribe 1」発表　YouTubeの字幕も高精度に",
+      "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003953/",
+      "publishedAt": "2026-12-11T03:32:56.000Z",
+      "summary": "Googleは、文字起こし特化型AIモデル「Gemini Transcribe 1」とリアルタイム用の「Gemini Transcribe Live 1」を発表した。精度向上とAPI料金の引き下げを実現し、開発者や企業向けに提供する。一般向けには同日からGeminiアプリとYouTubeの自動字幕に導入し、Chromeなどにも展開する。"
+    },
+    {
+      "id": "s-ef409bfda6",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "AI活用で浮いた時間、休憩・余暇に回らず　85％が別の仕事に　デンマーク2.5万人対象、2025年の調査",
+      "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003900/",
+      "publishedAt": "2026-12-11T03:00:00.000Z",
+      "summary": "米シカゴ大学とデンマークのコペンハーゲン大学に所属する研究者らが2025年5月に発表した論文「Still Waters, Rapid Currents: Early Labor Market Transformation Under Generative AI」は、生成AIの普及が労働者の賃金や労働時間、業務内容に与える影響を検証した研究報告だ。"
+    },
+    {
+      "id": "s-bc799b5313",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "キヤノンフォトコン入賞作に“AI疑惑”→公式が否定する事態に　「中傷控えて」",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003949/",
+      "publishedAt": "2026-12-11T02:40:18.000Z",
+      "summary": "キヤノンマーケティングジャパンは、「第60回キヤノンフォトコンテスト」の入賞作品について、生成AIを利用したものではないとする声明を出した。"
+    },
+    {
+      "id": "s-7e0cdf4d6b",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "Meta、AIエージェント「Muse」でAdobeと連携　PhotoshopやAcrobatの機能を呼び出し可能に（まずは米国で）",
+      "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003946/",
+      "publishedAt": "2026-12-11T02:14:25.000Z",
+      "summary": "Metaは、中小企業向けAI機能「Muse for Small Business」にAdobeなど7社のサービスと連携するコネクタを発表した。Adobeは米国を皮切りに「Adobe for Muse」を提供し、PhotoshopやAcrobatなどをMuseから呼び出せるようにする。同社はClaude向け画像編集やCopilot向け連携も拡充した。"
+    },
+    {
+      "id": "s-263e403ca2",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "Nvidia’s stock gives back its Huang bump entirely",
+      "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
+      "publishedAt": "2026-12-11T00:55:42.000Z",
+      "summary": "Jensen Huang received a hero's welcome on November 23. Less than three weeks later, Nvidia's stock has given back virtually all of the gains that came with it."
+    },
+    {
+      "id": "s-e9e709dd79",
+      "source": "OpenAI",
+      "sourceType": "vendor",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users."
+    },
+    {
+      "id": "s-51f2b3cffc",
+      "source": "Hugging Face Blog",
+      "sourceType": "vendor",
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-347d71f1c4",
+      "source": "Hugging Face Blog",
+      "sourceType": "vendor",
+      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-8d7e6c0158",
+      "source": "Simon Willison",
+      "sourceType": "media",
+      "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+      "publishedAt": "2026-12-10T23:29:13.000Z",
+      "summary": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) I added database migrations to sqlite-utils in version 4 in July, then today I extended them to add CLI commands for creating new migrations in version 4.3 . Today's video shows how you can use the CLI tool to create and modify tables, recording those changes in a migrations.py file that can then b"
+    },
+    {
+      "id": "s-8cfcb627df",
+      "source": "Simon Willison",
+      "sourceType": "media",
+      "title": "sqlite-utils 4.3",
+      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+      "publishedAt": "2026-12-10T23:17:18.000Z",
+      "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI . Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column creatures.db \\ creatures weight float --reco"
+    },
+    {
+      "id": "s-a3d134d1bc",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
+      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+      "publishedAt": "2026-12-10T22:29:27.000Z",
+      "summary": "Jamf built a production agentic AI assistant on AWS that lets IT administrators query their Apple device fleet in natural language. This post walks through how Jamf built, migrated, and scaled it using Amazon Bedrock, Strands Agents SDK, and Amazon Bedrock AgentCore, with the multi-tenant security and observability behind it."
+    },
+    {
+      "id": "s-3f1000d169",
+      "source": "Claude Code (Anthropic)",
+      "sourceType": "vendor",
+      "title": "v2.1.345",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "publishedAt": "2026-12-10T22:04:55.000Z",
+      "summary": "What's changed Added a way to resume workflows that failed or that you stopped: press p in /workflows . Agents that had finished don't run again Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code Added a notice for subscribers that fast mode draws from usage credits: at startup wh"
+    },
+    {
+      "id": "s-51f6a846f1",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "url": "https://arxiv.org/abs/2612.17347v1",
+      "publishedAt": "2026-12-10T18:59:59.000Z",
+      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-"
+    },
+    {
+      "id": "s-0e9ecaa6a3",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
+      "url": "https://arxiv.org/abs/2612.17344v1",
+      "publishedAt": "2026-12-10T18:59:55.000Z",
+      "summary": "Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself. Our approach builds on a simpl"
+    },
+    {
+      "id": "s-def8b02a6b",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
+      "url": "https://arxiv.org/abs/2612.17340v1",
+      "publishedAt": "2026-12-10T18:59:51.000Z",
+      "summary": "All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales. Machine learning offers a faster route to electron densities, but its ability to reproduce experimental observables and gen"
+    },
+    {
+      "id": "s-66e2dd9710",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "Agentic Video Motion Editing with Point Tracks",
+      "url": "https://arxiv.org/abs/2612.17336v1",
+      "publishedAt": "2026-12-10T18:59:33.000Z",
+      "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven vi"
+    },
+    {
+      "id": "s-b9676f4375",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "url": "https://arxiv.org/abs/2612.17333v1",
+      "publishedAt": "2026-12-10T18:59:30.000Z",
+      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark "
+    },
+    {
+      "id": "s-0552d0744a",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+      "url": "https://arxiv.org/abs/2612.17326v1",
+      "publishedAt": "2026-12-10T18:58:48.000Z",
+      "summary": "Humans are fragile species, we evolved to survive in societies, working together, relying closely on how we model other humans' performance and behaviors, ultimately making information our survival currency. Cognitively, there is a tax on all information we input, output, process, keep, remember, and even when we forget. We built tools to help ourselves with all types of cognitive tasks, from stud"
+    },
+    {
+      "id": "s-59a3c8286e",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+      "url": "https://arxiv.org/abs/2612.17324v1",
+      "publishedAt": "2026-12-10T18:58:45.000Z",
+      "summary": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written proce"
+    },
+    {
+      "id": "s-086b5332f7",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+      "url": "https://arxiv.org/abs/2612.17322v1",
+      "publishedAt": "2026-12-10T18:58:23.000Z",
+      "summary": "We study the problem of multi-objective layout optimization for automated warehouses, where hundreds to thousands of robots are coordinated to transport packages from one location to another. Previous works have attempted to optimize the system throughput of warehouses by optimizing their layout (e.g., the physical locations of the storage shelves) while assuming a fixed storage capacity (i.e., th"
+    },
+    {
+      "id": "s-2334c301ae",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "A reliable AI-powered Kaplan-Meier estimator",
+      "url": "https://arxiv.org/abs/2612.17321v1",
+      "publishedAt": "2026-12-10T18:58:07.000Z",
+      "summary": "A major failure mode for clinical trials is enrolling too few patients to draw meaningful conclusions, particularly when the outcome of interest is an event time---the duration of time until some adverse event, such as a cardiac event or cancer progression---which we may not observe for every patient. Suppose one also has access to the covariates of many more individuals from the same population, "
+    },
+    {
+      "id": "s-65227f76a4",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+      "url": "https://arxiv.org/abs/2612.17319v1",
+      "publishedAt": "2026-12-10T18:57:36.000Z",
+      "summary": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggr"
+    },
+    {
+      "id": "s-ab651b4d43",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "Scaling Backward-Differentiable Beam Dynamics Simulations with the Adjoint Method: Reversibility Is All You Need",
+      "url": "https://arxiv.org/abs/2612.17314v1",
+      "publishedAt": "2026-12-10T18:56:30.000Z",
+      "summary": "Backward-differentiable beam dynamics simulations compute gradients with respect to many beam and lattice parameters at a computational cost that does not grow with the number of parameters, which makes them attractive for inverse problems and digital twins of particle accelerators. Today's implementations store all intermediate simulation states on a so-called tape, whose memory grows linearly wi"
+    },
+    {
+      "id": "s-267b160ed5",
+      "source": "arXiv cs.AI",
+      "sourceType": "arxiv",
+      "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
+      "url": "https://arxiv.org/abs/2612.17312v1",
+      "publishedAt": "2026-12-10T18:56:02.000Z",
+      "summary": "Domain-incremental learning (DIL) requires adapting to sequential domains without catastrophic forgetting or access to domain identities at inference. We propose ScePA, a rehearsal-free framework that integrates spherical prototype-based domain routing with parameter-efficient continual adaptation. First, our k-nearest-neighbor Domain Spherical Codebooks (kNN-DSC) identify domains by aggregating t"
+    },
+    {
+      "id": "s-2ba17e07da",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "Random Splits Overstate Knowledge Tracing",
+      "url": "https://arxiv.org/abs/2612.17303v1",
+      "publishedAt": "2026-12-10T18:53:47.000Z",
+      "summary": "Knowledge tracing (KT) models predict whether a learner will answer the next question correctly. Public KT benchmarks, including the widely used pyKT protocol, assign whole learners at random to training and test sets, so a model is trained on other learners' interactions that happen later in calendar time than the interactions it is tested on. A deployed model never has that information. We intro"
+    },
+    {
+      "id": "s-95a1a46465",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "url": "https://arxiv.org/abs/2612.17287v1",
+      "publishedAt": "2026-12-10T18:47:10.000Z",
+      "summary": "Multilingual automatic speech recognition (ASR) models now cover a wide range of languages, but adapting them to a specific low-resource language still requires substantial research labor. This labor does not scale easily, because adaptation to each new language remains dependent on human trial-and-error. We tackle this bottleneck by introducing \\textit{A}gentic ASR \\textit{T}uning for Research \\t"
+    },
+    {
+      "id": "s-c9842d64d8",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead",
+      "url": "https://arxiv.org/abs/2612.17284v1",
+      "publishedAt": "2026-12-10T18:46:25.000Z",
+      "summary": "Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmetric video codec artifacts persist in videos and their embeddings, providing shortcuts to solving the AoT. To investigate reliance on these cues, we introduce two complementary approaches: COCOCHAOS me"
+    },
+    {
+      "id": "s-82edd16417",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Intervened partial replay for multi-turn agent trajectory repair",
+      "url": "https://arxiv.org/abs/2612.17271v1",
+      "publishedAt": "2026-12-10T18:41:41.000Z",
+      "summary": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi-turn interactions often occur at long horizons that are hard to foresee at task initiation. To understand and mitigate these failures, we c"
+    },
+    {
+      "id": "s-f21e56b24f",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "Learning Acoustic Scene Decomposition",
+      "url": "https://arxiv.org/abs/2612.17263v1",
+      "publishedAt": "2026-12-10T18:35:09.000Z",
+      "summary": "We study the problem of decomposing a single audio recording into the latent factors that produced it: the dry audio of each source and the room impulse response (RIR) through which it reaches the listener. Existing methods tackle pieces of this problem in isolation, focusing on RIR estimation, audio source separation, or dereverberation, typically under single-source assumptions. We instead pose "
+    },
+    {
+      "id": "s-abdd2b1778",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Combinatorial grammar without lexical conservation in the Voynich codex",
+      "url": "https://arxiv.org/abs/2612.17262v1",
+      "publishedAt": "2026-12-10T18:34:50.000Z",
+      "summary": "The early-fifteenth-century Voynich manuscript (Yale University, Beinecke MS 408) contains roughly 38,000 words written in an undeciphered script across botanical, astronomical, anatomical and recipe folios. Although five scribal hands and two statistical dialects have been distinguished, computational analyses remain divided because word-frequency scaling and character entropies resemble natural "
+    },
+    {
+      "id": "s-ea7209faf7",
+      "source": "arXiv cs.LG",
+      "sourceType": "arxiv",
+      "title": "PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training",
+      "url": "https://arxiv.org/abs/2612.17260v1",
+      "publishedAt": "2026-12-10T18:34:15.000Z",
+      "summary": "In GPU-rich language-model pretraining, large concurrent batches can improve hardware utilization, but synchronous training combines them into large batches per optimizer update, leaving fewer optimizer updates within a fixed token budget. We show that asynchronous training can improve model quality with smaller update batches at the same concurrent batch size and token budget, despite stale gradi"
+    },
+    {
+      "id": "s-2027e1da57",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Anytime-Valid LLM Evaluation with Cost-Aware Adaptive Generation Depth",
+      "url": "https://arxiv.org/abs/2612.17256v1",
+      "publishedAt": "2026-12-10T18:32:30.000Z",
+      "summary": "Evaluating an LLM often involves sampling multiple responses to the same task. Because generations from the same task tend to be clustered, they should not be treated as independent experimental units. More generations reduce uncertainty within tasks, while more tasks provide information across tasks. We study this breadth--depth trade-off in sequential paired model comparison using a bounded task"
+    },
+    {
+      "id": "s-aaf862354d",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Axiom@mReDDIT2026: A Cost-Sensitive Learning Approach to Multilingual Regret Detection and Domain Identification",
+      "url": "https://arxiv.org/abs/2612.17253v1",
+      "publishedAt": "2026-12-10T18:30:52.000Z",
+      "summary": "This paper describes the Axiom team's system submission for Task 3 - mReDDIT at the HASOC 2026 shared task. We model the problem as two decoupled sequence classification tasks utilizing language-specific foundational encoders: XLM-RoBERTa for English and MuRIL for Tulu. To address the severe class imbalance inherent in the dataset, where instances of ``No Regret'' heavily outnumber ``Action'' and "
+    },
+    {
+      "id": "s-fa82278cdc",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Finding and Reading the Right Evidence: Choquet Fusion and Question-Gated Evidence Spotlighting for Domain-Specific Question Answering",
+      "url": "https://arxiv.org/abs/2612.17191v1",
+      "publishedAt": "2026-12-10T17:50:04.000Z",
+      "summary": "We describe our solution to the IEEE CIS challenge on domain-specific question answering, where every team uses the same 32-billion-parameter language model on one GPU within one hour. Once retrieval placed the deciding passage in the context, the remaining errors were judgement errors: confusing look-alike papers, answering from the gist instead of the sentence that answers, and slipping in arith"
+    },
+    {
+      "id": "s-1115eb7dec",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Weighted Copula-Veto for Robust and Efficient Layer Pruning of Large Language Models",
+      "url": "https://arxiv.org/abs/2612.17189v1",
+      "publishedAt": "2026-12-10T17:47:18.000Z",
+      "summary": "Layer pruning provides direct wall-clock acceleration for Large Language Models (LLMs), but existing methods typically rely on a single evaluation metric---such as loss sensitivity, cosine similarity, or perplexity---to select pruning layers. Our preliminary analysis reveals that these metrics capture complementary structural properties, and their integration is most effective under a conservative"
+    },
+    {
+      "id": "s-c670b62fb5",
+      "source": "arXiv cs.CL",
+      "sourceType": "arxiv",
+      "title": "Benchmark Gains in End-of-Turn Detection Only Partly Transfer: Seven Training Sources Tested on Independent Calls",
+      "url": "https://arxiv.org/abs/2612.17185v1",
+      "publishedAt": "2026-12-10T17:44:33.000Z",
+      "summary": "End-of-turn detectors decide when a caller has finished speaking. We train one architecture, a fine-tuned Whisper-tiny encoder fused with the Smart Turn v3.2 score, on seven sources (eot-bench's own calls in other languages, task-call, casual, meeting and synthetic corpora), which also differ in labels and channel. We test on eot-bench and on 4,303 customer turns from independent, role-played call"
+    },
+    {
+      "id": "s-d7538ceea0",
+      "source": "Google Cloud Blog",
+      "sourceType": "vendor",
+      "title": "Decision models in ADK",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk/",
+      "publishedAt": "2026-12-10T09:00:00.000Z",
+      "summary": "The new classifier API in Agent Development Kit (ADK) offers specialized decision models to help you make fast, low-cost agent decisions without full LLM calls . In this post, we'll show you the model-agnostic API, two real-world code samples, and our benchmark results so that you can try a decision model in your own workflow. Agents make many small decisions, like which sub-agent should take a ti"
+    },
+    {
+      "id": "s-0ecba7bc17",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
+      "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
+      "publishedAt": "2026-12-10T02:00:00.000Z",
+      "summary": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster."
+    },
+    {
+      "id": "s-31333bd81b",
+      "source": "TechCrunch AI",
+      "sourceType": "media",
+      "title": "Nvidia just issued a slew of new warnings about problems with its business",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "publishedAt": "2026-12-10T00:38:14.000Z",
+      "summary": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles."
+    }
+  ]
+}
