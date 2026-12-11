@@ -15,7 +15,7 @@ themes:
   - title: "テーマ丙"
     sourceCount: 3
 sourceIds: ["s-a000000000", "s-a000000001", "s-a000000002", "s-a000000003", "s-a000000004", "s-a000000005", "s-a000000006"]
-heroImagePrompt: "Flat-design tech blog hero illustration summarizing today's AI trends: テーマ甲の観点; テーマ乙再生成の観点; テーマ丙の観点. Clean, modern, blue and white palette, 16:9. If the image includes any text, labels, or captions, they must be written in natural, grammatically correct Japanese only — never English, and never garbled or illegible characters."
+heroImagePrompt: "Flat-design tech blog hero illustration summarizing today's AI trends: テーマ甲の観点; テーマ乙再生成の観点; テーマ丙の観点. Clean, modern, blue and white palette, 16:9. If the image includes any text, labels, or captions, they must be written in natural, grammatically correct Japanese only — never English, and never garbled or illegible characters. Do not include any year, date, or numeric dates anywhere in the image (no \"2024\", no \"2026\", etc.)."
 ---
 ## 今日のトピック
 
