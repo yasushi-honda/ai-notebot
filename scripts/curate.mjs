@@ -192,8 +192,10 @@ async function main() {
     // このモデルの generateContent API には Imagen 系のような negativePrompt 専用
     // パラメータは存在しない（公式ドキュメント確認済み。Imagen自体も2026-08-17に
     // 廃止されGemini 3.1 Flash Imageへの移行が推奨されており、乗り換え候補にもならない）。
+    // 2026-12-11: プロンプトに日付が無いため、モデルが見出し帯に「2024年」と学習データ由来の
+    // 古い年を描いた。年・日付の数字を画像内に入れないことを明記して再発を防ぐ。
     `heroImagePrompt: ${JSON.stringify(
-      `Flat-design tech blog hero illustration summarizing today's AI trends: ${themes.map((t) => t.angle).join('; ')}. Clean, modern, blue and white palette, 16:9. If the image includes any text, labels, or captions, they must be written in natural, grammatically correct Japanese only — never English, and never garbled or illegible characters.`,
+      `Flat-design tech blog hero illustration summarizing today's AI trends: ${themes.map((t) => t.angle).join('; ')}. Clean, modern, blue and white palette, 16:9. If the image includes any text, labels, or captions, they must be written in natural, grammatically correct Japanese only — never English, and never garbled or illegible characters. Do not include any year, date, or numeric dates anywhere in the image (no "2024", no "2026", etc.).`,
     )}`,
     '---',
     '',
