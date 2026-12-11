@@ -1,9 +1,21 @@
 # ハンドオフ（最新）
 
-- セッション: 2026-11-23〜24（11-23 日次の収集失敗を復旧し、再発防止 PR #101・#102、Reddit 削除 #104、CI 回帰の修正 #105 をマージ。retry 用 Scheduler ジョブを GCP に反映）
-- 更新日: 2026-11-24
+- セッション: 2026-12-11（12-11 記事のヒーロー画像に「2024年」と描かれる問題を PR #109 で修正・再デプロイ。条件待ち 15・16 を実測）。前回: 2026-11-23〜24（収集失敗の復旧と再発防止 PR #101・#102・#104・#105）
+- 更新日: 2026-12-11
 
 ## セッション概要
+
+### 12-11 ヒーロー画像に古い年が描かれる問題（PR #109、2026-12-11）
+- **事象**: 12-11 記事のヒーロー画像の見出し帯に「2024年：AIトレンド総まとめ」と描かれた（ユーザーさん指摘）
+- **原因**: `curate.mjs` の `heroImagePrompt` に日付・年が一切無く、画像モデル（gemini-3.1-flash-lite-image）が学習データ由来の年を補った。複数テーマ列挙型プロンプトは見出し付きインフォグラフィックを描くため、見出し帯に年が出る
+- **修正**: プロンプトに「画像内に年・日付の数字を入れない」を追加。12-11 の frontmatter と `hero.jpg` を再生成し、再デプロイ（`care-rebuild.yml` regenerate=false）。配信画像のハッシュ一致は確認済み
+- **CI の失敗と対応**: `scripts/test/fixtures/golden/curate-post.md` がプロンプト文言を固定しており `test` が 1 件失敗。期待値を更新して 435 件 PASS
+- **codex review（medium、1 回）**: P3 が 1 件。最初に再生成した画像に英語ラベル（`Fera Security` 等）が混入していた。3 回再生成して英語のない画像を採用
+- **残課題**: モデルが「日本語のみ」の指示を守らず英語ラベルが混じることがある（既存の挙動、今回は未対処）。明日以降の記事で出たら「文字を入れない」方針への切替を検討する
+
+### 条件待ち 15・16 の実測（2026-12-11）
+- **15（retry ジョブ）**: 問題なし。`daily-digest-dispatch-retry` は ENABLED（`0 8 * * *` JST）で毎日起動し、11-24 以降の `daily.yml` は 11-30 月曜朝の 2 回を除き全て success
+- **16（週末窓 #102）**: 効果は未確定。日曜 11-29 は土曜に生成済みでスキップのため件数なし。月曜 11-30 は 07:00 が 49→46 件、08:00 が 47→47 件でいずれも閾値 50 未満で failure、12:18 JST の GitHub cron（77 件）で公開が昼まで遅れた。12-07（月）は 53 件で朝に成功。以前の 42〜61 件の範囲内で「増えた」とは言えず、11-30 は一過性の可能性が高い。窓・閾値は現時点で変更しない方針を AI が提案した（decision-maker の明示承認は未取得）。12-14・12-21 の月曜の件数を次回 catchup で確認し、2 回続けて 50 件未満なら再相談
 
 ### 11-23 日次の収集失敗と再発防止（PR #101・#102、2026-11-23）
 - **事象**: 11-23 07:00 JST の Scheduler 起動（run 45075192012）が、候補 42 件（閾値 50）で `exit 1`。`data/raw` は更新されず、保険の GitHub cron も 09:45 時点で履歴になかった。失敗通知の Issue は起票されない
@@ -106,8 +118,8 @@
 | 12 | 「福祉用具」targetServices が生成記事で選ばれるか（前回から継続） | 次回以降の daily.yml / care-rebuild.yml の自然な実行（確率的） | `site/src/content/care/` の新規記事に出現するか確認。長期間出現しなければ `collect-care.mjs` のテーマ指示を見直す | `grep -l '福祉用具' site/src/content/care/*.md` |
 | 13 | `content.config.ts` の themes フィールド影響分析（前回から継続） | decision-maker からの実行指示 | `/impact-analysis` 実行（read-only） | 明示指示の有無 |
 | 14 | care-rebuild.yml の FETCH_HEAD 方式への統一（前回から継続） | 次に care-rebuild.yml の YAML 自体を編集する用事、または明示指示 | Sync ステップを `git fetch origin main && git reset --hard FETCH_HEAD` に統一 | `grep -n "git reset" .github/workflows/care-rebuild.yml` |
-| 15 | **11-24 08:00 の retry ジョブの起動確認** | 2026-11-24 08:00 JST の後 | read-only で `daily-digest-dispatch-retry` の起動と、`daily.yml` の run（`skip_if_exists` で生成を飛ばし、デプロイは走る想定）が success かを確認。失敗なら Workflows のログを調査 | `gcloud scheduler jobs describe daily-digest-dispatch-retry --location asia-northeast1 --project ai-notebot-yh --account hy.unimail.11@gmail.com`、`gh run list --workflow=daily.yml` |
-| 16 | **週末窓（#102）の効果確認** | 次の日曜・月曜の daily（11-29・11-30）の後 | read-only で「重複排除・鮮度フィルタ後の件数」が以前の 42〜61 件より増えたか、`generate` が候補不足で失敗していないかを確認。増えなければ窓の日数か閾値を decision-maker に相談 | `gh run view <id> --log \| grep 'フィルタ後の件数'` |
+| 15 | ~~11-24 08:00 の retry ジョブの起動確認~~ → **完了（2026-12-11、問題なし）** | 2026-11-24 08:00 JST の後 | read-only で `daily-digest-dispatch-retry` の起動と、`daily.yml` の run（`skip_if_exists` で生成を飛ばし、デプロイは走る想定）が success かを確認。失敗なら Workflows のログを調査 | `gcloud scheduler jobs describe daily-digest-dispatch-retry --location asia-northeast1 --project ai-notebot-yh --account hy.unimail.11@gmail.com`、`gh run list --workflow=daily.yml` |
+| 16 | **週末窓（#102）の効果確認（継続）** | 12-14・12-21（月）の daily の後。11-30 は 46〜49 件で失敗、12-07 は 53 件で成功 | read-only で「重複排除・鮮度フィルタ後の件数」が以前の 42〜61 件より増えたか、`generate` が候補不足で失敗していないかを確認。2 回続けて 50 件未満なら窓の日数か閾値を decision-maker に相談 | `gh run view <id> --log \| grep 'フィルタ後の件数'` |
 
 > 上表の 3〜14 は前回までの 2〜13 を番号だけ繰り下げた継続項目（5・9 は 11-23 に更新）。15・16 は今回追加。1 は前回の継続、2 は前回の 1 の継続。
 
@@ -165,8 +177,8 @@
 
 ## 最終結論
 
-✅ **セッション終了可** — 11-23 の収集失敗は復旧済みで、再発防止の PR #101・#102 はマージ・GCP 反映まで完了。executor 領分の作業はゼロ。
+✅ **セッション終了可** — ヒーロー画像の修正（PR #109）はマージ・再デプロイまで完了。条件待ち 15 は完了、16 は 12-14・12-21 の月曜待ち。executor 領分の作業はゼロ。
 
 - OPEN PR: 本ハンドオフ PR のみ / open Issue: 0 件 / Git clean / 即着手 = 0、条件待ち = 15（9 は解決済み）
-- Reddit は decision-maker の判断で削除済み（#104）。残る確認は条件待ち 15（11-24 08:00 の retry ジョブ）と 16（次の日曜・月曜の週末窓の効果）のみ
-- §4.6 同根再発スキャン: 候補 1 件（security 版 11-09 の週末窓）。§4.7 対症療法判定: 基準 1・3・4 に該当、WebSearch 実施済み。週末窓と retry の効果は未実測（条件待ち 15・16）
+- Reddit は decision-maker の判断で削除済み（#104）。残る確認は条件待ち 16（12-14・12-21 月曜の件数）と、ヒーロー画像の英語ラベル混入の再発有無
+- §4.6 同根再発スキャン: 候補 1 件（security 版 11-09 の週末窓）。§4.7 対症療法判定: 基準 1・3・4 に該当、WebSearch 実施済み。retry は実測で問題なし、週末窓の効果は未確定（条件待ち 16）
