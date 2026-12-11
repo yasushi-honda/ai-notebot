@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-12",
+  "collectedAt": "2026-12-11T23:01:08.805Z",
+  "researchSummary": "ご提示いただいた条件および直近の重複テーマを避け、介護現場（特に福祉用具貸与・訪問介護など）で今日から実践できる具体的な生成AI活用法について、信頼できる動向・資料をもとに調査した下調べメモです。\n\n---\n\n### 【調査メモ：福祉用具専門相談員・訪問系における「音声メモを活用したモニタリング報告・連絡文のドラフト作成」】\n\n#### 1. 業務の背景と課題\n* **対象サービス：** 福祉用具貸与・販売、訪問介護、居宅介護支援など\n* **課題：** 2024年度以降の介護報酬改定（福祉用具のモニタリング結果のケアマネジャーへの交付義務化や書類・手続きの厳格化など）に伴い、現場の事務量・記録業務が急増している。\n* **ボトルネック：** 利用者宅の訪問・点検が終わった後、事務所に戻ってから記憶を頼りにモニタリング記録やケアマネジャーへの報告・連絡文書をゼロから作成するため、残業や事務負担の大きな要因になっている。\n\n#### 2. 生成AIを活用した具体的な効率化方法（今日からできる手順）\n* **使用ツール：** ChatGPT、Claude、Microsoft Copilot などの汎用AIツール（またはスマホの音声入力機能＋AI）\n* **具体的なステップ：**\n  1. **音声メモの活用：** 利用者宅の訪問・モニタリング直後、車内や移動中にスマートフォンの音声入力（または音声メモ機能）を使い、30秒〜1分程度で状況をざっと吹き込む\n     * *入力例：「〇〇様宅モニタリング。介護ベッドのサイドレールを追加。本人は起き上がりが楽になったと喜んでいる。家族から夜間のポータブルトイレへの移動について相談あり。ケアマネに相談が必要」*\n  2. **AIによる構造化・ドラフト生成：** 事務所に戻る前、またはPCを開いた際に、そのテキスト（または音声起こしデータ）を汎用AIにペーストし、あらかじめ決めたプロンプト（指示文）で整理させる。\n     * *プロンプト例：「以下の音声メモを基に、①ケアマネジャー宛ての報告・連絡文、②事業所の記録用のモニタリング要約の2つに分けて、フォーマットに沿った形に整えてください。なお、個人情報は仮名（または利用者A等）に置き換えてください」*\n  3. **職員による確認・修正（仕上げ）：** AIが生成した文章のトーンや事実関係（用具の選定理由や利用者の意向など）を人間が必ず確認・微修正し、最終的な公文書・連絡文として確定・送信する。\n\n#### 3. 裏付けとなる公的情報・ガイドラインの視点\n* 厚生労働省の「2040年に向けたサービス提供体制等のあり方」検討会（令和7年7月とりまとめ）や、デジタル庁・各自治体の動向において、計画書や議事録、各種報告書の原案作成に生成AIを活用することは、現場の業務効率化および職員の負担軽減に資する有効な手段として言及されている。\n* 一方で、厚生労働省・事業者向けの生成AI利用ガイドライン等では、要配慮個人情報（利用者・家族の病歴や心身状況など）をクラウド上の汎用AIに入力する際の匿名化（個人が特定できない配慮）や、最終的な内容の正確性は必ず人間が担保するという「ヒトによる最終確認（Human-in-the-loop）」の徹底が重要視されている。",
+  "webSearchQueries": [
+    "厚生労働省 生成AI ガイドライン 介護 業務効率化",
+    "福祉用具 専門相談員 生成AI 活用 事例",
+    "介護現場 生成AI ガイドライン 厚生労働省",
+    "福祉用具 モニタリング ケアマネジャー 交付義務化 厚生労働省",
+    "自治体 生成AI 利用ガイドライン 個人情報 匿名化"
+  ],
+  "searchEntryPointHtml": "<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOcrRmew8dPlsDE7luuo9weq6KN86BAuwk0Cu1glVQuZFZYVHK4zltf2-BPAiB6AUvaO4ATk89YzZraTMtLRyjTGVSrqQ53G2f97b0pKNdNYdtS8Y5bSszaSxkmqQdygXOwunWGY-Apt0fEjEVGZF_Iy-LEoc3qzfdGZqne3r-lF5ODMhKxkRgnaUVDsiggRw2Dns1dyiy0Q4A7S3ZkXSGO11gPSdcOMyyz20SJUZEzCyABScBpXK4R1GT7Bqjafyzp6mL_mlZ_dc_yxcHxwCnCkNIk4a5HnDorFq6oQL7zmsNVKiljaTbcVvrA9Mtp_TJX6LgvZ_f7jFiK8gLj2T5eCpfNsbFZMDxh65h3Ylcl6DzNP9OuO_rZAZnMPzi1vvs17G5LxHmP7HAwWbX9zB7ID6v2fUbUm6YiRmnPw==\">厚生労働省 生成AI ガイドライン 介護 業務効率化</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnIzanz5cSt7ucoQIxi8bXUEC7egFAL01ZMdzxIuc70M5o_5wwBCU-ck6JRgC6kJtXUxloJxYNsK2qIPoQ-m96bDRIFaR-PUyxA66s5TU3MNgkLWiMRuwCuJKGSHWkcuXYr8GzhGW9Lih9IR_I_RC2ubwlHblxbkFIg-a8MX0eYvLQPT3vILZQnsYMBgRbhfyJ0Gmze-Ilbc1dhblQ884WshhCzxHCxcEMmFe9ixURg-rQjLVYxx3URhp8fMMjrAAWKuCCK8VOkwAEmmdLcyrUzEOraIwedIT_aOT7nBVsp0vp3CBFy3PiI25M9FFwI4kns0oeUgZGijdc78diyfV_6yoiz_PknQ5XwpdPGrf04A==\">福祉用具 専門相談員 生成AI 活用 事例</a>\n  </div>\n</div>\n\n<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaf9eJn_lXv6upjAJzl7ZMehuPUVP3jggZUj3EjUXjnLTg7MP2kslOwSv5JgftPSgYye3W0YvOko0iNwtiffkTkPSLkp3iqxLp36NJapdS6Z_xI9nabnSSgPUgT-OM_-POEcZc_uqZe_93b9gQk0m6ze2aznurifqwfJpW2wogszxRdK480QsY0NCojlKHjtjx_IgCDUwpd0_xvmWNuCbF_MZUlfMH9iObcoRzIHQ-G70Lf6eCJUZrRJFs7LFiWQPKay6qNdWhk-_lmwo0pAgV8vloGoQ-KrjXZ7nytpNneaffCiGSvIv4j4foouRw3vM-8QI5SrufM4eeYqS0Qxd8tRULF-j5VmgEeYLwOrf02ztrIjDg-rLMkTgKidL_65uz070vaI9c7CWxgGaVUIBitpIxv_cTyGpsT9ZV12r2N-tiyNkeFZyBvqLj8AlhY8Fb7amvsPv429UGcKUPqX1LM10HSD9FtSIhQ2gaGME3t3vhOBvoNIVM9sY=\">福祉用具 モニタリング ケアマネジャー 交付義務化 厚生労働省</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLq_2Nk8jEXC_UAek3pKK9h9YC8RkA8ilabLYe6aM9pTrWaST0r7GbVbWKKHxEDwc2GBH7Lm64fMvS5GHPoEjEv8I3pGYBBTWYnvWs_HPSRsFV-SOKHZViOlBeDyqEFdxj3rmpwgfVgS01GPVZwm6KJADh05daFwXxEy4L_8zyw5x-TnCHnsxDKeVmBsiJTymk-auxgkQwROtFCjQzm-G3kQqPkFq1kp8B1THMdewJEyNOsGmzG-Rd9YL5hKR4fPCqlWNNfFHstQzHt9dgJEMMKxGg-Lomv63QkmTxNnS4B9BKrrmwLk_I4p0VyHrxMFo8j6V5M2jBOj1mbD-WrSUsDsOopTWFx_1ryXr2FPXWdwjLZ7X-VKjYr1C_cRHEuSR5\">介護現場 生成AI ガイドライン 厚生労働省</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnAFUtBCIDeBGpKh5mv8668Mt1K3joeR6xt9JlgqJak41ZrzlcY3aqCNDkaZMCIcNR2AT9PJ_kJajOBbM-C3PA4PjdpotKx1VkrLlrRJdESqJ50kdn_4jy-6k3at_XJ3mDhXuzxwH3_QNusWOj1dbvvypYTfIwDizoS0L80EX5ogGX0RtydOurIJiUBtsAnH2WIVOShM7IqjLzRvys_QQI6Z0MusNHW8gNpRI8KMj4TPJ4DRLCpgura7xin5pBjwmD-EBRmP_uooiEttJjFGnJSVgKQi-zjn6a_HeXQn50qlRZLvwqLIxp_HUuOUxT4rgUdXZMukX0hI7Bh6JZy4GaV9tOcmbsoUkais5LZfjq2rY0l4b9LvLJ_X_hArmtQUPDNWKH_oc45Yw9a_y10fyC5tvsmL0dWxsfrHv93g==\">自治体 生成AI 利用ガイドライン 個人情報 匿名化</a>\n  </div>\n</div>\n",
+  "items": [
+    {
+      "id": "s-88a2041cfa",
+      "source": "sales-ai-compass.jp",
+      "sourceType": "web",
+      "title": "業界別・営業AI攻略書 第2巻｜福祉用具営業のケアマネ攻略、生成AI活用5戦術 | Sales AI Compass",
+      "url": "https://sales-ai-compass.jp/welfare-equipment-sales-ai/",
+      "publishedAt": "2026-12-11T23:00:25.590Z",
+      "summary": "「うち、もう長いこと付き合ってる用具屋さんがあるから」 ——居宅介護支援事業所のカウンターで、こう返された経験は、現役の福祉用具専門相談員なら数え切れないほどあるはずだ。 福祉用具営業の現実は、世間が想像するよりはるかに過酷だ。 全国に約10万人いる福祉用具専門相談員は、毎日複数のケアマネジャーを訪問し、利用者宅でモニタリングを行い、担当者会議に出席し、深夜に書類作業を片付ける 。 さらに2024年4月の介護報酬改定で 貸与・販売の選択制、モニタリング義務化、BCP未策定減算 など、業務負荷を増やす制度変更が同時多発的に押し寄せた。 そして最大の問題は、ケアマネとの関係性が 金銭契約のない純粋な信頼関係 で成立していることだ。 元ケアマネはこう語る。 うるさく来れば良いってもんでもない。価格、品揃え、専門知識、納品の早さ、フットワーク、メンテナンス技術、担当者会議への出席態度をシビアに見て",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:25.590Z"
+    },
+    {
+      "id": "s-c1c66b85da",
+      "source": "prtimes.jp",
+      "sourceType": "web",
+      "title": "会話から記録を作成するAIアシスタント「スタンドLM」、福祉用具専門相談員の業務に対応開始。福祉用具サービス計画書・モニタリングから各種会議記録まで、ケア・相談の会話から自動作成 | 株式会社ENBASEのプレスリリース",
+      "url": "https://prtimes.jp/main/html/rd/p/000000025.000154525.html",
+      "publishedAt": "2026-12-11T23:00:26.101Z",
+      "summary": "PR TIMESのご利用について 資料をダウンロード 会話から記録を作成するAIアシスタント「スタンドLM」、福祉用具専門相談員の業務に対応開\u0000始。福祉用具サービス計画書・モニタリングから各種会議記録まで、ケア・相談の会話から自動作成 2024年度介護報酬改定でモニタリング結果のケアマネジャーへの交付が義務化されるなか、福祉用具専門相談員を記録業務から解放し、利用者との対話と適切な用具提案に集中できる環境を実現します。 株式会社ENBASE いいね！数を読み込み中です ケアサービスの現場の声から生まれた、訪問看護・介護のための音声AIアシスタント「スタンドLM」 訪問看護・訪問介護向けAI記録アシスタント「スタンドLM」（https://standlm.com）を提供する株式会社ENBASE（本社：東京都、代表取締役：無尽 洋平、法人番号：8010401168634）は、福祉用具専門相談員",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:26.101Z"
+    },
+    {
+      "id": "s-e0d4671c8f",
+      "source": "firstmade.jp",
+      "sourceType": "web",
+      "title": "福祉用具レンタル・介護用品店のAI活用──介護の日に考える、ケアマネ連絡と請求事務 - FIRST MADE",
+      "url": "https://firstmade.jp/ai-columns/welfare-equipment-rental-ai-smb",
+      "publishedAt": "2026-12-11T23:00:27.390Z",
+      "summary": "AI COLUMN 2026.11.11 AI COLUMN 11月11日は、厚生労働省が定めた「介護の日」です。 介護を支える仕事の中で、福祉用具のレンタル・販売は、少し特別な位置にあります。 ベッドや車椅子、手すりを届けて終わりではなく、使い始めてからの様子を見守り、ケアマネジャーに報告し、月ごとに請求を立てる仕事が続くからです。 その結果、福祉用具専門相談員の1日は、利用者宅での説明と同じくらい、事務で埋まります。 今日は、その事務のうち3つを、AIの下書きと点検に任せる方法を考えます。 制度の細かな決まりは変わることがありますので、この記事では仕事の進め方に絞って書きます。 まず、1日の事務のどこが重いかを並べてみます。 福祉用具の仕事で、いちばん数が多い事務は、ケアマネジャーへの連絡です。 用具を納めた報告、使い始めてからの様子、変更の相談、引き上げの連絡などです。 受け持つ利用",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:27.390Z"
+    },
+    {
+      "id": "s-60cc2d228d",
+      "source": "digitaland.co.jp",
+      "sourceType": "web",
+      "title": "介護事業所の生成AIガイドライン｜A4・1枚の見本と決め方 ｜ デジタルアカデミア",
+      "url": "https://digitaland.co.jp/academia/kaigo-generative-ai-guideline/",
+      "publishedAt": "2026-12-11T23:00:28.548Z",
+      "summary": "この記事でわかること 無料資料 デジタルアカデミア サービス資料 サービスの特徴や、研修のカリキュラムの内容をまとめています。 2026年12月4日時点で確認した範囲では、介護事業所向けに生成AIの使い方を定めた国の専用ガイドラインは見当たりません。土台にできるのは、個人情報保護委員会の生成AIに関する注意喚起、「医療・介護関係事業者における個人情報の適切な取扱いのためのガイダンス」、総務省・経済産業省の「AI事業者ガイドライン」の3つです。 デジタルアカデミアの研修担当によると、情報管理の仕組みが整っていない事業所では、記録の効率化より先に、セキュリティと利用ルールから手をつけるほうがよいといいます。 そのうえで、事業所として「使ってよいサービス」「入れない情報」「確認者」「誤って入れたときの連絡先」などをA4・1枚に決め、承認者と施行日を書きます。作ったルールは掲示して終わりにせず、入",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:28.548Z"
+    },
+    {
+      "id": "s-f915eb7565",
+      "source": "jaic.pro",
+      "sourceType": "web",
+      "title": "介護事業所向け生成AI利用ガイドラインの作り方｜禁止事項・入力ルール・実践雛形 | 日本AIイノベーションセンター",
+      "url": "https://jaic.pro/2026/07/29/care-generative-ai-guideline-template/",
+      "publishedAt": "2026-12-11T23:00:30.540Z",
+      "summary": "介護現場では、記録作成、申し送り、家族向け文書、研修資料、ケアプラン作成支援など、生成AIを活用できる場面が広がっています。一方で、介護事業所が扱う情報は、利用者の心身状態、病歴、家族関係、生活状況など、極めて慎重に扱うべき情報です。 生成AIは、使い方を間違えれば個人情報漏えい、虚偽情報の利用、著作権侵害、誤ったケア判断につながる可能性があります。そのため、介護事業所では「便利だから使う」のではなく、「何に使ってよいか」「何を入力してはいけないか」「誰が確認するか」を明文化した利用ガイドラインが必要です。 本稿では、介護事業所向け生成AI利用ガイドラインの策定と実践的雛形を整理した調査報告をもとに、現場で導入しやすい形に再構成します。 介護現場で生成AIが注目される背景には、慢性的な人材不足と記録業務の負担があります。介護職員は、利用者対応だけでなく、日々の記録、計画書、報告書、家族連絡",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:30.540Z"
+    },
+    {
+      "id": "s-f4ecde27e7",
+      "source": "yougu-guide.kaigor.com",
+      "sourceType": "web",
+      "title": "福祉用具のモニタリングはいつまで・何回？6か月ルールと時期の決め方を制度から整理 | ようぐガイド",
+      "url": "https://yougu-guide.kaigor.com/posts/fukushi-yogu-monitoring-frequency",
+      "publishedAt": "2026-12-11T23:00:42.295Z",
+      "summary": "モニタリングって、結局「6か月に1回」でいいんですよね？ そう思いながら、毎月の終わりにExcelの一覧で期限を数えている福祉用具専門相談員のみなさん。わかります。選択制が始まってから、杖や歩行器のときだけ急に「6か月以内」と言われて、何がどこまで決まりなのか、ややこしいですよね。 結論から言うと、福祉用具貸与のモニタリングに 「何か月に1回」という回数の決まりはありません 。決まっているのは3つだけ。①計画書に 次回の時期 を書くこと、②選択制の用具を貸与したら 開始から6か月以内に少なくとも1回 行うこと、③結果を 記録してケアマネジャーに報告 すること。そして、貸与が続く限り、モニタリングも続きます。なお、2026年11月20日の介護給付費分科会では、選択制以外の貸与種目にも「少なくとも6か月ごとに1回、継続して」行う案が示されました（まだ決定ではありません）。時期は事業所一律ではな",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:42.295Z"
+    },
+    {
+      "id": "s-3972aca9b9",
+      "source": "www.ndsoft.jp",
+      "sourceType": "web",
+      "title": "【介護報酬改定】福祉用具貸与、モニタリングの記録を居宅ケアマネへ交付 厚労省案 貸与計画の記載事項の追加も｜NDソフトウェア",
+      "url": "https://www.ndsoft.jp/info/law_kaigo2024/kaigo_joint/287023",
+      "publishedAt": "2026-12-11T23:00:47.189Z",
+      "summary": "介護保険法および障害者総合支援法に関する最新ニュースやお役立ちコラム・資料をご紹介する特設ページです。 《 社保審・介護給付費分科会｜11月16日 》 来年度の介護報酬改定に向けた協議を重ねている審議会（ 社会保障審議会・介護給付費分科会 ）の16日の会合 − 。福祉用具貸与を取り上げた厚生労働省は、現行の運営基準の見直しも論点として 掲げた 。【Joint編集部】 福祉用具貸与計画の実施状況を把握する（モニタリング）際に、福祉用具の使用状況などを記録してケアマネジャーへ交付する決まりとすることを提案。福祉用具貸与計画の記載事項の中に、モニタリングの実施時期を新たに追加する案も示した。 こうした施策は、現場の関係者や専門家らで構成する 有識者会議 が先月にまとめた 報告書 を踏まえたもの。その内容をみると、介護予防福祉用具貸与ではモニタリングの記録を介護予防支援事業者へ報告することとなって",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:47.189Z"
+    },
+    {
+      "id": "s-664642fbbe",
+      "source": "www.techno-aids.or.jp",
+      "sourceType": "web",
+      "title": "９.福祉用具・住宅改修について",
+      "url": "https://www.techno-aids.or.jp/tekisei/pdf/cheif2403.pdf",
+      "publishedAt": "2026-12-11T23:00:52.732Z",
+      "summary": "令和６年度介護報酬改定において、福祉用具貸与・特定福祉用具販売に関する以下の見直しが行われる。固定用スロープ、歩行器（歩行車を除く）、単点杖（松葉づえを除く）、多点杖について貸与と販売の選択制が導入され、利用者への十分な説明や福祉用具専門相談員による貸与後のモニタリング、特定福祉用具販売計画における目標達成状況の確認等が行われる。また、福祉用具貸与計画へのモニタリング実施時期の記載追加や、モニタリング結果の記録及び介護支援専門員への交付が義務付けられる。その他、福祉用具の貸与価格の上限設定や、住宅改修に関する適切な実施の徹底、保険者機能強化推進交付金における専門職関与の評価指標等について周知と対応が求められている。",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:52.732Z"
+    },
+    {
+      "id": "s-e5945b7ece",
+      "source": "ai.koujugroup.co.jp",
+      "sourceType": "web",
+      "title": "福祉用具貸与事業所の業務効率化：モニタリングの記録とケアマネへの報告・計画書・カタログ確認の時間を減らす（令和6年改定の対応も）｜皇寿株式会社 AI支援",
+      "url": "https://ai.koujugroup.co.jp/blog/fukushi-yougu-kouritsuka/",
+      "publishedAt": "2026-12-11T23:00:53.174Z",
+      "summary": "福祉用具専門相談員が、日中は納品と訪問で外に出て、事務所に戻ってから計画書とモニタリングの記録を書く。令和6年度の改定で、モニタリングの記録をケアマネジャーに渡す手間も増えた。福祉用具貸与事業所の管理者からよく聞く悩みです。 福祉用具の事務は、①福祉用具貸与計画、②モニタリングの記録とケアマネジャーへの交付、③商品・カタログの確認の3つに分けると、どこから減らすかが見えます。 この記事では、令和6年度の改定で求められたこと、時間を減らす順番、AIに任せられるところと任せないところをまとめます。 令和6年度の介護報酬改定で、福祉用具貸与では次のことが示されました。 モニタリングの結果をケアマネジャーに渡すことが求められるようになり、記録の書き方と渡し方を決めておく必要があります。 たとえば、ある福祉用具貸与事業所では、相談員が訪問のあとに車の中で1分話して残す形にしました。 その日のうちにモ",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:00:53.174Z"
+    },
+    {
+      "id": "s-1175079604",
+      "source": "www.mhlw.go.jp",
+      "sourceType": "web",
+      "title": "2040年に向けた、医療・介護・障害福祉の現場における取組み―テクノロジー（ICT、AI、ロボット等）の活用による生産性向上―",
+      "url": "https://www.mhlw.go.jp/wp/hakusyo/kousei/26/dl/1-02.pdf",
+      "publishedAt": "2026-12-11T23:01:01.880Z",
+      "summary": "本書では、2040年頃を見据え、医療・介護・障害福祉の現場における生産性向上と業務効率化に向けたテクノロジー（ICT、AI、ロボット等）の活用と取組みについて詳細に整理しています。人口構造の変化に伴い担い手不足が一層深刻化する中、単なる効率化や省力化にとどまらず、業務の進め方や役割分担の見直しを通じて創出された時間を本来重視すべき直接的なケアや支援へ再配分し、サービスの質や安全性の向上および働きやすい職場環境の実現を図ることが基本的考え方とされています。医療分野では、医療DXの基盤的領域の普及が進む一方で、診療や看護の現場業務に直結する技術は限定的であり、看護業務の効率化や遠隔ICU、生成AIを用いた文書作成支援等の先進事例が紹介されています。介護分野では、施設系サービスを中心に介護テクノロジーの導入が進み、見守り支援機器や介護業務支援機器による業務負担軽減や職員の働き方改革への効果が確認",
+      "tier": "official",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:01:01.880Z"
+    },
+    {
+      "id": "s-b292995daa",
+      "source": "www.hashira-capital.com",
+      "sourceType": "web",
+      "title": "介護記録に生成AIを使うときの注意 入れてはいけない情報と、使う前に決めること｜HASHIRA CAPITAL",
+      "url": "https://www.hashira-capital.com/articles/kaigo-kiroku-seisei-ai.html",
+      "publishedAt": "2026-12-11T23:01:02.211Z",
+      "summary": "トップ ／ 記事 ／介護記録に生成AIを使うときの注意 2026-11-27 HASHIRA CAPITAL ルール・安全 介護記録に書かれている利用者の病歴や障害の事実は、要配慮個人情報に当たります。2026年11月26日に、個人情報保護委員会と厚生労働省の資料の原文で確かめた内容は、次のとおりです。 この記事で使ったのは、個人情報保護委員会と厚生労働省の「医療・介護関係事業者における個人情報の適切な取扱いのためのガイダンス」（令和8年4月一部改正）、個人情報保護委員会の「生成AIサービスの利用に関する注意喚起等」（令和5年6月2日）、令和8年の厚生労働白書の第2章です。 ガイダンスは、介護関係事業者が持つ個人情報の例として、次のものを挙げています。 「ケアプラン、介護サービス提供にかかる計画、提供したサービス内容等の記録、事故の状況等の記録 等」 記録の形は問いません。手書きのメモでも",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:01:02.211Z"
+    },
+    {
+      "id": "s-fc9882ef5a",
+      "source": "sakata-engineer.work",
+      "sourceType": "web",
+      "title": "自治体の生成AIで個人情報を守る運用ルール｜決めるべき3点 - サカタのエンジニアブログ",
+      "url": "https://sakata-engineer.work/2026/12/06/municipal-generative-ai-personal-data-rules/",
+      "publishedAt": "2026-12-11T23:01:04.040Z",
+      "summary": "自治体で生成AIを使うとき、個人情報の漏えいを防ぐ手段として、自動検知や禁止ワード機能に目が向きがちです。ただ、検知機能は「ルールの補助」です。何を入力してはいけないのか、誰が確認するのか、記録をどう残すのかという前提がなければ、検知しても誰がどう動くかが決まりません。 先に人とルールで、次の3点を決めておくことをおすすめします。 この記事は特定の製品や機能に依存しない内容です。自団体の情報セキュリティポリシーに照らして書き出せるよう、決め方の順番を整理します。法的な判断や条例の解釈は、自団体の条例・ポリシー・法務部門に確認してください。 自動検知には、次のような限界があります。 検知時の対応者・記録・例外対応は、団体側で決める必要があります。運用面の考え方は、関連記事「 QommonsAI（コモンズAI）の禁止ワード・検知ログの運用設計｜確認者と頻度の決め方 」でも整理しています。 公的",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:01:04.040Z"
+    },
+    {
+      "id": "s-12006e9e01",
+      "source": "www.pref.chiba.lg.jp",
+      "sourceType": "web",
+      "title": "生成AIの利用ガイドライン【第4.0版】",
+      "url": "https://www.pref.chiba.lg.jp/dejisui/dxportal/smart/documents/guideline04.pdf",
+      "publishedAt": "2026-12-11T23:01:07.978Z",
+      "summary": "本ガイドラインは、千葉県の職員が情報セキュリティポリシーの範囲内で業務上生成AIを利用する際の遵守事項を定めたものです。対象とする生成AIサービスや利用できる職員の範囲、利用前のルールとして研修受講やリスク理解、個人情報・要機密情報の取扱いに関する留意点を定めています。利用中のルールでは、利用目的の範囲内での適切な利用、個人情報の入力制限、正確なデータの入力、生成物の内容確認や加除修正、権利侵害の回避などの注意事項を示しています。また、生成AI特有のリスクケースが発生した際における検知内容の報告、対処、対応結果の報告までの具体的な手順を規定しています。巻末には別表としてサービスごとの担当課、利用者、業務範囲、入力可能情報の分類を定めています。",
+      "tier": "official",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:01:07.978Z"
+    },
+    {
+      "id": "s-a9da96ef78",
+      "source": "www.digitalservice.metro.tokyo.lg.jp",
+      "sourceType": "web",
+      "title": "AI導入･活用ガイドライン、生成AI利用の手引き|政策・戦略・計画・ガイドライン|東京都デジタルサービス局",
+      "url": "https://www.digitalservice.metro.tokyo.lg.jp/business/ai/ai-guideline",
+      "publishedAt": "2026-12-11T23:01:08.802Z",
+      "summary": "都全体で探す 閉じる 都全体で探す 都全体で探す 防災・緊急情報 カテゴリ別 カテゴリ別 目的別 目的別 組織別 組織別 事業者の方 事業者の方 キーワード検索 すべて 政策企画局 子供政策連携室 総務局 財務局 デジタルサービス局 主税局 生活文化局 都民安全総合対策本部 スポーツ推進本部 都市整備局 住宅政策本部 環境局 福祉局 保健医療局 産業労働局 中央卸売市場 スタートアップ戦略推進本部 建設局 港湾局 会計管理局 東京消防庁 交通局 水道局 下水道局 教育委員会（教育庁） 選挙管理委員会事務局 人事委員会事務局 監査事務局 公安委員会（警視庁） 労働委員会 収用委員会 東京都議会（議会局） 報道発表検索 イベント情報 おすすめの情報を テーマごとに発信 個人の方トップ 事業者の方トップ 個人の方 イベント イベント情報 チャンネル くらしの安心安全チャンネル シニアいきいきチャ",
+      "tier": "official",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-11T23:01:08.802Z"
+    }
+  ]
+}
