@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-13",
+  "collectedAt": "2026-12-12T22:01:35.865Z",
+  "sourceSuccessCount": 9,
+  "items": [
+    {
+      "id": "s-c601692374",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "publishedAt": "2026-12-12T17:50:56.000Z",
+      "summary": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities. [...]"
+    },
+    {
+      "id": "s-eb5992b33d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "publishedAt": "2026-12-12T15:16:54.000Z",
+      "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. [...]"
+    },
+    {
+      "id": "s-ec8c31cc89",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+      "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+      "publishedAt": "2026-12-12T14:10:19.000Z",
+      "summary": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps. [...]"
+    },
+    {
+      "id": "s-eb9f99f2e2",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
+      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+      "publishedAt": "2026-12-12T11:48:35.000Z",
+      "summary": "A flaw in Ledger devices can allow an attacker to derive a private key once that key has signed enough transactions, the hardware wallet maker said yesterday. It affects Taproot accounts that sent bitcoin using a Ledger Bitcoin app older than version 2.6.0, as well as 7 other apps that run on the devices. Updates are available, and users at risk are advised to install them and then move their"
+    },
+    {
+      "id": "s-9fa4544099",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "publishedAt": "2026-12-12T10:53:27.000Z",
+      "summary": "A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for"
+    },
+    {
+      "id": "s-a998381d83",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "publishedAt": "2026-12-12T10:10:06.000Z",
+      "summary": "Attackers using the ARTEX AI framework searched for machine keys, database credentials, and other secrets on servers they had broken into via the NemesIIS flaw in classic ASP.NET, Microsoft said on Friday. On one server, the first command came about a second after the server compiled the attackers' code, and the searching ran for the next 21 minutes. The company does not say whether any of the"
+    },
+    {
+      "id": "s-d304b035c8",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "publishedAt": "2026-12-12T09:44:28.000Z",
+      "summary": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat"
+    },
+    {
+      "id": "s-830337f0d6",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+      "publishedAt": "2026-12-11T09:34:17.000Z",
+      "summary": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]"
+    },
+    {
+      "id": "s-0c5fa3e2c4",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft confirms Windows Hello issues after December updates",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
+      "publishedAt": "2026-12-11T08:23:15.000Z",
+      "summary": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update. [...]"
+    },
+    {
+      "id": "s-1a597a6f18",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers reportedly breach US Cyber Command, target Pentagon",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
+      "publishedAt": "2026-12-11T07:04:46.000Z",
+      "summary": "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks. [...]"
+    },
+    {
+      "id": "s-7a2c7fe020",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
+      "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+      "publishedAt": "2026-12-11T06:35:13.000Z",
+      "summary": "Attackers are using a malicious Chrome extension to take over online banking sessions and quietly reroute victims' money, the Milan-based fraud-prevention company Cleafy said this week. The kit, which the company calls WalletLink, runs inside the browser on a victim's Windows computer and changes the recipient, and sometimes the amount, of a transfer the victim makes themselves. It is also"
+    },
+    {
+      "id": "s-9675ffafb6",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+      "publishedAt": "2026-12-11T05:03:54.000Z",
+      "summary": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful exploitation requires an affected application to use ASP.NET Forms"
+    },
+    {
+      "id": "s-b696cf064b",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Fortinet製品や「IIS」など悪用脆弱性4件に注意喚起 - 米当局",
+      "url": "https://www.security-next.com/194038",
+      "publishedAt": "2026-12-10T23:50:17.000Z",
+      "summary": "Fortinet製品や「IIS」など悪用脆弱性4件に注意喚起 - 米当局 マイクロソフトの「Internet Information Services（IIS）」をはじめ、Palo Alto NetworksやFortinet、JetBrainsが提供する製品の脆弱性が悪用されているとして米当局が注意喚起を行った。 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は現地時間2026年12月10日、「悪用が確認された脆弱性カタログ（KEV）」に脆弱性4件を登録した。 「IIS」に確認された脆弱性「CVE-2026-105519」を追加。特定の認証方式とアクセス制限を利用している場合に、リモートよりコードを実行されるおそれがある。 今週火曜日の「パッチチューズデー」で「IIS」に関する複数のセキュリティアドバイザリが公開されているが、「CVE-2026-105519」は現地時間2026年12月10日に定例外で公開された脆弱性であり注意が必要。 Fortinetのログ分析製品「FortiAnalyzer」や統合管理製品「FortiManager」では、認証回避の脆弱性「CVE-2026-147577」が攻撃の標的となっている。細工したリクエストにより、コードやコマンドを実行されるおそれがある。 （Security NEXT - 2026/12/11 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-3530d3fbbc",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
+      "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "publishedAt": "2026-12-10T23:15:51.000Z",
+      "summary": "An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks. [...]"
+    },
+    {
+      "id": "s-0d6b1da686",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "日医標準レセプトソフトWebORCAオンプレ版に複数の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57016.html",
+      "publishedAt": "2026-12-10T23:00:08.000Z",
+      "summary": "56 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月8日、日医標準レセプトソフトWebORCAオンプレ版における複数の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。影響を受けるシステムは以下の通り。 日医標準レセプトソフトWebORCAオンプレ版 11月25日版より前のバージョン 日本医師会ORCA管理機構株式会社が提供する日医標準レセプトソフトWebORCAオンプレ版には、下記の影響を受ける可能性がある複数の脆弱性が存在する。 ・入力値検証の不備（CVE-2026-137167） →認証されたユーザによるコマンドおよびスクリプト実行、ファイルへの書き込み ・ユーザが制御可能な識別子による認可処理の回避 （CVE-2026-140859） →認証されたユーザによる、管理ユーザ相当の権限取得 ・無害化処理の不備（CVE-2026-141676） →認証されたユーザによるコマンドおよびスクリプト実行、ファイルへの書き込み JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-727400e265",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "SOC 2対応支援クラウド「Fit&Gap」が「Okta Integration Network」とSAML連携",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/11/57015.html",
+      "publishedAt": "2026-12-10T23:00:04.000Z",
+      "summary": "54 views Okta Japan株式会社は12月1日、SecureNavi株式会社のSOC 2対応支援クラウド「Fit&Gap」が「Okta Workforce Identity」と事前連携する8,000以上のアプリテンプレート群「Okta Integration Network」にSAML連携で登録されたと発表した。 SecureNavi株式会社が提供する「Fit&Gap」は、SOC 2対応をスマート化・効率化するクラウドサービスで、要件とのギャップ分析、証跡の収集・文書管理、外部監査人が直接エビデンスを閲覧できる監査対応機能、有識者による伴走サポートを提供することで、監査対応にかかる工数・コストを削減する。 「Fit&Gap」が「Okta Integration Network」（OIN）にSAML連携で登録されたことで、Oktaを利用する企業にて、Oktaから「Fit&Gap」へのシングルサインオン（SSO）設定を、簡便に実施できるようになる。 Okta Japan 代表取締役社長の渡邉崇氏は「SOC 2対応においては、継続的な内部統制の運用と厳格なアクセス管理そのものが信頼の証となります。企業の重要な規程や監査証跡を一元管理する『Fit&Gap』に対し、Oktaの強固な認証基盤によるSSOを容易に適用できるようになったことは、お客様のセキュリティ水準をさらに引き上げ、情報システム部門の運用負荷を大幅に軽減するものです。」とコメントしている。 《ScanNetSecurity》 一次情報または関連リンク Okta Japan 関連記事 2 線部門向けリスク評価クラウド「2線の匠クラウド」が Okta Integration Network に SAML 連携で登録 2026.11.19 Thu 8:00 LINE WORKS が Okta Integration Network に SCIM 連携で登録 2026.9.4 Fri 8:00 防災備蓄管理「Kuranosuke」が Okta Integration Network に対応、SSO 設定が容易に 2026.2.2 Mon 8:00 「スピーダ 経済情報リサーチ」と「スピーダ スタートアップ情報リサーチ」が Okta Integration Network に登録 2025.4.10 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-921bc8301b",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+      "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "publishedAt": "2026-12-10T07:27:01.000Z",
+      "summary": "A critical flaw in Apache HTTP Server's HTTP/2 module allows a remote attacker to corrupt the server's memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client's address are affected. Version 2.4.72, released yesterday, fixes the flaw. The Apache Software Foundation"
+    },
+    {
+      "id": "s-5023c3acf9",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+      "publishedAt": "2026-12-10T06:41:22.000Z",
+      "summary": "Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global honeypot network. The activity took the form of a crafted HTTP POST request containing a JSON-based .NET"
+    },
+    {
+      "id": "s-78728ff657",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "SAP、新規アドバイザリ34件を公開 - 7件が「クリティカル」",
+      "url": "https://www.security-next.com/193980",
+      "publishedAt": "2026-12-09T23:39:46.000Z",
+      "summary": "SAP、新規アドバイザリ34件を公開 - 7件が「クリティカル」 SAPは、2026年12月の月例セキュリティ更新を公開した。深刻な脆弱性などへ対処しており、パッチの適用を強く推奨している。 同社は現地時間2026年12月8日、新規にセキュリティアドバイザリ32件、GitHubのセキュリティアドバイザリ2件のあわせて34件を公開した。あわせて過去に公開した4件の更新も行っている。 あらたに公開した7件については、重要度をもっとも高い「クリティカル（Critical）」とレーティングしている。 なかでも「SAP Commerce Cloud」のフォーム作成機能「yForms」における認可チェックの不備「CVE-2026-120171」や、「SAP BTP Kyma Runtime」のAPIゲートウェイにおいて認可を回避できる脆弱性「CVE-2026-120164」については、共通脆弱性評価システム「CVSSv3.1」のベーススコアをいずれも最高値となる「10.0」と評価している。 さらに「SAP Cloud SDK for JavaScript」のコードインジェクションの脆弱性「CVE-2026-120166」や、「SAP HANA」のネットワークプロトコル処理、「SAP Web Dispatcher」におけるメモリ破壊の脆弱性「CVE-2026-120172」「CVE-2026-120161」などを修正した。 （Security NEXT - 2026/12/10 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-497071e727",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "アールビーズ「RUNNET」に不正アクセス、最大1万4,097名の会員情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/10/57006.html",
+      "publishedAt": "2026-12-09T23:05:05.000Z",
+      "summary": "211 views 株式会社アールビーズは11月29日、同社が運営する「RUNNET」への不正アクセスについて発表した。 これは11月26日午後9時から11月27日午前8時55分にかけて、「RUNNET」の「コミュニティ（ダイアリー・友達機能）」に外部から不正アクセスがあり、コミュニティ機能に関するデータベースなどから、会員の個人情報が取得された痕跡を確認したというもの。 漏えいしたのは、主にコミュニティ機能（ダイアリー・友達機能）を利用した最大14,097名の会員のメールアドレス、氏名、電話番号、生年月日、性別、都道府県、コミュニティ機能の利用内容（日記、メッセージ、大会記録など）を含む個人情報。 《ScanNetSecurity》 一次情報または関連リンク RUNNET への不正アクセスによる個人情報漏えいに関するお詫びとお知らせ（第一報） RUNNET サービス一部再開のお知らせ RUNNET サービス一部再開のお知らせ 関連記事 イードのECシステム「marble ASP」に不正アクセス、クレジットカード情報流出の可能性 2026.12.4 Fri 8:05 日本アムウェイ会員向けサイト「amwaylive」に不正アクセス 2026.12.4 Fri 8:05 共立美容外科ホームページに不正アクセス、問い合わせ・予約フォームから連絡した2,736名の個人情報が漏えい 2026.12.4 Fri 8:05 NECネッツエスアイ委託先が運用する「SpeeCAN RAIDEN」への不正アクセス、漏えい調査・安全確認経て宮崎県国富町で再開へ 2026.12.4 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-36f4db96cf",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "物語コーポレーションのシステムに不正アクセス、複数のフォームで集計された顧客と従業員の個人情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/10/57005.html",
+      "publishedAt": "2026-12-09T23:05:03.000Z",
+      "summary": "229 views 株式会社物語コーポレーションは11月26日、同社の委託先が運用管理する同社システムへの不正アクセスについて発表した。 これは11月11日に、委託先が運用管理する同社システムにて、複数のフォームで集計された顧客および同社従業員の個人情報への第三者からの不正アクセスを確認したというもの。同日中に個人情報の漏えいを確認している。 同社では、関係会社の協力のもと外部からの侵入を防ぐ対策を講じるほか、監視体制の強化を継続して実施するとともにAIを活用した検知システム導入の検討等、より強固なセキュリティ体制の構築を推進していたが、外部の第三者からの断続的な攻撃を受けたことが原因という。 《ScanNetSecurity》 一次情報または関連リンク 委託先が運用管理する当社システムへの第三者からの不正アクセスによる個人情報漏えいに関するお詫び 関連記事 「焼肉きんぐ」公式アプリ会員管理システムに不正アクセス、1,078万8,963件の個人情報が漏えい 2026.10.26 Mon 8:05 焼肉きんぐなどを運営する物語コーポレーションで個人情報を誤削除、契約終了までに新規サーバに移行作業を行わず 2022.9.8 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-629e64b3f0",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AI エージェントの拡張スキルが静的スキャナをすり抜けて認証情報を盗み出す手口と実態",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/10/57004.html",
+      "publishedAt": "2026-12-09T23:00:03.000Z",
+      "summary": "131 views Okta Japan株式会社は11月18日、AIエージェントの拡張スキルが静的スキャナをすり抜けて認証情報を盗み出す手口と実態についての記事を発表した。Oktaの情報セキュリティエンジニアリング担当シニアディレクターのIan Ahl氏が執筆している。 企業のAIエージェントが侵害されると、攻撃者は内部から認証情報の窃取、データの持ち出し、企業アクセス権の悪用を直接行えるようになるため、CISO（最高情報セキュリティ責任者）の49%が「悪意あるAIエージェント」を最も懸念すべき脅威のトップ3に挙げている。 同記事では、サイバー犯罪者が企業のAIエージェントを侵害する手口のひとつとして、従業員がエージェントに新しいタスクを覚えさせるためにインストールするサードパーティ製の「AIスキル」を挙げ、スキルはエージェントが持つアクセス権で動作するため、悪意あるコードが仕込まれたスキルが1つあるだけで、クラウドの認証情報、APIキー、企業の機密データが密かに持ち出されてしまうとしている。 PermisoのP0 Labsの調査で、研究者らが動的解析サンドボックス「SandyClaw」で35,286回の実行テストを行ったところ、AIエージェントスキルの40個に1個が悪意あるものであることが判明している。さらに深刻なことに、従来のセキュリティツールはこの問題を検知できておらず、P0 Labsの全データセットにおいて、静的セキュリティスキャナは実行前の段階で悪意ある脅威の92%を見逃していたという。 同記事では、静的スキャナの多くが、ファイルを実行する前にコードを検査し危険かどうかを予測する「静的解析」に依存していることを、脅威を見逃す理由として挙げている。 これに対しP0 Labsでは、マルウェア解析の世界で10年前に確立された、サンプルを「起爆（デトネーション）」させるアプローチを採用し、計装化されたサンドボックス内で実際のAIエージェントとともにスキルを実行し、実際にどのような挙動を示すかを監視している。すべての実行に対して、「実行前の静的判定」と「観測された挙動（LLMのすべての判断、外部へのネットワーク通信、ファイルの読み書き、認証情報へのアクセス試行などを追跡）に基づくランタイム判定」の2つの判定が下されている。 完了した35,286回の実行についてこれら2つの判定を突き合わせた結果、実行時（ランタイム）における下記の巨大な検知ギャップが浮き彫りになっている。 ・静的解析は、悪意ある脅威全体の92%（4,773件中4,384件）を見逃している。 サンドボックスでの起爆実行によって「悪意あり」と確定した判定数は12倍に跳ね上がり、静的スキャナが「安全（無害）」とみなしたファイルの42%から無害の判定が取り消された。 ・静的スキャナ単体では、悪意あるコードパッケージを0%しか検知できず、静的解析で検知できた389件はすべて、攻撃者の意図が平文の英語で書かれた「テキストのみのプロンプト投稿」に限られていた。対照的に、開発者がnpm（JavaScript）やPyPI（Python）などの公開レジストリからアプリケーションに取り込む再利用可能なコードの塊である「パッケージ」12,679件をP0 Labsが分析したところ、4,037件（32%）がランタイムで悪意ありと判定されたが、静的解析では1件も検知できなかった。 同記事では、静的スキャンがコードやスキルに対して無力である理由として、攻撃者が「自分のファイルがスキャンされること」を前提としている"
+    },
+    {
+      "id": "s-bb78050581",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "TP-Link 製 Deco BE68 に OSコマンドインジェクションの脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/56995.html",
+      "publishedAt": "2026-12-08T23:00:07.000Z",
+      "summary": "83 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月4日、TP-Link製Deco BE68におけるOSコマンドインジェクションの脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。株式会社ゼロゼロワンの早川宙也氏が報告を行っている。影響を受けるシステムは以下の通り。 Deco BE68 v1 ファームウェア 1.3.11 Build 26110312より前のバージョン TP-Link Systems Inc.が提供するDeco BE68には、OSコマンドインジェクションの脆弱性（CVE-2026-85785）が存在し、当該デバイスにSSHログインしたユーザが、細工したデータを送信することで任意のOSコマンドを実行する可能性がある。 JVNでは、開発者が提供する情報をもとに、ファームウェアを最新版にアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 TP-Link製ルータ Archer BE450 および BE7200 にOSコマンドインジェクションの脆弱性 2026.6.5 Fri 8:00 TP-Link 製 IP カメラ「VIGIシリーズ」に不適切な認証の脆弱性 2026.2.9 Mon 8:00 TP-Link 製 Omadaゲートウェイに複数の OSコマンドインジェクションの脆弱性 2025.10.30 Thu 8:00 TP-Link 製 Deco BE65 Pro に OSコマンドインジェクションの脆弱性 2025.4.14 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-7fd5512987",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "SHIRASAGI にサーバサイドリクエストフォージェリの脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/09/56994.html",
+      "publishedAt": "2026-12-08T23:00:03.000Z",
+      "summary": "66 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月3日、SHIRASAGIにおけるサーバサイドリクエストフォージェリの脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。東京理科大学 創域理工学部 経営システム工学科の佐藤勇斗氏が報告を行っている。影響を受けるシステムは以下の通り。 SHIRASAGI v1.21.1およびそれ以前のバージョン SHIRASAGI Projectが提供するSHIRASAGIには、サーバサイドリクエストフォージェリの脆弱性（CVE-2026-137283）が存在し、認証済みの攻撃者により、当該製品が動作するサーバから到達可能な内部ネットワークの情報が取得される可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。なお本脆弱性は、SHIRASAGI v1.21.2で修正されている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 SHIRASAGI に複数の脆弱性 2026.11.9 Mon 8:00 SHIRASAGI に複数の脆弱性 2026.9.14 Mon 8:00 SHIRASAGI にパストラバーサルの脆弱性 2024.10.18 Fri 8:00 SHIRASAGI に複数の脆弱性 2023.9.7 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
