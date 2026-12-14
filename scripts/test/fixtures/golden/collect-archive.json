@@ -1,6 +1,6 @@
 {
   "date": "2097-06-10",
-  "sourceSuccessCount": 20,
+  "sourceSuccessCount": 22,
   "items": [
     {
       "id": "s-b7a105379f",
@@ -139,8 +139,8 @@
     },
     {
       "id": "s-66f6cac34e",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item0",
       "url": "https://example.test/f16/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -148,8 +148,8 @@
     },
     {
       "id": "s-2b0a43bb84",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item0",
       "url": "https://example.test/f17/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -157,7 +157,7 @@
     },
     {
       "id": "s-ba68742c0c",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item0",
       "url": "https://example.test/f18/i0",
@@ -166,12 +166,30 @@
     },
     {
       "id": "s-e863103527",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item0",
       "url": "https://example.test/f19/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
       "summary": "feed19 要約0"
+    },
+    {
+      "id": "s-a370c8bb27",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item0",
+      "url": "https://example.test/f20/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed20 要約0"
+    },
+    {
+      "id": "s-24cd4ec712",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item0",
+      "url": "https://example.test/f21/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed21 要約0"
     },
     {
       "id": "s-436d7cd4fd",
@@ -319,8 +337,8 @@
     },
     {
       "id": "s-63ef9a26b3",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item1",
       "url": "https://example.test/f16/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -328,8 +346,8 @@
     },
     {
       "id": "s-d2108a925c",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item1",
       "url": "https://example.test/f17/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -337,7 +355,7 @@
     },
     {
       "id": "s-36605d9080",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item1",
       "url": "https://example.test/f18/i1",
@@ -346,12 +364,30 @@
     },
     {
       "id": "s-3060cd86a0",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item1",
       "url": "https://example.test/f19/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
       "summary": "feed19 要約1"
+    },
+    {
+      "id": "s-bdd34d2f5f",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item1",
+      "url": "https://example.test/f20/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed20 要約1"
+    },
+    {
+      "id": "s-e4039c552c",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item1",
+      "url": "https://example.test/f21/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed21 要約1"
     },
     {
       "id": "s-912ae38f43",
@@ -499,8 +535,8 @@
     },
     {
       "id": "s-3eaa291e6d",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item2",
       "url": "https://example.test/f16/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -508,8 +544,8 @@
     },
     {
       "id": "s-b878009802",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item2",
       "url": "https://example.test/f17/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -517,7 +553,7 @@
     },
     {
       "id": "s-128dd1997f",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item2",
       "url": "https://example.test/f18/i2",
@@ -526,12 +562,30 @@
     },
     {
       "id": "s-0ace2b3e96",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item2",
       "url": "https://example.test/f19/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
       "summary": "feed19 要約2"
+    },
+    {
+      "id": "s-66599c1541",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item2",
+      "url": "https://example.test/f20/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed20 要約2"
+    },
+    {
+      "id": "s-53b43d445d",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item2",
+      "url": "https://example.test/f21/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed21 要約2"
     },
     {
       "id": "s-ec62acffda",
@@ -679,8 +733,8 @@
     },
     {
       "id": "s-d4f7eef0fe",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item3",
       "url": "https://example.test/f16/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -688,8 +742,8 @@
     },
     {
       "id": "s-6d139f9239",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item3",
       "url": "https://example.test/f17/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -697,7 +751,7 @@
     },
     {
       "id": "s-7f596c5c2a",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item3",
       "url": "https://example.test/f18/i3",
@@ -706,12 +760,30 @@
     },
     {
       "id": "s-d816085659",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item3",
       "url": "https://example.test/f19/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
       "summary": "feed19 要約3"
+    },
+    {
+      "id": "s-476a436be4",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item3",
+      "url": "https://example.test/f20/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed20 要約3"
+    },
+    {
+      "id": "s-1687902e91",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item3",
+      "url": "https://example.test/f21/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed21 要約3"
     },
     {
       "id": "s-bb1cb5e7d4",
@@ -859,8 +931,8 @@
     },
     {
       "id": "s-742f7b1345",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item4",
       "url": "https://example.test/f16/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -868,8 +940,8 @@
     },
     {
       "id": "s-66a784aad6",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item4",
       "url": "https://example.test/f17/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -877,7 +949,7 @@
     },
     {
       "id": "s-d49ddf96ec",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item4",
       "url": "https://example.test/f18/i4",
@@ -886,12 +958,30 @@
     },
     {
       "id": "s-c8081b667d",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item4",
       "url": "https://example.test/f19/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
       "summary": "feed19 要約4"
+    },
+    {
+      "id": "s-15de4d855a",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item4",
+      "url": "https://example.test/f20/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed20 要約4"
+    },
+    {
+      "id": "s-48e98b08e6",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item4",
+      "url": "https://example.test/f21/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed21 要約4"
     },
     {
       "id": "s-92c81ded22",
@@ -1039,8 +1129,8 @@
     },
     {
       "id": "s-dc70a52682",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item5",
       "url": "https://example.test/f16/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1048,8 +1138,8 @@
     },
     {
       "id": "s-9584ab4d28",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item5",
       "url": "https://example.test/f17/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1057,7 +1147,7 @@
     },
     {
       "id": "s-b5ce0ad1fc",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item5",
       "url": "https://example.test/f18/i5",
@@ -1066,12 +1156,30 @@
     },
     {
       "id": "s-3660ebc9c0",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item5",
       "url": "https://example.test/f19/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
       "summary": "feed19 要約5"
+    },
+    {
+      "id": "s-a9358ef169",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item5",
+      "url": "https://example.test/f20/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed20 要約5"
+    },
+    {
+      "id": "s-cbb278a637",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item5",
+      "url": "https://example.test/f21/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed21 要約5"
     },
     {
       "id": "s-57a9c89968",
@@ -1219,8 +1327,8 @@
     },
     {
       "id": "s-b5920997af",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item6",
       "url": "https://example.test/f16/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1228,8 +1336,8 @@
     },
     {
       "id": "s-5514407620",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item6",
       "url": "https://example.test/f17/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1237,7 +1345,7 @@
     },
     {
       "id": "s-0fb1bbedfa",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item6",
       "url": "https://example.test/f18/i6",
@@ -1246,12 +1354,30 @@
     },
     {
       "id": "s-33e08db575",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item6",
       "url": "https://example.test/f19/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
       "summary": "feed19 要約6"
+    },
+    {
+      "id": "s-6254e5b710",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item6",
+      "url": "https://example.test/f20/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed20 要約6"
+    },
+    {
+      "id": "s-0952f63041",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item6",
+      "url": "https://example.test/f21/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed21 要約6"
     },
     {
       "id": "s-adbfbff2cf",
@@ -1399,8 +1525,8 @@
     },
     {
       "id": "s-735dbae2ee",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "The Decoder",
+      "sourceType": "media",
       "title": "feed16 item7",
       "url": "https://example.test/f16/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1408,8 +1534,8 @@
     },
     {
       "id": "s-9012e3a260",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed17 item7",
       "url": "https://example.test/f17/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1417,7 +1543,7 @@
     },
     {
       "id": "s-c99ccf47c4",
-      "source": "ITmedia AI+",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed18 item7",
       "url": "https://example.test/f18/i7",
@@ -1426,12 +1552,30 @@
     },
     {
       "id": "s-cec35bbb49",
-      "source": "はてなブックマーク (IT)",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed19 item7",
       "url": "https://example.test/f19/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
       "summary": "feed19 要約7"
+    },
+    {
+      "id": "s-15dda6ac37",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed20 item7",
+      "url": "https://example.test/f20/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed20 要約7"
+    },
+    {
+      "id": "s-10f8754fd9",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed21 item7",
+      "url": "https://example.test/f21/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed21 要約7"
     },
     {
       "id": "s-90f44b0f9a",
