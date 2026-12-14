@@ -880,7 +880,13 @@ export function validateGenerated(result, itemsById, recentWorkAreas = []) {
   // 特定の1ツールだけに偏った記事（例: その日の出典が偶然ChatGPTしか触れていない）を
   // 避けるための機械的ゲート（ユーザーから「Claudeも有ると良い」との指摘を受けて追加）。
   if (!mentionsMultipleGenericToolFamilies(result.bodyMarkdown)) {
-    problems.push('汎用AIツールへの言及が1系統のみです（Gemini・ChatGPT・Claude・Google Workspace・コーディングエージェントのうち2系統以上が必要）');
+    problems.push(
+      '「## 手順」と「## 使えるプロンプト例」の2つの節の中で、ツールの名称を実際に書いた系統が2つ未満です。' +
+        'Gemini・Gemini Notebook・ChatGPT・Claude・Copilot・Perplexity・Google Workspace（スプレッドシート等）・' +
+        'コーディングエージェント（Claude Code・Codex・Gemini CLI・Cursor）のうち、異なる2系統以上の名称を' +
+        'この2つの節の本文に書いてください（他の節での言及・「AI」「生成AI」等の総称は数えません）。' +
+        '例: 手順の1ステップに「Geminiで要約し、スプレッドシートに貼り付けて集計する」と書く',
+    );
   }
 
   // 要配慮個人情報の取り扱いに関する具体的な注意点が本文に含まれているかの機械的ゲート
@@ -1122,6 +1128,11 @@ async function main() {
     console.warn(`✗ 品質チェックNG: ${problems.join(' / ')}`);
     extraInstructions = [...new Set([...extraInstructions, ...problems])];
     if (attempt === MAX_REGENERATE_ATTEMPTS) {
+      // 原因調査用に、最後に生成された「手順」「使えるプロンプト例」節の先頭を残す（本文全体は出さない）
+      for (const heading of ['手順', '使えるプロンプト例']) {
+        const text = extractSectionText(result.bodyMarkdown ?? '', heading);
+        console.error(`[診断] 「## ${heading}」: ${text === null ? '（見出しなし）' : text.slice(0, 400).replace(/\n/g, ' ⏎ ')}`);
+      }
       console.error('品質基準（本文の必須要素・公式出典の引用・NG表現の除去）を満たす記事を生成できませんでした。生成を中止します。');
       process.exit(1);
     }

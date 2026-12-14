@@ -785,7 +785,7 @@ test('validateGenerated: 汎用AIツールへの言及が1系統のみなら検�
     '2. ステップ2です[^s-1234567890]。\n3. ステップ3です[^s-1234567890]。\n\n' +
     '## 使えるプロンプト例\n\n```\n例文\n```\n';
   const problems = validateGenerated(validResult({ bodyMarkdown: body }), itemsByIdWithOfficial);
-  assert.ok(problems.some((p) => p.includes('1系統のみ')));
+  assert.ok(problems.some((p) => p.includes('系統が2つ未満')));
 });
 
 test('validateGenerated: 要配慮個人情報の取り扱いへの言及が無ければ検出する', () => {
