@@ -257,3 +257,25 @@ test('selectCandidates: 別々の YouTube 動画は両方残り、7日以内に�
 });
 
 import { normalizeUrl as normalizeUrlForTest } from '../lib/source-id.mjs';
+
+test('normalizeUrl/makeId: youtu.be 短縮リンクは同じ動画の watch URL と同一キー・同一 id になる', async () => {
+  const { normalizeUrl, makeId } = await import('../lib/source-id.mjs');
+  const watch = 'https://www.youtube.com/watch?v=jgPRijtENYI';
+  assert.equal(normalizeUrl('https://youtu.be/jgPRijtENYI'), watch);
+  assert.equal(normalizeUrl('https://youtu.be/jgPRijtENYI?si=abc&t=10'), watch);
+  assert.equal(makeId('https://youtu.be/jgPRijtENYI'), makeId(watch));
+  assert.notEqual(normalizeUrl('https://youtu.be/w8gtRpm40QA'), watch);
+});
+
+test('selectCandidates: 直近7日に youtu.be で既出の動画は、公式フィードの watch URL 側でも除外する', () => {
+  const targetDate = new Date('2026-12-14T00:00:00Z');
+  const date = new Date('2026-12-14T00:00:00Z');
+  const out = selectCandidates({
+    all: [{ source: 'OpenAI (YouTube)', sourceType: 'vendor', title: 't', url: 'https://www.youtube.com/watch?v=jgPRijtENYI', date, description: 'd' }],
+    targetDate,
+    recentUrls: new Set([normalizeUrlForTest('https://youtu.be/jgPRijtENYI')]),
+    maxAgeDays: 3,
+    maxPerSource: 8,
+  });
+  assert.equal(out.length, 0);
+});
