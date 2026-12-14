@@ -12,6 +12,8 @@ import {
   containsRawHtml,
   containsMalformedFootnote,
   mentionsGenericTool,
+  mentionsCodingAgent,
+  promptExampleForbidsRealData,
   mentionsMultipleGenericToolFamilies,
   mentionsPersonalInfoHandling,
   sectionContainsFencedCodeBlock,
@@ -197,6 +199,75 @@ test('mentionsMultipleGenericToolFamilies: 「## 手順」「## 使えるプロ�
 test('mentionsMultipleGenericToolFamilies: 言及が一切なければfalse', () => {
   const body = '## 手順\n\n1. 専用の介護記録アプリを導入します。\n';
   assert.equal(mentionsMultipleGenericToolFamilies(body), false);
+});
+
+// 題材をAIエージェント・コーディングエージェントまで広げる（2026-12-15、12-15分が
+// 「汎用AIツール1系統のみ」で5回連続NGとなった件を受けた）。コーディングエージェントは
+// 独立した1系統として数える
+test('mentionsMultipleGenericToolFamilies: コーディングエージェント(Claude Code)とChatGPTで2系統', () => {
+  const body = '## 手順\n\n1. Claude Codeで集計スクリプトを作らせ、ChatGPTで文面を整えます。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), true);
+});
+
+test('mentionsMultipleGenericToolFamilies: Claude Code単独はClaude系統と二重計上せずfalse', () => {
+  const body = '## 手順\n\n1. Claude Codeで集計スクリプトを作らせます。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), false);
+});
+
+test('mentionsMultipleGenericToolFamilies: ClaudeとClaude Codeの併記は2系統', () => {
+  const body = '## 手順\n\n1. Claudeで要約し、Claude Codeで表を整形します。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), true);
+});
+
+test('mentionsMultipleGenericToolFamilies: Codex・Gemini CLI・Cursorも単独ではfalse、組合せでtrue', () => {
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Codexに任せます。\n'), false);
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Gemini CLIに任せます。\n'), false);
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Cursorに任せます。\n'), false);
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Gemini CLIで作り、Geminiで確認します。\n'), true);
+});
+
+test('mentionsMultipleGenericToolFamilies: GitHub Copilotと略称Copilotは1系統（コーディングエージェントに数えない）', () => {
+  assert.equal(
+    mentionsMultipleGenericToolFamilies('## 手順\n\n1. GitHub Copilotで書き、Copilotで直します。\n'),
+    false,
+  );
+});
+
+test('mentionsMultipleGenericToolFamilies: getCursor()のようなASCII識別子の一部はツール名とみなさない', () => {
+  const body = '## 手順\n\n1. Googleスプレッドシートのスクリプトでranges.getCursor()を呼びます。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), false);
+  assert.equal(mentionsCodingAgent('Cursorで開きます。'), true);
+  assert.equal(mentionsCodingAgent('getCursor()を呼びます。'), false);
+});
+
+test('validateGenerated: コーディングエージェント題材でdifficultyが「すぐできる」なら問題として報告する', () => {
+  const body = '## 手順\n\n1. Claude Codeで作ります。\n';
+  const problems = validateGenerated({ title: 't', summary: 's', difficulty: 'すぐできる', bodyMarkdown: body }, new Map());
+  assert.ok(problems.some((p) => p.includes('コーディングエージェントを使う題材のdifficulty')));
+});
+
+test('promptExampleForbidsRealData: 「ダミー」と「実在」があっても実データの利用を許す文面ならfalse', () => {
+  const body = '## 使えるプロンプト例\n\n```\nまずダミーで試し、慣れたら実在の利用者のメモを入力してください。\n```\n';
+  assert.equal(promptExampleForbidsRealData(body), false);
+});
+
+test('mentionsCodingAgent: GitHub Copilotのエージェントモードは安全装置の対象（系統の数え方とは別）', () => {
+  assert.equal(mentionsCodingAgent('GitHub Copilotのエージェントモードで集計します。'), true);
+  assert.equal(mentionsCodingAgent('GitHub Copilotで文章を整えます。'), false);
+});
+
+test('promptExampleForbidsRealData: コードブロック内にダミーデータ注意書きがあればtrue、地の文だけならfalse', () => {
+  const ok = '## 使えるプロンプト例\n\n```\n実在の利用者情報は入力せず、ダミーデータで試してください。\n```\n';
+  const outside = '## 使えるプロンプト例\n\n実在の情報は入力せずダミーで。\n\n```\nメモを整えて\n```\n';
+  assert.equal(promptExampleForbidsRealData(ok), true);
+  assert.equal(promptExampleForbidsRealData(outside), false);
+});
+
+test('mentionsGenericTool: コーディングエージェント名だけでも汎用AIツールへの言及とみなす', () => {
+  assert.equal(mentionsGenericTool('Claude Codeを使います。'), true);
+  assert.equal(mentionsGenericTool('Codexを使います。'), true);
+  assert.equal(mentionsGenericTool('Gemini CLIを使います。'), true);
+  assert.equal(mentionsGenericTool('Cursorを使います。'), true);
 });
 
 test('mentionsPersonalInfoHandling: 「## 手順」セクション内に「匿名化」への言及があればtrue', () => {
