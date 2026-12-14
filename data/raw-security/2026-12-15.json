@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-15",
+  "collectedAt": "2026-12-14T22:01:35.655Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-1dec1eb918",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "publishedAt": "2026-12-14T21:56:54.000Z",
+      "summary": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites By Bill Toulas December 14, 2026 04:56 PM 0 Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. According to researchers at WordPress security platform Wordfence, the incident impacted Popup Maker Core versions 1.17.1 through 1.24.0. The latest version of the plugin, 1.25.0, no longer includes the mechanism that retrieves remote community notices. Popup Maker is a WordPress plugin that allows website owners to create customizable pop-up windows for newsletter subscriptions, promotional offers, lead generation, and announcements. The plugin, which has 600,000 installs, provides targeting and triggering options that control when and where pop-ups appear, such as when visitors click a button or spend a certain amount of time on a page. The attackers poisoned the vendor-controlled notification feed with a malicious global notice, triggering JavaScript execution when an administrator opened a WordPress dashboard page displaying the notice. The JS payload, hosted on look-alike domains (wpopupmakerr[.]com), leveraged the administrator&rsquo;s authenticated session to install and activate a rogue plugin that targets account credentials. &ldquo;Static analysis of the recovered loader found code to obtain WordPress&rsquo;s plugin-upload security token, download an attacker-selected ZIP file, upload or replace the plugin, attem"
+    },
+    {
+      "id": "s-4e9563e1ce",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "publishedAt": "2026-12-14T20:59:49.000Z",
+      "summary": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]"
+    },
+    {
+      "id": "s-ff6e448e63",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
+      "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
+      "publishedAt": "2026-12-14T20:00:00.000Z",
+      "summary": "An alleged key operator behind the Kazu ransomware gang was arrested in Morocco after several law enforcement agencies partnered to dismantle the group’s operation this weekend."
+    },
+    {
+      "id": "s-7a4992498d",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「うちは被害ゼロ」と信じる企業が一番危ない？　AI時代に進むサイバー攻撃の隠れた脅威",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news010.html",
+      "publishedAt": "2026-12-14T20:00:00.000Z",
+      "summary": "「うちは被害に遭っていない」――その認識こそが危険かもしれない。ITRの調査で浮かび上がったのは、セキュリティ対策が進んだ企業ほど被害を認識しているという皮肉な実態だ。攻撃者がAIで侵入を高速化する一方、侵入されたことすら分からない企業はどうなるのか。日本企業の防御力が今、試されている。"
+    },
+    {
+      "id": "s-4ae0abec6e",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "楽天証券はなぜ本番データを丸裸で放置したのか？　「異例申請」という言葉の裏にある「統制不全」の実態",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news017.html",
+      "publishedAt": "2026-12-14T20:00:00.000Z",
+      "summary": "WAFは放置、EDRは未導入、本番データは丸裸。しかも、社内規定で定めた例外申請すら誰も把握していなかった。約1639万件の情報漏えいを起こした楽天証券の記者会見では、次々とずさんな運用の実態が明らかになった。危険な状態を放置し続けた組織に何が起きていたのか。"
+    },
+    {
+      "id": "s-b2be6415fb",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "publishedAt": "2026-12-14T19:32:22.000Z",
+      "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]"
+    },
+    {
+      "id": "s-6be4848a93",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "International law enforcement maneuver takes down Akira ransomware gang",
+      "url": "https://therecord.media/akira-ransomware-takedown",
+      "publishedAt": "2026-12-14T17:09:00.000Z",
+      "summary": "Law enforcement splash page on an Akira website. Image via Europol International law enforcement maneuver takes down Akira ransomware gang The Akira ransomware gang was disrupted by an international coalition of law enforcement agencies last week, with at least one affiliate of the group arrested in Romania and hundreds of servers taken down. The U.S. Department of Justice said it worked with 12 countries across Europe and Asia to target the group — which is responsible for more than 12,000 ransomware attacks and made a point of repeatedly holding American school districts hostage. The arrests and server takedown operations took place on December 9, according to Europol. “Alongside our partn … Solution , major foreign exchange broker London Capital Group , employee benefits platform Paylogix and other organizations . Three-year operation Europol said a three-year investigation revealed that Akira was different from most ransomware gangs because it was highly structured. Many ransomware operations function like software leases, where affiliates are given the ransomware strain and told to pay a portion of the ransoms they earn back to the developers. According to Europol , Akira members were hired, vetted and assigned specific roles. Revenue was pooled and used to fund further infrastructure development, recruitment and more. The group is likely based in Russia, according to Europol, with a handful of core members who select targets and negotiate ransoms. Several technicians de"
+    },
+    {
+      "id": "s-9fcdb21880",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "publishedAt": "2026-12-14T17:01:55.000Z",
+      "summary": "Attackers impersonated over 100 trusted brands, including GitHub, Cisco, Accenture, Hilton, American Airlines, and UBS, in an active malicious campaign that abused Microsoft 365 to bypass email authentication checks and land on users' inboxes. The campaign, which started in October 2026, has been codenamed SoftSeal by Guardio. The activity is estimated to have sent tens of millions of fully"
+    },
+    {
+      "id": "s-1f785d3760",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "publishedAt": "2026-12-14T16:52:05.000Z",
+      "summary": "An international law enforcement operation dubbed Dystopia has announced the takedown of infrastructure operated by Akira, a notorious ransomware group responsible for hundreds of victims globally and hundreds of millions of dollars in extorted funds. The effort, carried out on December 9, 2026, also led to the arrest of a 25-year-old Ukrainian citizen in Romania in connection with operating a"
+    },
+    {
+      "id": "s-0b61068404",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "publishedAt": "2026-12-14T16:36:17.000Z",
+      "summary": "An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million in cryptocurrency and fiat currency. [...]"
+    },
+    {
+      "id": "s-3992292084",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+      "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "publishedAt": "2026-12-14T15:37:39.000Z",
+      "summary": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much. Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to"
+    },
+    {
+      "id": "s-7b791c4cb1",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Backup is now a security control: Building the 2027 MSP stack",
+      "url": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
+      "publishedAt": "2026-12-14T15:01:11.000Z",
+      "summary": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery can improve client resilience in 2027. [...]"
+    },
+    {
+      "id": "s-56c1b8662f",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Moscow film school suspends instructor after hackers expose sexual harassment allegations",
+      "url": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
+      "publishedAt": "2026-12-14T14:45:00.000Z",
+      "summary": "The incident unfolded on Saturday evening when unidentified hackers replaced the university’s homepage with a list of demands, accusing the instructor of using his position to pursue sexual relationships with first-year female students, pressuring them to send intimate photographs and sending them explicit images of himself."
+    },
+    {
+      "id": "s-4b8ec729b9",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "NTT西の大学向け証明書発行サービスで侵害 - 証明書が流出か",
+      "url": "https://www.security-next.com/194161",
+      "publishedAt": "2026-12-14T14:38:22.000Z",
+      "summary": "NTT西の大学向け証明書発行サービスで侵害 - 証明書が流出か NTT西日本は、大学などに提供している証明書発行サービスが、第三者によって侵害された可能性が高いことを明らかにした。証明書が外部に流出した可能性があるという。 同社によれば、オンラインで申請し、学生や卒業生が在籍証明書や卒業証明書をコンビニなどで受け取れる「証明書発行サービス」が侵害された可能性があることが判明したもの。 2026年12月10日に不審なアクセスログを発見し、同サービスを停止した。調査を行ったところ、一部の大学において、学生らの証明書が不正にダウンロードされている可能性があることがわかったという。 同社では、影響範囲の特定に向けた調査を進めている。調査状況やサービスの再開時期については、判明次第、サービスを導入している大学へ報告するとともに、ウェブサイトで情報を提供するとしている。 （Security NEXT - 2026/12/14 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-f205f8addb",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "EU sanctions Iranian cyber unit over fridge sabotage attacks in France",
+      "url": "https://therecord.media/iran-cyberattacks-france-eu",
+      "publishedAt": "2026-12-14T14:30:00.000Z",
+      "summary": "The European Union sanctioned a military cyber unit of Iran’s Islamic Revolutionary Guard Corps and three of its officers over attacks that disrupted refrigeration systems at about 700 French supermarkets."
+    },
+    {
+      "id": "s-617338879d",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Suspected Kazu Ransomware Operator Arrested in Morocco",
+      "url": "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/",
+      "publishedAt": "2026-12-14T14:27:10.000Z",
+      "summary": "Active since mid-2025, the gang has hit at least 42 organizations across multiple sectors, including healthcare and government. The post Suspected Kazu Ransomware Operator Arrested in Morocco appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-d696ab801f",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Social Security Administration cuts links to state systems",
+      "url": "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment",
+      "publishedAt": "2026-12-14T14:24:00.000Z",
+      "summary": "The SSA said it was “temporarily suspending connections with state unemployment insurance systems to ensure that no cyber incident can penetrate beyond its origination.”"
+    },
+    {
+      "id": "s-beba1da536",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents",
+      "url": "https://www.securityweek.com/medical-imaging-giant-radnet-discloses-multiple-cybersecurity-incidents/",
+      "publishedAt": "2026-12-14T14:20:20.000Z",
+      "summary": "The company has observed an increase in AI-assisted intrusion attempts but has not specifically attributed the incidents to AI. The post Medical Imaging Giant RadNet Discloses Multiple Cybersecurity Incidents appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-b800a11c29",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "DB管理ツール「pgAdmin 4」に脆弱性14件 - 修正版を提供",
+      "url": "https://www.security-next.com/194109",
+      "publishedAt": "2026-12-14T14:18:53.000Z",
+      "summary": "DB管理ツール「pgAdmin 4」に脆弱性14件 - 修正版を提供 「PostgreSQL」向けのデータベース管理ツール「pgAdmin 4」に深刻な認証回避の脆弱性が明らかになった。開発チームは複数の脆弱性を修正したアップデートを公開した。 開発チームは現地時間2026年12月10日、「同9.20」をリリースした。CVEベースであわせて14件の脆弱性に対処している。 重要度が4段階中もっとも高い「クリティカル（Critical）」とされる脆弱性は、「CVE-2026-145783」の1件。「Kerberos」に関する認証不備の脆弱性。共通脆弱性評価システム「CVSSv4.0」のベーススコアは「9.3」と評価されている。 サーバモードで「Kerberos認証」を有効にしている場合、攻撃者は正当な認証チケットやパスワードを提示することなく、既存ユーザーになりすましてログインすることが可能となる。 「同4.30」以降に影響があり、管理者アカウントも乗っ取りの対象となるが、「同9.19」に関しては「Kerberos認証」によって作成されたアカウントに限られるという。 （Security NEXT - 2026/12/14 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-fe66a1d053",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+      "publishedAt": "2026-12-14T14:04:56.000Z",
+      "summary": "Attackers sent more than 10 million phishing emails impersonating well-known brands that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal. [...]"
+    },
+    {
+      "id": "s-18ef411a29",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Critical Vite Vulnerability Exploited Before CVE Publication",
+      "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+      "publishedAt": "2026-12-14T13:30:05.000Z",
+      "summary": "Tracked as CVE-2026-140097, the flaw allows unauthenticated attackers to achieve remote code execution. The post Critical Vite Vulnerability Exploited Before CVE Publication appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-2e4e0e7733",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+      "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "publishedAt": "2026-12-14T13:16:33.000Z",
+      "summary": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative newsroom Lighthouse Reports reported today. The company confirms it worked with Intellexa and says it stopped after learning of U.S. Treasury sanctions on Intellexa, the first of"
+    },
+    {
+      "id": "s-44d4ce5377",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+      "publishedAt": "2026-12-14T13:16:08.000Z",
+      "summary": "Threat actors compromised \"zotero-mcp-server,\" a Python package used for connecting artificial intelligence (AI) assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. \"Zotero-mcp-server\" is a Python package that allows AI assistants to directly interact with Zotero, a reference management application designed for collecting, organizing, and citing research"
+    },
+    {
+      "id": "s-d2a5251d07",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft: Windows Server 2016 reaches end of support next month",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/",
+      "publishedAt": "2026-12-14T12:53:26.000Z",
+      "summary": "Microsoft: Windows Server 2016 reaches end of support next month By Sergiu Gatlan December 14, 2026 07:53 AM 0 Microsoft has reminded admins that Windows Server 2016 will stop receiving security updates next month, when it reaches end of support. This follows two more warnings issued in October and November , announcing the end of extended support for Windows Server 2016. Windows Server 2016 reached general availability in October 2016, one month after Microsoft officially released it at its annual Ignite conference . It also reached the end of mainstream support nearly 4 years ago, in January 2022, and extended support will end in one month, on January 13, 2027. Microsoft will also stop support for all Windows Server 2016 Essentials features on the same date, including Remote Web Access and related Essentials-specific functionality. \"On January 13, 2027, all editions of Windows Server 2016 will reach the end of extended support,\" Microsoft said in a Friday message center update. \"The January 2027 Windows security update will be the last update provided during extended support. After that date, monthly security updates will continue only for Windows Server 2016 devices enrolled in Extended Security Updates (ESU).\" Windows Server 2025 upgrade Before Windows Server 2016 reaches end of support, Microsoft advised IT administrators to switch to Windows Server 2025 , which rolled out to Windows Insiders in January 2024 and reached general availability in November 2024 . Admins who"
+    },
+    {
+      "id": "s-c988086659",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Social Security Administration Cuts Off Some Computer Connections From States Amid Cyberattacks",
+      "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/",
+      "publishedAt": "2026-12-14T12:53:15.000Z",
+      "summary": "The decision could make it harder for some people who are out of work — especially those making new claims — to get benefits. The post Social Security Administration Cuts Off Some Computer Connections From States Amid Cyberattacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-c50bc03bb1",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "MedCom Solutions Data Breach Affects 500,000 People",
+      "url": "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/",
+      "publishedAt": "2026-12-14T12:19:01.000Z",
+      "summary": "Hackers stole patient information from MedCom servers hosted and managed by a third-party service provider. The post MedCom Solutions Data Breach Affects 500,000 People appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-da7ff9244f",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Deloitte Notifies US Employees of Payroll Data Breach",
+      "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/",
+      "publishedAt": "2026-12-14T12:06:52.000Z",
+      "summary": "In September, a threat actor accessed Deloitte’s payroll records, which contain employees’ personal and financial information. The post Deloitte Notifies US Employees of Payroll Data Breach appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-2695eb3bd9",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "G7 Cybersecurity Working Group Statement on Strengthening Small and Medium-Sized Enterprises’ Cybersecurity Capabilities",
+      "url": "https://www.cisa.gov/resources-tools/resources/g7-cybersecurity-working-group-statement-strengthening-small-and-medium-sized-enterprises",
+      "publishedAt": "2026-12-14T12:00:00.000Z",
+      "summary": "This joint statement from the Cybersecurity and Infrastructure Security Agency (CISA) and Group of Seven (G7) Cybersecurity Working Group partners recognizes the important role small and medium enterprises (SMEs) play in national economies, employment, and global supply chains. Cyber incidents affecting SMEs can disrupt business operations, harm economic stability, and reduce organizational resili"
+    },
+    {
+      "id": "s-da5d7c823a",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft says December security updates may fail on some PCs",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/",
+      "publishedAt": "2026-12-14T11:46:23.000Z",
+      "summary": "Microsoft is investigating December 2026 security update installation failures affecting systems after installing updates released since October. [...]"
+    },
+    {
+      "id": "s-7c671f7208",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Your CI/CD Pipeline Has Production Access. Who Controls It?",
+      "url": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+      "publishedAt": "2026-12-14T11:40:03.000Z",
+      "summary": "CI/CD pipeline security requires controlling who can modify workflows, which production systems jobs can access and how deployment credentials are used. CI/CD workflows with production access should be governed like any other privileged identity. A typical deployment job might retrieve a cloud credential, publish a container image and update a production service. If a third-party component"
+    },
+    {
+      "id": "s-1786d8ca82",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "publishedAt": "2026-12-14T11:03:06.000Z",
+      "summary": "A Chinese-speaking actor likely leveraged Artex to plant webshells as ransomware groups started exploiting NemesIIS. The post US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-be2b7b0271",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "British Leader Says Russia was Behind a Cyberattack on the UK Energy Sector in June",
+      "url": "https://www.securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june/",
+      "publishedAt": "2026-12-14T11:00:00.000Z",
+      "summary": "The British government did not give details of the attack but said it had only a limited impact and did not threaten the energy supply. The post British Leader Says Russia was Behind a Cyberattack on the UK Energy Sector in June appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-e79eb756a4",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Malware Found in Official Mailbird Email Client Installers and In-App Updates for Windows",
+      "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html",
+      "publishedAt": "2026-12-14T10:59:08.000Z",
+      "summary": "Some official Windows installers and in-app updates for Mailbird Next, the rebuilt version of the Mailbird email client, were modified to include malware, the company said over the weekend. The malware gave a potential attacker a way into an affected computer, and the company cannot confirm whether anyone used it. Genuine and tampered packages carried the same version number, 4.38.2, so"
+    },
+    {
+      "id": "s-e783a32bf3",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "publishedAt": "2026-12-14T10:03:00.000Z",
+      "summary": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively. \"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)"
+    },
+    {
+      "id": "s-06a85b7f21",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Multiple Stages Phishing with Lure Stored in an HTML <div>, (Mon, Dec 14th)",
+      "url": "https://isc.sans.edu/diary/rss/33622",
+      "publishedAt": "2026-12-14T06:30:32.000Z",
+      "summary": "Here is an interesting phishing email that I received a couple of days ago. The mail was themed \"December Salaris Bonus\" with an attached HTML file that contained no malware binary but a nice credential stealin kit."
+    },
+    {
+      "id": "s-8ca5913628",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "はてなブログへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/14/144323",
+      "publishedAt": "2026-12-14T05:43:23.000Z",
+      "summary": "2026年12月11日、はてなは「はてなブログ」の脆弱性を悪用した第三者による不正アクセスで、利用者の情報の漏えいとアカウントの不正利用があったと公表しました。ここでは関連する情報をまとめます。 外部URL取得機能から内部サーバーへ到達 2026年12月6日23時33分ごろ、はてなの記録で確認できる最初の不正アクセスがあり、何者かが「はてなブログ」の外部URLの内容を取得する機能(ブログカードなど)の脆弱性を悪用。はてなの内部ネットワーク上のサーバーにアクセスできる状態になった。脆弱性は内部ネットワークあての接続を遮断する仕組みをすり抜けられる不備(出典: 1)で、一般に「SSRF」と呼ばれるものにあたる。 原因は次の4点が重なったためと同社は説明。いずれもはてなのシステムの不備による(出典: 1)。 *1 外部URLの内容を取得する機能で、内部ネットワークあての接続を遮断する仕組みをすり"
+    },
+    {
+      "id": "s-33ec2e23af",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "お知らせ：制御システムセキュリティカンファレンス2027参加登録開始",
+      "url": "https://www.jpcert.or.jp/event/ics-conference2027.html",
+      "publishedAt": "2026-12-14T05:12:00.000Z",
+      "summary": "制御システムセキュリティカンファレンス2027 開催のご案内 地政学的なリスクの高まり、国際情勢の不安定さが継続する中、サイバーセキュリティとAIの関わりもより密接なものとなり、サイバー攻撃の高度化・巧妙化も加速しています。また、国内におけるランサムウェアを中心としたサイバー攻撃によって事業運営に大きな影響を与えるインシデントも引き続き発生しています。持続的な事業運営や競争力の確保に向けて、サイバーセキュリティへの取り組みはますます重要になっていると言えるでしょう。 制御システムに関連する事業を取り巻く環境においても、DXの推進やクラウド、リモートアクセスの活用に加え、AI技術の活用も現実的なものとして広がりつつあります。また、国内外の経済安全保障関連の取り組み強化やサイバーセキュリティ関連法規制が施行段階にあることを踏まえ、国内外における規格・ガイドラインや法制度の整備も進んでいます。制御システムセキュリティに携わる関係者には、こうした環境変化を的確に把握し、それぞれの組織や事業に応じた実践的なセキュリティ対策を継続的に進めることが求められています。 そのような状況の中、JPCERT/CCでは、関係する皆さま一人一人が制御システムセキュリティを推進する当事者としての意識を持ち、技術面・管理面の双方からインシデントへの備えやレジリエンスの向上に取り組むとともに、さまざまな立場の方が連携して対処できる環境整備を進める場として本年度も「制御システムセキュリティカンファレンス」を開催いたします。おかげさまで本カンファレンスは2027年で19回目を迎えることとなりました。 カンファレンスでは、講演を通してさまざまな課題や知見を共有するプログラムを用意しています。皆さまにとって、本カンファレンスが組織を越えた協働の取り組みとして制御システムセキュリティを推進する場、そしてそれぞれの組織において具体的な一歩を踏み出すための後押しをする場になることを期待しています。 なお、本カンファレンスは会場での開催のみとし、講演者の許可が得られた講演については、後日アーカイブ配信を行う予定です。 また、カンファレンス終了後には、会場内別フロアにて情報交換会を開催いたします。講演内容を踏まえたインフォーマルな情報交換や、参加者間のネットワーキングの場としてご活用いただければ幸いです。 参加をご希望の方は、下記の開催概要をご確認のうえ、申し込みWebサイトからお申し込みください。 一般社団法人JPCERTコーディネーションセンター（JPCERT/CC） 開催概要 名 称 制御システムセキュリティカンファレンス2027 日 時 2027年2月10日（水） 13:00開始（12:00受け付け開始） 会 場 浅草橋ヒューリックホール 東京都台東区浅草橋1-22-16 ヒューリック浅草橋ビル 2階ホール http://hulic-hall.com/access/ 主 催 一般社団法人JPCERTコーディネーションセンター 共 催 調整中 後 援 独立行政法人情報処理推進機構（IPA） 一般社団法人日本電機工業会（JEMA） 一般社団法人日本電気制御機器工業会（NECA） ※後援団体は随時追加予定です。 対 象 者 制御システム関係者（ユーザー企業・事業者、エンジニアリング会社・システムインテグレーター、製品開発者、研究者等） 参 加 費 無料（事前登録制） 定 員 250名程度（予定） 参加申し込みは先着順にて受け付け、定員になり次第締め切りいたします。あらかじめご了承ください。 当"
+    },
+    {
+      "id": "s-dc77089de2",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "お知らせ：JPCERT/CC Eyes「AIエージェントを用いた.NET Frameworkの脆弱性（CVE-2026-142748）の悪用事例」",
+      "url": "https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html",
+      "publishedAt": "2026-12-14T04:09:00.000Z",
+      "summary": "朝長 秀誠 (Shusei Tomonaga) 2026/12/14 AIエージェントを用いた.NET Frameworkの脆弱性（CVE-2026-142748）の悪用事例 AI メール 2026年12月10日に公開した「 .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起 」に記載したとおり、本脆弱性は公開直後から悪用が確認されています。 国内組織でも被害が発生しており、AIエージェントを用いて脆弱性の探索や悪用、侵入後の操作などを行うフレームワーク（Agentic Offensive Framework：AOF）を利用した攻撃も確認しています。 AOFによる攻撃はスピードも速く大規模に行われる可能性も高いため、早急に対策が必要です。 今回は、AIによる本脆弱性を悪用する攻撃の状況を報告します。 国内向けの攻撃状況 JPCERT/CCが調査したいくつかのサーバーでは、日本国内の組織を標的としたプロンプトやターゲットリストが見つかっています。 図1は、本脆弱性を悪用して日本国内の組織を標的とするプロンプトの一部です。 図1：本脆弱性を悪用して日本国内の組織を標的とするプロンプト この攻撃では、インターネット接続デバイス検索エンジンであるFOFAを使用して、日本国内のIISが動作しているサーバーを検索し、見つかったIISサーバーに対してバックドアを仕掛けるように記載されていました。 サーバー上では、実際にターゲットとなった10,000台分のIPアドレスリストが作成されており、その中の3台のサーバーで攻撃が成功した痕跡が残されていました。 また、他のサーバーでは同じくインターネット接続デバイス検索エンジンであるZoomEyeを使って日本国内のIISが動作しているサーバーを探していました。 図2は、サーバー上に保存されていたスクリプトの一部です。 この事例では、都道府県ごとに分類してファイルに保存していました。 ターゲットとなったサーバー数は145台（サーバー上に残っていた痕跡から確認したもので、それ以上攻撃を実施していた可能性はあります）で、そのうち2台への攻撃が成功した痕跡が残されていました。 図2：ZoomEyeを使って日本国内のIISが動作しているサーバーを検索するスクリプト どの事例でも、被害が発生したサーバーでは[ランダムな数字].aspxというファイルが作成されていました。 本脆弱性を悪用して内部侵入が行われた事例 では、実際に攻撃が実施された際はどのくらいのスピードで、どのような攻撃が行われるのでしょうか。 具体的な攻撃事例を一つ紹介します。 この事例では、探索活動が開始された15:14から攻撃が終了する19:56までの約4時間に、次のような流れで攻撃が実施されていました。 CVE-2026-142748を悪用してサーバーに侵入 Windowsネットワークの資格情報収集 ハッシュ解析 ネットワーク内のNASサーバーの特定 データベースのバックアップファイルの発見 データベースサーバーの探索 データベースのデータ持ち出し 痕跡削除 攻撃元サーバーでは、AIを利用したペネトレーションテストツールであるStrix（LLMとしてDeepSeek V4 Proを使用）が動作していました。 表1は、攻撃元サーバー上に保存されていたファイルのタイムスタンプから構築した攻撃タイムラインです（ファイルが実際に攻撃に使われていたのかは不明です）。横展開には、オーソドックスにMimikat"
+    },
+    {
+      "id": "s-699ac3c0d0",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「nginx」のアップデートが公開 - 脆弱性6件を修正",
+      "url": "https://www.security-next.com/194116",
+      "publishedAt": "2026-12-14T03:02:05.000Z",
+      "summary": "「nginx」のアップデートが公開 - 脆弱性6件を修正 ウェブサーバ「nginx」のセキュリティアップデートが公開された。6件の脆弱性に対処している。 開発チームは2026年12月9日、「nginx 1.31.11」および「同1.30.9」をリリースした。いずれの脆弱性もオープンソース版および商用版の「NGINX Plus」が影響を受ける。 具体的には、「TLS 1.3」の持続接続における処理の不備「CVE-2026-141128」が明らかになった。ワーカープロセスが異常終了するおそれがある。 リクエストボディの破棄処理や、「HTTP/3」での通信において、電子証明書の失効状況を確認する「OCSP」を利用する構成において、解放後のメモリを使用する脆弱性2件「CVE-2026-137663」「CVE-2026-141135」を修正。HTTPヘッダを処理する際に特定の構成でバッファオーバーフローが生じる脆弱性「CVE-2026-141132」に対処した。 またドキュメントルートに関する変数の処理に不備があり、特定条件下でワーカープロセスの未初期化メモリに含まれる情報が外部へ漏洩する脆弱性「CVE-2026-141133」が判明。「mp4ファイル」を処理するモジュールのバッファオーバーフローの脆弱性「CVE-2026-141138」に対応している。 （Security NEXT - 2026/12/14 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-adaf5c74d6",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: サイボウズ リモートサービスにおける重要な機能に対する認証の欠如の脆弱性",
+      "url": "https://jvn.jp/jp/JVN73724633/",
+      "publishedAt": "2026-12-14T03:00:15.000Z",
+      "summary": "JVN#73724633 サイボウズ リモートサービスにおける重要な機能に対する認証の欠如の脆弱性 サイボウズ株式会社が提供するサイボウズ リモートサービスには、重要な機能に対する認証の欠如の脆弱性が存在します。 サイボウズ リモートサービス 4.1.0から4.1.5まで サイボウズ株式会社が提供するサイボウズ リモートサービスには、次の脆弱性が存在します。 重要な機能に対する認証の欠如（ CWE-306 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H 基本値 7.5 CVE-2026-138572 CyVDB-4318 当該製品が稼働しているサーバに接続可能な攻撃者によって、サービスが停止させられる可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ サイボウズ株式会社 2026/12/14 これら脆弱性情報は、製品利用者への周知を目的に、開発者がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-75e7219898",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 決済ナビEC-CUBE決済モジュールにおける複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN40700717/",
+      "publishedAt": "2026-12-14T03:00:00.000Z",
+      "summary": "JVN#40700717 決済ナビEC-CUBE決済モジュールにおける複数の脆弱性 みずほファクター株式会社が提供する決済ナビEC-CUBE決済モジュールには、複数の脆弱性が存在します。 決済ナビEC-CUBE決済モジュール 3版 みずほファクター株式会社が提供する決済ナビEC-CUBE決済モジュールには、次の複数の脆弱性が存在します。 不適切な所有権の割り当て（ CWE-708 ） CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N 基本値 6.3 CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N 基本値 4.8 CVE-2026-133573 重要な情報の平文保存（ CWE-312 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N 基本値 6.9 CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N 基本値 4.9 CVE-2026-142370 想定される影響は各脆弱性により異なりますが、次のような影響を受ける可能性があります。 正規ユーザーの情報が取得されたり、改ざんされたりする（CVE-2026-133573） 正規ユーザーの機密情報が取得される（CVE-2026-142370） アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 本脆弱性は、3.1版で修正されています。 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ みずほファクター株式会社 2026/12/14 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：太田駿 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-63994e391f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ニッセンの通販サイトに不正アクセス - 顧客の個人情報流出",
+      "url": "https://www.security-next.com/194015",
+      "publishedAt": "2026-12-14T02:24:20.000Z",
+      "summary": "ニッセンの通販サイトに不正アクセス - 顧客の個人情報流出 ニッセンは、通信販売サイト「ニッセンオンライン」が不正アクセスを受け、顧客の個人情報が流出したことを明らかにした。 同社によれば、第三者によるアクセスにより、顧客の個人情報が流出したもの。サイト内の一部機能を悪用されたことが原因だという。 流出したのは、2026年11月26日から12月8日までに、ログイン状態で同サイトを閲覧した一部顧客の氏名、住所、電話番号、生年月日、メールアドレス、クレジットカード番号の一部と有効期限、名義。さらに内部的な管理番号である訪問者ID、スマートフォンアプリ利用時の一部認証トークンなどが含まれる。 また、12月7日から8日にかけて、同社より「この商品に対するみんなの質問と回答（Q＆A）」に関する自動通知メールまたはアプリプッシュ通知を受信した顧客の一部に対し、不審なメールやプッシュ通知が配信された。 同社では、アクセスを遮断し、対象部分の修正や不正データの削除などを実施。影響範囲や対象件数などの特定に向けて調査を進めており、対象者が特定でき次第、順次メールで連絡するとしている。 （Security NEXT - 2026/12/14 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-12d89a5bb6",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "ISC Stormcast For Monday, December 14th, 2026 https://isc.sans.edu/podcastdetail/10216, (Mon, Dec 14th)",
+      "url": "https://isc.sans.edu/diary/rss/33620",
+      "publishedAt": "2026-12-14T02:00:02.000Z",
+      "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+    },
+    {
+      "id": "s-4f96c68cc0",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「モンベル・ウェブサイト」に不正アクセス、のべ約439万件の個人情報漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57032.html",
+      "publishedAt": "2026-12-13T23:05:13.000Z",
+      "summary": "1274 views モンベルは12月8日、同社が運営する「モンベル・ウェブサイト」（montbell.jp）が外部から不正アクセスを受け、顧客の個人情報 延べ約439万件が漏えいしたと発表しました。件数は重複を含み、実際の人数は調査中です。同社は原因と影響範囲を特定するため、ウェブサイトのサービスを一時停止しています。 同社は12月7日に、管理するシステムへの不正アクセスを把握しました。調査の結果、12月3日に第三者がサイトに登録された個人情報を不正に取得したことを確認しています。それ以前の不正取得の有無、不正取得の期間、侵入経路は調査中です。 対象は、2015年10月1日から2026年12月2日までにモンベルクラブ会員であった人と、サイト上で各種の申し込みや手続きをした人です。ふるさと納税の申し込みも含みます。過去に情報の削除を依頼した人は対象外です。 漏えいした可能性がある情報は、氏名、住所、電話番号、性別、生年月日、メールアドレス、お客さま番号、ログインID、暗号化されたログインパスワード、保有ポイント数などです。ふるさと納税の利用者は住民票上の住所も含みます。決済画面でカード情報を登録した人は、カード番号の上2桁と下3桁または4桁、有効期限も対象です。同社はカード番号の全桁とセキュリティコードを保持しておらず、番号の一部と有効期限だけで不正利用に至る可能性は低いと説明しています。 登録メールアドレス宛てには、「iCloudストレージの容量不足」を装う不審なメールが届いているという問い合わせが同社に寄せられています。同社は、記載のURLにアクセスしないよう呼びかけています。同社が本件で個別に連絡する際は security-support@montbell.com から送信し、メールにURLは記載しません。同じログインIDとパスワードを他のサービスでも使っている場合は、そのサービスのパスワードを速やかに変更するよう求めています。 同社は個人情報保護委員会に報告済みで、対象者にはメールまたは手紙で順次連絡します。サービスの再開時期は、安全性を確認し次第知らせるとしています。 モンベルのウェブサイトに不正アクセスで延べ約439万件の個人情報が漏えい、カード番号の一部も サイトは一時停止 《テクノエッジ編集部ピックアップ》 関連記事 「ウマ娘」緊急メンテの原因、NHN テコラスが不正アクセスの第2報 3COINSなどの公式通販「PAL CLOSET」会員情報約960万件が流出、退会者も対象 約8734万円分のQUOカードPay不正取得、東京都の子育て支援サイトで 委託先サーバーに保管のコードを第三者が入手 一次情報または関連リンク モンベル・ウェブサイトへの不正アクセスに伴う個人情報漏えいに関するお詫びとお知らせ | モンベル ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-219f967a9e",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "関西のデジタル乗車券「スルッとQRtto」基盤に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57031.html",
+      "publishedAt": "2026-12-13T23:05:09.000Z",
+      "summary": "165 views 株式会社スルッとKANSAIは12月1日、スルッとQRtto基盤への不正アクセスについて発表した。 これはスルッとQRtto基盤の提供事業者であるウェルネット株式会社から、スルッとQRtto基盤への第三者からの不正アクセスが確認された旨の報告が11月26日にあったというもの。調査の結果、会員の情報が閲覧または取得された可能性が判明している。 漏えいした可能性があるのは会員6名の氏名（漢字、英字）、メールアドレス、電話番号、生年（西暦年）、性別、都道府県・市区町村コード、国・地域を含む個人情報。 同社では12月1日に、対象の会員に連絡を行っている。 ウェルネットでは既に、本事案の原因となった設定上の問題について対策を実施し、是正済みでとなっている。 同社はウェルネットと連携し、再発防止に向けたセキュリティ対策の強化と監視体制の強化を進めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク スルッとQRtto基盤における不正アクセスに関するお知らせ 関連記事 えきねっと会員・大人の休日倶楽部会員の漏えいはなかったと判断 ～ IDCフロンティアへの不正アクセス 2026.10.19 Mon 8:05 あいの風とやま鉄道 観光列車の座席管理システムに不正アクセス 2026.10.5 Mon 8:05 「西武 旅するレストラン 『52 席の至福』」予約サイトで予約関連情報の一部が漏えい 2026.9.24 Thu 8:05 JR九州グループにサイバー攻撃、セキュリティーツールで検知防御したが従業員情報が漏えいした可能性があると判断 2026.2.4 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-96ef65f15a",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "森ビルホスピタリティ、アークヒルズクラブ会員専用ページへの不正アクセスで最大1,200名の情報漏えい懸念",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57030.html",
+      "publishedAt": "2026-12-13T23:05:06.000Z",
+      "summary": "150 views 株式会社森ビルホスピタリティコーポレーションは12月1日、アークヒルズクラブウェブサイト会員専用ページへの不正アクセスについて発表した。 これはアークヒルズクラブがウェブサイトで提供する会員専用ページに第三者から不正アクセスがあり、会員の個人情報が外部に漏えいした可能性が11月27日に判明したというもの。 漏えいした可能性があるのは、11月27日時点で会員専用のIDが発行されている会員 最大1,200名分の氏名、メールアドレス、パスワード、会員番号を含む個人情報。 同社では現在、不正アクセスの詳細と影響範囲について調査を進めており、詳細が判明次第、対象となる会員に改めて個別に案内を行う。 同社では安全性が確認できるまでアークヒルズクラブのウェブサイトを停止しており、システムおよび運用面の安全性を確認した上で、ウェブサイトを再開する予定とのこと。 《ScanNetSecurity》 一次情報または関連リンク アークヒルズクラブウェブサイト会員専用ページへの不正アクセスによる個人情報漏洩の可能性に関するお詫びとお知らせ 関連記事 Microsoft Edge 検索で「やまぐちヘルスラボ」で個人情報閲覧可能に、森ビル都市企画受託 2022.1.11 Tue 8:05 「フコク生命お客さまマイページ」に不正アクセス、約52万人の顧客情報が漏えいした可能性 2026.12.8 Tue 8:05 文部科学省の政府調達情報システムを構成するサーバに不正アクセス、データベース内の情報が漏えいした可能性 2026.12.8 Tue 8:05 「ロリポップ！レンタルサーバー」への不正アクセス、51万6,564件の顧客情報が漏えい 2026.12.8 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-56a34b408e",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ビックカメラの一部システムに不正アクセス、配送に関する情報と取引先情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57029.html",
+      "publishedAt": "2026-12-13T23:05:02.000Z",
+      "summary": "358 views 株式会社ビックカメラは11月27日、同社の一部システムへの不正アクセスについて発表した。 これは11 月1日に同社の一部システムへの侵入の形跡を発見したため、当該システムの利用を停止し、調査を行ったところ、当該システムのデータ領域に個人情報が含まれることを11月18日に確認したというもの。継続調査の結果、外部に情報を持ち出された形跡は確認されていないものの、個人情報を含むデータ領域への侵入による「漏えいのおそれ」がある事案として、個人情報保護委員会やその他の関係機関に報告を行っている。 漏えいのおそれがあるのは同社に加え、同社グループの株式会社コジマ、株式会社ソフマップに関する下記の情報。 1.配送に関する情報（氏名、住所、電話番号、配送商品、配送日） ビックカメラ：921件 コジマ：199件 ソフマップ：40件 2.法人顧客に関する情報（メールアドレス、担当者氏名） ビックカメラ：87,851件 コジマ：42,838件 ソフマップ：22,185件 同社では対象者に順次、個別に案内を行う。 同社では下記の対応を実施している。 ・当該システムのネットワークからの遮断 ・不正アクセスに使用された可能性のある経路の閉鎖 ・影響を受けた可能性のある情報の種類および件数の特定 ・他のシステムへの影響および侵入範囲の調査 同社グループでは今後、同社グループが管理するシステムおよび業務委託先を対象として、情報セキュリティ体制の総点検と対策を実施するとのこと。 《ScanNetSecurity》 一次情報または関連リンク 株式会社ビックカメラの一部システムへの不正アクセスによるお客様情報の漏えいの可能性に関するお詫びとお知らせ 関連記事 ビックカメラグループが委託するアララ提供のメール配信システムに不正アクセス、1,520万4,757件の顧客情報漏えいを確認 2026.11.26 Thu 8:05 Joshinのネットワークに不正アクセス、免許証画像やマイナンバーカード情報が漏えいした可能性 2026.11.19 Thu 8:05 ヤマダデンキのリフォーム管理システムに不正アクセス、最大350万件の顧客情報が影響を受けた可能性 2026.11.25 Wed 8:05 ヤマダデンキ提供の「ヤマダビデオ」「スマホゴールド会員」に不正アクセス、一時サービス停止 2026.10.28 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-41908795e7",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": ".NET Framework脆弱性「NemesIIS」の国内被害確認、MSはIISの別件にも定例外パッチを公開",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57028.html",
+      "publishedAt": "2026-12-13T23:00:14.000Z",
+      "summary": "views JPCERTコーディネーションセンター（JPCERT/CC）は12月11日、.NET Frameworkの脆弱性（CVE-2026-142748）に関する注意喚起を更新し、国内組織からも、悪用を試みる通信の観測と、攻撃による被害の報告を受けていると発表しました。被害の件数や組織名は明らかにしていません。 この脆弱性は、マイクロソフトが12月9日に公表したものです。ASP.NETが実行時にコードをコンパイルする処理に原因があり、認証を受けていない第三者が細工したリクエストを送信するだけで、Webアプリケーションの権限で任意のコードを実行できます。深刻度は4段階で最も高い「緊急」、CVSSの基本値は9.8です。セキュリティ各社は「NemesIIS」と呼んでいます。 対象は.NET Framework 3.5と4.6.2から4.8.1までで、.NET 5以降と.NET Coreは影響を受けません。マイクロソフトは、同じ処理を利用する他社製のアプリケーションや開発フレームワークも影響を受ける可能性があると説明しています。JPCERT/CCによると、Exchange ServerやSharePoint Serverへの影響も報告されています。 JPCERT/CCは、実証コードの公開後、12月9日から悪用が急速に拡大したとしています。攻撃者はWebシェルを設置し、ASP.NETの暗号鍵（machineKey）の不正取得を試みており、IISサーバーにランサムウェアを展開する試みも報告されています。 マイクロソフトは12月10日（米国時間）、IISの別の脆弱性（CVE-2026-1 … 対策は、更新プログラムの適用と再起動です。12月の月例更新を適用済みの場合も、CVE-2026-105519に対応するWindowsの更新プログラムを別に適用する必要があります。月例更新が未適用であれば、定例外の累積更新プログラムが両方の修正を含むため、再起動は1回で済みます。マイクロソフトは、設定変更や境界での防御は更新プログラムの代わりにならないとしています。 更新プログラムを適用しても、安全とは限りません。machineKeyを盗み出した攻撃者は、適用後もアクセスを維持できるためです。JPCERT/CCとマイクロソフトは、侵害の可能性を否定できない場合、アクセスログやプロセスの実行履歴を調査し、暗号鍵と構成ファイル内の認証情報を変更するよう推奨しています。マイクロソフトは、鍵の変更だけでは攻撃者を排除できないとも注意しています。インターネットに公開しているIISサーバーを運用する組織は、適用と侵害調査の両方を急ぐ必要があります。 .NET Frameworkの脆弱性「NemesIIS」が国内でも被害報告、認証なしでコード実行 マイクロソフトはIISの別の脆弱性にも定例外パッチ 《テクノエッジ編集部ピックアップ》 関連記事 マイクロソフト社長、AI安全法の早期成立を米議会に要請。5つの提案を公表 マイクロソフト、全長1.5mのワニに呑まれたXBOX Series X-BITE発表 GTA VIとは特に関係ないフロリダ名物 AMD、XBOX Series X|S、XBOX Ally Xに「FSR Upscaling 4.1」を提供へ。 一次情報または関連リンク .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォ"
+    },
+    {
+      "id": "s-1e5c94961c",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Stichting NLnet Labs製Unboundにサービス運用妨害（DoS）につながる脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57027.html",
+      "publishedAt": "2026-12-13T23:00:12.000Z",
+      "summary": "1 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月10日、Stichting NLnet Labs製Unboundにおけるサービス運用妨害（DoS）につながる脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。株式会社インターネットイニシアティブの鈴木健一氏が報告を行っている。影響を受けるシステムは以下の通り。 Unbound 1.26.3より前のバージョン Stichting NLnet Labsが提供するUnboundには、解放済みメモリの使用（CVE-2026-129554）の脆弱性が存在し、ストリーム接続（DNS-over-TCP、DNS-over-TLS、DNS-over-HTTPS、DNS-over-QUIC）が可能な攻撃者によって、リゾルバをクラッシュさせられる可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Apache Tomcat の WebSocket chat サンプルにサービス運用妨害（DoS）の脆弱性 2026.8.4 Tue 8:00 iOS 版 LINE にサービス運用妨害（DoS）につながる脆弱性 2026.7.15 Wed 8:00 GROWI に正規表現を用いたサービス運用妨害（ReDoS）の脆弱性 2026.4.27 Mon 8:00 ISC BIND にサービス運用妨害（DoS）につながる脆弱性 2026.1.27 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-05e238f697",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Apache OpenOfficeのインストーラにDLL読み込みに関する脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57026.html",
+      "publishedAt": "2026-12-13T23:00:08.000Z",
+      "summary": "73 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月9日、Apache OpenOfficeのインストーラにおけるDLL読み込みに関する脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。GMOサイバーセキュリティ byイエラエ株式会社の松本 一真氏が報告を行っている。影響を受けるシステムは以下の通り。 Apache OpenOffice 4.1.16およびそれ以前 Apache OpenOfficeのインストーラには、DLLを読み込む際の検索パスに問題があり、同一ディレクトリに存在する特定のDLLを読み込んでしまうファイル検索パスの制御不備（CVE-2026-59264）の脆弱性が存在し、細工されたDLLファイルを同じディレクトリに置いた状態でインストーラを実行すると、インストーラを実行している権限で任意のコードが実行される可能性がある。 JVNでは、製品をインストールする際は最新版のインストーラを使用するよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Apache Struts 2に複数の脆弱性 2026.12.4 Fri 8:00 Apache HTTP Server 2.4 に複数の脆弱性 2026.11.16 Mon 8:00 Apache Tomcat に複数の脆弱性 2026.10.26 Mon 8:00 Apache HTTP Server 2.4 に複数の脆弱性 2026.10.6 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-f451473af9",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "GMOサイバー攻撃ネットde診断 ASMに「資産のラベリング」「自動トリアージ」機能追加",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/14/57025.html",
+      "publishedAt": "2026-12-13T23:00:03.000Z",
+      "summary": "121 views GMOサイバーセキュリティ byイエラエ株式会社は12月1日、「GMOサイバー攻撃ネットde診断 ASM」にて「資産のラベリング」機能と「自動トリアージ」機能の提供を11月26日から開始したと発表した。「自動トリアージ」機能は、顧客からのフィードバックを今後の機能拡張や品質向上に反映するため、β版としての先行提供となる。 「GMOサイバー攻撃ネットde診断 ASM」は、直感的に使用が可能なセキュリティプラットフォームで、国産ASMツールとして培ってきた「IT資産の棚卸しとリスク可視化」の強みを活かしながら、「複雑化するセキュリティ運用をシンプルにし、“何から対策すべきか”を可視化する」というビジョンの実現を目指している。 「資産のラベリング」機能は、AIが公開情報をもとに、ドメインごとの利用環境（本番・非本番）、個人情報や決済情報の取り扱い、用途などを推定し、その特徴をラベルとして表示する機能で、セキュリティ担当者が管理対象となるIT資産の特徴を一から調査・整理する手間を軽減する。AIが推定した内容は「AI推定」として表示され、顧客自身で確認・修正でき、確認して保存した内容は「確認済」として管理される。 「自動トリアージ」機能は、脆弱性などの指摘事項の危険度や悪用の状況、ドメインの特徴から算出した事業への影響度を組み合わせて評価し、リスクレベルがMedium以上の指摘事項の中から、総合的な影響度が大きいものを最大10件表示し、対策に着手する順番の目安を提示する。セキュリティ担当者は、提示された対策リストを判断材料として活用し、自社の運用状況や対応基準を踏まえて対策の進め方を検討することができる。 「資産のラベリング」機能と「自動トリアージ」機能は、自走プラン（月額4万円～）と伴走プラン（月額12万円～）で、追加料金不要で利用可能となっている。 《ScanNetSecurity》 一次情報または関連リンク GMOサイバーセキュリティ byイエラエ 関連記事 NGINX の重大脆弱性「NGINX2Root」への「GMOサイバー攻撃ネットde診断 ASM」の対応を公開 2026.11.30 Mon 8:00 Ruby on Rails の重大脆弱性「KindaRails2Shell」への「GMOサイバー攻撃ネットde診断 ASM」の対応、Rails の利用を検出した顧客に個別案内 2026.8.5 Wed 8:00 WordPress利用組織の約20%で該当バージョン検出、「GMOサイバー攻撃ネットde診断 ASM」が「WP2Shell」対応を発表 2026.7.30 Thu 8:00 ASMツール「GMOサイバー攻撃ネットde診断 ASM」が CVSS v4.0 に対応 2026.7.28 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-54c7cc3ccf",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "開発環境狙う攻撃、「Vite」脆弱性を悪用 - マルウェア展開",
+      "url": "https://www.security-next.com/194111",
+      "publishedAt": "2026-12-13T16:21:58.000Z",
+      "summary": "開発環境狙う攻撃、「Vite」脆弱性を悪用 - マルウェア展開 ウェブアプリケーションの開発ツール「Vite」の脆弱性を悪用し、マルウェアを展開する攻撃が確認された。米当局も注意を呼びかけている。 Palo Alto Networksの脅威調査チーム「Unit 42」は2026年12月10日、インターネット上に公開された「Vite」の開発サーバを狙い、脆弱性「CVE-2026-140097」を悪用する攻撃を確認したことを明らかにした。 問題の脆弱性は、仮想モジュールの識別子を「JavaScript」のコードへ組み込む際のエスケープ処理の不備に起因。ネットワークに公開された開発サーバにおいて、認証を必要とせず、任意のファイルを読み取ったり、コードを実行したりすることが可能となる。 共通脆弱性評価システム「CVSSv4.0」のベーススコアは「9.1」で、重要度は「クリティカル（Critical）」とされている。 同チームによれば、攻撃にあたっては、バッテリの化学データが格納されたテーブル内に不正なコードを隠蔽。「Rust」でコンパイルされたマルウェアのローダが展開された。 （Security NEXT - 2026/12/14 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-32293f17b7",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "ArtexPot: Defensive Deception, (Sun, Dec 13th)",
+      "url": "https://isc.sans.edu/diary/rss/33618",
+      "publishedAt": "2026-12-13T15:02:32.000Z",
+      "summary": "ARTEX illustrates the emergence of AI-orchestrated intrusion activity, in which reconnaissance, exploitation, and follow-on decisions can be coordinated with limited human intervention. The central defensive question is how to observe and disrupt these adaptive sequences before they reach production systems."
+    },
+    {
+      "id": "s-309f5a5e7f",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "退会者情報も、テスト環境の顧客データも狙われる　AI時代に開発者が捨てるべき「安全神話」",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/13/news004.html",
+      "publishedAt": "2026-12-12T23:00:00.000Z",
+      "summary": "退会した顧客の情報が残っている。本番データをテスト環境にコピーしている。開発現場では珍しくないこうした判断が、情報漏えいの被害を拡大させています。AIによる攻撃が効率化される今、「見つからない」「使わないから大丈夫」という発想は通用しません。相次ぐ情報漏えい事例から、開発者が見直すべき設計と実装の盲点を探ります。"
+    }
+  ]
+}
