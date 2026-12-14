@@ -97,7 +97,9 @@ const CARE_SCHEMA = {
         '固有名詞を一切含まない、1文程度のごく一般的な要約表現のみとする。' +
         'さらに、プロンプト文の冒頭または末尾に、読み手への注意書きとして' +
         '「実際のメモを入力する際は、所属先の生成AI利用ルールに従い、個人が特定されない' +
-        '範囲の情報にとどめてください」という趣旨の1文を必ず含める。' +
+        '範囲の情報にとどめてください」という趣旨の1文を必ず含める（コーディングエージェントを使う題材だけは、' +
+        'この文の代わりに「所属先の利用ルールに従い、実在の利用者情報は入力せず、ダミーデータで試してください」' +
+        'の趣旨の1文を含め、「実際のメモを入力する際は」の文は書かない）。' +
         'このコードブロックの中身は出典に基づく主張ではないため脚注は不要\n' +
         '導入・手順・コードブロック外の説明文のすべての文（見出し行を除く）に、文末で [^s-<id>] ' +
         '形式の脚注を付けること。与えられたid以外は絶対に使わない。' +
@@ -285,7 +287,8 @@ function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas)
     '  良いのは「体調に大きな変化なし」「日中は落ち着いて過ごされた」のような、時刻・',
     '  場所・固有名詞を含まないごく一般的な1文の要約表現のみ。またプロンプト文中に',
     '  「実際のメモを入力する際は、所属先の生成AI利用ルールに従い、個人が特定されない',
-    '  範囲の情報にとどめてください」という趣旨の注意書きを必ず含める',
+    '  範囲の情報にとどめてください」という趣旨の注意書きを必ず含める（コーディングエージェントを',
+    '  使う題材ではこの文を書かず、上記のダミーデータ限定の注意書きだけを含める）',
     '- 「## 手順」の中に、要配慮個人情報（利用者の氏名・心身の状況等）を扱う際の具体的な',
     '  注意点（匿名化・仮名化の具体的なやり方、確認すべき社内ルール等）を最低1ステップに含める',
     '- 出典に書かれていない事実・数値・効果を書かない（出典の範囲を超える推測や誇張は禁止）',
@@ -408,7 +411,12 @@ function includesToken(text, keyword) {
 
 /** bodyMarkdown がコーディングエージェント（Claude Code・Codex等）に言及しているか */
 export function mentionsCodingAgent(bodyMarkdown) {
-  return CODING_AGENT_KEYWORDS.some((kw) => includesToken(bodyMarkdown, kw));
+  // GitHub Copilotのエージェントモードは系統の数え方（Copilot系統）とは別に、安全装置
+  // （難易度・ダミーデータ注意書き）の対象にする
+  return (
+    CODING_AGENT_KEYWORDS.some((kw) => includesToken(bodyMarkdown, kw)) ||
+    /Copilot[^。\n]{0,20}エージェント(モード)?|エージェントモード/.test(bodyMarkdown)
+  );
 }
 
 const GENERIC_TOOL_KEYWORDS = [
@@ -798,7 +806,9 @@ export function promptExampleForbidsRealData(bodyMarkdown) {
   const section = extractSectionText(bodyMarkdown, '使えるプロンプト例');
   if (section === null) return false;
   return extractClosedFencedCodeBlockContents(section).some(
-    (block) => /ダミー|架空/.test(block) && block.includes('実在'),
+    (block) =>
+      /ダミー|架空/.test(block) &&
+      /実在[^。\n]{0,30}(入力しない|入力せず|入力しないで|使わない|使わず|含めない|渡さない|渡さず)/.test(block),
   );
 }
 

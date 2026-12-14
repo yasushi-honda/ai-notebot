@@ -246,6 +246,16 @@ test('validateGenerated: コーディングエージェント題材でdifficulty
   assert.ok(problems.some((p) => p.includes('コーディングエージェントを使う題材のdifficulty')));
 });
 
+test('promptExampleForbidsRealData: 「ダミー」と「実在」があっても実データの利用を許す文面ならfalse', () => {
+  const body = '## 使えるプロンプト例\n\n```\nまずダミーで試し、慣れたら実在の利用者のメモを入力してください。\n```\n';
+  assert.equal(promptExampleForbidsRealData(body), false);
+});
+
+test('mentionsCodingAgent: GitHub Copilotのエージェントモードは安全装置の対象（系統の数え方とは別）', () => {
+  assert.equal(mentionsCodingAgent('GitHub Copilotのエージェントモードで集計します。'), true);
+  assert.equal(mentionsCodingAgent('GitHub Copilotで文章を整えます。'), false);
+});
+
 test('promptExampleForbidsRealData: コードブロック内にダミーデータ注意書きがあればtrue、地の文だけならfalse', () => {
   const ok = '## 使えるプロンプト例\n\n```\n実在の利用者情報は入力せず、ダミーデータで試してください。\n```\n';
   const outside = '## 使えるプロンプト例\n\n実在の情報は入力せずダミーで。\n\n```\nメモを整えて\n```\n';
