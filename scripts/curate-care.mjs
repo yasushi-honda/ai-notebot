@@ -172,7 +172,29 @@ export function formatCandidateList(items) {
     .join('\n');
 }
 
-function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas) {
+// 記事ごとに「手順で使う2系統」を日付から決定的に選び、最初のプロンプトで指定する。
+// 事後の修正指示（validateGeneratedの問題点を次回プロンプトへ積む方式）だけでは、題材が
+// Gemini Notebook単体で完結する日（資料を読み込ませる等）にモデルが1系統のまま書き続け、
+// 2系統ゲートが収束しなかった（2026-12-15にCIで連続3回失敗）。各組は必ず別系統の2つ
+// （テストで保証）。コーディングエージェントを含む組は難易度・ダミーデータの検査対象になる。
+export const TOOL_PAIRS = [
+  ['Gemini Notebook', 'Googleスプレッドシート'],
+  ['ChatGPT', 'Googleドキュメント'],
+  ['Gemini', 'Googleスプレッドシート'],
+  ['Claude', 'Gemini Notebook'],
+  ['ChatGPT', 'Claude Code'],
+  ['Gemini', 'Googleドキュメント'],
+  ['Claude', 'Googleフォーム'],
+  ['Gemini', 'Claude Code'],
+];
+
+/** 日付（YYYY-MM-DD）から、その日の記事で手順に使う2系統を決定的に選ぶ */
+export function pickToolPair(dateStr) {
+  const days = Math.floor(Date.parse(`${dateStr}T00:00:00Z`) / 86_400_000);
+  return TOOL_PAIRS[((days % TOOL_PAIRS.length) + TOOL_PAIRS.length) % TOOL_PAIRS.length];
+}
+
+function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas, toolPair) {
   const officialIds = items.filter((i) => i.tier === 'official').map((i) => i.id);
   // workAreaは既存の構造化フィールド（CARE_SCHEMAのenum）だが、従来は生成時に自由選択させる
   // だけで直近の使用状況を一切考慮しておらず、直後の投稿と同一workAreaが選ばれ続ける実害が
@@ -258,6 +280,14 @@ function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas)
     officialPriorityNote,
     '',
     '## 執筆ルール',
+    ...(toolPair
+      ? [
+          `- 【必須】本日の記事の「## 手順」では「${toolPair[0]}」と「${toolPair[1]}」の2つを実際に使う。`,
+          '  手順の本文と「## 使えるプロンプト例」の本文に、この2つのツール名をそのまま書くこと',
+          '  （「AI」「生成AI」等の総称では数えない）。出典がどちらか一方にしか触れていなくても、',
+          '  もう一方は出典の内容を整理・転記・仕上げる補助ツールとして手順に組み込む',
+        ]
+      : []),
     '- 手順で紹介する方法は、Google Workspace（スプレッドシート・ドキュメント・フォーム等）・',
     '  Gemini・Gemini Notebook・ChatGPT・Claude・Copilot・Perplexityなど、一般に広く使われている汎用AIツールを',
     '  使った具体的な操作を中心に構成すること。特定ベンダーの独自商用SaaS製品を勧める記事にはしない',
@@ -316,8 +346,8 @@ function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas)
   ].join('\n');
 }
 
-async function generateOnce(items, extraInstructions, researchSummary, recentWorkAreas) {
-  const prompt = buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas);
+async function generateOnce(items, extraInstructions, researchSummary, recentWorkAreas, toolPair) {
+  const prompt = buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas, toolPair);
   const text = await generateText({ prompt, responseSchema: CARE_SCHEMA, temperature: 0.4 });
   const result = JSON.parse(text);
   // normalizeBoldEmphasis（**text**をHTMLの<strong>text</strong>に変換する処理）は
@@ -1119,7 +1149,7 @@ async function main() {
   let extraInstructions = [];
   for (let attempt = 1; attempt <= MAX_REGENERATE_ATTEMPTS; attempt++) {
     console.log(`生成中... (試行 ${attempt}/${MAX_REGENERATE_ATTEMPTS})`);
-    result = await generateOnce(items, extraInstructions, researchSummary, recentWorkAreas);
+    result = await generateOnce(items, extraInstructions, researchSummary, recentWorkAreas, pickToolPair(dateArg));
     const problems = validateGenerated(result, itemsById, recentWorkAreas);
     if (problems.length === 0) {
       console.log('✓ 品質チェック: 問題なし');

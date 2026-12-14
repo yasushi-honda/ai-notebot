@@ -13,6 +13,8 @@ import {
   containsMalformedFootnote,
   mentionsGenericTool,
   mentionsCodingAgent,
+  pickToolPair,
+  TOOL_PAIRS,
   promptExampleForbidsRealData,
   mentionsMultipleGenericToolFamilies,
   mentionsPersonalInfoHandling,
@@ -943,4 +945,26 @@ test('mentionsMultipleGenericToolFamilies: Gemini Notebook（旧NotebookLM）は
   assert.equal(mentionsMultipleGenericToolFamilies(both), true);
   const only = '## 手順\n1. Gemini Notebookに読み込ませる。\n\n## 使えるプロンプト例\n```\n要約して\n```\n';
   assert.equal(mentionsMultipleGenericToolFamilies(only), false);
+});
+
+// 2026-12-15: 事後の修正指示では2系統ゲートが収束しなかったため、使う2系統を日付から決定的に
+// 選び最初のプロンプトで指定する
+test('pickToolPair: 同じ日付なら常に同じ組、連続する日は別の組になる', () => {
+  assert.deepEqual(pickToolPair('2026-12-15'), pickToolPair('2026-12-15'));
+  assert.notDeepEqual(pickToolPair('2026-12-15'), pickToolPair('2026-12-16'));
+});
+
+test('pickToolPair: TOOL_PAIRSの全ての組が、2系統ゲートを満たす（別系統の2つ）', () => {
+  for (const [a, b] of TOOL_PAIRS) {
+    const body = `## 手順\n\n1. ${a}で整理し、${b}で仕上げます。\n`;
+    assert.equal(mentionsMultipleGenericToolFamilies(body), true, `${a} + ${b}`);
+  }
+});
+
+test('pickToolPair: 1年分の日付すべてで有効な組を返す（境界: 年末年始・うるう日）', () => {
+  for (const d of ['2026-12-31', '2027-01-01', '2028-02-29', '2026-01-01']) {
+    const pair = pickToolPair(d);
+    assert.equal(pair.length, 2);
+    assert.ok(TOOL_PAIRS.some(([a, b]) => a === pair[0] && b === pair[1]));
+  }
 });
