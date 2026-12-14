@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AC-1 の証明コマンド: data/raw/<date>.json がソース数10以上・件数50以上を満たすか検証する。
+ * AC-1 の証明コマンド: data/raw/<date>.json がソース数10以上（月曜のみ8以上）・件数50以上を満たすか検証する。
  * 使い方: node scripts/verify-archive.mjs [YYYY-MM-DD]（省略時は今日）
  *
  * MIN_SOURCESは元々15だったが、2026-09-13にVentureBeat AI・Google Developers Blogの
@@ -14,12 +14,13 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { todayJst } from './lib/date.mjs';
+import { minSourcesFor } from './lib/archive-thresholds.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MIN_SOURCES = 10;
 const MIN_ITEMS = 50;
 
 const dateArg = process.argv[2] ?? todayJst();
+const MIN_SOURCES = minSourcesFor(dateArg); // 月曜だけ8（理由は lib/archive-thresholds.mjs）
 const path = join(ROOT, 'data', 'raw', `${dateArg}.json`);
 
 let data;
