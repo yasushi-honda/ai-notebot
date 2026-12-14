@@ -107,4 +107,11 @@ export const SECURITY_FEEDS = [
   // --- media: 海外のセキュリティニュース ---
   { source: 'BleepingComputer', category: 'media', urls: ['https://www.bleepingcomputer.com/feed/'] },
   { source: 'The Hacker News', category: 'media', urls: ['https://feeds.feedburner.com/TheHackersNews'] },
+  // 月曜の候補枯渇対策（2026-12-14 に候補15件・公的機関0件でテーマ2件となり自動生成が失敗）。
+  // 2026-12-14 に fetchFeed 経由で疎通確認。いずれも直近の記事が 12-11〜12-14 で、週末・月曜も更新がある。
+  // 公的機関（official）ではないため、一次情報の欠如は解消しない点に注意。
+  { source: 'SANS ISC', category: 'media', urls: ['https://isc.sans.edu/rssfeed_full.xml'] },
+  { source: 'SecurityWeek', category: 'media', urls: ['https://www.securityweek.com/feed/'] },
+  { source: 'The Record', category: 'media', urls: ['https://therecord.media/feed'] },
+  { source: 'ITmedia NEWS セキュリティ', category: 'japanese', urls: ['https://rss.itmedia.co.jp/rss/2.0/ait_security.xml'] },
 ];

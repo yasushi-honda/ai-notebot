@@ -59,7 +59,7 @@ Google検索グラウンディングと `responseSchema` 構造化出力は同�
 
 ```
 build-security.mjs（オーケストレータ。失敗・時間超過しても本体の生成・公開は止めず、常に exit 0。復元失敗のみ exit 1）
-  ├─ collect-security.mjs (RSS 9本 → 要約が短い項目は元ページ本文で補強) → data/raw-security/YYYY-MM-DD.json
+  ├─ collect-security.mjs (RSS 13本 → 要約が短い項目は元ページ本文で補強) → data/raw-security/YYYY-MM-DD.json
   ├─ curate-security.mjs (AI版と同じ Stage A/B。Stage B が本文＋対策＋用語を構造化して返し、検証して組み立てる)
   │    → site/src/content/security/YYYY-MM-DD.md（frontmatter の glossary が用語集ページの元データ）
   └─ validate-citations.mjs --type=security（AI版と共有のゲート。テーブル免除は「今日のトピック」のみ）
