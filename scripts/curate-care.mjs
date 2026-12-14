@@ -108,7 +108,8 @@ const CARE_SCHEMA = {
         'Google Workspace・Gemini・Gemini Notebook・ChatGPT・Claude・Copilot・Perplexity等、一般に広く使われている汎用AIツールの' +
         '具体的な使い方を中心に書き、特定の介護専用商用SaaS製品の宣伝にはしない。' +
         '「## 手順」と「## 使えるプロンプト例」を通じて、Gemini・Gemini Notebook・ChatGPT・Claude・Google ' +
-        'Workspaceのうち少なくとも2系統に触れること（特定の1ツールだけに偏らない）。' +
+        'Workspace・コーディングエージェント（Claude Code・Codex・Gemini CLI・Cursor等）のうち少なくとも2系統に触れること' +
+        '（特定の1ツールだけに偏らない）。' +
         '「## 手順」の中に、要配慮個人情報（利用者の氏名・心身の状況等）を扱う際の具体的な' +
         '注意点（匿名化・仮名化の具体的なやり方、確認すべき社内ルール等）を最低1ステップに含める。',
     },
@@ -256,10 +257,17 @@ function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas)
     '',
     '## 執筆ルール',
     '- 手順で紹介する方法は、Google Workspace（スプレッドシート・ドキュメント・フォーム等）・',
-    '  Gemini・Gemini Notebook・ChatGPT・Claude（Claude Codeを含む）・Copilot・Perplexityなど、一般に広く使われている汎用AIツールを',
+    '  Gemini・Gemini Notebook・ChatGPT・Claude・Copilot・Perplexityなど、一般に広く使われている汎用AIツールを',
     '  使った具体的な操作を中心に構成すること。特定ベンダーの独自商用SaaS製品を勧める記事にはしない',
+    '- AIエージェントやコーディングエージェント（Claude Code・Codex・Gemini CLI・Cursor等）を使って',
+    '  集計・帳票作成・チェックを自動化する方法も題材にしてよい。扱う範囲は広くてよいが、読み手は',
+    '  ITスキルを前提としない介護職員なので、コーディングエージェントを使う題材は difficulty を',
+    '  「準備が必要」または「要検討」にし、本文で準備物・必要な権限・所属先への確認事項を明示する。',
+    '  エージェントに渡すのは匿名化済みのダミーデータ・テンプレートに限り、実在の利用者情報を',
+    '  渡す手順は書かない',
     '- 「## 手順」と「## 使えるプロンプト例」を通じて、Gemini・Gemini Notebook・ChatGPT・Claude・Google',
-    '  Workspaceのうち少なくとも2系統に触れること。特定の1ツールだけに偏った記事にしない',
+    '  Workspace・コーディングエージェント（Claude Code・Codex・Gemini CLI・Cursor等）のうち少なくとも2系統に',
+    '  触れること。特定の1ツールだけに偏った記事にしない',
     '- NotebookLMは2026年7月に「Gemini Notebook」へ改称された。本文・見出し・要約では必ず「Gemini Notebook」と書き、',
     '  出典が旧名NotebookLMのときだけ初出に「Gemini Notebook（旧NotebookLM）」と添える',
     '- 「## 使えるプロンプト例」には、実際にコピペして使える具体的なプロンプト文を1つ、',
@@ -404,6 +412,12 @@ const GENERIC_TOOL_KEYWORDS = [
   'Perplexity',
   'ChatGPT',
   'Claude',
+  // コーディングエージェント（2026-12-15追加。AIエージェント・コーディングエージェントまで題材を広げる）
+  'Claude Code',
+  'Codex',
+  'Gemini CLI',
+  'Cursor',
+  'GitHub Copilot',
 ];
 
 /**
@@ -440,6 +454,18 @@ const GENERIC_TOOL_FAMILIES = {
   Claude: ['Claude'],
   Copilot: ['Copilot'],
   Perplexity: ['Perplexity'],
+  // コーディングエージェントは独立した1系統。プログラムを書かせて業務を自動化する使い方
+  // （2026-12-15追加）。名称が既存系統の語を含む（Claude Code⊃Claude 等）ため、
+  // 判定時に下記 FAMILY_EXCLUDED_PHRASES で二重計上を防ぐ
+  コーディングエージェント: ['Claude Code', 'Codex', 'Gemini CLI', 'Cursor', 'GitHub Copilot'],
+};
+
+// 既存系統の判定から取り除く語。「Claude Code」だけで Claude 系統も満たしたことにならない
+// ようにする（Gemini Notebook と Gemini の関係と同じ）。
+const FAMILY_EXCLUDED_PHRASES = {
+  Gemini: ['Gemini Notebook', 'Gemini CLI'],
+  Claude: ['Claude Code'],
+  Copilot: ['GitHub Copilot'],
 };
 
 /**
@@ -454,12 +480,13 @@ export function mentionsMultipleGenericToolFamilies(bodyMarkdown) {
   const targetText = [extractSectionText(bodyMarkdown, '手順'), extractSectionText(bodyMarkdown, '使えるプロンプト例')]
     .filter((s) => s !== null)
     .join('\n');
-  // 「Gemini Notebook」の「Gemini」だけで Gemini 系統も満たしたことにならないよう、
-  // 系統判定の前に Gemini Notebook を取り除いたテキストでも Gemini を見る。
-  const textWithoutNotebook = targetText.replaceAll('Gemini Notebook', '');
-  const mentionedFamilies = Object.entries(GENERIC_TOOL_FAMILIES).filter(([family, keywords]) =>
-    keywords.some((kw) => (family === 'Gemini' ? textWithoutNotebook : targetText).includes(kw)),
-  );
+  const mentionedFamilies = Object.entries(GENERIC_TOOL_FAMILIES).filter(([family, keywords]) => {
+    // 「Gemini Notebook」の「Gemini」、「Claude Code」の「Claude」等で別系統を満たしたことに
+    // ならないよう、系統判定の前に FAMILY_EXCLUDED_PHRASES の語を取り除いたテキストで見る。
+    let text = targetText;
+    for (const phrase of FAMILY_EXCLUDED_PHRASES[family] ?? []) text = text.replaceAll(phrase, '');
+    return keywords.some((kw) => text.includes(kw));
+  });
   return mentionedFamilies.length >= 2;
 }
 
@@ -808,7 +835,7 @@ export function validateGenerated(result, itemsById, recentWorkAreas = []) {
   // 特定の1ツールだけに偏った記事（例: その日の出典が偶然ChatGPTしか触れていない）を
   // 避けるための機械的ゲート（ユーザーから「Claudeも有ると良い」との指摘を受けて追加）。
   if (!mentionsMultipleGenericToolFamilies(result.bodyMarkdown)) {
-    problems.push('汎用AIツールへの言及が1系統のみです（Gemini・ChatGPT・Claude・Google Workspaceのうち2系統以上が必要）');
+    problems.push('汎用AIツールへの言及が1系統のみです（Gemini・ChatGPT・Claude・Google Workspace・コーディングエージェントのうち2系統以上が必要）');
   }
 
   // 要配慮個人情報の取り扱いに関する具体的な注意点が本文に含まれているかの機械的ゲート

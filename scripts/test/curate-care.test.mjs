@@ -199,6 +199,42 @@ test('mentionsMultipleGenericToolFamilies: 言及が一切なければfalse', ()
   assert.equal(mentionsMultipleGenericToolFamilies(body), false);
 });
 
+// 題材をAIエージェント・コーディングエージェントまで広げる（2026-12-15、12-15分が
+// 「汎用AIツール1系統のみ」で5回連続NGとなった件を受けた）。コーディングエージェントは
+// 独立した1系統として数える
+test('mentionsMultipleGenericToolFamilies: コーディングエージェント(Claude Code)とChatGPTで2系統', () => {
+  const body = '## 手順\n\n1. Claude Codeで集計スクリプトを作らせ、ChatGPTで文面を整えます。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), true);
+});
+
+test('mentionsMultipleGenericToolFamilies: Claude Code単独はClaude系統と二重計上せずfalse', () => {
+  const body = '## 手順\n\n1. Claude Codeで集計スクリプトを作らせます。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), false);
+});
+
+test('mentionsMultipleGenericToolFamilies: ClaudeとClaude Codeの併記は2系統', () => {
+  const body = '## 手順\n\n1. Claudeで要約し、Claude Codeで表を整形します。\n';
+  assert.equal(mentionsMultipleGenericToolFamilies(body), true);
+});
+
+test('mentionsMultipleGenericToolFamilies: Codex・Gemini CLI・Cursorも単独ではfalse、組合せでtrue', () => {
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Codexに任せます。\n'), false);
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Gemini CLIに任せます。\n'), false);
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Cursorに任せます。\n'), false);
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. Gemini CLIで作り、Geminiで確認します。\n'), true);
+});
+
+test('mentionsMultipleGenericToolFamilies: GitHub CopilotはCopilot系統と二重計上しない', () => {
+  assert.equal(mentionsMultipleGenericToolFamilies('## 手順\n\n1. GitHub Copilotで書きます。\n'), false);
+});
+
+test('mentionsGenericTool: コーディングエージェント名だけでも汎用AIツールへの言及とみなす', () => {
+  assert.equal(mentionsGenericTool('Claude Codeを使います。'), true);
+  assert.equal(mentionsGenericTool('Codexを使います。'), true);
+  assert.equal(mentionsGenericTool('Gemini CLIを使います。'), true);
+  assert.equal(mentionsGenericTool('Cursorを使います。'), true);
+});
+
 test('mentionsPersonalInfoHandling: 「## 手順」セクション内に「匿名化」への言及があればtrue', () => {
   const body = '## 手順\n\n1. 氏名を匿名化してから入力します。\n';
   assert.equal(mentionsPersonalInfoHandling(body), true);
