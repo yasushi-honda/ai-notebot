@@ -264,7 +264,10 @@ function buildPrompt(items, extraInstructions, researchSummary, recentWorkAreas)
     '  ITスキルを前提としない介護職員なので、コーディングエージェントを使う題材は difficulty を',
     '  「準備が必要」または「要検討」にし、本文で準備物・必要な権限・所属先への確認事項を明示する。',
     '  エージェントに渡すのは匿名化済みのダミーデータ・テンプレートに限り、実在の利用者情報を',
-    '  渡す手順は書かない',
+    '  渡す手順は書かない。コーディングエージェントを使う題材の「## 使えるプロンプト例」では、',
+    '  コードブロック内の注意書きを「所属先の利用ルールに従い、実在の利用者情報は入力せず、',
+    '  ダミーデータ（架空のデータ）で試してください」の趣旨にする（「実際のメモを入力する際は」の',
+    '  文言は使わない）',
     '- 「## 手順」と「## 使えるプロンプト例」を通じて、Gemini・Gemini Notebook・ChatGPT・Claude・Google',
     '  Workspace・コーディングエージェント（Claude Code・Codex・Gemini CLI・Cursor等）のうち少なくとも2系統に',
     '  触れること。特定の1ツールだけに偏った記事にしない',
@@ -392,6 +395,22 @@ export function containsMalformedFootnote(bodyMarkdown) {
 // 名称一覧。ユーザーからのフィードバック（特定の介護専用商用SaaS製品を紹介する内容は
 // 「無責任」「誰も見ない」との指摘）を受け、本文がこれらのいずれにも言及していない場合は
 // 品質不合格として再生成させる（プロンプト遵守だけに頼らない機械的ゲート）。
+// コーディングエージェント名（2026-12-15追加）。GitHub CopilotはCopilot系統として扱う
+// （略称「Copilot」との二重計上を避けるため、ここには含めない）。
+const CODING_AGENT_KEYWORDS = ['Claude Code', 'Codex', 'Gemini CLI', 'Cursor'];
+
+// 「getCursor()」のようなASCII識別子の一部をツール名と誤認しないよう、前後が英数字・
+// アンダースコアでない場合だけ一致とする（「Cursorで」のような日本語の隣接は許可）。
+function includesToken(text, keyword) {
+  const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![A-Za-z0-9_])${escaped}(?![A-Za-z0-9_])`).test(text);
+}
+
+/** bodyMarkdown がコーディングエージェント（Claude Code・Codex等）に言及しているか */
+export function mentionsCodingAgent(bodyMarkdown) {
+  return CODING_AGENT_KEYWORDS.some((kw) => includesToken(bodyMarkdown, kw));
+}
+
 const GENERIC_TOOL_KEYWORDS = [
   'Google Workspace',
   'Googleスプレッドシート',
@@ -412,12 +431,6 @@ const GENERIC_TOOL_KEYWORDS = [
   'Perplexity',
   'ChatGPT',
   'Claude',
-  // コーディングエージェント（2026-12-15追加。AIエージェント・コーディングエージェントまで題材を広げる）
-  'Claude Code',
-  'Codex',
-  'Gemini CLI',
-  'Cursor',
-  'GitHub Copilot',
 ];
 
 /**
@@ -425,7 +438,7 @@ const GENERIC_TOOL_KEYWORDS = [
  * 検査する。特定の介護専用商用SaaS製品だけを紹介する記事になっていないかの機械的ゲート。
  */
 export function mentionsGenericTool(bodyMarkdown) {
-  return GENERIC_TOOL_KEYWORDS.some((kw) => bodyMarkdown.includes(kw));
+  return GENERIC_TOOL_KEYWORDS.some((kw) => bodyMarkdown.includes(kw)) || mentionsCodingAgent(bodyMarkdown);
 }
 
 // GENERIC_TOOL_KEYWORDSをツール系統ごとにグルーピングしたもの。Google Workspaceの
@@ -457,7 +470,7 @@ const GENERIC_TOOL_FAMILIES = {
   // コーディングエージェントは独立した1系統。プログラムを書かせて業務を自動化する使い方
   // （2026-12-15追加）。名称が既存系統の語を含む（Claude Code⊃Claude 等）ため、
   // 判定時に下記 FAMILY_EXCLUDED_PHRASES で二重計上を防ぐ
-  コーディングエージェント: ['Claude Code', 'Codex', 'Gemini CLI', 'Cursor', 'GitHub Copilot'],
+  コーディングエージェント: CODING_AGENT_KEYWORDS,
 };
 
 // 既存系統の判定から取り除く語。「Claude Code」だけで Claude 系統も満たしたことにならない
@@ -465,7 +478,6 @@ const GENERIC_TOOL_FAMILIES = {
 const FAMILY_EXCLUDED_PHRASES = {
   Gemini: ['Gemini Notebook', 'Gemini CLI'],
   Claude: ['Claude Code'],
-  Copilot: ['GitHub Copilot'],
 };
 
 /**
@@ -485,7 +497,7 @@ export function mentionsMultipleGenericToolFamilies(bodyMarkdown) {
     // ならないよう、系統判定の前に FAMILY_EXCLUDED_PHRASES の語を取り除いたテキストで見る。
     let text = targetText;
     for (const phrase of FAMILY_EXCLUDED_PHRASES[family] ?? []) text = text.replaceAll(phrase, '');
-    return keywords.some((kw) => text.includes(kw));
+    return keywords.some((kw) => (keywords === CODING_AGENT_KEYWORDS ? includesToken(text, kw) : text.includes(kw)));
   });
   return mentionedFamilies.length >= 2;
 }
@@ -777,6 +789,20 @@ export function promptExampleIncludesUsageCaution(bodyMarkdown) {
 }
 
 /**
+ * コーディングエージェント題材の「## 使えるプロンプト例」のコードブロックに、実在の利用者情報を
+ * 入力せずダミーデータ（架空データ）で試すよう促す注意書きがあるか。エージェントはローカルの
+ * ファイルを直接読み書きできるため、既存の「個人が特定されない範囲で入力」の注意書きだけでは
+ * 足りない（codex reviewで指摘）。
+ */
+export function promptExampleForbidsRealData(bodyMarkdown) {
+  const section = extractSectionText(bodyMarkdown, '使えるプロンプト例');
+  if (section === null) return false;
+  return extractClosedFencedCodeBlockContents(section).some(
+    (block) => /ダミー|架空/.test(block) && block.includes('実在'),
+  );
+}
+
+/**
  * 生成結果の品質を検査する。schemaのminLength/minItemsは第一防御線に過ぎず
  * （Vertex AIが必ず厳密に強制する保証はないため）、書き込み前に改めて検証する。
  * @returns {string[]} 問題点の一覧（空配列なら問題なし）
@@ -807,6 +833,15 @@ export function validateGenerated(result, itemsById, recentWorkAreas = []) {
   }
   if (!WORK_AREAS.includes(result.workArea)) {
     problems.push(`workAreaが不正です（許可値: ${WORK_AREAS.join(', ')}）`);
+  }
+  if (mentionsCodingAgent(result.bodyMarkdown ?? '') && result.difficulty === 'すぐできる') {
+    problems.push('コーディングエージェントを使う題材のdifficultyは「準備が必要」または「要検討」にしてください');
+  }
+  if (mentionsCodingAgent(result.bodyMarkdown ?? '') && !promptExampleForbidsRealData(result.bodyMarkdown)) {
+    problems.push(
+      'コーディングエージェントを使う題材の「## 使えるプロンプト例」のコードブロック内に、' +
+        '実在の利用者情報を入力せずダミーデータで試すよう促す注意書きがありません',
+    );
   }
   if (!DIFFICULTIES.includes(result.difficulty)) {
     problems.push(`difficultyが不正です（許可値: ${DIFFICULTIES.join(', ')}）`);
