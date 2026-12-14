@@ -1,6 +1,6 @@
 {
   "date": "2097-06-10",
-  "sourceSuccessCount": 23,
+  "sourceSuccessCount": 29,
   "items": [
     {
       "id": "s-b7a105379f",
@@ -166,8 +166,8 @@
     },
     {
       "id": "s-e863103527",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item0",
       "url": "https://example.test/f19/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -175,8 +175,8 @@
     },
     {
       "id": "s-a370c8bb27",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item0",
       "url": "https://example.test/f20/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -184,8 +184,8 @@
     },
     {
       "id": "s-24cd4ec712",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item0",
       "url": "https://example.test/f21/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -193,12 +193,66 @@
     },
     {
       "id": "s-f6c6c034d2",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item0",
       "url": "https://example.test/f22/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
       "summary": "feed22 要約0"
+    },
+    {
+      "id": "s-98f4aa853c",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item0",
+      "url": "https://example.test/f23/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed23 要約0"
+    },
+    {
+      "id": "s-e7cccc861f",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item0",
+      "url": "https://example.test/f24/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed24 要約0"
+    },
+    {
+      "id": "s-1199454fc7",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item0",
+      "url": "https://example.test/f25/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed25 要約0"
+    },
+    {
+      "id": "s-d49f6524d1",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item0",
+      "url": "https://example.test/f26/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed26 要約0"
+    },
+    {
+      "id": "s-84659f4685",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item0",
+      "url": "https://example.test/f27/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed27 要約0"
+    },
+    {
+      "id": "s-08a6f92632",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item0",
+      "url": "https://example.test/f28/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed28 要約0"
     },
     {
       "id": "s-436d7cd4fd",
@@ -373,8 +427,8 @@
     },
     {
       "id": "s-3060cd86a0",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item1",
       "url": "https://example.test/f19/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -382,8 +436,8 @@
     },
     {
       "id": "s-bdd34d2f5f",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item1",
       "url": "https://example.test/f20/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -391,8 +445,8 @@
     },
     {
       "id": "s-e4039c552c",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item1",
       "url": "https://example.test/f21/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -400,12 +454,66 @@
     },
     {
       "id": "s-03245e8296",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item1",
       "url": "https://example.test/f22/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
       "summary": "feed22 要約1"
+    },
+    {
+      "id": "s-3dc9c86e50",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item1",
+      "url": "https://example.test/f23/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed23 要約1"
+    },
+    {
+      "id": "s-d46aa0def3",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item1",
+      "url": "https://example.test/f24/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed24 要約1"
+    },
+    {
+      "id": "s-78fb780305",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item1",
+      "url": "https://example.test/f25/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed25 要約1"
+    },
+    {
+      "id": "s-410d824073",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item1",
+      "url": "https://example.test/f26/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed26 要約1"
+    },
+    {
+      "id": "s-125e56b8ce",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item1",
+      "url": "https://example.test/f27/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed27 要約1"
+    },
+    {
+      "id": "s-6d6c1961ee",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item1",
+      "url": "https://example.test/f28/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed28 要約1"
     },
     {
       "id": "s-912ae38f43",
@@ -580,8 +688,8 @@
     },
     {
       "id": "s-0ace2b3e96",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item2",
       "url": "https://example.test/f19/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -589,8 +697,8 @@
     },
     {
       "id": "s-66599c1541",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item2",
       "url": "https://example.test/f20/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -598,8 +706,8 @@
     },
     {
       "id": "s-53b43d445d",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item2",
       "url": "https://example.test/f21/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -607,12 +715,66 @@
     },
     {
       "id": "s-9b610b9ff8",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item2",
       "url": "https://example.test/f22/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
       "summary": "feed22 要約2"
+    },
+    {
+      "id": "s-52a432caab",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item2",
+      "url": "https://example.test/f23/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed23 要約2"
+    },
+    {
+      "id": "s-1a08304058",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item2",
+      "url": "https://example.test/f24/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed24 要約2"
+    },
+    {
+      "id": "s-712589f076",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item2",
+      "url": "https://example.test/f25/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed25 要約2"
+    },
+    {
+      "id": "s-26563d0adf",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item2",
+      "url": "https://example.test/f26/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed26 要約2"
+    },
+    {
+      "id": "s-4e7dd10957",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item2",
+      "url": "https://example.test/f27/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed27 要約2"
+    },
+    {
+      "id": "s-19703b31e5",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item2",
+      "url": "https://example.test/f28/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed28 要約2"
     },
     {
       "id": "s-ec62acffda",
@@ -787,8 +949,8 @@
     },
     {
       "id": "s-d816085659",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item3",
       "url": "https://example.test/f19/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -796,8 +958,8 @@
     },
     {
       "id": "s-476a436be4",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item3",
       "url": "https://example.test/f20/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -805,8 +967,8 @@
     },
     {
       "id": "s-1687902e91",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item3",
       "url": "https://example.test/f21/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -814,12 +976,66 @@
     },
     {
       "id": "s-f065ab387e",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item3",
       "url": "https://example.test/f22/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
       "summary": "feed22 要約3"
+    },
+    {
+      "id": "s-5913939ba3",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item3",
+      "url": "https://example.test/f23/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed23 要約3"
+    },
+    {
+      "id": "s-a822cac2b3",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item3",
+      "url": "https://example.test/f24/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed24 要約3"
+    },
+    {
+      "id": "s-5b8e898443",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item3",
+      "url": "https://example.test/f25/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed25 要約3"
+    },
+    {
+      "id": "s-d3c04efaaa",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item3",
+      "url": "https://example.test/f26/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed26 要約3"
+    },
+    {
+      "id": "s-2695579d1c",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item3",
+      "url": "https://example.test/f27/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed27 要約3"
+    },
+    {
+      "id": "s-381547be0d",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item3",
+      "url": "https://example.test/f28/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed28 要約3"
     },
     {
       "id": "s-bb1cb5e7d4",
@@ -994,8 +1210,8 @@
     },
     {
       "id": "s-c8081b667d",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item4",
       "url": "https://example.test/f19/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -1003,8 +1219,8 @@
     },
     {
       "id": "s-15de4d855a",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item4",
       "url": "https://example.test/f20/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -1012,8 +1228,8 @@
     },
     {
       "id": "s-48e98b08e6",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item4",
       "url": "https://example.test/f21/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -1021,12 +1237,66 @@
     },
     {
       "id": "s-4bfc08b623",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item4",
       "url": "https://example.test/f22/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
       "summary": "feed22 要約4"
+    },
+    {
+      "id": "s-e06f44b405",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item4",
+      "url": "https://example.test/f23/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed23 要約4"
+    },
+    {
+      "id": "s-9c2b6cfca1",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item4",
+      "url": "https://example.test/f24/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed24 要約4"
+    },
+    {
+      "id": "s-4cc55c3000",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item4",
+      "url": "https://example.test/f25/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed25 要約4"
+    },
+    {
+      "id": "s-e9eeec0594",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item4",
+      "url": "https://example.test/f26/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed26 要約4"
+    },
+    {
+      "id": "s-7de244a8ed",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item4",
+      "url": "https://example.test/f27/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed27 要約4"
+    },
+    {
+      "id": "s-51ee1d4201",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item4",
+      "url": "https://example.test/f28/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed28 要約4"
     },
     {
       "id": "s-92c81ded22",
@@ -1201,8 +1471,8 @@
     },
     {
       "id": "s-3660ebc9c0",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item5",
       "url": "https://example.test/f19/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1210,8 +1480,8 @@
     },
     {
       "id": "s-a9358ef169",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item5",
       "url": "https://example.test/f20/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1219,8 +1489,8 @@
     },
     {
       "id": "s-cbb278a637",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item5",
       "url": "https://example.test/f21/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1228,12 +1498,66 @@
     },
     {
       "id": "s-283b06749a",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item5",
       "url": "https://example.test/f22/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
       "summary": "feed22 要約5"
+    },
+    {
+      "id": "s-02e1f21f4b",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item5",
+      "url": "https://example.test/f23/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed23 要約5"
+    },
+    {
+      "id": "s-baa85d74cc",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item5",
+      "url": "https://example.test/f24/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed24 要約5"
+    },
+    {
+      "id": "s-198911712a",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item5",
+      "url": "https://example.test/f25/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed25 要約5"
+    },
+    {
+      "id": "s-b1f9a4af62",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item5",
+      "url": "https://example.test/f26/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed26 要約5"
+    },
+    {
+      "id": "s-a870d0fc73",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item5",
+      "url": "https://example.test/f27/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed27 要約5"
+    },
+    {
+      "id": "s-386e3811fc",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item5",
+      "url": "https://example.test/f28/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed28 要約5"
     },
     {
       "id": "s-57a9c89968",
@@ -1408,8 +1732,8 @@
     },
     {
       "id": "s-33e08db575",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item6",
       "url": "https://example.test/f19/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1417,8 +1741,8 @@
     },
     {
       "id": "s-6254e5b710",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item6",
       "url": "https://example.test/f20/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1426,8 +1750,8 @@
     },
     {
       "id": "s-0952f63041",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item6",
       "url": "https://example.test/f21/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1435,12 +1759,66 @@
     },
     {
       "id": "s-3d218512b8",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item6",
       "url": "https://example.test/f22/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
       "summary": "feed22 要約6"
+    },
+    {
+      "id": "s-5e10cc4ad0",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item6",
+      "url": "https://example.test/f23/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed23 要約6"
+    },
+    {
+      "id": "s-3e3f7cb75a",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item6",
+      "url": "https://example.test/f24/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed24 要約6"
+    },
+    {
+      "id": "s-5ffb513d79",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item6",
+      "url": "https://example.test/f25/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed25 要約6"
+    },
+    {
+      "id": "s-a2d1a9a387",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item6",
+      "url": "https://example.test/f26/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed26 要約6"
+    },
+    {
+      "id": "s-972c18612d",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item6",
+      "url": "https://example.test/f27/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed27 要約6"
+    },
+    {
+      "id": "s-9c76254b6e",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item6",
+      "url": "https://example.test/f28/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed28 要約6"
     },
     {
       "id": "s-adbfbff2cf",
@@ -1615,8 +1993,8 @@
     },
     {
       "id": "s-cec35bbb49",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "Anthropic (YouTube)",
+      "sourceType": "vendor",
       "title": "feed19 item7",
       "url": "https://example.test/f19/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1624,8 +2002,8 @@
     },
     {
       "id": "s-15dda6ac37",
-      "source": "Qiita (AI タグ)",
-      "sourceType": "japanese",
+      "source": "OpenAI (YouTube)",
+      "sourceType": "vendor",
       "title": "feed20 item7",
       "url": "https://example.test/f20/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1633,8 +2011,8 @@
     },
     {
       "id": "s-10f8754fd9",
-      "source": "ITmedia AI+",
-      "sourceType": "japanese",
+      "source": "Google DeepMind (YouTube)",
+      "sourceType": "vendor",
       "title": "feed21 item7",
       "url": "https://example.test/f21/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1642,12 +2020,66 @@
     },
     {
       "id": "s-9c60d77776",
-      "source": "はてなブックマーク (IT)",
-      "sourceType": "japanese",
+      "source": "Google for Developers (YouTube)",
+      "sourceType": "vendor",
       "title": "feed22 item7",
       "url": "https://example.test/f22/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
       "summary": "feed22 要約7"
+    },
+    {
+      "id": "s-7b1f7d7a5c",
+      "source": "AI at Meta (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed23 item7",
+      "url": "https://example.test/f23/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed23 要約7"
+    },
+    {
+      "id": "s-a5a6ac515d",
+      "source": "NVIDIA (YouTube)",
+      "sourceType": "vendor",
+      "title": "feed24 item7",
+      "url": "https://example.test/f24/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed24 要約7"
+    },
+    {
+      "id": "s-52987fd791",
+      "source": "Zenn (AI トピック)",
+      "sourceType": "japanese",
+      "title": "feed25 item7",
+      "url": "https://example.test/f25/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed25 要約7"
+    },
+    {
+      "id": "s-b61d6f6e82",
+      "source": "Qiita (AI タグ)",
+      "sourceType": "japanese",
+      "title": "feed26 item7",
+      "url": "https://example.test/f26/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed26 要約7"
+    },
+    {
+      "id": "s-4dea04c577",
+      "source": "ITmedia AI+",
+      "sourceType": "japanese",
+      "title": "feed27 item7",
+      "url": "https://example.test/f27/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed27 要約7"
+    },
+    {
+      "id": "s-863ac3eaf9",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed28 item7",
+      "url": "https://example.test/f28/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed28 要約7"
     },
     {
       "id": "s-90f44b0f9a",

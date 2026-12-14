@@ -50,6 +50,16 @@ export const RSS_FEEDS = [
   { source: 'The Decoder', category: 'media', urls: ['https://the-decoder.com/feed/'] },
   { source: 'MarkTechPost', category: 'media', urls: ['https://www.marktechpost.com/feed/'] },
 
+  // --- YouTube 公式チャンネル（製品発表の動画）---
+  // 説明欄は <media:description>（parseFeed が読む）。2026-12-14 に fetchFeed 経由で疎通確認。
+  // 認証不要の公式 RSS。説明欄が空のチャンネルは要約が空になるため、追加前に説明欄の有無を確認すること。
+  { source: 'Anthropic (YouTube)', category: 'vendor', urls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA'] },
+  { source: 'OpenAI (YouTube)', category: 'vendor', urls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A'] },
+  { source: 'Google DeepMind (YouTube)', category: 'vendor', urls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A'] },
+  { source: 'Google for Developers (YouTube)', category: 'vendor', urls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw'] },
+  { source: 'AI at Meta (YouTube)', category: 'vendor', urls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UC04FyDIvYXNecpbG8gyOw4A'] },
+  { source: 'NVIDIA (YouTube)', category: 'vendor', urls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UCL-g3eGJi1omSDSz48AML-g'] },
+
   // --- japanese: 日本語ソース ---
   { source: 'Zenn (AI トピック)', category: 'japanese', urls: ['https://zenn.dev/topics/ai/feed'] },
   { source: 'Qiita (AI タグ)', category: 'japanese', urls: ['https://qiita.com/tags/ai/feed'] },

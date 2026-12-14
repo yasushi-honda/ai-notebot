@@ -105,3 +105,45 @@ test('parseFeed: 複数エントリを正しい件数でパースする', () => 
   </channel></rss>`;
   assert.equal(parseFeed(xml).length, 3);
 });
+
+test('parseFeed: YouTube Atom の <media:description>（動画の説明欄）を概要に使う', () => {
+  const xml = `<feed xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+    <entry>
+      <title>GPT-6.3 Astra at work</title>
+      <link rel="alternate" href="https://www.youtube.com/watch?v=jgPRijtENYI"/>
+      <published>2026-12-11T22:21:53+00:00</published>
+      <media:group>
+        <media:title>GPT-6.3 Astra at work</media:title>
+        <media:description>Meet GPT-6.3 Astra, our most powerful model yet.
+
+Learn more at https://openai.com/index/introducing-gpt-6-3-astra/</media:description>
+      </media:group>
+    </entry>
+  </feed>`;
+  const [item] = parseFeed(xml);
+  assert.equal(item.url, 'https://www.youtube.com/watch?v=jgPRijtENYI');
+  assert.match(item.description, /^Meet GPT-6\.3 Astra, our most powerful model yet\./);
+  assert.match(item.description, /introducing-gpt-6-3-astra/);
+});
+
+test('parseFeed: media:description が空・無い YouTube エントリは概要が空文字（title は残す）', () => {
+  const xml = `<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+    <title>No description</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=abc"/>
+    <published>2026-12-11T00:00:00+00:00</published>
+    <media:group><media:description></media:description></media:group>
+  </entry></feed>`;
+  const [item] = parseFeed(xml);
+  assert.equal(item.title, 'No description');
+  assert.equal(item.description, '');
+});
+
+test('parseFeed: 通常の <description> がある RSS は media:description より優先する（従来の挙動を保つ）', () => {
+  const xml = `<rss><channel><item>
+    <title>t</title><link>https://example.test/a</link><pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <description>normal summary</description>
+    <media:description>media summary</media:description>
+  </item></channel></rss>`;
+  const [item] = parseFeed(xml);
+  assert.equal(item.description, 'normal summary');
+});

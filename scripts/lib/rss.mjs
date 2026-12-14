@@ -55,7 +55,7 @@ export function parseFeed(xml) {
     if (atomLink && !/^https?:\/\//.test(url)) url = decodeEntities(atomLink[1]);
     const dateStr = pick(block, 'pubDate', 'published', 'updated', 'dc:date');
     const date = dateStr ? new Date(dateStr) : null;
-    const description = stripTags(pick(block, 'description', 'summary', 'content'));
+    const description = stripTags(pick(block, 'description', 'summary', 'content', 'media:description'));
     if (!title || !/^https?:\/\//.test(url) || !date || Number.isNaN(date.getTime())) continue;
     items.push({ title, url, date, description });
   }
