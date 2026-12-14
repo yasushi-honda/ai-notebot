@@ -223,3 +223,59 @@ test('runCollection: shortfallRetries 未指定なら再収集せず待機もし
     await rm(rawDir, { recursive: true, force: true });
   }
 });
+
+test('normalizeUrl/makeId: YouTube の watch URL は動画 ID（v）を保つ。別動画は別 ID、同一動画は同一 ID', async () => {
+  const { normalizeUrl, makeId } = await import('../lib/source-id.mjs');
+  const a = 'https://www.youtube.com/watch?v=jgPRijtENYI';
+  const b = 'https://www.youtube.com/watch?v=w8gtRpm40QA';
+  assert.notEqual(normalizeUrl(a), normalizeUrl(b));
+  assert.notEqual(makeId(a), makeId(b));
+  // 同一動画は、トラッキング用の余計なクエリやフラグメントが付いても同じ
+  assert.equal(normalizeUrl(a), normalizeUrl(`${a}&utm_source=x#t=10`));
+  assert.equal(makeId(a), makeId(`${a}&feature=share`));
+  // v 以外のクエリは従来どおり落とす（他サイトの挙動は変えない）
+  assert.equal(normalizeUrl('https://example.test/post/?utm=1#x'), 'https://example.test/post');
+  // youtube.com でも watch 以外は従来どおり
+  assert.equal(normalizeUrl('https://www.youtube.com/channel/UCabc?x=1'), 'https://www.youtube.com/channel/UCabc');
+});
+
+test('selectCandidates: 別々の YouTube 動画は両方残り、7日以内に既出の同一動画だけを除外する', () => {
+  const a = 'https://www.youtube.com/watch?v=aaaaaaaaaaa';
+  const b = 'https://www.youtube.com/watch?v=bbbbbbbbbbb';
+  const c = 'https://www.youtube.com/watch?v=ccccccccccc';
+  const date = new Date('2026-12-14T00:00:00Z');
+  const mk = (url, source) => ({ source, sourceType: 'vendor', title: url, url, date, description: 'd' });
+  const targetDate = new Date('2026-12-14T00:00:00Z');
+  const out = selectCandidates({
+    all: [mk(a, 'OpenAI (YouTube)'), mk(b, 'Anthropic (YouTube)'), mk(c, 'NVIDIA (YouTube)')],
+    targetDate,
+    recentUrls: new Set([normalizeUrlForTest(c)]),
+    maxAgeDays: 3,
+    maxPerSource: 8,
+  });
+  assert.deepEqual(out.map((i) => i.url).sort(), [a, b]);
+});
+
+import { normalizeUrl as normalizeUrlForTest } from '../lib/source-id.mjs';
+
+test('normalizeUrl/makeId: youtu.be 短縮リンクは同じ動画の watch URL と同一キー・同一 id になる', async () => {
+  const { normalizeUrl, makeId } = await import('../lib/source-id.mjs');
+  const watch = 'https://www.youtube.com/watch?v=jgPRijtENYI';
+  assert.equal(normalizeUrl('https://youtu.be/jgPRijtENYI'), watch);
+  assert.equal(normalizeUrl('https://youtu.be/jgPRijtENYI?si=abc&t=10'), watch);
+  assert.equal(makeId('https://youtu.be/jgPRijtENYI'), makeId(watch));
+  assert.notEqual(normalizeUrl('https://youtu.be/w8gtRpm40QA'), watch);
+});
+
+test('selectCandidates: 直近7日に youtu.be で既出の動画は、公式フィードの watch URL 側でも除外する', () => {
+  const targetDate = new Date('2026-12-14T00:00:00Z');
+  const date = new Date('2026-12-14T00:00:00Z');
+  const out = selectCandidates({
+    all: [{ source: 'OpenAI (YouTube)', sourceType: 'vendor', title: 't', url: 'https://www.youtube.com/watch?v=jgPRijtENYI', date, description: 'd' }],
+    targetDate,
+    recentUrls: new Set([normalizeUrlForTest('https://youtu.be/jgPRijtENYI')]),
+    maxAgeDays: 3,
+    maxPerSource: 8,
+  });
+  assert.equal(out.length, 0);
+});
