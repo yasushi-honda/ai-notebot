@@ -1,6 +1,6 @@
 {
   "date": "2097-06-10",
-  "sourceSuccessCount": 22,
+  "sourceSuccessCount": 23,
   "items": [
     {
       "id": "s-b7a105379f",
@@ -40,7 +40,7 @@
     },
     {
       "id": "s-e8a4194725",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item0",
       "url": "https://example.test/f5/i0",
@@ -49,7 +49,7 @@
     },
     {
       "id": "s-7ce3657e7e",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item0",
       "url": "https://example.test/f6/i0",
@@ -58,8 +58,8 @@
     },
     {
       "id": "s-98770d1b84",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item0",
       "url": "https://example.test/f7/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -67,7 +67,7 @@
     },
     {
       "id": "s-70d36685f4",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item0",
       "url": "https://example.test/f8/i0",
@@ -76,7 +76,7 @@
     },
     {
       "id": "s-4f95cea619",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item0",
       "url": "https://example.test/f9/i0",
@@ -85,7 +85,7 @@
     },
     {
       "id": "s-11ce90bc19",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item0",
       "url": "https://example.test/f10/i0",
@@ -94,7 +94,7 @@
     },
     {
       "id": "s-39620ffb89",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item0",
       "url": "https://example.test/f11/i0",
@@ -103,7 +103,7 @@
     },
     {
       "id": "s-e7919c5ca8",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item0",
       "url": "https://example.test/f12/i0",
@@ -112,7 +112,7 @@
     },
     {
       "id": "s-31aa289886",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item0",
       "url": "https://example.test/f13/i0",
@@ -121,7 +121,7 @@
     },
     {
       "id": "s-05fea3d35f",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item0",
       "url": "https://example.test/f14/i0",
@@ -130,7 +130,7 @@
     },
     {
       "id": "s-d52e36e240",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item0",
       "url": "https://example.test/f15/i0",
@@ -139,7 +139,7 @@
     },
     {
       "id": "s-66f6cac34e",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item0",
       "url": "https://example.test/f16/i0",
@@ -148,7 +148,7 @@
     },
     {
       "id": "s-2b0a43bb84",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item0",
       "url": "https://example.test/f17/i0",
@@ -157,8 +157,8 @@
     },
     {
       "id": "s-ba68742c0c",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item0",
       "url": "https://example.test/f18/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
@@ -166,7 +166,7 @@
     },
     {
       "id": "s-e863103527",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item0",
       "url": "https://example.test/f19/i0",
@@ -175,7 +175,7 @@
     },
     {
       "id": "s-a370c8bb27",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item0",
       "url": "https://example.test/f20/i0",
@@ -184,12 +184,21 @@
     },
     {
       "id": "s-24cd4ec712",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item0",
       "url": "https://example.test/f21/i0",
       "publishedAt": "2097-06-10T12:00:00.000Z",
       "summary": "feed21 要約0"
+    },
+    {
+      "id": "s-f6c6c034d2",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item0",
+      "url": "https://example.test/f22/i0",
+      "publishedAt": "2097-06-10T12:00:00.000Z",
+      "summary": "feed22 要約0"
     },
     {
       "id": "s-436d7cd4fd",
@@ -238,7 +247,7 @@
     },
     {
       "id": "s-9b82d38a67",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item1",
       "url": "https://example.test/f5/i1",
@@ -247,7 +256,7 @@
     },
     {
       "id": "s-8d8d5066d9",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item1",
       "url": "https://example.test/f6/i1",
@@ -256,8 +265,8 @@
     },
     {
       "id": "s-9e0ddbfd3e",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item1",
       "url": "https://example.test/f7/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -265,7 +274,7 @@
     },
     {
       "id": "s-0b712651f8",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item1",
       "url": "https://example.test/f8/i1",
@@ -274,7 +283,7 @@
     },
     {
       "id": "s-833e956815",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item1",
       "url": "https://example.test/f9/i1",
@@ -283,7 +292,7 @@
     },
     {
       "id": "s-21af5059e4",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item1",
       "url": "https://example.test/f10/i1",
@@ -292,7 +301,7 @@
     },
     {
       "id": "s-0d4ff765ba",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item1",
       "url": "https://example.test/f11/i1",
@@ -301,7 +310,7 @@
     },
     {
       "id": "s-e3a963d761",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item1",
       "url": "https://example.test/f12/i1",
@@ -310,7 +319,7 @@
     },
     {
       "id": "s-78d999e2c5",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item1",
       "url": "https://example.test/f13/i1",
@@ -319,7 +328,7 @@
     },
     {
       "id": "s-d4a4984b22",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item1",
       "url": "https://example.test/f14/i1",
@@ -328,7 +337,7 @@
     },
     {
       "id": "s-94ab6de96b",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item1",
       "url": "https://example.test/f15/i1",
@@ -337,7 +346,7 @@
     },
     {
       "id": "s-63ef9a26b3",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item1",
       "url": "https://example.test/f16/i1",
@@ -346,7 +355,7 @@
     },
     {
       "id": "s-d2108a925c",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item1",
       "url": "https://example.test/f17/i1",
@@ -355,8 +364,8 @@
     },
     {
       "id": "s-36605d9080",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item1",
       "url": "https://example.test/f18/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
@@ -364,7 +373,7 @@
     },
     {
       "id": "s-3060cd86a0",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item1",
       "url": "https://example.test/f19/i1",
@@ -373,7 +382,7 @@
     },
     {
       "id": "s-bdd34d2f5f",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item1",
       "url": "https://example.test/f20/i1",
@@ -382,12 +391,21 @@
     },
     {
       "id": "s-e4039c552c",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item1",
       "url": "https://example.test/f21/i1",
       "publishedAt": "2097-06-10T11:00:00.000Z",
       "summary": "feed21 要約1"
+    },
+    {
+      "id": "s-03245e8296",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item1",
+      "url": "https://example.test/f22/i1",
+      "publishedAt": "2097-06-10T11:00:00.000Z",
+      "summary": "feed22 要約1"
     },
     {
       "id": "s-912ae38f43",
@@ -436,7 +454,7 @@
     },
     {
       "id": "s-f42c84fa81",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item2",
       "url": "https://example.test/f5/i2",
@@ -445,7 +463,7 @@
     },
     {
       "id": "s-abad738e3a",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item2",
       "url": "https://example.test/f6/i2",
@@ -454,8 +472,8 @@
     },
     {
       "id": "s-d51e228ff7",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item2",
       "url": "https://example.test/f7/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -463,7 +481,7 @@
     },
     {
       "id": "s-529481aa40",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item2",
       "url": "https://example.test/f8/i2",
@@ -472,7 +490,7 @@
     },
     {
       "id": "s-1ede54fdf1",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item2",
       "url": "https://example.test/f9/i2",
@@ -481,7 +499,7 @@
     },
     {
       "id": "s-027a4deabc",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item2",
       "url": "https://example.test/f10/i2",
@@ -490,7 +508,7 @@
     },
     {
       "id": "s-52e813918c",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item2",
       "url": "https://example.test/f11/i2",
@@ -499,7 +517,7 @@
     },
     {
       "id": "s-d73c9e9502",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item2",
       "url": "https://example.test/f12/i2",
@@ -508,7 +526,7 @@
     },
     {
       "id": "s-bbd4074075",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item2",
       "url": "https://example.test/f13/i2",
@@ -517,7 +535,7 @@
     },
     {
       "id": "s-5b3774e953",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item2",
       "url": "https://example.test/f14/i2",
@@ -526,7 +544,7 @@
     },
     {
       "id": "s-3149bb4a32",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item2",
       "url": "https://example.test/f15/i2",
@@ -535,7 +553,7 @@
     },
     {
       "id": "s-3eaa291e6d",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item2",
       "url": "https://example.test/f16/i2",
@@ -544,7 +562,7 @@
     },
     {
       "id": "s-b878009802",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item2",
       "url": "https://example.test/f17/i2",
@@ -553,8 +571,8 @@
     },
     {
       "id": "s-128dd1997f",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item2",
       "url": "https://example.test/f18/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
@@ -562,7 +580,7 @@
     },
     {
       "id": "s-0ace2b3e96",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item2",
       "url": "https://example.test/f19/i2",
@@ -571,7 +589,7 @@
     },
     {
       "id": "s-66599c1541",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item2",
       "url": "https://example.test/f20/i2",
@@ -580,12 +598,21 @@
     },
     {
       "id": "s-53b43d445d",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item2",
       "url": "https://example.test/f21/i2",
       "publishedAt": "2097-06-10T10:00:00.000Z",
       "summary": "feed21 要約2"
+    },
+    {
+      "id": "s-9b610b9ff8",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item2",
+      "url": "https://example.test/f22/i2",
+      "publishedAt": "2097-06-10T10:00:00.000Z",
+      "summary": "feed22 要約2"
     },
     {
       "id": "s-ec62acffda",
@@ -634,7 +661,7 @@
     },
     {
       "id": "s-c32e329abb",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item3",
       "url": "https://example.test/f5/i3",
@@ -643,7 +670,7 @@
     },
     {
       "id": "s-d7dd60c211",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item3",
       "url": "https://example.test/f6/i3",
@@ -652,8 +679,8 @@
     },
     {
       "id": "s-673454cfd2",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item3",
       "url": "https://example.test/f7/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -661,7 +688,7 @@
     },
     {
       "id": "s-9f6a3385bf",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item3",
       "url": "https://example.test/f8/i3",
@@ -670,7 +697,7 @@
     },
     {
       "id": "s-36c37e17c4",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item3",
       "url": "https://example.test/f9/i3",
@@ -679,7 +706,7 @@
     },
     {
       "id": "s-abf5b69d82",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item3",
       "url": "https://example.test/f10/i3",
@@ -688,7 +715,7 @@
     },
     {
       "id": "s-0c3635b39f",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item3",
       "url": "https://example.test/f11/i3",
@@ -697,7 +724,7 @@
     },
     {
       "id": "s-616523cbb5",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item3",
       "url": "https://example.test/f12/i3",
@@ -706,7 +733,7 @@
     },
     {
       "id": "s-6d69bc30af",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item3",
       "url": "https://example.test/f13/i3",
@@ -715,7 +742,7 @@
     },
     {
       "id": "s-a71ef0e206",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item3",
       "url": "https://example.test/f14/i3",
@@ -724,7 +751,7 @@
     },
     {
       "id": "s-e46ddae8eb",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item3",
       "url": "https://example.test/f15/i3",
@@ -733,7 +760,7 @@
     },
     {
       "id": "s-d4f7eef0fe",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item3",
       "url": "https://example.test/f16/i3",
@@ -742,7 +769,7 @@
     },
     {
       "id": "s-6d139f9239",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item3",
       "url": "https://example.test/f17/i3",
@@ -751,8 +778,8 @@
     },
     {
       "id": "s-7f596c5c2a",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item3",
       "url": "https://example.test/f18/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
@@ -760,7 +787,7 @@
     },
     {
       "id": "s-d816085659",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item3",
       "url": "https://example.test/f19/i3",
@@ -769,7 +796,7 @@
     },
     {
       "id": "s-476a436be4",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item3",
       "url": "https://example.test/f20/i3",
@@ -778,12 +805,21 @@
     },
     {
       "id": "s-1687902e91",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item3",
       "url": "https://example.test/f21/i3",
       "publishedAt": "2097-06-10T09:00:00.000Z",
       "summary": "feed21 要約3"
+    },
+    {
+      "id": "s-f065ab387e",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item3",
+      "url": "https://example.test/f22/i3",
+      "publishedAt": "2097-06-10T09:00:00.000Z",
+      "summary": "feed22 要約3"
     },
     {
       "id": "s-bb1cb5e7d4",
@@ -832,7 +868,7 @@
     },
     {
       "id": "s-dfdc4d175f",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item4",
       "url": "https://example.test/f5/i4",
@@ -841,7 +877,7 @@
     },
     {
       "id": "s-53882f2019",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item4",
       "url": "https://example.test/f6/i4",
@@ -850,8 +886,8 @@
     },
     {
       "id": "s-8dd8ceec03",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item4",
       "url": "https://example.test/f7/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -859,7 +895,7 @@
     },
     {
       "id": "s-290216ed7a",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item4",
       "url": "https://example.test/f8/i4",
@@ -868,7 +904,7 @@
     },
     {
       "id": "s-17a81f5bab",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item4",
       "url": "https://example.test/f9/i4",
@@ -877,7 +913,7 @@
     },
     {
       "id": "s-3f59f08ea0",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item4",
       "url": "https://example.test/f10/i4",
@@ -886,7 +922,7 @@
     },
     {
       "id": "s-9176e1d103",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item4",
       "url": "https://example.test/f11/i4",
@@ -895,7 +931,7 @@
     },
     {
       "id": "s-2f3f84064b",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item4",
       "url": "https://example.test/f12/i4",
@@ -904,7 +940,7 @@
     },
     {
       "id": "s-2aa454b02c",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item4",
       "url": "https://example.test/f13/i4",
@@ -913,7 +949,7 @@
     },
     {
       "id": "s-171b695994",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item4",
       "url": "https://example.test/f14/i4",
@@ -922,7 +958,7 @@
     },
     {
       "id": "s-6ab5d42ec4",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item4",
       "url": "https://example.test/f15/i4",
@@ -931,7 +967,7 @@
     },
     {
       "id": "s-742f7b1345",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item4",
       "url": "https://example.test/f16/i4",
@@ -940,7 +976,7 @@
     },
     {
       "id": "s-66a784aad6",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item4",
       "url": "https://example.test/f17/i4",
@@ -949,8 +985,8 @@
     },
     {
       "id": "s-d49ddf96ec",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item4",
       "url": "https://example.test/f18/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
@@ -958,7 +994,7 @@
     },
     {
       "id": "s-c8081b667d",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item4",
       "url": "https://example.test/f19/i4",
@@ -967,7 +1003,7 @@
     },
     {
       "id": "s-15de4d855a",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item4",
       "url": "https://example.test/f20/i4",
@@ -976,12 +1012,21 @@
     },
     {
       "id": "s-48e98b08e6",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item4",
       "url": "https://example.test/f21/i4",
       "publishedAt": "2097-06-10T08:00:00.000Z",
       "summary": "feed21 要約4"
+    },
+    {
+      "id": "s-4bfc08b623",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item4",
+      "url": "https://example.test/f22/i4",
+      "publishedAt": "2097-06-10T08:00:00.000Z",
+      "summary": "feed22 要約4"
     },
     {
       "id": "s-92c81ded22",
@@ -1030,7 +1075,7 @@
     },
     {
       "id": "s-0772c7cbdd",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item5",
       "url": "https://example.test/f5/i5",
@@ -1039,7 +1084,7 @@
     },
     {
       "id": "s-fea04bce6c",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item5",
       "url": "https://example.test/f6/i5",
@@ -1048,8 +1093,8 @@
     },
     {
       "id": "s-4baccd3e1d",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item5",
       "url": "https://example.test/f7/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1057,7 +1102,7 @@
     },
     {
       "id": "s-6474064e3b",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item5",
       "url": "https://example.test/f8/i5",
@@ -1066,7 +1111,7 @@
     },
     {
       "id": "s-848f3508de",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item5",
       "url": "https://example.test/f9/i5",
@@ -1075,7 +1120,7 @@
     },
     {
       "id": "s-586a4310aa",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item5",
       "url": "https://example.test/f10/i5",
@@ -1084,7 +1129,7 @@
     },
     {
       "id": "s-c1d67374ab",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item5",
       "url": "https://example.test/f11/i5",
@@ -1093,7 +1138,7 @@
     },
     {
       "id": "s-5061bcacec",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item5",
       "url": "https://example.test/f12/i5",
@@ -1102,7 +1147,7 @@
     },
     {
       "id": "s-291d11d551",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item5",
       "url": "https://example.test/f13/i5",
@@ -1111,7 +1156,7 @@
     },
     {
       "id": "s-0ac2ff6ed2",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item5",
       "url": "https://example.test/f14/i5",
@@ -1120,7 +1165,7 @@
     },
     {
       "id": "s-1c30e7af30",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item5",
       "url": "https://example.test/f15/i5",
@@ -1129,7 +1174,7 @@
     },
     {
       "id": "s-dc70a52682",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item5",
       "url": "https://example.test/f16/i5",
@@ -1138,7 +1183,7 @@
     },
     {
       "id": "s-9584ab4d28",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item5",
       "url": "https://example.test/f17/i5",
@@ -1147,8 +1192,8 @@
     },
     {
       "id": "s-b5ce0ad1fc",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item5",
       "url": "https://example.test/f18/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
@@ -1156,7 +1201,7 @@
     },
     {
       "id": "s-3660ebc9c0",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item5",
       "url": "https://example.test/f19/i5",
@@ -1165,7 +1210,7 @@
     },
     {
       "id": "s-a9358ef169",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item5",
       "url": "https://example.test/f20/i5",
@@ -1174,12 +1219,21 @@
     },
     {
       "id": "s-cbb278a637",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item5",
       "url": "https://example.test/f21/i5",
       "publishedAt": "2097-06-10T07:00:00.000Z",
       "summary": "feed21 要約5"
+    },
+    {
+      "id": "s-283b06749a",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item5",
+      "url": "https://example.test/f22/i5",
+      "publishedAt": "2097-06-10T07:00:00.000Z",
+      "summary": "feed22 要約5"
     },
     {
       "id": "s-57a9c89968",
@@ -1228,7 +1282,7 @@
     },
     {
       "id": "s-19c2bfd277",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item6",
       "url": "https://example.test/f5/i6",
@@ -1237,7 +1291,7 @@
     },
     {
       "id": "s-d43d362604",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item6",
       "url": "https://example.test/f6/i6",
@@ -1246,8 +1300,8 @@
     },
     {
       "id": "s-8dcb37cc9f",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item6",
       "url": "https://example.test/f7/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1255,7 +1309,7 @@
     },
     {
       "id": "s-5a2d752d79",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item6",
       "url": "https://example.test/f8/i6",
@@ -1264,7 +1318,7 @@
     },
     {
       "id": "s-013ab58623",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item6",
       "url": "https://example.test/f9/i6",
@@ -1273,7 +1327,7 @@
     },
     {
       "id": "s-ad5d7e239e",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item6",
       "url": "https://example.test/f10/i6",
@@ -1282,7 +1336,7 @@
     },
     {
       "id": "s-43ae270bbc",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item6",
       "url": "https://example.test/f11/i6",
@@ -1291,7 +1345,7 @@
     },
     {
       "id": "s-312d9dc961",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item6",
       "url": "https://example.test/f12/i6",
@@ -1300,7 +1354,7 @@
     },
     {
       "id": "s-9a2048a95e",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item6",
       "url": "https://example.test/f13/i6",
@@ -1309,7 +1363,7 @@
     },
     {
       "id": "s-8f3b97f2ce",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item6",
       "url": "https://example.test/f14/i6",
@@ -1318,7 +1372,7 @@
     },
     {
       "id": "s-bcbdec1088",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item6",
       "url": "https://example.test/f15/i6",
@@ -1327,7 +1381,7 @@
     },
     {
       "id": "s-b5920997af",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item6",
       "url": "https://example.test/f16/i6",
@@ -1336,7 +1390,7 @@
     },
     {
       "id": "s-5514407620",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item6",
       "url": "https://example.test/f17/i6",
@@ -1345,8 +1399,8 @@
     },
     {
       "id": "s-0fb1bbedfa",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item6",
       "url": "https://example.test/f18/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
@@ -1354,7 +1408,7 @@
     },
     {
       "id": "s-33e08db575",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item6",
       "url": "https://example.test/f19/i6",
@@ -1363,7 +1417,7 @@
     },
     {
       "id": "s-6254e5b710",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item6",
       "url": "https://example.test/f20/i6",
@@ -1372,12 +1426,21 @@
     },
     {
       "id": "s-0952f63041",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item6",
       "url": "https://example.test/f21/i6",
       "publishedAt": "2097-06-10T06:00:00.000Z",
       "summary": "feed21 要約6"
+    },
+    {
+      "id": "s-3d218512b8",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item6",
+      "url": "https://example.test/f22/i6",
+      "publishedAt": "2097-06-10T06:00:00.000Z",
+      "summary": "feed22 要約6"
     },
     {
       "id": "s-adbfbff2cf",
@@ -1426,7 +1489,7 @@
     },
     {
       "id": "s-9ff0ffb4ca",
-      "source": "Meta Engineering",
+      "source": "Claude Blog (Anthropic)",
       "sourceType": "vendor",
       "title": "feed5 item7",
       "url": "https://example.test/f5/i7",
@@ -1435,7 +1498,7 @@
     },
     {
       "id": "s-15494d7606",
-      "source": "AWS Machine Learning Blog",
+      "source": "Meta Engineering",
       "sourceType": "vendor",
       "title": "feed6 item7",
       "url": "https://example.test/f6/i7",
@@ -1444,8 +1507,8 @@
     },
     {
       "id": "s-ad43215feb",
-      "source": "TechCrunch AI",
-      "sourceType": "media",
+      "source": "AWS Machine Learning Blog",
+      "sourceType": "vendor",
       "title": "feed7 item7",
       "url": "https://example.test/f7/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1453,7 +1516,7 @@
     },
     {
       "id": "s-2f726f6faf",
-      "source": "The Verge AI",
+      "source": "TechCrunch AI",
       "sourceType": "media",
       "title": "feed8 item7",
       "url": "https://example.test/f8/i7",
@@ -1462,7 +1525,7 @@
     },
     {
       "id": "s-2b273e93ca",
-      "source": "Ars Technica",
+      "source": "The Verge AI",
       "sourceType": "media",
       "title": "feed9 item7",
       "url": "https://example.test/f9/i7",
@@ -1471,7 +1534,7 @@
     },
     {
       "id": "s-d36bfc1885",
-      "source": "MIT Technology Review AI",
+      "source": "Ars Technica",
       "sourceType": "media",
       "title": "feed10 item7",
       "url": "https://example.test/f10/i7",
@@ -1480,7 +1543,7 @@
     },
     {
       "id": "s-793e0c31b9",
-      "source": "Lobsters (ai tag)",
+      "source": "MIT Technology Review AI",
       "sourceType": "media",
       "title": "feed11 item7",
       "url": "https://example.test/f11/i7",
@@ -1489,7 +1552,7 @@
     },
     {
       "id": "s-5e8c0a0237",
-      "source": "Simon Willison",
+      "source": "Lobsters (ai tag)",
       "sourceType": "media",
       "title": "feed12 item7",
       "url": "https://example.test/f12/i7",
@@ -1498,7 +1561,7 @@
     },
     {
       "id": "s-85598688de",
-      "source": "Latent Space",
+      "source": "Simon Willison",
       "sourceType": "media",
       "title": "feed13 item7",
       "url": "https://example.test/f13/i7",
@@ -1507,7 +1570,7 @@
     },
     {
       "id": "s-1fd3c1a48b",
-      "source": "Interconnects",
+      "source": "Latent Space",
       "sourceType": "media",
       "title": "feed14 item7",
       "url": "https://example.test/f14/i7",
@@ -1516,7 +1579,7 @@
     },
     {
       "id": "s-525923c9e4",
-      "source": "Import AI",
+      "source": "Interconnects",
       "sourceType": "media",
       "title": "feed15 item7",
       "url": "https://example.test/f15/i7",
@@ -1525,7 +1588,7 @@
     },
     {
       "id": "s-735dbae2ee",
-      "source": "The Decoder",
+      "source": "Import AI",
       "sourceType": "media",
       "title": "feed16 item7",
       "url": "https://example.test/f16/i7",
@@ -1534,7 +1597,7 @@
     },
     {
       "id": "s-9012e3a260",
-      "source": "MarkTechPost",
+      "source": "The Decoder",
       "sourceType": "media",
       "title": "feed17 item7",
       "url": "https://example.test/f17/i7",
@@ -1543,8 +1606,8 @@
     },
     {
       "id": "s-c99ccf47c4",
-      "source": "Zenn (AI トピック)",
-      "sourceType": "japanese",
+      "source": "MarkTechPost",
+      "sourceType": "media",
       "title": "feed18 item7",
       "url": "https://example.test/f18/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
@@ -1552,7 +1615,7 @@
     },
     {
       "id": "s-cec35bbb49",
-      "source": "Qiita (AI タグ)",
+      "source": "Zenn (AI トピック)",
       "sourceType": "japanese",
       "title": "feed19 item7",
       "url": "https://example.test/f19/i7",
@@ -1561,7 +1624,7 @@
     },
     {
       "id": "s-15dda6ac37",
-      "source": "ITmedia AI+",
+      "source": "Qiita (AI タグ)",
       "sourceType": "japanese",
       "title": "feed20 item7",
       "url": "https://example.test/f20/i7",
@@ -1570,12 +1633,21 @@
     },
     {
       "id": "s-10f8754fd9",
-      "source": "はてなブックマーク (IT)",
+      "source": "ITmedia AI+",
       "sourceType": "japanese",
       "title": "feed21 item7",
       "url": "https://example.test/f21/i7",
       "publishedAt": "2097-06-10T05:00:00.000Z",
       "summary": "feed21 要約7"
+    },
+    {
+      "id": "s-9c60d77776",
+      "source": "はてなブックマーク (IT)",
+      "sourceType": "japanese",
+      "title": "feed22 item7",
+      "url": "https://example.test/f22/i7",
+      "publishedAt": "2097-06-10T05:00:00.000Z",
+      "summary": "feed22 要約7"
     },
     {
       "id": "s-90f44b0f9a",

@@ -3,8 +3,8 @@
  * 全 URL は 2026-09-10 時点で実疎通確認済み（HTTP 200）。
  *
  * 除外した候補と理由:
- * - Anthropic 公式ブログ RSS: 提供なし（/rss.xml, /news/rss.xml とも 404）
- *   → 代替として GitHub の Claude Code リリース Atom を採用
+ * - anthropic.com の公式ニュース RSS: 提供なし（/rss.xml, /news/rss.xml とも 404）
+ *   → 代替として GitHub の Claude Code リリース Atom と、claude.com/blog/rss.xml（2026-12-14 追加）を採用
  * - Meta AI blog RSS (ai.meta.com/blog/rss/): 404（代わりに engineering.fb.com/feed/ を採用）
  * - Mistral AI news feed (mistral.ai/news/feed.xml): 404
  * - VentureBeat AI (venturebeat.com/category/ai/feed/): 2026-09-13時点でVercelのbot対策
@@ -28,6 +28,9 @@ export const RSS_FEEDS = [
   { source: 'Hugging Face Blog', category: 'vendor', urls: ['https://huggingface.co/blog/feed.xml'] },
   // Anthropic は公式 RSS 未提供のため、Claude Code のリリースノートを代替一次ソースとする
   { source: 'Claude Code (Anthropic)', category: 'vendor', urls: ['https://github.com/anthropics/claude-code/releases.atom'] },
+  // Claude 公式ブログ（製品・活用記事）。2026-12-14 に fetchFeed 経由で疎通確認（50件、最新 12-11）。
+  // anthropic.com/news・/research の公式 RSS は未提供のまま（個人運用の第三者フィードは出典の信頼性の観点で不採用）
+  { source: 'Claude Blog (Anthropic)', category: 'vendor', urls: ['https://claude.com/blog/rss.xml'] },
   { source: 'Meta Engineering', category: 'vendor', urls: ['https://engineering.fb.com/feed/'] },
   { source: 'AWS Machine Learning Blog', category: 'vendor', urls: ['https://aws.amazon.com/blogs/machine-learning/feed/'] },
 
