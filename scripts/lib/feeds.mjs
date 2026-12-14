@@ -42,6 +42,10 @@ export const RSS_FEEDS = [
   { source: 'Latent Space', category: 'media', urls: ['https://www.latent.space/feed'] },
   { source: 'Interconnects', category: 'media', urls: ['https://www.interconnects.ai/feed'] },
   { source: 'Import AI', category: 'media', urls: ['https://importai.substack.com/feed'] },
+  // AI 専門メディア。土日・月曜朝も更新があり、月曜の候補枯渇（2026-12-14 に sources=9・候補47件で停止）を和らげる。
+  // 2026-12-14 に fetchFeed 経由で疎通確認（直近の記事は 12-13、全件が直近28日内）。
+  { source: 'The Decoder', category: 'media', urls: ['https://the-decoder.com/feed/'] },
+  { source: 'MarkTechPost', category: 'media', urls: ['https://www.marktechpost.com/feed/'] },
 
   // --- japanese: 日本語ソース ---
   { source: 'Zenn (AI トピック)', category: 'japanese', urls: ['https://zenn.dev/topics/ai/feed'] },
