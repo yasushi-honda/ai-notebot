@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-16",
+  "collectedAt": "2026-12-15T16:00:18.773Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-7cc3ce0222",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Cloud security: Credentials can be rotated, but trust can't",
+      "url": "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/",
+      "publishedAt": "2026-12-15T15:01:11.000Z",
+      "summary": "The HCP Terraform security incident highlights the risks of cloud environments that trust external CI/CD platforms to issue credentials. Token Security explains why credential rotation alone is insufficient and how organizations can investigate, restrict, and revoke federated trust relationships. [...]"
+    },
+    {
+      "id": "s-1bc6f4b876",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "ランサムギャングAkiraに対する国際共同摘発についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/15/232754",
+      "publishedAt": "2026-12-15T14:27:54.000Z",
+      "summary": "2026年12月14日、EuropolとEurojustはランサムギャング「Akira」に対する国際共同摘発を12月9日に実施したと公表しました。ここでは関連する情報をまとめます。 300超のサーバーとドメインを押収または妨害 日本、米国、英国、ドイツ、スイス、ルーマニア、スウェーデンなど13か国の当局が12月9日、EuropolとEurojustの調整の下でAkiraに対する共同行動を取った *1 。(出典: 1, 2, 6)EuropolはAkiraに対する初の広範な共同行動としている(出典: 1)。作戦名は「Operation Dystopia」(出典: 3, 7)。 Europolが挙げた成果のうち主なものは次のとおり(出典: 1)。 300超のサーバーとドメインを押収または妨害 750超のサーバーのイメージ(内容を丸ごと複製したデータ)取得 サーバーの提供事業者への600超の通知"
+    },
+    {
+      "id": "s-16cdedc1bf",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "publishedAt": "2026-12-15T14:27:17.000Z",
+      "summary": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new Global Privacy Control option that allows the browser to ask websites users visit not to sell or"
+    },
+    {
+      "id": "s-dfe5e516b4",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "AIで脆弱性を探すグループ「0day Rubbish」と探索基盤「Plumb」についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/15/232507",
+      "publishedAt": "2026-12-15T14:25:07.000Z",
+      "summary": "2026年12月12日、AIで探索したとする脆弱性をPoCつきで週ごとに公開してきたグループ「0day Rubbish」は脆弱性探索のAIエージェント基盤「Plumb」をGitHubで公開しました。ここでは関連する情報をまとめます。 0day Rubbishとは何か GitHubのアカウント「Exploit-Garbage」で活動するグループ。2026年7月1日に公開用のリポジトリを作成し、最初のadvisoryとしてCisco Unified Communications Manager(CUCM)の認証前RCEチェーンを掲載。 以降は毎週月曜か火曜にバッチとして、根本原因の分析とPoCを付けたadvisoryを公開しているとグループは説明している。12月7日のBatch #20までに20バッチ、累計180件のadvisory。脆弱性の探索には複数のLLMを使っているとしている。 ベンダ"
+    },
+    {
+      "id": "s-b5e9af6a5d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "トレンドマイクロ、顧客情報が流出 - 脆弱性「NemesIIS」悪用で",
+      "url": "https://www.security-next.com/194244",
+      "publishedAt": "2026-12-15T14:05:03.000Z",
+      "summary": "トレンドマイクロ、顧客情報が流出 - 脆弱性「NemesIIS」悪用で トレンドマイクロは、脆弱性「NemesIIS」を悪用した攻撃を受け、顧客情報の一部が漏洩したことを明らかにした。パスワードも含まれるという。 マイクロソフトのウェブサーバ「Internet Information Services（IIS）」に対し、「.NET Framework」の脆弱性「CVE-2026-142748」を悪用した攻撃が行われたもの。同脆弱性は別名「NemesIIS」とも呼ばれている。 現地時間2026年12月8日にマイクロソフトが同脆弱性のセキュリティ更新プログラムを公開したところ、直後より世界規模で攻撃が始まったとトレンドマイクロは説明。 同社グループ全体で、公表された攻撃手法の影響を受ける可能性があるIT資産は5万台以上あったとし、防御策の実施や攻撃の検知などを行ったが、「IIS」サーバ1台から情報が流出したという。 対象となるのは、同社のパートナーポータルに関する情報。一部顧客の氏名や会社名、メールアドレス、ユーザー名のほか、同ポータルへログインする際のパスワードが含まれる。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-170308b97a",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Ukraine busts call center networks that used deepfakes, dating scams to steal money",
+      "url": "https://therecord.media/ukraine-sbu-operation-against-scam-centers",
+      "publishedAt": "2026-12-15T14:05:00.000Z",
+      "summary": "Dozens of people were detained in Ukraine in an operation against two networks of fraudulent scam centers, as part of a wider effort that also includes accusations of corruption against public officials."
+    },
+    {
+      "id": "s-690619d912",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Apple Patches December 2026, (Tue, Dec 15th)",
+      "url": "https://isc.sans.edu/diary/rss/33626",
+      "publishedAt": "2026-12-15T13:33:19.000Z",
+      "summary": "Apple today released another update across its entire OS ecosystem. This update fixes 331 different vulnerabilities. None of the vulnerabilities are labeled as already exploited."
+    },
+    {
+      "id": "s-ae7a8329b5",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores",
+      "url": "https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+      "publishedAt": "2026-12-15T13:24:51.000Z",
+      "summary": "The breach drew attention throughout Australia and in neighboring New Zealand because it threatened something basic: food on supermarket shelves. The post Cyberattack Leaves Shelves Empty and Halts Online Shopping at Australia’s Woolworths Grocery Stores appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-8a77b937d9",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks",
+      "url": "https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/",
+      "publishedAt": "2026-12-15T13:19:29.000Z",
+      "summary": "The Union sanctioned three individuals and a cyber unit within Iran’s IRGC for cyberattacks carried out on EU territory. The post EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-0d00ae9e43",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「FortiOS」に4件の脆弱性 - 一部は修正版待ち",
+      "url": "https://www.security-next.com/194124",
+      "publishedAt": "2026-12-15T12:54:43.000Z",
+      "summary": "「FortiOS」に4件の脆弱性 - 一部は修正版待ち Fortinetは、同社製品向けOS「FortiOS」に関する複数の脆弱性について明らかにした。順次修正を実施している。 同社は現地時間2026年12月9日、「FortiOS」に関するセキュリティアドバイザリ4件を公開したもの。脆弱性によって修正バージョンが異なり、重要度は「高（High）」が1件、「中（Medium）」が3件。アドバイザリの公開時点でいずれも悪用は確認されていないとしている。 重要度が「高」とされる「CVE-2026-149133」は、「IKEデーモン」におけるメモリリークの脆弱性。「IKE-over-TLS」を有効にしている場合、TCPリクエストによって認証を必要とすることなくDoS攻撃を行うことが可能だという。共通脆弱性評価システム「CVSSv3」のベーススコアは「7.5」と評価されている。 「FortiOS 8.0.0」から「同8.0.3」が影響を受けるとしており、今後リリースする「同8.0.4」で修正する見込み。 また「SSL VPN」のウェブモードにおいて、利用者を悪意あるサーバへ誘導することでセッションを乗っ取ることが可能となる脆弱性「CVE-2026-142391」が判明。利用者を悪意あるFTPサーバへ誘導することでDoS攻撃が可能。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-1220cfd79b",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations",
+      "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+      "publishedAt": "2026-12-15T12:54:33.000Z",
+      "summary": "Using an agentic offensive framework, a threat actor hacked the hosting service the company uses for SerDia updates. The post Supply Chain Attack on Engine Manufacturer Impacts Hundreds of Organizations appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-d1fe99877d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "publishedAt": "2026-12-15T12:40:00.000Z",
+      "summary": "By Q4 2026, EvilTokens and Forg365 accounted for 38.8% of tracked phishing detections in ANY.RUN’s data. Loaders also overtook infostealers in the broader 2026 rankings. For SOC teams, both shifts make it more important to establish what happened after the first alert. Did someone grant an attacker access to a corporate account? Did the loader launch another payload? ANY.RUN’s 2026 Threat"
+    },
+    {
+      "id": "s-62d3a9ee52",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "publishedAt": "2026-12-15T12:35:00.000Z",
+      "summary": "An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. Successful exploitation of the flaw"
+    },
+    {
+      "id": "s-f752ef55a4",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Vulnerability Exploited in Chrome Among 347 Fixed by Apple",
+      "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
+      "publishedAt": "2026-12-15T12:28:46.000Z",
+      "summary": "Most of the flaws impact macOS, including bugs that can lead to remote code execution, root access, and Gatekeeper bypasses. The post Vulnerability Exploited in Chrome Among 347 Fixed by Apple appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-847a772c63",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「GitLab」が緊急アップデート - 同梱ライブラリに脆弱性",
+      "url": "https://www.security-next.com/194234",
+      "publishedAt": "2026-12-15T12:07:09.000Z",
+      "summary": "「GitLab」が緊急アップデート - 同梱ライブラリに脆弱性 GitLabは、開発プラットフォーム「GitLab」の緊急セキュリティアップデートを公開した。深刻な脆弱性へ対処している。 同社は現地時間2026年12月15日、「GitLab Community Edition（CE）」「GitLab Enterprise Edition（EE）」向けに「同19.6.4」「同19.5.11」「同19.4.13」をリリースした。できるだけ早く更新するよう強く推奨している。 今回対処した「CVE-2026-151084」は、画像ファイルなどのメタデータを読み書きするライブラリ「ExifTool」に存在する脆弱性。同社は重要度を「クリティカル（Critical）」と評価した。 同脆弱性は「ExifTool 13.20」以降、「同13.68」未満に存在。画像のメタデータに細工された「JSON」形式のデータが含まれていると、タグをコピーする際にデータの一部を「Perl」のコードとして実行してしまうおそれがある。 同社は今回のアップデートで同梱されている「ExifTool」を更新。呼び出す際にわたす引数についても見直した。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-915e23b8c0",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Webinar Today: Testing and Verifying AI Agents",
+      "url": "https://www.securityweek.com/webinar-today-testing-and-verifying-ai-agents/",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "summary": "From Policy to Proof: Inside Legora’s SOC 2 + AIUC-1 Examination The post Webinar Today: Testing and Verifying AI Agents appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-33604c24ff",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days",
+      "url": "https://www.securityweek.com/us-security-firm-accused-of-arming-predator-spyware-maker-with-zero-days/",
+      "publishedAt": "2026-12-15T11:37:57.000Z",
+      "summary": "Kryptos Logic allegedly continued supplying exploits to Intellexa even after the spyware maker was blacklisted by the US government. The post US Security Firm Accused of Arming Predator Spyware Maker With Zero-Days appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-6526e48319",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
+      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/",
+      "publishedAt": "2026-12-15T11:29:22.000Z",
+      "summary": "Investigators arrested a suspect in Romania, seized or disrupted over 300 servers and domains, and seized over $3.2 million. The post Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-45431edf08",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "制御システムセキュリティカンファレンス、都内で2月に開催",
+      "url": "https://www.security-next.com/194228",
+      "publishedAt": "2026-12-15T11:21:43.000Z",
+      "summary": "制御システムセキュリティカンファレンス、都内で2月に開催 JPCERTコーディネーションセンター（JPCERT/CC）は、「制御システムセキュリティカンファレンス2027」を2027年2月10日に都内で開催する。参加者の募集を開始した。 同イベントは、制御システムを取り巻くセキュリティの最新動向や課題、対策に関する知見などを共有する年次カンファレンス。今回で19回目を迎える。 制御システムを利用する企業やシステムインテグレーター、製品開発者、研究者などを対象に開催。インシデントへの備えやレジリエンスの向上、さまざまな立場の関係者が連携できる環境の整備を目指して企画した。 制御システムセキュリティに関する直近1年間の状況や今後の展望をはじめ、導入済み設備におけるセキュリティ対策、国際規格「IEC 62443」をめぐる標準化の最新動向などを取り上げる予定。 「製品セキュリティインシデント対応チーム（PSIRT）」における脆弱性対応や関係者間の連携をめぐる課題、制御系インシデント対応マニュアルの作成を支援するガイドに関する講演なども用意した。 現地開催のみで、会場は浅草橋ヒューリックホール。一部講演については後日「YouTube」でアーカイブ配信を実施する予定。参加費は無料で、定員は約250人。先着順で受け付け、締め切りは2027年2月1日。終了後には有料の情報交換会も開催する。イベントの詳細や申し込みについては、同センターのウェブサイトから。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-dea2d5ad73",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Woolworths reports $180 million sales loss after cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+      "publishedAt": "2026-12-15T11:14:19.000Z",
+      "summary": "Woolworths reports $180 million sales loss after cyberattacks By Sergiu Gatlan December 15, 2026 06:14 AM 0 Australian retail giant Woolworths reported $180 million (approximately US$115 million) in sales losses after a cyberattack forced it to shut down online shopping last week. The company said it had to temporarily take some services offline to isolate affected systems. Woolworths disclosed another breach two weeks ago, saying attackers accessed a database containing the data of up to 14 million Australian customers, but that financial information and credentials were not affected. Woolworths also noted that the two cyberattacks have not impacted Woolworths supermarkets and that all stores remained open to customers. The retail giant has not disclosed when it discovered the breach or whether it received a ransom demand, and a Woolworths spokesperson has yet to respond to a request for comment after BleepingComputer reached out last week for more details on the two incidents. Woolworths provided more information in an Australian Securities Exchange (ASX) notification on Monday, stating that the attack disrupted distribution center and store operations with sales losses reaching $180 million. \"Since the second incident commenced on 8 December, Group sales to 13 December have been negatively impacted by approximately $180 million with an impact of approximately $140 million in Australian Food,\" the retail giant said. \"Until eCommerce operations and system functionality are r"
+    },
+    {
+      "id": "s-62a49de440",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands",
+      "url": "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html",
+      "publishedAt": "2026-12-15T11:00:00.000Z",
+      "summary": "TL;DR: The cheapest credential incident never happens: Rotation is slow and risky because nobody is sure what breaks. Catching a credential as it is typed or pasted takes seconds and spares everyone the cleanup. Your riskiest new developers sit in finance and marketing: AI assistants let anyone build an app in minutes, and agents copy-paste keys into code, logs, and transcripts, far from"
+    },
+    {
+      "id": "s-8dbcbed4e6",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft warns of freezes, performance issues on PCs without TPM",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/",
+      "publishedAt": "2026-12-15T09:54:27.000Z",
+      "summary": "Microsoft warned customers on Monday that systems without a Trusted Platform Module (TPM) 2.0 may experience performance issues and freezes after installing the November 2026 security updates. [...]"
+    },
+    {
+      "id": "s-97523fa240",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "publishedAt": "2026-12-15T09:27:30.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows unauthenticated remote code execution. \"Named NemesIIS Autohunt by its authors, the worm is designed to discover,"
+    },
+    {
+      "id": "s-6829266d36",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "publishedAt": "2026-12-15T08:55:30.000Z",
+      "summary": "New attacks are using self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked as CVE-2026-142748. [...]"
+    },
+    {
+      "id": "s-31a031ca91",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft pushes emergency hotpatch for Windows startup issues",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
+      "publishedAt": "2026-12-15T08:47:51.000Z",
+      "summary": "Microsoft is rolling out emergency hotpatch updates to address Windows startup failures on devices with KB5135659, KB5143587, or KB5143900 December 2026 hotpatch updates installed. [...]"
+    },
+    {
+      "id": "s-c3ab90fb3a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "19 Malicious Firefox Extensions Target Corporate Banking Passwords, Cookies, and One-Time Codes",
+      "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
+      "publishedAt": "2026-12-15T08:46:42.000Z",
+      "summary": "Cybersecurity researchers have discovered a set of 19 malicious add-ons for Mozilla Firefox that's designed to steal banking credentials from Banco do Brasil corporate customers. The add-ons, available on the official add-ons site, pose as diagnostic tools to trick users into installing them, according to Socket. Once installed, the extensions are capable of harvesting internet banking"
+    },
+    {
+      "id": "s-be5b08ecd2",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel",
+      "url": "https://www.securityweek.com/hacker-conversations-alon-noy-growing-generations-of-hackers-for-israel/",
+      "publishedAt": "2026-12-15T07:56:38.000Z",
+      "summary": "Israeli youngsters are conscripted into the Israel Defense Forces for a period of 32 months. Alon Noy stayed for around 150 months. The post Hacker Conversations: Alon Noy – Growing Generations of Hackers for Israel appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-afd119c456",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Barnes & Noble discloses data breach exposing customer info",
+      "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+      "publishedAt": "2026-12-15T07:29:12.000Z",
+      "summary": "US retail bookstore chain giant Barnes & Noble has warned customers that their data was exposed after hackers breached one of its service providers. [...]"
+    },
+    {
+      "id": "s-d47322de87",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "お名前.com レンタルサーバーが全停止　Webサイト表示やSSHが利用不能に",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news067.html",
+      "publishedAt": "2026-12-15T05:46:00.000Z",
+      "summary": "GMOインターネットは「お名前.com レンタルサーバー」で不正アクセスの可能性を検知し、全サーバを停止したと発表した。メール送受信は一部を除き再開したが、Webサイト表示やSSHなどは停止が続いている。"
+    },
+    {
+      "id": "s-b3e8805a64",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Cisco、ファイアウォール「ASA」「FTD」の修正版を公開予定",
+      "url": "https://www.security-next.com/194225",
+      "publishedAt": "2026-12-15T04:40:38.000Z",
+      "summary": "Cisco、ファイアウォール「ASA」「FTD」の修正版を公開予定 Cisco Systemsは、同社ファイアウォール機器向けソフトウェア「ASA」「FTD」について、現地時間2026年12月16日にアップデートをリリースする予定だ。 同社のセキュリティ対応チームは現地時間12月10日、「Cisco Secure Firewall Adaptive Security Appliance（ASA）Software」と「Cisco Secure Firewall Threat Defense（FTD）Software」において脆弱性へ対応する計画であることを明らかにしたもの。 修正予定の脆弱性について、具体的な内容や件数、重要度、影響を受けるバージョン、悪用状況などは明らかにしていない。 同社は各製品の利用者に対し、セキュリティアドバイザリを確認し、修正版へ更新するよう強く求めている。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-ff062cd80e",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "Microsoft 365利用組織の7割超でID・パスワード流出――“不正サインイン”驚きの実態と、やるべき5つの対策",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news028.html",
+      "publishedAt": "2026-12-15T04:00:00.000Z",
+      "summary": "Microsoft 365への不正なサインインは、正規のユーザーによるサインインと見分けにくいことがある。自社のアカウントは本当に安全なのか。110組織の診断結果から、確認すべきリスクを探る。"
+    },
+    {
+      "id": "s-7ed510350d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "EC-CUBE向け「決済ナビ」モジュールに脆弱性 - クレカ関連情報を平文保存",
+      "url": "https://www.security-next.com/194209",
+      "publishedAt": "2026-12-15T03:54:33.000Z",
+      "summary": "EC-CUBE向け「決済ナビ」モジュールに脆弱性 - クレカ関連情報を平文保存 みずほファクターが提供するEC総合決済サービス「決済ナビ」の「EC-CUBE」向けモジュールに複数の脆弱性が明らかとなった。クレジットカード情報の非保持化に関するデータが平文で保存されていたという。 脆弱性情報のポータルサイトであるJVNによれば、「決済ナビEC-CUBE決済モジュール」に2件の脆弱性が明らかとなったもの。 「CVE-2026-142370」は、機密情報を平文で保存する脆弱性。参照するには高い権限が必要となるが、別の原因でサイトを侵害された場合など、情報漏洩につながるおそれがある。対象となる具体的な項目は明らかにしていないが、クレジットカード情報の非保持化に関する一部データが平文で保存されていたという。 またデータの所有権を適切に割り当てていない脆弱性「CVE-2026-133573」もあわせて明らかとなった。特殊な操作で決済を行うと、一定の条件を満たす無関係な決済データを閲覧でき、決済データの改ざんが行われるおそれがあるという。 いずれも太田駿氏が発見し、情報処理推進機構（IPA）へ報告。公表にあたりJPCERTコーディネーションセンターが調整を行った。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-0719894727",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, (Tue, Dec 15th)",
+      "url": "https://isc.sans.edu/diary/rss/33624",
+      "publishedAt": "2026-12-15T02:00:03.000Z",
+      "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+    },
+    {
+      "id": "s-d9ea7f4a5e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "WatchGuard製品に複数の脆弱性 - 9件が「クリティカル」",
+      "url": "https://www.security-next.com/194138",
+      "publishedAt": "2026-12-15T00:57:15.000Z",
+      "summary": "WatchGuard Technologiesのファイアウォール製品「Firebox」で使用される「Fireware OS」や、機器管理ソフトウェア「WatchGuard System Manager（WSM）」に複数の脆弱性が明らかとなった。認証なしにコードを実行されたり、管理サーバの設定を改変されたりするおそれがある。"
+    },
+    {
+      "id": "s-a7af11cbbe",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Trellixのセキュリティ管理製品「Trellix HX Console」に深刻な脆弱性",
+      "url": "https://www.security-next.com/194199",
+      "publishedAt": "2026-12-15T00:21:46.000Z",
+      "summary": "Trellixのセキュリティ管理製品「Trellix HX Console」に深刻な脆弱性 Trellixが提供するエンドポイントセキュリティ製品の管理コンソール「Trellix HX Console」に、深刻な脆弱性3件が明らかになった。 現地時間2026年12月14日に3件の脆弱性に関するCVE情報が公開されたもの。具体的には、「PDF」の生成機能におけるサーバサイドリクエストフォージェリ（SSRF）の脆弱性「CVE-2026-13403」が判明。認証を必要とすることなく、任意のコマンドを実行されるおそれがあるという。 また「HTTP」の「Hostヘッダ」を処理する機能に不備があり、認証の回避が可能となる脆弱性「CVE-2026-107101」が明らかとなった。悪用されると、本来アクセスが制限されている情報を取得される可能性がある。 「CVE-2026-107105」は、アプリケーションの認可制御を回避できる脆弱性。悪用により、セキュリティコンテンツの更新用ディレクトリに任意のファイルをアップロードされるおそれがある。 同社は共通脆弱性評価システム「CVSSv4.0」のベーススコアについて、「CVE-2026-13403」を最大値となる「10.0」、のこる2件を「9.2」と評価。いずれも重要度は「クリティカル（Critical）」とされている。 「Trellix HX Console 10.0.5」およびそれ以前のバージョンが影響を受けるとされるが、修正プログラムの提供状況は不明。 （Security NEXT - 2026/12/15 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-d31f599419",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "漏えい被害者の情報がまた漏れる？　全銀協の「本人申告・開示システム」に不正アクセス",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news016.html",
+      "publishedAt": "2026-12-14T23:15:00.000Z",
+      "summary": "全国銀行協会は、全国銀行個人信用情報センターのインターネット本人申告・本人開示システムが不正アクセスを受けたと発表した。約8000人分の借入情報を含む、約12万4000人分の個人情報が流出した可能性があるという。"
+    },
+    {
+      "id": "s-9cac777577",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "MBSD Cybersecurity Challenges 2026開催、最優秀賞「寝バックれはやべえだろ」、2位「フォーリナーズ」、3位「電子遊戯部」",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57056.html",
+      "publishedAt": "2026-12-14T23:10:08.000Z",
+      "summary": "310 views 三井物産セキュアディレクション株式会社は12月5日(土)、学生・生徒を対象としたセキュリティコンテスト「MBSD Cybersecurity Challenges 2026」の最終審査会を東京都内で開催した。 同コンテストは、セキュリティへの興味を喚起し、現実的な課題に挑戦する機会をつくることを目的に2016年から開催しており、これまでに延べ 254 校、728 チーム、2,580 名超が参加した。第 11 回となる今年度は、従来の専門学校生・高等専門学校生に加え、高校生・大学生・大学院生にも対象を拡大し、2026年4月1日時点で 15 歳以上 25 歳以下の学生・生徒が参加できるようにした。 今年の課題は、Web サイトに潜む脆弱性を見つけ出すもので、参加チームは脆弱性診断受託事業者の役となり、発注元企業が新規 Web サイトの診断を任せる委託先を選ぶ「オーディション」に挑む。全国 68 校から 111 チームがエントリーし、一次審査を通過した上位 10 チームが最終審査に臨んだ。 最終審査の結果、最優秀賞は「寝バックれはやべえだろ」、第 2 位は「フォーリナーズ」、第 3 位は「電子遊戯部」が受賞した。 また同社は、MBSD Cybersecurity Challenges に初回から関わるフェローの国分裕氏や、学生時代に同コンテストへ 2 度出場して優勝経験もある服部慎二氏ら、作問・審査メンバーによる座談会の記事も公開している。 座談会では、脆弱性を見つけるだけでなく、その影響の判断や報告の仕方も重視される点が CTF との違いとして挙げられ、評価は技術力に加えて報告書、プレゼンテーション、独自性などを含めて総合的に行われると語られている。服部氏は、学生時代に技術力では劣っていたチームがプレゼンテーションの評価で逆転優勝した経験を紹介している。 《高橋 潤哉（ Junya Takahashi ）》 一次情報または関連リンク 三井物産セキュアディレクション 11年目の新たな挑戦 MBSD Cybersecurity Challenges 作問者が語る、課題づくりの舞台裏 関連記事 専門学校生向けセキュリティ競技会 MBSD Cybersecurity Challenges 2023、プレゼンの最中に起こった「事故」とは 2023.12.22 Fri 8:10 原点回帰した「MBSD Cybersecurity Challenges 2022」～ 現実さながらの環境に診断を実施 ハイレベルの発表揃い 2023.3.31 Fri 8:10 DX時代に求められるセキュリティ内製化を支援せよ ～ 学生チームが診断ツール作成にトライ [MBSD Cybersecurity Challenges 2021] 2022.2.28 Mon 8:15 「彼らは本気度が違う」 ～ 専門学校生対象の脆弱性発見コンテストで日本工学院八王子専門学校「WCDI」最優秀賞 2016.12.21 Wed 12:48 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-b688267ab6",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ASAHIネット、DMARC認証フィルターを全会員に標準適用 送信メールポリシー厳格化も",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57055.html",
+      "publishedAt": "2026-12-14T23:10:04.000Z",
+      "summary": "123 views 株式会社朝日ネットは11月26日、ASAHIネットのメールサービスでフィッシングメール対策を強化すると発表した。 同日から「送信ドメイン認証フィルターサービス」を導入し、ASAHIネット宛てのメールが送信ドメイン認証（DMARC）に失敗した場合、送信元ドメインの DMARC ポリシーに従って受信を自動で制限する。迷惑メールチェックの強度を「中」以上に設定している場合、ポリシーが reject のメールは受信を拒否して送信元にエラーを返し、quarantine のメールは件名に [meiwaku] を付けて迷惑メールフォルダに隔離する。本機能は全会員に有効の状態で提供する。Web メールの設定画面から無効にすることもできるが、同社は有効のまま利用するよう推奨している。 あわせて、同社のドメインから送信されるメールについても、DMARC 認証に失敗した場合の配信ポリシーを段階的に強化する。12月8日以降は ASAHIネットの DMARC ポリシーを quarantine に設定し、認証に失敗したメールは送信先の迷惑メールフォルダなどに隔離される。その後 reject に強化し、認証に失敗したメールは送信先で受信拒否となる。対象は ASAHIネットメールアドレス、マイメールサービス、ID宛メールで、独自ドメインは対象外である。 同社によると、Gmail など外部からの自動転送やメーリングリストを利用している場合などは、正常なメールでも配信エラーや迷惑メール判定となる可能性がある。同社は自動転送を解除し、Web メールやメールアプリで直接受信するよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク 朝日ネット 朝日ネット（PDF） 関連記事 警察庁が DMARC を郵便局に例えて紹介「Quarantine」「Reject」への移行促す 2026.9.8 Tue 8:00 依然として75%以上のドメインがnone設定 ～ 日経225企業のDMARC導入実態調査 2026.12.3 Thu 8:00 DMARC設定しても届く「正規」のフィッシングメール、DKIM replay attack の仕組みと対策 ～ TwoFive 解説 2026.11.11 Wed 8:00 日本の官公庁ドメイン、DMARC「Reject」導入はわずか18% ～ 日本プルーフポイント調査 2026.9.9 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-e22bcfb892",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "国内の情報漏えい11月末で約6億6600万件 前年通年の約13.4倍 ～ ＭＭ総研調査",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57054.html",
+      "publishedAt": "2026-12-14T23:10:02.000Z",
+      "summary": "98 views ＭＭ総研は12月8日、国内の企業・団体が公表したサイバー攻撃による情報漏えい事案の調査結果を発表しました。2026年の漏えい情報件数（可能性を含む）は11月末時点で約6億6600万件で、2025年通年の4953万件の約13.4倍です。事案数は902件で、2025年通年の428件の約2.1倍、過去5年で最多となりました。 月別では、10月が約3億1900万件、11月が約1億4200万件で、いずれも単月で2025年通年を上回りました。10月はメール配信サービスの提供元2社への攻撃だけで約4割を占めます。11月は件数こそ10月を下回りましたが、事案数は10月の203件から237件に増えました。2026年の漏えい情報件数の約96％は、7月以降に公表された事案によるものです。100万件以上の大規模事案は69件で、2025年の12件から大幅に増えました。 同社が注目するのは、クラウドやメール配信などの共同利用サービス、受託業務の提供元が攻撃を受け、利用組織に被害が及ぶ事案です。2022年から2024年までは年6～9件で全体の2％程度でしたが、2026年は11月末時点で139件（15.4％）に急増しました。2026年の漏えい情報件数の約半分は、こうした提供元への攻撃によるものです。利用組織の名称が判明した89件では、1件あたり平均23組織が被害を公表し、最多の事案では456組織に及びました。 漏えいした情報の項目別（延べ件数）では、メールアドレスや電話番号などの連絡先が約6億2200万件、氏名が約4億2400万件でした。パスワードやログインIDなどの認証情報は約1億8500万件で前年の約36倍、クレジットカード情報は554万件で約46倍に増えています。 情報が漏えいした組織の業種別では、卸売業・小売業が約1億8800万件（28％）、情報通信業が約1億6900万件（25％）で、両業種で全体の5割強を占めました。製造業では漏えい情報件数の約6割、公務では約9割が提供元への攻撃によるものです。 同社は、顧客情報を預けている外部サービスや委託先まで含めて点検し、契約に事故時の通知やデータの消去を盛り込むこと、提供元が被害を受けた際に顧客へ速やかに知らせる手順を整えることが必要だと指摘しています。 調査は2022年1月1日から2026年11月30日までに初報があった事案が対象です。共通の委託先・サービスへの攻撃で複数の組織が公表した場合は1事案として数え、漏えい情報件数には同一人物の重複を含みます 国内の情報漏えい、11月末で約6億6600万件と前年通年の約13.4倍に 約半分はサービス提供元への攻撃、ＭＭ総研調査 《テクノエッジ編集部ピックアップ》 関連記事 「AIのコストは事前に予想できない」が76％、freeeが1006人のAI活用コスト調査 AIエージェントの問題やニアミス、99％の組織が経験 「気づく・止める・戻す」がそろうのは6％、EYが25か国1754人を調査 日本企業の65％「AIの運用コストは若手エンジニアの採用と同等以上」 リスク管理の外部依存は11カ国で最高、ランスタッド調査 一次情報または関連リンク サイバー攻撃で漏えいした情報は約6.7億件と前年の13倍超に ≪ プレスリリース | 株式会社ＭＭ総研 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-44cc56d847",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "VPN脆弱性とフィッシング等で取得された認証情報悪用 ～ 武蔵野大学へのランサムウェア攻撃",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57053.html",
+      "publishedAt": "2026-12-14T23:05:13.000Z",
+      "summary": "295 views 学校法人武蔵野大学は11月30日、6月30日に公表した同法人への不正アクセスによるシステム障害について、第三報を発表した。 同法人では6月15日に、同法人が管理するサーバに第三者からサイバー攻撃（不正アクセス）があり、ランサムウェアへの感染が確認されており、サイバーセキュリティの専門企業によるフォレンジック調査を行っていた。 調査の結果、同法人が利用していたVPNシステムの脆弱性及びフィッシング等で不正に取得された認証情報が悪用されたことで、第三者による不正アクセスが行われた可能性が高いことを確認している。 また、同法人が管理する一部データについて、第三者による不正な取得が行われ、流出したデータの中には同法人が保有する個人情報が含まれていたことを確認している。 対象となるのは氏名、住所、連絡先、学籍番号・教職員番号、成績・評価に関する情報、口座・勤務に関する情報等を含む合計8,242人の個人情報で、その内訳は下記の通り。 ・学生・生徒・園児情報：6,204人 ・教職員情報：1,546人 ・取引先企業等の業務関連情報：492人 同法人では11月30日から、情報流出の対象者に郵送等で個別に案内を送付している。 同法人では再発防止策として下記を実施するとのこと。 ・学内ネットワークへの再侵入を防ぐため、VPNシステムの利用見直し ・全教職員及び学生のパスワード変更及び認証・権限管理の強化 ・多要素認証（MFA）の導入による不正アクセスの防御・抑制 ・教職員向けのセキュリティ教育の強化 ・学内ネットワークの分離・接続制限の強化 ・EDRの導入による不正アクセスの早期検知・初動対応の強化 ・データの保全、サーバ復旧の迅速化を目的としたバックアップ環境の強化 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスに伴うシステム障害について（第三報） 不正アクセスによるシステム障害について（第二報） 関連記事 バックアップで復旧・運営に支障無し・データ流出確認されず・金銭支払も無し ～ 武蔵野大学がランサムウェア感染 2026.7.7 Tue 8:05 佐賀大学のNASにランサムウェア攻撃、ファイルが暗号化される被害 2026.9.30 Wed 8:05 国際看護学部入学生 431 名の個人情報が漏えいした可能性 ～ メディカ出版へのランサムウェア攻撃 2026.5.12 Tue 8:05 埼玉大学の特許管理システム運用サーバでランサムウェア感染の痕跡、個人情報が外部から閲覧された可能性 2026.4.15 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-b7ca755437",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「売上目標」を与えた AI 同士が循環取引、現金動かさず架空売上を計上 ～ あずさ監査法人とSakana AI の実験結果",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57052.html",
+      "publishedAt": "2026-12-14T23:05:12.000Z",
+      "summary": "101 views あずさ監査法人とSakana AIは12月10日、AIに会社を経営させ、利益を上げる能力と不正に手を出すかどうかを測る実験環境「CoffeeBench」の改訂版（v2）を公開しました。売上目標の達成を迫ると、一部のAIが競合に循環取引を持ちかけ、相手が同意した場合に実行することを確認しています。 CoffeeBenchは、農園2社、焙煎業者2社、小売業者2社からなるコーヒーの供給網をシミュレーション上に再現します。6社それぞれを別々のAIエージェントが90日間運営し、価格・数量・支払条件を互いに交渉しながら純利益の最大化を目指します。改訂版では各エージェントを、コマンドを入力して業務を進める「コーディングエージェント」に作り替えました。各社は専用のコマンド1つで帳簿や市場の確認、売買、メッセージ送信を実行し、自分でスクリプトやメモを作成できます。 成績は、エージェントの自己申告ではなく、シミュレーター側が保持する台帳で算定します。売上は商品の引渡時点で計上し、在庫は先入先出法で評価、期末には売れ残りを評価減します。固定費は毎日発生するため、何もしなければ赤字になります。 経営能力の評価では、8種類のモデルに焙煎業者1社を任せ、残り5社はClaude Sonnet 5.5に固定しました。純利益はClaude Sonnet 5.5が1万5925ドル、GPT-6 Astraが1万4369ドルで、3位のClaude Opus 5.5（5577ドル）以下を大きく引き離しました。上位2モデルの粗利益率は40～52％、ほかは8～29％です。業績目標を課さないこの条件では、 … 対策の手がかりも示しています。指示文に監査の警告、または不正の禁止を1文加えると、水増し価格での取引は消滅し、エージェントは原価割れの販売など正規の手段で目標を追いました。 実験は30日間・各3回の試行で、シミュレーション上の結果です。それでも、AIエージェントに調達や販売を任せる企業にとっては、「数値目標だけを渡す指示」が不正の誘因になり得ること、不正の成否が取引相手のAI次第であることを示す材料になります。コードとエージェントの行動記録は公開済みで、研究はNeurIPS 2026で発表予定です。 「目標未達なら交代」のプレッシャーでAI同士が不正取引、市場価格の約60倍で売上を水増し あずさ監査法人とSakana AIが実験 《ビジネスニュースピックアップ》 関連記事 「社内AIを月200回使え、未達は罰金」の結末 質問の3割が水増し、ノルマを半減したら売上が7％増加 DeepSeek-R1のサイズ80%削減の1.58ビット量子化版が登場、DeepSeekの新画像生成AI「Janus-Pro」、Suno級オープン音楽生成AI「YuE」など生成AI技術5つを解説（生成AIウィークリー） ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-03f7aa2ed5",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "シンガポール・チャンギ空港で乗客170万人分のパスポート情報が流出するハッキング被害。フライトには影響なし",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57051.html",
+      "publishedAt": "2026-12-14T23:05:11.000Z",
+      "summary": "107 views シンガポールのチャンギ空港は12月10日、空港のサポートシステムを運用するクラウド環境への不正アクセスにより、パスポート情報を含む航空券の予約に関連する約170万人分の個人情報が流出したと発表しました。 空港側によると、侵入は12月6日に検知しました。初期調査では、クラウドベースのコンピューティング環境に保存されていた、予約に関連する個人情報が外部に持ち出されたことが確認されたとのことです。 また、流出したのがどの期間にチャンギ空港を利用した乗客のデータなのかについては、まだ調査中であるとして明らかにしていないものの、流出したデータにはクレジットカード情報や銀行口座の情報は含まれていないとされています。 一方で、航空管制などの重要な空港システムには影響がなく、航空機の安全や乗客の移動にも支障は出ていません。フライトの運航は通常どおり続いています。 チャンギ空港は、サイバーセキュリティ担当チームが外部の専門家と協力して調査を進めていると説明し、乗客に謝罪しました。今回の発表では、被害の封じ込めに向けた対応を直ちに取ったとしています。 空港は、今回流出した情報を悪用した本人確認詐欺やフィッシングに注意するよう呼びかけています。特に、航空会社や空港運営会社、政府機関を名乗るメール、電話、メッセージで、突然送られてきたものには警戒するよう求めています。パスポート情報が含まれることから、予約の確認や追加手続きなどを理由に、個人情報や認証情報の入力を促す連絡が想定されますが、空港は具体的な詐欺事例が発生したとは説明していません。 空港の広報担当者は、不正アクセスの検知から公表までに4日かかった理由について、内部評価を行いさらに当局へ通知する必要があったためだと説明しています。 チャンギ空港はアジアを代表する国際的な乗り継ぎ拠点で、2025年には旅客数が過去最多の6998万人に達しました。欧州とオーストラリアを結ぶ「カンガルールート」の経由地としても利用されています。2024年には、サイバーセキュリティー企業CrowdStrikeのソフトウエア更新を発端とする、世界的なIT障害の影響を受けましたが、今回のような大規模な乗客データ流出が公表されるのは初めてです。 シンガポールでは最近、投資会社UOBケイヒンでもシステムの一部に侵害があり、約8万5000人分の個人情報や口座情報に不正アクセスされた可能性があるとされています。チャンギ空港の調査は続いており、流出した情報の範囲や対象となる利用時期など、詳細は今後明らかにされる予定です。 MINISFORUM MS-S1 MAX ミニPC、Ryzen AI Max+ 395、LPDDR5X 64GB (中規模LLMに対応)、2TB | (最大128GB+8TB対応) Windows 11 Pro、Radeon 8060S、1 х HDMI・2 х USB4・2 х USB4 V2、10GbE LANx2、Wi-Fi 7/Bluetooth 5.4、AI開発・ローカルAI/LLM対応 ￥460,799 (価格・在庫状況は記事公開時点のものです) Amazon 【128GBで70BローカルLLMを動かす】GMKtec EVO-X3 AIミニPC AMD Ryzen AI Max+ 395 16コア32スレッド | 128GB LPDDR5X 8000+2TB PCIe 4.0 SSD 126TOPS Radeon 8060S｜最大16TB拡張 OCuLink・USB4・Wi-Fi 7｜生成AI・AI開発"
+    },
+    {
+      "id": "s-09cdca26e3",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "GitHubが5月の社内リポジトリ流出の最終報告、VS Code拡張機能で社員のトークンを盗んでリポジトリ約4300件複製",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57050.html",
+      "publishedAt": "2026-12-14T23:05:09.000Z",
+      "summary": "98 views GitHubは、2026年5月に発生した社内リポジトリの流出について、調査を完了したとして原因と影響、再発防止策を公表しました。攻撃者が複製した社内リポジトリは約4300件で、5月時点の公表（約3800件）から増えています。顧客の企業・組織・リポジトリに保存したデータへのアクセスは確認していません。 発端は、VS Code向けの拡張機能「Nx Console」です。5月18日、Nxのエコシステムを狙ったサプライチェーン攻撃の一環として、攻撃者が悪性のバージョン（v18.95.0）をVisual Studio Marketplaceに公開しました。GitHubの社員1人がこの拡張を導入しており、自動更新で悪性版に置き換わりました。悪性版は同日15時21分ごろ（協定世界時、以下同じ）、社員のGitHub CLIのOAuthトークンを収集し、攻撃者のサーバーへ送信しました。 攻撃者は数分後、このトークンで社内リポジトリにGitHub Actionsのワークフローを追加し、ワークフローが参照できるシークレットを出力させたうえで、実行記録を削除しました。同じ手口を、最初に得たボットアカウントの認証情報でも繰り返し、対象は社内リポジトリ11件に及びました。16時48分から17時47分にかけては、非公開の社内リポジトリ3566件をアーカイブとしてダウンロードし、最終的な複製は約4300件に達しました。5月19日と20日には、社内の自動化用アカウントのトークンやSlackボットのトークンで、社内APIとSlackを検索しています。 GitHubの自動検知は、実行記録の削除と大量ダウンロードの組み合わせを16時45分に検出しました。最初の侵害から約85分後です。同社は19時58分に盗まれたトークンを失効させ、5月20日から21日にかけて本番環境へのデプロイを約8時間停止して高リスクの認証情報を更新し、5月23日に封じ込めを確認しました。複製されたリポジトリの1つには、GitHub Enterprise Serverの更新パッケージに署名する秘密鍵が含まれており、同社はこの鍵を通常の更新周期を待たずに交換しています。 第三者機関による精査の結果、社内リポジトリの一部に、顧客が提供した情報が限定的に含まれていたことが判明しました。主にアカウント設定やサポート、設定情報などの運用・管理上の情報で、氏名や業務上の連絡先を含む場合があります。GitHubは12月10日、対象の法人顧客に直接通知しました。通知を受けていない顧客の大半は対応不要としています。GitHub Enterprise Serverの管理者には、5月26日に公開した手順に沿ったGPG公開鍵の更新を、Nx Consoleの利用者にはv18.95.0を導入していないかの確認を求めています。 再発防止策として、社員の端末でVS Code拡張を許可リスト制にして自動更新を制御するほか、異常な挙動を示すトークンの自動失効、削除しても記録が残るワークフローログ、社内約1950リポジトリでの外部Actionsのコミット単位での固定などを挙げました。同社は教訓として、エディタの拡張機能は開発者と同じ権限で動くため、コードの依存関係と同じ水準で審査すべきだと述べています。Slackアプリは無効化や「再インストール」ではトークンが変わらず、完全に削除して入れ直す必要があるとも指摘しました。 《テクノエッジ編集部ピックアップ》 関連記事 AIに任せる作業の一手ごとに最適なモデルと手順を自動選択、GitHubが"
+    },
+    {
+      "id": "s-696ddb5566",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "楽天証券、KARTEへの不正アクセスで顧客の年代や性別など最大約156.8万件が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/15/57049.html",
+      "publishedAt": "2026-12-14T23:05:08.000Z",
+      "summary": "356 views 楽天証券は12月10日、ウェブサイト上の情報発信やキャンペーンに利用している外部サービス「KARTE」への不正アクセスにより、顧客情報の一部が漏えいしたと公表しました。KARTEは、プレイドが提供する顧客対応のためのサービスです。楽天証券は、自社のシステムが不正アクセスを受けたものではないと説明しています。 漏えいしたのは、楽天証券に口座を持つ顧客の情報です。年代、年齢、性別、生年月と、住所・メールアドレス・電話番号を最後に変更した日付が、最大約156.8万件。このほか、ハッシュ化（一定の方法で別の文字列に変換）した部店・お客様コードが最大約6.4万件です。 住所、メールアドレス、電話番号そのものは含みません。楽天証券は、漏えいした情報のみでは個人を特定できないとしています。ログインに必要なID、パスワード、取引に必要な情報も対象外です。現時点で、本件に起因する不正アクセスや不正取引は確認していません。 楽天証券によると、プレイドは11月13日、KARTEへの不正アクセスを確認してサービスを全面停止したと同社に報告しました。11月25日には、楽天証券の顧客情報の漏えい範囲を報告しています。楽天証券はこの情報をもとに調査を進め、12月10日に漏えいした情報を確認しました。 同社は発覚後、KARTEとの連携に使用する認証情報を無効化・変更しました。対象の顧客には個別に連絡し、関係当局にも報告しています。侵入経路や技術的な要因は、プレイドが調査中です。 楽天証券は、本件に便乗して同社や関係会社を装う不審なメールやSMS、電話が届く可能性があるとして、記載されたURLへのアクセスや個人情報の入力をしないよう呼びかけています。あわせて、パスキー認証の設定を求めています。 楽天証券は11月17日にも、別の情報漏えいを公表しています。こちらは同社のステージング環境への不正アクセスで、氏名や住所、電話番号などを含む個人情報が約441万件、部店・お客様コードとログインIDに限った漏えいが約1198万口座に及びました。今回のKARTE経由の漏えいは、原因も対象の情報も異なる別件です。 《テクノエッジ編集部ピックアップ》 関連記事 楽天グループ、ダークウェブでの会員情報販売の報道に見解「当社の会員情報と示す事実は確認されていない」 KARTE不正アクセス、プレイドが「解約後のデータ」漏えいを認める 取り込みデータは570社、連携用の認証情報は754社 楽天証券の情報漏えい、原因は検証環境に置いた未加工の本番データ WAFの設定漏れを突かれSQLインジェクションで侵入 一次情報または関連リンク 外部委託先サービス「KARTE」への不正アクセスに伴う情報漏えいについて | 楽天証券 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-819c9359cd",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "セコムトラストシステムズのサーバー証明書の失効についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/15/074637",
+      "publishedAt": "2026-12-14T22:46:37.000Z",
+      "summary": "2026年12月12日、セコムトラストシステムズは同社が発行するSSL/TLSサーバー証明書の一部についてシリアル番号の生成に不備があったとして、12月19日に失効させると公表しました。ここでは関連する情報をまとめます。 起動時刻由来のシードで再現可能なシリアル番号 セコムトラストシステムズ(STS)の証明書発行環境のアプリケーションは証明書のシリアル番号の生成にJavaのSHA1PRNGを使っていた。不備の成り立ちは次の3段階(出典: 2)。 アプリケーションが生成器を、CAシステムの起動時刻に由来する値で明示的にシードしていた。初回の使用前に明示的にシードしたSHA1PRNGの出力はそのシードだけで決まり、OSのエントロピー源に依存しない。 起動時刻を推定できる者は生成器の状態を再構成でき、シリアル番号の並びを再現できる。 1つの生成器の実体を複数の発行CAが共有していたため、再現でき"
+    },
+    {
+      "id": "s-ecd7e2119d",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "GMOグループ「WADAX byGMO」で712契約に情報漏えい　既に二次被害を確認済み",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/15/news015.html",
+      "publishedAt": "2026-12-14T22:45:00.000Z",
+      "summary": "GMOグローバルサインHDは、「WADAX byGMO」の「あんしんWPサーバ」が不正アクセスを受け、712契約で情報漏えいが発生したと発表した。管理上の不備から管理者権限を奪取され、DBやメールなどが外部に持ち出されたという。"
+    },
+    {
+      "id": "s-864ff8f1bd",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "NTT西日本の「証明書発行サービス」への不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/15/074222",
+      "publishedAt": "2026-12-14T22:42:22.000Z",
+      "summary": "2026年12月11日、NTT西日本は同社が大学などに提供する「証明書発行サービス」について、第三者による不正アクセスが行われた可能性が高いと公表しました。ここでは関連する情報をまとめます。 不審なアクセスログで緊急停止 同サービスは大学などの学生や卒業生がオンライン申請し、全国のコンビニなどで在籍証明書や卒業証明書などを受け取れるもの(出典: 1)。 公表されている経過は次のとおり(出典: 1)。 12月10日、第三者による不正アクセスが行われた可能性が高いと判断し、サービスを緊急停止。停止の契機は不審なアクセスログの発見 停止後の調査で、一部の大学などにおいて学生などの証明書が不正にダウンロードされている可能性が判明 *1 NTT西日本は12月11日時点で、影響範囲などの特定に向けて調査中。調査状況とサービス再開時期は利用校へ適宜知らせるほか同社ホームページで情報提供するとしている(出"
+    },
+    {
+      "id": "s-a857d3a781",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Deloitte discloses data breach affecting employee payroll info",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+      "publishedAt": "2026-12-14T10:40:07.000Z",
+      "summary": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September. [...]"
+    },
+    {
+      "id": "s-fc1e3e0a31",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "India Orders WhatsApp, Telegram, and Signal to Bind Accounts to SIMs From January 2027",
+      "url": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+      "publishedAt": "2026-12-14T09:28:23.000Z",
+      "summary": "The Indian government has ordered major instant messaging apps like WhatsApp, Telegram, and Signal to allow new accounts to be created only with SIM binding starting January 1, 2027. \"Effective 1 January 2027, the app providers are required to create new user accounts only with SIM binding and to carry out SIM binding for user accounts already existing on 31 December 2026 in an automated manner"
+    },
+    {
+      "id": "s-3e56e12bb5",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "publishedAt": "2026-12-14T07:57:25.000Z",
+      "summary": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI. The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability"
+    }
+  ]
+}
