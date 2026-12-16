@@ -92,3 +92,13 @@ test('CLI: 未知の版を指定すると、build-edge・collect-edge・curate-e
     assert.match(r.stdout + r.stderr, /未知の版/);
   }
 });
+
+test('edge プロファイル: 広い公式ブログの項目は、ローカルAIに関係しそうなものだけ選定の候補に入る（他の情報源は常に通す）', () => {
+  const f = EDITIONS.edge.candidateFilter;
+  assert.equal(f({ source: 'Hugging Face blog', title: 'Robotics foundation model', summary: 'a robot arm' }), false);
+  assert.equal(f({ source: 'Android Developers Blog', title: 'Compose previews', summary: 'UI tools' }), false);
+  assert.equal(f({ source: 'Hugging Face blog', title: 'Run Gemma locally with llama.cpp', summary: '' }), true);
+  assert.equal(f({ source: 'Android Developers Blog', title: 'Gemini Nano on-device', summary: '' }), true);
+  assert.equal(f({ source: 'Qiita（Ollama）', title: '何でも', summary: '' }), true);
+  assert.equal(EDITIONS.physical.candidateFilter, undefined);
+});

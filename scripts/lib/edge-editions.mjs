@@ -29,6 +29,8 @@ import { buildPhysicalReferences, pickPhysicalCombo, PHYSICAL_COMBOS, PHYSICAL_F
  *   label: string, skipLabel: string, articleTitle: (dateStr: string) => string,
  *   feeds: Array, buildReferences: () => Array, pickCombo: (dateStr: string, recentKeys?: string[]) => object,
  *   proposalPolicy: 'fallback'|'daily', prompts: EditionPrompts }>} */
+const BROAD_EDGE_SOURCES = new Set(['Hugging Face blog', 'Apple Machine Learning Research', 'Android Developers Blog']);
+
 export const EDITIONS = {
   edge: {
     key: 'edge',
@@ -39,6 +41,11 @@ export const EDITIONS = {
     skipLabel: 'ローカルAI版',
     articleTitle: (dateStr) => `${dateStr} のローカルAI`,
     feeds: EDGE_EDITION_FEEDS,
+    // 話題が広い公式ブログ（ロボット・クラウド・一般のアプリ開発も載る）は、ローカルAIに関係しそうな項目だけを選定の候補に入れる。
+    // 候補の上限（新しい順）で、広いブログの無関係な記事が、ローカルAIの記事を押し出さないため（粗い判定。最終判断は LLM が行う）
+    candidateFilter: (item) =>
+      !BROAD_EDGE_SOURCES.has(item.source) ||
+      /ローカル|オンデバイス|on-?device|ollama|llama|gguf|quantiz|量子化|local|edge ai|gemma|nano|mlx|lm studio|small language|slm|npu|on-?premise/i.test(`${item.title} ${item.summary ?? ''}`),
     buildReferences,
     pickCombo: pickProposalCombo,
     // 採用できる新着がゼロの日だけ、提案の記事を出す

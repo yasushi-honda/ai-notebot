@@ -177,6 +177,7 @@ async function main() {
   const references = Array.isArray(archive.references) ? archive.references : [];
   const items = (archive.items ?? [])
     .filter((i) => i.sourceType !== 'reference')
+    .filter((i) => (edition.candidateFilter ? edition.candidateFilter(i) : true))
     .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
     .slice(0, POOL_SIZE);
   const itemsById = new Map(items.map((i) => [i.id, i]));
