@@ -280,82 +280,6 @@ test('selectCandidates: 直近7日に youtu.be で既出の動画は、公式フ
   assert.equal(out.length, 0);
 });
 
-// --- 補足収集（supplement: ローカルAI・フィジカルAI欄） ---
-
-const supItem = (n) => ({ id: `s-sup${n}`, source: 'Edge', sourceType: 'edge', title: `e${n}`, url: `https://edge.test/p${n}`, publishedAt: '2099-03-10T10:00:00.000Z', summary: '' });
-
-test('runCollection: 補足項目はしきい値に数えない（本体が1件不足なら補足が何件あっても ok:false で何も書かない）', async () => {
-  const rawDir = await tmpRaw();
-  try {
-    const profile = profileWith(rawDir, [item(1)], {
-      minTotalItems: 2, // 本体は1件で不足
-      supplement: async () => ({ items: [supItem(1), supItem(2), supItem(3)], payload: { edgeStatus: 'ok' } }),
-    });
-    const r = await runCollection(profile, '2099-03-10');
-    assert.equal(r.ok, false);
-    assert.equal(await exists(join(rawDir, '2099-03-10.json')), false);
-  } finally {
-    await rm(rawDir, { recursive: true, force: true });
-  }
-});
-
-test('runCollection: しきい値ちょうどの本体に補足を足して書き出し、payload を最上位に、count と sourceSuccessCount は本体のまま', async () => {
-  const rawDir = await tmpRaw();
-  try {
-    const profile = profileWith(rawDir, [item(1), item(2)], {
-      minTotalItems: 2, // 本体はちょうど2件
-      supplement: async () => ({ items: [supItem(1)], payload: { references: [{ id: 's-ref1' }], edgeStatus: 'ok' } }),
-    });
-    const r = await runCollection(profile, '2099-03-10');
-    assert.equal(r.ok, true);
-    assert.equal(r.count, 2, '戻り値の count は本体の件数');
-    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
-    assert.equal(archive.sourceSuccessCount, 1, '補足は成功ソース数に数えない');
-    assert.equal(archive.items.length, 3);
-    assert.equal(archive.items.at(-1).sourceType, 'edge');
-    assert.equal(archive.edgeStatus, 'ok');
-    assert.deepEqual(archive.references, [{ id: 's-ref1' }]);
-  } finally {
-    await rm(rawDir, { recursive: true, force: true });
-  }
-});
-
-test('runCollection: 補足収集が例外でも本体は成功し、supplementFailurePayload を書く', async () => {
-  const rawDir = await tmpRaw();
-  try {
-    const profile = profileWith(rawDir, [item(1), item(2)], {
-      supplement: async () => {
-        throw new Error('boom');
-      },
-      supplementFailurePayload: { references: [], edgeStatus: 'failed' },
-    });
-    const r = await runCollection(profile, '2099-03-10');
-    assert.equal(r.ok, true);
-    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
-    assert.equal(archive.edgeStatus, 'failed');
-    assert.equal(archive.items.length, 2);
-  } finally {
-    await rm(rawDir, { recursive: true, force: true });
-  }
-});
-
-test('runCollection: 補足収集が時間上限を超えても本体は成功する', async () => {
-  const rawDir = await tmpRaw();
-  try {
-    const profile = profileWith(rawDir, [item(1), item(2)], {
-      supplement: () => new Promise(() => {}), // 終わらない
-      supplementTimeoutMs: 20,
-      supplementFailurePayload: { edgeStatus: 'failed' },
-    });
-    const r = await runCollection(profile, '2099-03-10');
-    assert.equal(r.ok, true);
-    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
-    assert.equal(archive.edgeStatus, 'failed');
-  } finally {
-    await rm(rawDir, { recursive: true, force: true });
-  }
-});
-
 test('loadRecentUrls: excludeSourceTypes に挙げた sourceType（edge）の URL は集めない。指定しなければ全件', async () => {
   const rawDir = await tmpRaw();
   try {
@@ -386,33 +310,11 @@ test('runCollection: 前日に補足（edge）だけで拾った URL は、翌�
   }
 });
 
-test('runCollection: しきい値を満たさない日は、補足収集を一度も呼ばない（無駄な外部アクセスをしない）', async () => {
-  const rawDir = await tmpRaw();
-  try {
-    let called = 0;
-    const profile = profileWith(rawDir, [item(1)], {
-      minTotalItems: 2,
-      supplement: async () => {
-        called++;
-        return { items: [], payload: {} };
-      },
-    });
-    const r = await runCollection(profile, '2099-03-10');
-    assert.equal(r.ok, false);
-    assert.equal(called, 0);
-  } finally {
-    await rm(rawDir, { recursive: true, force: true });
-  }
-});
-
-test('runCollection: 補足の payload は追加のフィールドだけ。本体の date・sourceSuccessCount・items は上書きさせない', async () => {
+test('runCollection: extraPayload は追加のフィールドだけ。本体の date・sourceSuccessCount・items は上書きさせない', async () => {
   const rawDir = await tmpRaw();
   try {
     const profile = profileWith(rawDir, [item(1), item(2)], {
-      supplement: async () => ({
-        items: [],
-        payload: { date: '1999-01-01', collectedAt: 'x', sourceSuccessCount: 999, items: [], edgeStatus: 'ok' },
-      }),
+      extraPayload: () => ({ date: '1999-01-01', collectedAt: 'x', sourceSuccessCount: 999, items: [], edgeStatus: 'ok' }),
     });
     await runCollection(profile, '2099-03-10');
     const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));

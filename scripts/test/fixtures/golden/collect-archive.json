@@ -1,53 +1,6 @@
 {
   "date": "2097-06-10",
   "sourceSuccessCount": 29,
-  "references": [
-    {
-      "id": "s-8321e10113",
-      "key": "m5-cores3",
-      "kind": "device",
-      "label": "M5Stack CoreS3",
-      "source": "公式情報",
-      "title": "M5Stack CoreS3 製品ドキュメント",
-      "url": "https://docs.m5stack.com/en/core/CoreS3",
-      "confirmedAt": "2026-12-16",
-      "fact": "ESP32-S3（デュアルコア・240MHz）を搭載し、16MBのFlashと8MBのPSRAM、2.0インチのタッチパネル、前面の0.3メガピクセルのカメラ（GC0308）を備えた開発キットです"
-    },
-    {
-      "id": "s-ba2a176bd6",
-      "key": "ollama",
-      "kind": "runtime",
-      "label": "Ollama",
-      "source": "公式情報",
-      "title": "Ollama（GitHub）",
-      "url": "https://github.com/ollama/ollama",
-      "confirmedAt": "2026-12-16",
-      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
-    },
-    {
-      "id": "s-1eb8f76f80",
-      "key": "whisper-cpp",
-      "kind": "runtime",
-      "label": "whisper.cpp",
-      "source": "公式情報",
-      "title": "whisper.cpp（GitHub）",
-      "url": "https://github.com/ggml-org/whisper.cpp",
-      "confirmedAt": "2026-12-16",
-      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
-    },
-    {
-      "id": "s-34b7376910",
-      "key": "android-gemini-nano",
-      "kind": "runtime",
-      "label": "Gemini Nano（Android）",
-      "source": "公式情報",
-      "title": "Gemini Nano（Android Developers）",
-      "url": "https://developer.android.com/ai/gemini-nano",
-      "confirmedAt": "2026-12-16",
-      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
-    }
-  ],
-  "edgeStatus": "failed",
   "items": [
     {
       "id": "s-b7a105379f",
