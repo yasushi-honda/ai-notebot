@@ -15,6 +15,7 @@ import {
   renderProposalFacts,
   loadRecentEdgeHistory,
   buildEdgeSection,
+  assembleWithEdgeGate,
 } from '../lib/edge-section.mjs';
 import { buildReferences, PROPOSAL_COMBOS } from '../lib/edge-topics.mjs';
 import { checkCitations } from '../lib/citation-gate.mjs';
@@ -345,4 +346,115 @@ test('buildEdgeSection: 提案の組み合わせは直近の履歴を避ける',
     history: { comboKeys: [first.proposal.comboKey], titles: [] },
   });
   assert.notEqual(second.proposal.comboKey, first.proposal.comboKey);
+});
+
+// --- assembleWithEdgeGate（欄を足すと出典検証に通らないとき、欄を外して本体だけにする） ---
+
+function gateFixture() {
+  const validIds = new Set(['s-aaaaaaaaaa', 's-bbbbbbbbbb']);
+  const edge = (markdown, usedIds) => ({ mode: 'news', title: 't', markdown, usedIds: new Set(usedIds), proposal: null });
+  const assemble = (e) => {
+    const used = new Set(['s-aaaaaaaaaa', ...(e?.usedIds ?? [])]);
+    const markdown = ['---', 'title: x', ...(e ? ['edgeSection: {"mode":"news"}'] : []), '---', '', '## 今日のトピック', '', '| a |', '|---|', '| b |', '', '## 本体', '', '本体の文です[^s-aaaaaaaaaa]。', ...(e ? ['', e.markdown] : []), ''].join('\n');
+    return { markdown, used, totalChars: markdown.length };
+  };
+  return { validIds, edge, assemble };
+}
+
+test('assembleWithEdgeGate: 欄が出典検証に通れば、欄つきの記事をそのまま返す', () => {
+  const { validIds, edge, assemble } = gateFixture();
+  const e = edge('## ローカルAI・フィジカルAI\n\n欄の文です[^s-bbbbbbbbbb]。', ['s-bbbbbbbbbb']);
+  const r = assembleWithEdgeGate({ assemble, edge: e, validIds });
+  assert.equal(r.edge, e);
+  assert.ok(r.markdown.includes('ローカルAI・フィジカルAI'));
+  assert.ok(r.used.has('s-bbbbbbbbbb'));
+});
+
+test('assembleWithEdgeGate: 欄に未解決の脚注があれば欄を外す（見出し・frontmatter・欄の id が全て消え、本体は残る）', () => {
+  const { validIds, edge, assemble } = gateFixture();
+  const e = edge('## ローカルAI・フィジカルAI\n\n欄の文です[^s-ghostghost]。', ['s-ghostghost']);
+  const r = assembleWithEdgeGate({ assemble, edge: e, validIds });
+  assert.equal(r.edge, null);
+  assert.ok(!r.markdown.includes('ローカルAI・フィジカルAI'));
+  assert.ok(!r.markdown.includes('edgeSection:'));
+  assert.ok(!r.used.has('s-ghostghost'));
+  assert.ok(r.markdown.includes('本体の文です'));
+});
+
+test('assembleWithEdgeGate: 欄に脚注のない文があっても欄を外す。欄なし（null）はそのまま通る', () => {
+  const { validIds, edge, assemble } = gateFixture();
+  const uncited = edge('## ローカルAI・フィジカルAI\n\n脚注のない文です。', []);
+  const r = assembleWithEdgeGate({ assemble, edge: uncited, validIds });
+  assert.equal(r.edge, null);
+  assert.ok(!r.markdown.includes('脚注のない文'));
+  const none = assembleWithEdgeGate({ assemble, edge: null, validIds });
+  assert.equal(none.edge, null);
+  assert.ok(none.markdown.includes('本体の文です'));
+});
+
+test('buildEdgeSection: 選定が news でも本文生成が品質基準を満たせなければ、提案モードに流さず null（欄なし）', async () => {
+  const { archive, itemsById } = scenario({ items: [item(1)] });
+  const generate = stubLlm({
+    select: { selected: [{ id: item(1).id, reason: 'r' }] },
+    news: () => '脚注のない文です。', // 3回とも不合格
+    proposal: goodIdea(),
+  });
+  assert.equal(await buildEdgeSection({ ...baseOpts, archive, itemsById, generate }), null);
+});
+
+// --- 失敗の見え方（原因の区別・警告） ---
+
+import { StageBExhaustedError } from '../lib/digest-curation.mjs';
+import { TimeoutError } from '../lib/timeout.mjs';
+import { isExpectedEdgeFailure, warnOmitted } from '../lib/edge-section.mjs';
+
+test('isExpectedEdgeFailure: 時間超過と品質基準を満たせなかった場合だけ想定内。それ以外（TypeError 等）は想定外', () => {
+  assert.equal(isExpectedEdgeFailure(new TimeoutError('t')), true);
+  assert.equal(isExpectedEdgeFailure(new StageBExhaustedError('s')), true);
+  assert.equal(isExpectedEdgeFailure(new TypeError('x is undefined')), false);
+  assert.equal(isExpectedEdgeFailure(new Error('API 障害')), false);
+});
+
+test('buildEdgeSection: 想定外のエラーはスタックトレースを console.error に出して欄を省略する。想定内（品質基準）は出さない', async () => {
+  const { archive, itemsById } = scenario({ items: [] });
+  const errorCalls = () => console.error.mock.calls.length;
+
+  const before = errorCalls();
+  const throwing = async () => {
+    throw new TypeError('想定外のバグ');
+  };
+  assert.equal(await buildEdgeSection({ ...baseOpts, archive, itemsById, generate: throwing }), null);
+  assert.ok(errorCalls() > before, '想定外のエラーは console.error にスタックを出す');
+  assert.match(String(console.error.mock.calls.at(-1).arguments[0]), /TypeError: 想定外のバグ/);
+
+  const mid = errorCalls();
+  const alwaysBad = stubLlm({ select: { selected: [] }, proposal: { ...goodIdea(), summary: '3台で試す。' } });
+  assert.equal(await buildEdgeSection({ ...baseOpts, archive, itemsById, generate: alwaysBad }), null);
+  assert.equal(errorCalls(), mid, '品質基準を満たせなかった（想定内）は console.error を使わない');
+});
+
+test('warnOmitted / 欄を省略する経路: GitHub Actions のアノテーション（::warning）を出す', async () => {
+  const warnCalls = () => console.warn.mock.calls.map((c) => String(c.arguments[0]));
+  const before = warnCalls().length;
+  warnOmitted('テスト');
+  assert.match(warnCalls().at(-1), /^::warning title=ローカルAI・フィジカルAI欄を省略::テスト$/);
+
+  const { archive, itemsById } = scenario({ items: [item(1)] });
+  const generate = stubLlm({ select: { selected: [{ id: 's-ffffffffff', reason: 'x' }] } });
+  await buildEdgeSection({ ...baseOpts, archive, itemsById, generate });
+  assert.ok(warnCalls().slice(before).some((m) => m.startsWith('::warning') && m.includes('選定に失敗')), '選定の失敗も理由つきで警告する');
+});
+
+test('loadRecentEdgeHistory: edgeProposal が壊れた記事は警告して履歴から外し、他の記事の履歴は読む', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'edge-history-bad-'));
+  try {
+    await writeFile(join(dir, '2099-03-09.md'), '---\ntitle: "t"\nedgeProposal: {壊れた json\n---\n本文\n');
+    await writeFile(join(dir, '2099-03-08.md'), `---\ntitle: "t"\nedgeProposal: ${JSON.stringify({ comboKey: 'ok', title: '読める提案' })}\n---\n本文\n`);
+    const before = console.warn.mock.calls.length;
+    const h = await loadRecentEdgeHistory({ postsDir: dir, dateStr: '2099-03-10' });
+    assert.deepEqual(h.comboKeys, ['ok']);
+    assert.ok(console.warn.mock.calls.slice(before).some((c) => String(c.arguments[0]).includes('2099-03-09.md')));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

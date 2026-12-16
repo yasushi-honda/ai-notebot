@@ -219,7 +219,9 @@ export async function runCollection(profile, dateArg) {
         '補足収集',
       );
       candidates = [...candidates, ...sup.items];
-      supplementPayload = sup.payload ?? {};
+      // 補足の payload は追加のフィールドだけ。本体の項目（date・collectedAt・sourceSuccessCount・items）は上書きさせない
+      const { date: _d, collectedAt: _c, sourceSuccessCount: _s, items: _i, ...extra } = sup.payload ?? {};
+      supplementPayload = extra;
     } catch (err) {
       // 補足は本体の公開を止めない。失敗は payload（edgeStatus: 'failed' 等）で記事生成側に伝える
       console.warn(`✗ 補足収集が失敗しました（本体の収集は成功として続行）: ${err.message}`);

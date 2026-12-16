@@ -385,3 +385,43 @@ test('runCollection: 前日に補足（edge）だけで拾った URL は、翌�
     await rm(rawDir, { recursive: true, force: true });
   }
 });
+
+test('runCollection: しきい値を満たさない日は、補足収集を一度も呼ばない（無駄な外部アクセスをしない）', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    let called = 0;
+    const profile = profileWith(rawDir, [item(1)], {
+      minTotalItems: 2,
+      supplement: async () => {
+        called++;
+        return { items: [], payload: {} };
+      },
+    });
+    const r = await runCollection(profile, '2099-03-10');
+    assert.equal(r.ok, false);
+    assert.equal(called, 0);
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});
+
+test('runCollection: 補足の payload は追加のフィールドだけ。本体の date・sourceSuccessCount・items は上書きさせない', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    const profile = profileWith(rawDir, [item(1), item(2)], {
+      supplement: async () => ({
+        items: [],
+        payload: { date: '1999-01-01', collectedAt: 'x', sourceSuccessCount: 999, items: [], edgeStatus: 'ok' },
+      }),
+    });
+    await runCollection(profile, '2099-03-10');
+    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
+    assert.equal(archive.date, '2099-03-10');
+    assert.equal(archive.sourceSuccessCount, 1);
+    assert.equal(archive.items.length, 2);
+    assert.notEqual(archive.collectedAt, 'x');
+    assert.equal(archive.edgeStatus, 'ok', '追加のフィールドは反映される');
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});

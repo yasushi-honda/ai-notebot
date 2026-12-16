@@ -33,9 +33,27 @@ import {
 } from './digest-curation.mjs';
 import { findSimplifiedChinese, findChineseOnlyTerms } from './style-guard.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
+import { checkCitations } from './citation-gate.mjs';
+import { TimeoutError } from './timeout.mjs';
 import { isEdgeItem, pickProposalCombo } from './edge-topics.mjs';
 
 export const EDGE_HEADING = 'ローカルAI・フィジカルAI';
+
+/**
+ * 欄を省略したことを、ワークフローの画面で目に付く警告（GitHub Actions のアノテーション）として出す。
+ * 欄は任意で本体の公開は止めないため終了コードは 0 のまま。ログを遡らなくても欠けた日と理由が分かるようにする。
+ */
+export function warnOmitted(reason) {
+  console.warn(`::warning title=ローカルAI・フィジカルAI欄を省略::${reason}`);
+}
+
+/**
+ * 想定内の失敗（時間超過・品質基準を満たせなかった）以外は、コードの不具合の可能性があるため
+ * スタックトレースを出す。握って本体を公開する設計は保ち、原因が見える形にするだけ。
+ */
+export function isExpectedEdgeFailure(err) {
+  return err instanceof TimeoutError || err instanceof StageBExhaustedError;
+}
 export const MAX_EDGE_NEWS = 4;
 export const RECENT_PROPOSAL_DAYS = 14;
 
@@ -111,12 +129,19 @@ export async function selectEdgeNews({ candidates, mainTitles = [], generate = g
     console.warn(`  ⚠ ローカルAI欄: ニュースの選定に失敗しました: ${err.message}`);
     return { status: 'failed', ids: [] };
   }
-  if (!Array.isArray(parsed?.selected)) return { status: 'failed', ids: [] };
+  if (!Array.isArray(parsed?.selected)) {
+    console.warn('  ⚠ ローカルAI欄: 選定の応答に selected（配列）がありませんでした');
+    return { status: 'failed', ids: [] };
+  }
   if (parsed.selected.length === 0) return { status: 'none', ids: [] };
 
   const valid = new Set(candidates.map((c) => c.id));
   const ids = [...new Set(parsed.selected.map((s) => s?.id).filter((id) => valid.has(id)))].slice(0, MAX_EDGE_NEWS);
-  return ids.length > 0 ? { status: 'news', ids } : { status: 'failed', ids: [] };
+  if (ids.length === 0) {
+    console.warn('  ⚠ ローカルAI欄: 選定された id が全て候補に存在しませんでした');
+    return { status: 'failed', ids: [] };
+  }
+  return { status: 'news', ids };
 }
 
 const NEWS_SCHEMA = {
@@ -329,7 +354,9 @@ export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_P
   let files;
   try {
     files = await readdir(postsDir);
-  } catch {
+  } catch (err) {
+    // ディレクトリが無いのは想定内（初回等）。それ以外は、履歴が空になって提案の重複回避が効かなくなるため警告する
+    if (err.code !== 'ENOENT') console.warn(`  ⚠ ローカルAI欄: 提案の履歴を読めません（重複回避が効きません）: ${err.message}`);
     return { comboKeys, titles };
   }
   const target = new Date(`${dateStr}T00:00:00Z`).getTime();
@@ -341,12 +368,16 @@ export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_P
     try {
       const { frontmatter } = parseFrontmatter(await readFile(join(postsDir, f), 'utf8'));
       const p = frontmatter.edgeProposal;
+      // frontmatter パーサは JSON が壊れていると例外ではなく文字列を返す。履歴から黙って落とさず警告する
+      if (p !== undefined && (p === null || typeof p !== 'object')) {
+        console.warn(`  ⚠ ローカルAI欄: ${f} の edgeProposal を読めません（履歴に使いません）`);
+      }
       if (p && typeof p === 'object') {
         if (typeof p.comboKey === 'string') comboKeys.push(p.comboKey);
         if (typeof p.title === 'string') titles.push(p.title);
       }
-    } catch {
-      // 読めない記事は履歴に使わない（欄の生成は続ける）
+    } catch (err) {
+      console.warn(`  ⚠ ローカルAI欄: ${f} を読めません（履歴に使いません）: ${err.message}`);
     }
   }
   return { comboKeys, titles };
@@ -367,13 +398,17 @@ export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_P
 export async function buildEdgeSection({ archive, itemsById, usedIds, mainTitles, dateStr, history, generate = generateText }) {
   if (archive.edgeStatus !== 'ok' || !Array.isArray(archive.references)) {
     console.log(`ローカルAI・フィジカルAI欄: 補足収集の状態が ${archive.edgeStatus ?? '（なし）'} のため欄を作りません`);
+    if (archive.edgeStatus === 'failed') warnOmitted('補足収集が失敗していたため、欄を作りませんでした');
     return null;
   }
 
   const candidates = edgeCandidates([...itemsById.values()], usedIds);
   const candidateById = new Map(candidates.map((c) => [c.id, c]));
   const selection = await selectEdgeNews({ candidates, mainTitles, generate });
-  if (selection.status === 'failed') return null;
+  if (selection.status === 'failed') {
+    warnOmitted('ニュースの選定に失敗しました（提案モードには流しません）');
+    return null;
+  }
 
   try {
     if (selection.status === 'news') {
@@ -392,6 +427,7 @@ export async function buildEdgeSection({ archive, itemsById, usedIds, mainTitles
     const generated = await generateProposal({ combo, references: archive.references, recentTitles: history.titles, generate });
     if (!generated) {
       console.warn('  ⚠ ローカルAI欄: 参照カタログが揃っていないため提案を作りません');
+      warnOmitted('参照カタログが揃っていないため、提案を作りませんでした');
       return null;
     }
     const { idea, facts } = generated;
@@ -415,7 +451,32 @@ export async function buildEdgeSection({ archive, itemsById, usedIds, mainTitles
   } catch (err) {
     // 再生成を使い切った（StageBExhaustedError）場合も、API 障害等も、欄だけを省略して本体は公開する
     const kind = err instanceof StageBExhaustedError ? '品質基準を満たせませんでした' : err.message;
+    if (!isExpectedEdgeFailure(err)) console.error(`  ✗ 想定外のエラー（コードの不具合の可能性）:\n${err.stack ?? err}`);
     console.warn(`  ⚠ ローカルAI・フィジカルAI欄を省略します: ${kind}`);
+    warnOmitted(kind);
     return null;
   }
+}
+
+/**
+ * 欄を足した記事全体を、公開前ゲート（validate-citations.mjs）と同じ検査にかける。欄が原因で不合格なら、
+ * 欄を外して本体だけの記事にする（どの失敗でも本体は公開する）。
+ *
+ * @param {object} opts
+ * @param {(edge: object|null) => {markdown: string, used: Set<string>, totalChars: number}} opts.assemble 記事の組み立て
+ * @param {object|null} opts.edge buildEdgeSection の結果（null なら欄なし）
+ * @param {Set<string>} opts.validIds 引用できる id（収集アーカイブの items と references）
+ * @returns {{markdown: string, used: Set<string>, totalChars: number, edge: object|null}}
+ */
+export function assembleWithEdgeGate({ assemble, edge, validIds }) {
+  const result = assemble(edge);
+  if (!edge) return { ...result, edge: null };
+  const check = checkCitations({ markdown: result.markdown, validIds, exemptTableHeading: '今日のトピック' });
+  if (check.ok) return { ...result, edge };
+  console.warn(
+    `⚠ ローカルAI・フィジカルAI欄を足すと出典検証に通らないため、欄を省略します: ` +
+      `unresolved=${check.unresolved.join(',') || 'なし'} malformed=${check.malformed.join(',') || 'なし'} uncited=${check.uncited.length}件`,
+  );
+  warnOmitted('欄を足すと出典検証に通らなかったため、欄を外しました');
+  return { ...assemble(null), edge: null };
 }

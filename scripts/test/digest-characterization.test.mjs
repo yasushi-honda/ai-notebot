@@ -213,5 +213,5 @@ test('curate.mjs: ローカルAI欄 時間超過 — 欄を省略して本体を
   assert.ok(!r.post.includes(EDGE_HEADING_LINE));
   assert.match(r.stderr, /ローカルAI・フィジカルAI欄を省略します.*以内に終わりませんでした/);
   assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
-  assert.ok(Date.now() - started < 30_000, 'プロセスが居残らず、時間内に終了する');
+  assert.ok(Date.now() - started < 15_000, 'プロセスが居残らず、強制終了（2秒後）を経て時間内に終了する');
 });

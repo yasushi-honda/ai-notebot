@@ -296,3 +296,24 @@ test('collectWeeklyPool: 参照の id でも、references に無ければ従来�
 
   assert.deepEqual(result.unresolvedIds, ['s-ghost']);
 });
+
+test('collectWeeklyPool: 日次のローカルAI欄が引用した edge ニュース（archive.items の sourceType edge）は、通常の候補として週次に入る', async () => {
+  const dates = ['2026-09-13'];
+  const posts = { '2026-09-13': fixturePost(['s-news', 's-edge1', 's-ref'], ['テーマA']) };
+  const archives = {
+    '2026-09-13': {
+      items: [
+        { id: 's-news', title: 't', url: 'https://x', source: 's', summary: 's', publishedAt: '2026-09-13T00:00:00Z' },
+        { id: 's-edge1', sourceType: 'edge', title: 'e', url: 'https://e', source: 'Edge', summary: 's', publishedAt: '2026-09-13T00:00:00Z' },
+      ],
+      references: [{ id: 's-ref' }],
+    },
+  };
+  const result = await collectWeeklyPool({
+    dates,
+    readPostMarkdown: async (d) => posts[d] ?? null,
+    readRawArchive: async (d) => archives[d] ?? null,
+  });
+  assert.deepEqual(result.poolIds.sort(), ['s-edge1', 's-news']);
+  assert.deepEqual(result.unresolvedIds, []);
+});

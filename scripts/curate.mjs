@@ -18,10 +18,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { todayJst } from './lib/date.mjs';
-import { checkCitations } from './lib/citation-gate.mjs';
 import { withTimeout, exitSoon } from './lib/timeout.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
-import { buildEdgeSection, loadRecentEdgeHistory } from './lib/edge-section.mjs';
+import { buildEdgeSection, loadRecentEdgeHistory, assembleWithEdgeGate, warnOmitted, isExpectedEdgeFailure } from './lib/edge-section.mjs';
 import {
   MIN_THEMES,
   CITATION_RULES,
@@ -56,7 +55,7 @@ const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
 
 // ローカルAI・フィジカルAI欄の生成に使える時間の上限。超えたら欄だけ省略して本体は公開する
 // （テストが実時間で待たないよう環境変数で上書きできる。本番は未設定で 300 秒）
-const EDGE_SECTION_TIMEOUT_MS = Number(process.env.EDGE_SECTION_TIMEOUT_MS ?? 300_000);
+const EDGE_SECTION_TIMEOUT_MS = Number(process.env.EDGE_SECTION_TIMEOUT_MS) > 0 ? Number(process.env.EDGE_SECTION_TIMEOUT_MS) : 300_000;
 
 const STAGE_B_SCHEMA = {
   type: 'object',
@@ -182,7 +181,9 @@ async function main() {
       'ローカルAI・フィジカルAI欄の生成',
     );
   } catch (err) {
+    if (!isExpectedEdgeFailure(err)) console.error(`✗ 想定外のエラー（コードの不具合の可能性）:\n${err.stack ?? err}`);
     console.warn(`⚠ ローカルAI・フィジカルAI欄を省略します: ${err.message}`);
+    warnOmitted(err.message);
   }
 
   // 参照カタログ（公式情報）は items ではなく archive.references にある。脚注定義・検証用に同じ形へ揃える
@@ -258,25 +259,13 @@ async function main() {
     ].join('\n');
   }
 
-  let { markdown, used: finalUsed, totalChars } = assemble(edge);
-  if (edge) {
-    // 欄を足した記事全体を、公開前ゲートと同じ検査にかける。欄が原因で不合格なら、欄を外して本体だけ公開する
-    const check = checkCitations({ markdown, validIds, exemptTableHeading: '今日のトピック' });
-    if (!check.ok) {
-      console.warn(
-        `⚠ ローカルAI・フィジカルAI欄を足すと出典検証に通らないため、欄を省略します: ` +
-          `unresolved=${check.unresolved.join(',') || 'なし'} malformed=${check.malformed.join(',') || 'なし'} uncited=${check.uncited.length}件`,
-      );
-      edge = null;
-      ({ markdown, used: finalUsed, totalChars } = assemble(null));
-    }
-  }
+  const { markdown, used: finalUsed, totalChars, edge: finalEdge } = assembleWithEdgeGate({ assemble, edge, validIds });
 
   await mkdir(POSTS_DIR, { recursive: true });
   const outPath = join(POSTS_DIR, `${dateArg}.md`);
   await writeFile(outPath, markdown, 'utf8');
 
-  console.log(`site/src/content/posts/${dateArg}.md を書き出しました（本文約${totalChars}字 / 脚注${finalUsed.size}件${edge ? ` / ローカルAI欄: ${edge.mode}` : ''}）`);
+  console.log(`site/src/content/posts/${dateArg}.md を書き出しました（本文約${totalChars}字 / 脚注${finalUsed.size}件${finalEdge ? ` / ローカルAI欄: ${finalEdge.mode}` : ''}）`);
 }
 
 // `node scripts/curate.mjs` として直接実行された場合のみ main() を走らせる。
