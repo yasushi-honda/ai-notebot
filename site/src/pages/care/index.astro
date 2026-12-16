@@ -159,19 +159,20 @@ const filterCss = `${buildFilterCss()}\n${buildEmptyStateCss()}`;
       </div>
     </div>
 
-    <ul id="care-post-list">
+    <ul id="care-post-list" class="list-cards" role="list">
       {posts.map((post) => (
         <li
           data-workarea={post.data.workArea}
           data-services={post.data.targetServices.join(' ')}
           data-difficulty={post.data.difficulty}
         >
-          <a href={url(`care/${post.data.date}/`)} class="list-link list-link-care">
-            <div class="list-link-meta mb-1">
-              <span class="font-mono tabular-nums">{post.data.date}</span> · {post.data.workArea}
+          <a href={url(`care/${post.data.date}/`)} class="list-card" data-tone="care">
+            <div class="list-card-meta">
+              <span class="font-mono tabular-nums">{post.data.date}</span>
+              <span class="list-card-kind text-care">{post.data.workArea}</span>
             </div>
-            <div class="list-link-title">{post.data.title}</div>
-            <div class="text-sm text-ink-soft mt-1">{post.data.summary}</div>
+            <div class="list-card-title">{post.data.title}</div>
+            <div class="list-card-desc">{post.data.summary}</div>
           </a>
         </li>
       ))}
