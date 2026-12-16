@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import EditionArticle from '../../../components/EditionArticle.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('physical');
+  return posts.map((post) => ({
+    params: { date: post.data.date },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<EditionArticle
+  post={post}
+  section={{ label: 'フィジカルAI', href: 'physical/', hoverClass: 'hover:text-physical' }}
+  kicker="毎日のフィジカルAI"
+  tone="physical"
+/>

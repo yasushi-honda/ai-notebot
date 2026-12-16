@@ -18,6 +18,8 @@ import { runCollection } from './lib/collect-core.mjs';
 import { parseFeed } from './lib/rss.mjs';
 import { assessEdgeHealth } from './lib/edge-health.mjs';
 import { EDITIONS, editionFromArgv } from './lib/edge-editions.mjs';
+import { balanceByCategory } from './lib/edge-pool.mjs';
+import { loadPublishedSourceIds } from './lib/physical-article.mjs';
 import { enrichSummaries } from './lib/summary-enrich.mjs';
 import { resolveSource } from './lib/source-resolver.mjs';
 import { extractMainText } from './lib/article-text.mjs';
@@ -35,6 +37,7 @@ const warn = (message) => console.warn(`::warning::[collect-edge] ${message}`);
 export async function fetchFeedStrict(feed) {
   const errors = [];
   let reachedEmpty = false;
+  let sawUnparseable = false;
   for (const url of feed.urls) {
     try {
       const res = await fetch(url, {
@@ -42,15 +45,26 @@ export async function fetchFeedStrict(feed) {
         signal: AbortSignal.timeout(20000),
       });
       if (!res.ok) { errors.push(`HTTP ${res.status}`); continue; }
-      const items = parseFeed(await res.text());
+      const text = await res.text();
+      const items = parseFeed(text);
       if (items.length > 0) return items.map((i) => ({ ...i, source: feed.source }));
-      reachedEmpty = true;
+      // 項目が0件のとき: RSS/Atom として読めて項目が無いなら正常な空（empty）。フィードの形でない（HTML のエラーページなど）か、
+      // 項目の要素はあるのに全て読めなかった（日付などが欠けている）なら、解析できない応答（unparseable）として区別する
+      const isFeed = /<(rss|feed|rdf:RDF)[\s>]/i.test(text);
+      const hasEntries = /<(item|entry)[\s>]/i.test(text);
+      if (isFeed && !hasEntries) reachedEmpty = true;
+      else {
+        sawUnparseable = true;
+        errors.push(isFeed ? '項目を読めませんでした' : 'RSS/Atom ではない応答です');
+      }
     } catch (e) {
       errors.push(e?.message ?? String(e));
     }
   }
   if (reachedEmpty) return [];
-  throw new Error(errors.join(' / ') || '取得できませんでした');
+  const err = new Error(errors.join(' / ') || '取得できませんでした');
+  err.kind = sawUnparseable ? 'unparseable' : 'failed';
+  throw err;
 }
 
 /** 直近の収集で作った、フィードごとの取得状態（アーカイブの feedStatus に書く） */
@@ -60,14 +74,14 @@ let lastFeedStatus = null;
  * 全フィードを取得し、フィードごとの状態を記録する。健全性を満たさない日は successCount を0にして
  * runCollection のしきい値（minSuccessSources: 1）で失敗させる（古い・薄いアーカイブを書かない）。
  */
-export async function collectEdgeFeeds(feeds = EDITIONS.edge.feeds, fetch = fetchFeedStrict, { dayStartMs } = {}) {
+export async function collectEdgeFeeds(feeds = EDITIONS.edge.feeds, fetch = fetchFeedStrict, { dayStartMs, tolerateFailedFeeds = false } = {}) {
   const results = await Promise.allSettled(feeds.map((f) => fetch(f)));
   const statuses = [];
   const items = [];
   feeds.forEach((feed, i) => {
     const r = results[i];
     if (r.status === 'rejected') {
-      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'failed', count: 0, reason: String(r.reason?.message ?? r.reason).slice(0, 200) });
+      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: r.reason?.kind === 'unparseable' ? 'unparseable' : 'failed', count: 0, reason: String(r.reason?.message ?? r.reason).slice(0, 200) });
       console.warn(`✗ ${feed.source}: 取得失敗（${r.reason?.message ?? r.reason}）`);
     } else if (r.value.length === 0) {
       statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'empty', count: 0 });
@@ -85,8 +99,14 @@ export async function collectEdgeFeeds(feeds = EDITIONS.edge.feeds, fetch = fetc
     }
   });
 
-  const health = assessEdgeHealth(statuses);
-  lastFeedStatus = { feeds: statuses, healthy: health.healthy, reason: health.reason, platforms: health.platforms };
+  const health = assessEdgeHealth(statuses, { tolerateFailedFeeds });
+  lastFeedStatus = { feeds: statuses, healthy: health.healthy, reason: health.reason, code: health.code, platforms: health.platforms };
+  if (tolerateFailedFeeds) {
+    // フィジカルAI版: 取得の健全性を満たさない日も、構成案だけの記事（newsStatus: incomplete）を出すため、アーカイブは書く。
+    // ニュースの候補は載せない（「ニュースを出せなかった」日に、一部のフィードだけの候補を載せない）
+    if (!health.healthy) warn(`収集の健全性を満たしません: ${health.reason}。ニュースは載せず、構成案だけの記事にします。`);
+    return { items: health.healthy ? items : [], successCount: health.okFeeds };
+  }
   if (!health.healthy) warn(`収集の健全性を満たしません: ${health.reason}。記事は作りません（提案にも流しません）。`);
   return { items, successCount: health.healthy ? health.okFeeds : 0 };
 }
@@ -104,20 +124,29 @@ async function enrich(candidates) {
 }
 
 /** 版のプロファイルから、収集のプロファイル（collect-core 向け）を作る。 */
-export function makeProfile(edition) {
+export function makeProfile(edition, { dateStr = null } = {}) {
   return {
     rawDir: join(ROOT, 'data', edition.rawDirName),
     rawLabel: `data/${edition.rawDirName}`,
     feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
-    collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(edition.feeds, fetchFeedStrict, { dayStartMs }),
-    enrich,
+    collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(edition.feeds, fetchFeedStrict, { dayStartMs, tolerateFailedFeeds: edition.tolerateFailedFeeds === true }),
+    // 候補の枠（種別を考慮した集合と順序）を要約補強の前に適用し、記事生成の選定と同じ候補を補強する
+    enrich: async (candidates) => {
+      // 公開済みのニュースの出典は、枠を適用する前に除く（既出が枠を占めて、未掲載の新着が押し出されないように）
+      if (edition.dedupFromPublished && dateStr) {
+        const published = await loadPublishedSourceIds({ postsDir: join(ROOT, 'site', 'src', 'content', edition.contentDirName), dateStr });
+        candidates = candidates.filter((c) => !published.has(c.id));
+      }
+      return enrich(edition.poolSize ? balanceByCategory(candidates, edition.poolSize) : candidates);
+    },
     // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
     extraPayload: () => ({ references: edition.buildReferences(), feedStatus: lastFeedStatus }),
     maxAgeDays: 3,
     weekendMaxAgeDays: 5,
-    dedupLookbackDays: 7,
+    // 公開したニュースの出典だけを既出とする版は、収集側の既出除外を使わない（記事生成が、公開済みの出典 id で除く）
+    dedupLookbackDays: edition.dedupFromPublished ? 0 : 7,
     maxPerSource: 8,
-    minSuccessSources: 1, // 健全性は collectEdgeFeeds が判定し、満たさない日は successCount を0にして失敗させる
+    minSuccessSources: edition.tolerateFailedFeeds ? 0 : 1, // 健全性は collectEdgeFeeds が判定し、満たさない日は successCount を0にして失敗させる（失敗を許容する版を除く）
     minTotalItems: 0, // 新着が0件の日も書き出す（提案の記事を作る）
     shortfallRetries: 1,
     shortfallRetryDelayMs: Number(process.env.COLLECT_SHORTFALL_RETRY_DELAY_MS ?? 180_000),
@@ -129,7 +158,7 @@ export const PROFILE = makeProfile(EDITIONS.edge);
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const edition = editionFromArgv(process.argv.slice(2));
   const dateArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
-  runCollection(makeProfile(edition), dateArg)
+  runCollection(makeProfile(edition, { dateStr: dateArg ?? null }), dateArg)
     .then((result) => {
       if (!result.ok) process.exit(1);
     })

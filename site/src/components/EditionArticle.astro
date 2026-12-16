@@ -1,30 +1,56 @@
 ---
 /**
- * 独立版（edge 系）の記事ページ。/edge/<date>/ と、将来の /physical/<date>/ が共用する。
+ * 独立版（edge 系）の記事ページ。/edge/<date>/ と /physical/<date>/ が共用する。
  * ページ側（pages/<版>/[date]/index.astro）が getStaticPaths とコレクションの読み込みを持ち、版ごとの違い
  * （パンくず・見出しの帯・色）をプロパティで渡す。色のクラス名は Tailwind が静的に検出できるよう、完全な形で書く。
+ *
+ * 毎日構成案を出す版（physical）は、本文（ニュース → 組み合わせ案の前提）の後に「AIからの提案」の囲みを置き、
+ * ニュースを載せなかった理由と、取得できなかったフィードを、本文の前の注意書きで示す。
  */
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleBreadcrumb from './ArticleBreadcrumb.astro';
 import VerifyLabel from './VerifyLabel.astro';
+import EditionProposal from './EditionProposal.astro';
 
 interface Props {
-  /** 独立版のコレクションの記事（現在は edge。版を足すときはユニオンにする） */
-  post: CollectionEntry<'edge'>;
+  /** 独立版のコレクションの記事 */
+  post: CollectionEntry<'edge'> | CollectionEntry<'physical'>;
   section: { label: string; href: string; hoverClass: string };
   /** 日付の隣に出す版の名前（例: 毎日のローカルAI・フィジカルAI） */
   kicker: string;
-  tone: 'edge';
+  tone: 'edge' | 'physical';
 }
 
 const { post, section, kicker, tone } = Astro.props;
 const TONES = {
-  edge: { text: 'text-edge', border: 'border-l-edge' },
+  edge: { text: 'text-edge', border: 'border-l-edge', page: 'edge-page' },
+  physical: { text: 'text-physical', border: 'border-l-physical', page: 'physical-page' },
 } as const;
 const TONE = TONES[tone];
+const daily = tone === 'physical';
 const { Content } = await render(post);
-const proposal = post.data.mode === 'proposal' ? post.data.proposal : undefined;
+const proposal = daily ? post.data.proposal : post.data.mode === 'proposal' ? post.data.proposal : undefined;
+const newsStatus = 'newsStatus' in post.data ? post.data.newsStatus : undefined;
+const newsReason = 'newsReason' in post.data ? post.data.newsReason : undefined;
+const feedIssues = 'feedIssues' in post.data ? post.data.feedIssues : [];
+
+// ニュースを載せなかった理由（固定の文）。incomplete のときだけ出す。次の更新でニュースが加わることがある
+const REASON_TEXT: Record<string, string> = {
+  'feeds-failed': 'フィードの取得に失敗したため',
+  'not-covering': '対象日の始まりまで遡れるフィードが足りず、その日のニュースを見渡せなかったため',
+  unparseable: 'フィードを読み取れなかったため',
+  'below-threshold': '取得できたフィードの数・種類が足りず、ニュースの有無を判断できなかったため',
+  'generation-failed': 'ニュースの文章を作れなかったため',
+  timeout: 'ニュースの生成が時間内に終わらなかったため',
+};
+const kindLabel = daily
+  ? post.data.mode === 'news'
+    ? 'ニュース＋組み合わせ案'
+    : '組み合わせ案'
+  : post.data.mode === 'proposal'
+    ? 'AIからの提案'
+    : 'ニュース';
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
@@ -33,46 +59,34 @@ const proposal = post.data.mode === 'proposal' ? post.data.proposal : undefined;
     current={post.data.date}
   />
 
-  <div class="edge-page">
+  <div class={TONE.page}>
     <div class={`text-xs ${TONE.text} font-semibold mb-2`}>
       <span class="font-mono tabular-nums">{post.data.date}</span> · {kicker} ·
-      {post.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}
+      {kindLabel}
     </div>
     <h1 class="font-display text-2xl font-medium text-ink mb-2">{post.data.title}</h1>
     <p class="text-ink-soft mb-6">{post.data.description}</p>
 
-    {/*
-      提案記事: アイデア本体は記事本文（Markdown）ではなく frontmatter の proposal にある。本文の全ての文に出典の
-      脚注、という出典ゲートの原則を保つため、出典のない文はこの囲みの中だけに現れる。値は全てテキストとして描画する。
-    */}
-    {proposal && (
-      <aside class="edge-proposal">
-        <p class="edge-proposal-kicker">AIからの提案（出典なし・未検証）</p>
-        <h3>{proposal.title}</h3>
-        <p>{proposal.summary}</p>
-        {(proposal.tools.length > 0 || proposal.scene) && (
-          <p class="edge-proposal-meta">
-            {proposal.tools.length > 0 && <span>使うもの：{proposal.tools.join('、')}</span>}
-            {proposal.tools.length > 0 && proposal.scene && '　'}
-            {proposal.scene && <span>場面：{proposal.scene}</span>}
-          </p>
+    {daily && (newsStatus === 'incomplete' || feedIssues.length > 0) && (
+      <div class="edge-notice">
+        {newsStatus === 'incomplete' && newsReason && (
+          <p>今日は、{REASON_TEXT[newsReason]}、ニュースを載せていません。次の更新で、ニュースが加わることがあります。</p>
         )}
-        <h4>架空のデータで試す手順</h4>
-        <ol>
-          {proposal.steps.map((step) => <li>{step}</li>)}
-        </ol>
-        <p><strong>人が確認すること</strong>：{proposal.humanCheck}</p>
-        <p><strong>プライバシーと同意</strong>：{proposal.privacyNote}</p>
-        <p class="edge-proposal-note">
-          この提案は、AIが下の確認済みの事実をもとに考えたアイデアで、出典はなく、内容は検証していません。
-          実際の利用者の情報を使う前に、事業所のルールを確認し、本人・家族の同意を得てください。
-        </p>
-      </aside>
+        {feedIssues.length > 0 && (
+          <p>取得できなかったフィード：{feedIssues.join('、')}。ニュースは網羅していません。</p>
+        )}
+      </div>
     )}
+
+    {/* edge: 提案記事は、アイデアの囲みを本文の前に置く（従来どおり） */}
+    {!daily && proposal && <EditionProposal proposal={proposal} />}
 
     <article class="prose-post">
       <Content />
     </article>
+
+    {/* physical: 本文（ニュース → 組み合わせ案の前提）の後に、出典のない未検証の囲みを置く */}
+    {daily && proposal && <EditionProposal proposal={proposal} daily />}
 
     {/*
       固定の注意書き（毎回必ず表示）。LLM が生成した文ではなく人間が書いた、事実の主張を含まない一般的な注意喚起なので、
@@ -80,13 +94,17 @@ const proposal = post.data.mode === 'proposal' ? post.data.proposal : undefined;
     */}
     <div class={`mt-8 border border-rule border-l-[3px] ${TONE.border} bg-paper-deep px-5 py-4 text-[13px] text-ink-soft`}>
       <strong class="text-ink">ご利用にあたって:</strong>
-      {proposal
+      {daily
+        ? 'ニュースは公開されている情報の要約で、個人の実践記事は筆者の報告です（同じ環境・手順で同じ結果になるとは限りません）。上の組み合わせ案は、AIが考えた出典のないアイデアです。試す前に、各出典のページと、機器・ソフトの公式情報を確認してください。'
+        : proposal
         ? '上の提案は、AIが考えた出典のないアイデアです。ソフトや端末の最新の対応状況は、公式情報で確認してから試してください。'
         : 'この記事は公開されている情報を要約したものです。個人の実践記事は筆者の報告であり、同じ環境・手順で同じ結果になるとは限りません。試す前に、各出典のページと、製品・ソフトの公式情報を確認してください。'}
     </div>
 
     <VerifyLabel class="mt-6">
-      {proposal
+      {daily
+        ? `ニュースの出典と、組み合わせ案の前提の出典（公式ページで確認した参照）、合わせて ${post.data.sourceIds.length} 件は、アーカイブに実在するエントリへの参照であることを機械検証済みです。記事の内容の正しさ（実践記事の筆者の報告を含む）と、組み合わせ案そのものは検証していません。`
+        : proposal
         ? `提案の前提となる事実の出典 ${post.data.sourceIds.length} 件は、公式ページで確認した参照（アーカイブに保存したエントリ）に解決することを機械検証済みです。提案そのものは検証していません。`
         : `この記事の出典 ${post.data.sourceIds.length} 件は、収集日のアーカイブに実在するエントリへの参照であることを機械検証済みです。記事の内容の正しさ（実践記事の筆者の報告を含む）までは検証していません。`}
     </VerifyLabel>

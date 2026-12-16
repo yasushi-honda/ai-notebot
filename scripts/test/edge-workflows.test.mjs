@@ -57,10 +57,11 @@ test('edge-rebuild.yml: 共有キュー（daily-digest・queue: max）、最新 
   assert.match(yaml, /cancel-in-progress: false/);
   assert.match(yaml, /queue: max/);
   assert.match(step(yaml, 'Sync to latest main'), /git reset --hard FETCH_HEAD/);
-  assert.match(step(yaml, 'Build edge digest article'), /build-edge\.mjs "\$TARGET_DATE" --strict/);
+  assert.match(step(yaml, 'Build edge digest article'), /build-edge\.mjs "\$TARGET_DATE" "--edition=\$EDITION" --strict/);
   const commit = step(yaml, 'Commit archive and article');
-  assert.match(commit, /data\/raw-edge\/\$\{TARGET_DATE\}\.json/);
-  assert.match(commit, /site\/src\/content\/edge\/\$\{TARGET_DATE\}\.md/);
+  // 版ごとの2ファイル（EDITION は edge / physical の選択入力）。当日の2ファイルだけを add する
+  assert.match(commit, /data\/raw-\$\{EDITION\}\/\$\{TARGET_DATE\}\.json/);
+  assert.match(commit, /site\/src\/content\/\$\{EDITION\}\/\$\{TARGET_DATE\}\.md/);
   assert.ok(!/git add (-A|\.)/.test(commit), '他の版・他の日付を巻き込まない');
 });
 
@@ -95,4 +96,69 @@ test('edge-rebuild.yml: main 以外のブランチからの手動実行は受け
   const resolve = step(yaml, 'Resolve target date');
   assert.match(resolve, /"\$TARGET_DATE" > "\$\(TZ=Asia\/Tokyo date \+%F\)"/);
   assert.match(resolve, /未来の日付は指定できません/);
+});
+
+
+// --- フィジカルAI版（physical）---
+
+test('daily.yml: physical_exists は、記事があって newsStatus が complete / none のときだけ true（incomplete の日は後続の枠で更新する）', async () => {
+  const yaml = await read('daily.yml');
+  const skip = step(yaml, 'Skip if already generated');
+  assert.match(skip, /physical_exists=true/);
+  assert.match(skip, /grep -Eq '\^newsStatus: "\(complete\|none\)"'/);
+  // 記事ファイルの存在だけでは true にしない（grep の条件と && で結ぶ）
+  assert.match(skip, /\[ -f "site\/src\/content\/physical\/\$\{TODAY\}\.md" \] && grep/);
+  assert.match(step(yaml, 'Authenticate to Google Cloud (WIF)'), /physical_exists != 'true'/);
+});
+
+test('daily.yml: フィジカルAI版のビルドは physical_exists で判定し、continue-on-error を付けず、他の版と別の上限を持つ', async () => {
+  const yaml = await read('daily.yml');
+  const build = step(yaml, 'Build physical digest article（失敗しても他の版の生成・公開は止めない）');
+  assert.match(build, /physical_exists != 'true'/);
+  assert.match(build, /timeout-minutes: 12/);
+  assert.match(build, /node scripts\/build-edge\.mjs --edition=physical/);
+  assert.ok(!/continue-on-error:\s*true/.test(build));
+});
+
+test('daily.yml: フィジカルAI版の失敗 Issue は generate で起票するが閉じない。ニュースの状態を deploy に渡し、デプロイ成功後にだけ、complete / none で閉じる', async () => {
+  const yaml = await read('daily.yml');
+  const track = step(yaml, 'Track physical digest news state');
+  assert.match(track, /id: physical_state/);
+  assert.match(track, /continue-on-error:\s*true/);
+  assert.match(track, /gh issue create/);
+  assert.ok(!/gh issue close/.test(track), 'generate では閉じない（デプロイの成功前に閉じない）');
+  assert.match(yaml, /physical_state: \$\{\{ steps\.physical_state\.outputs\.state \}\}/);
+  const close = step(yaml, 'Close physical digest failure issue if resolved');
+  assert.match(close, /physical_state == 'complete' \|\| needs\.generate\.outputs\.physical_state == 'none'/);
+  assert.ok(!/physical_state == 'incomplete'/.test(close) && !/physical_state == 'missing'/.test(close));
+  assert.match(close, /gh issue close/);
+  // 閉じるステップは deploy ジョブの中で、デプロイの後に置く（deploy 成功後）
+  assert.ok(yaml.indexOf('Close physical digest failure issue if resolved') > yaml.indexOf('uses: actions/deploy-pages@v4'));
+  const deployJob = yaml.slice(yaml.indexOf('\n  deploy:'));
+  assert.match(deployJob, /issues: write/);
+});
+
+test('daily.yml: フィジカルAI版のパスをコミットに含め、ジョブ全体の timeout-minutes を持つ（ステップ単位の上限の合計より大きい）', async () => {
+  const yaml = await read('daily.yml');
+  assert.match(step(yaml, 'Commit archive, article and images'), /data\/raw-physical site\/src\/content\/physical/);
+  const m = yaml.match(/\n  generate:\n    runs-on: ubuntu-latest\n    [^\n]*\n    timeout-minutes: (\d+)/);
+  assert.ok(m && Number(m[1]) >= 12 * 3, 'ジョブ全体の上限が、各版のステップの上限の合計以上');
+});
+
+test('edge-rebuild.yml: edition 入力（edge / physical）を受け、保存先・コミット・Issue の題名が版で切り替わる', async () => {
+  const yaml = await read('edge-rebuild.yml');
+  assert.match(yaml, /edition:\n {8}description:[^\n]*\n {8}required: false\n {8}type: choice\n {8}options: \[edge, physical\]\n {8}default: edge/);
+  assert.match(step(yaml, 'Commit archive and article'), /data\/raw-\$\{EDITION\}\/\$\{TARGET_DATE\}\.json" "site\/src\/content\/\$\{EDITION\}\/\$\{TARGET_DATE\}\.md/);
+  assert.match(step(yaml, 'Check article exists'), /フィジカルAI版生成失敗/);
+  assert.match(step(yaml, 'Close edge digest failure issue if resolved'), /ISSUE_TITLE/);
+});
+
+test('edge-rebuild.yml: physical の手動再生成は、ニュースを確定できなかった記事（incomplete）をコミット・デプロイせずに失敗させる。解決済みの判定は newsStatus', async () => {
+  const yaml = await read('edge-rebuild.yml');
+  const req = step(yaml, 'Require resolved news (physical)');
+  assert.match(req, /inputs\.edition == 'physical'/);
+  assert.match(req, /exit 1/);
+  // コミットより前に置く（失敗ならコミット・デプロイに進まない）
+  assert.ok(yaml.indexOf('Require resolved news (physical)') < yaml.indexOf('- name: Commit archive and article'));
+  assert.match(step(yaml, 'Check article exists'), /grep -Eq '\^newsStatus: "\(complete\|none\)"'/);
 });

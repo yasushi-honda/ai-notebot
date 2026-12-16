@@ -33,7 +33,9 @@ name: Daily AI trends digest
 # 2026-10-09変更: 12:07 JST枠では公開が遅すぎるとの運用要件により、枠を07/08/09時台の3回に
 # 前倒しした（Cloud Schedulerも06:00→07:00 JST。詳細: docs/adr/adr-2026-10-09-daily-slots-7-9.md）。
 # 日曜のweekly（08:20 Scheduler / 08:30〜10:30 cron）とは同一concurrency groupで直列化されるが、
-# daily実行は約2分で終わるため待ちは数分に収まる。
+# 2026-12-17追記: 版が増えた（セキュリティ・ローカルAI・フィジカルAI。各ステップに最大12分の上限）ため、daily実行は
+# 約2分では終わらない（最悪は各ステップの上限の合計）。週刊まとめの待ちは、その分だけ延びうる。最悪時間の見積もりは
+# docs/adr/adr-2026-12-17-physical-edition.md。ジョブ全体にも timeout-minutes の上限を置いた。
 on:
   schedule:
     - cron: '7 22,23,0 * * *'
@@ -65,12 +67,17 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    # 各版のステップ（それぞれ最大12分）の外側の保険。共有の concurrency グループ（週刊まとめ等）を塞ぎ続けないため
+    timeout-minutes: 75
     permissions:
       contents: write # data/raw・記事・画像のコミットに必要
       id-token: write
       issues: write # 介護版生成失敗の自動Issue起票・自動クローズに必要
     outputs:
       built: ${{ steps.build.outcome == 'success' }}
+      # フィジカルAI版のニュースの完了状態（complete / none / incomplete / missing）。deploy ジョブが、デプロイ成功後に失敗 Issue を閉じる判断に使う
+      physical_state: ${{ steps.physical_state.outputs.state }}
+      physical_date: ${{ steps.physical_state.outputs.date }}
     steps:
       - uses: actions/checkout@v4
 
@@ -136,6 +143,14 @@ jobs:
           else
             echo "edge_exists=false" >> "$GITHUB_OUTPUT"
           fi
+          # フィジカルAI版は、記事があるだけでは「生成済み」としない。ニュースが確定した（newsStatus が complete / none）ときだけスキップする。
+          # incomplete（ニュースを出せず、構成案だけで公開した日）は、後続の定時枠が同じ日付の記事を更新して、ニュースを加える
+          if [ -f "site/src/content/physical/${TODAY}.md" ] && grep -Eq '^newsStatus: "(complete|none)"' "site/src/content/physical/${TODAY}.md"; then
+            echo "フィジカルAI版（${TODAY}）はニュースが確定済みのためスキップします。"
+            echo "physical_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "physical_exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Authenticate to Google Cloud (WIF)
         id: auth
@@ -143,7 +158,7 @@ jobs:
         # ただし他の3版が生成済みで独立版だけが消費者の日は、認証に失敗しても止めない（continue-on-error）。止めると、
         # 既存の版の公開（コミット・ビルド・デプロイ）まで巻き込まれる。その場合 build-edge.mjs はトークンなしで失敗し、
         # 復元して exit 0 になる（失敗は Issue で通知される）。
-        if: steps.check_existing.outputs.posts_exists != 'true' || steps.check_existing.outputs.care_exists != 'true' || steps.check_existing.outputs.security_exists != 'true' || steps.check_existing.outputs.edge_exists != 'true'
+        if: steps.check_existing.outputs.posts_exists != 'true' || steps.check_existing.outputs.care_exists != 'true' || steps.check_existing.outputs.security_exists != 'true' || steps.check_existing.outputs.edge_exists != 'true' || steps.check_existing.outputs.physical_exists != 'true'
         continue-on-error: ${{ steps.check_existing.outputs.posts_exists == 'true' && steps.check_existing.outputs.care_exists == 'true' && steps.check_existing.outputs.security_exists == 'true' }}
         uses: google-github-actions/auth@v3
         with:
@@ -282,6 +297,44 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Build physical digest article（失敗しても他の版の生成・公開は止めない）
+        # 独立版「フィジカルAI」。ローカルAI版と同じ設計（build-edge.mjs --edition=physical。失敗・時間超過でも既定で exit 0、復元失敗のみ exit 1）。
+        # 判定は他の版と別（physical_exists）。physical_exists はニュースが確定した日だけ true で、ニュースを出せなかった日（incomplete）は
+        # 後続の枠で再実行される。continue-on-error は付けない（復元に失敗した作業ツリーを、ビルド・コミットしてはならない）。
+        if: steps.check_existing.outputs.physical_exists != 'true'
+        timeout-minutes: 12
+        run: node scripts/build-edge.mjs --edition=physical
+        env:
+          GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCP_PROJECT: ai-notebot-yh
+
+      - name: Track physical digest news state
+        # ニュースの完了状態を、後続のデプロイジョブへ渡す（記事ファイルの存在ではなく、記事の newsStatus で判定する）。
+        # 失敗 Issue はここで起票するが、閉じるのは、記事がデプロイされた後（deploy ジョブ）。
+        # continue-on-error で他の版のビルド・デプロイを巻き込まない。
+        id: physical_state
+        continue-on-error: true
+        run: |
+          TODAY=$(TZ=Asia/Tokyo date +%F)
+          FILE="site/src/content/physical/${TODAY}.md"
+          if [ ! -f "$FILE" ]; then STATE=missing
+          elif grep -Eq '^newsStatus: "complete"' "$FILE"; then STATE=complete
+          elif grep -Eq '^newsStatus: "none"' "$FILE"; then STATE=none
+          else STATE=incomplete; fi
+          echo "state=${STATE}" >> "$GITHUB_OUTPUT"
+          echo "date=${TODAY}" >> "$GITHUB_OUTPUT"
+          TITLE="フィジカルAI版生成失敗: ${TODAY}"
+          EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
+          if [ "$STATE" = missing ] || [ "$STATE" = incomplete ]; then
+            if [ -z "$EXISTING" ]; then
+              # shellcheck disable=SC2016 # printfの書式文字列はバックティックを bash のコマンド置換にさせないため意図的にシングルクオート
+              BODY=$(printf '本日（%s）分の「毎日のフィジカルAI」で、ニュースを出せていません（記事の状態: %s）。構成案だけの記事が公開されている場合があります。残りの実行枠で自動リカバリされる可能性があります。\n\nすべて失敗した場合の手動復旧コマンド（この版だけが再生成され、他の版は変更されない）:\n```\ngh workflow run edge-rebuild.yml -f date=%s -f edition=physical\n```\n\nこのワークフロー実行: %s/%s/actions/runs/%s\n' "$TODAY" "$STATE" "$TODAY" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+              gh issue create --title "$TITLE" --label "bug" --body "$BODY"
+            fi
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Install site dependencies
         run: npm ci
         working-directory: site
@@ -298,7 +351,7 @@ jobs:
           git add data/raw data/raw-care site/src/content/posts site/src/content/care site/public/images
           # セキュリティ版は失敗時に復元されて、新規ディレクトリが存在しないことがある。存在しないパスを渡すと
           # git add が失敗し、本体（AI版）のコミット・公開まで止まるため、存在するものだけを add する
-          for p in data/raw-security site/src/content/security data/raw-edge site/src/content/edge; do
+          for p in data/raw-security site/src/content/security data/raw-edge site/src/content/edge data/raw-physical site/src/content/physical; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if git diff --cached --quiet; then
@@ -319,6 +372,7 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      issues: write # フィジカルAI版の失敗 Issue の自動クローズに必要
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -326,3 +380,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Close physical digest failure issue if resolved
+        # 「フィジカルAI版生成失敗: <日付>」の Issue は、ニュースが確定した（newsStatus が complete / none）記事が、サイトに公開された
+        # （デプロイが成功した）後にだけ閉じる。記事ファイルがあるだけ（構成案だけの incomplete）では閉じない。
+        # continue-on-error: Issue 操作の失敗でデプロイの成否を変えないため。
+        if: ${{ needs.generate.outputs.physical_state == 'complete' || needs.generate.outputs.physical_state == 'none' }}
+        continue-on-error: true
+        run: |
+          TITLE="フィジカルAI版生成失敗: ${RESOLVED_DATE}"
+          EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "フィジカルAI版の記事（${RESOLVED_DATE}）のニュースが確定し、公開されました。自動クローズします。"
+            gh issue close "$EXISTING"
+          fi
+        env:
+          RESOLVED_DATE: ${{ needs.generate.outputs.physical_date }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}

@@ -27,10 +27,14 @@ export const MIN_OFFICIAL_OR_MEDIA = 2;
 export const MIN_COVERING = 2; // 下限。実際の必要数は、取得できたフィードの過半数（切り上げ）とこの値の大きい方
 
 /**
- * @param {Array<{source: string, category: string, platform: string, status: 'ok'|'empty'|'failed', count: number, coversWindow?: boolean}>} feeds
- * @returns {{healthy: boolean, reason: string|null, okFeeds: number, platforms: string[], officialOrMediaFeeds: number}}
+ * tolerateFailedFeeds: true なら、(e) の「公式・メディアに取得失敗が1本でもあれば不健全」を適用しない（フィジカルAI版）。
+ *   フィジカルAI版は、構成案を毎日出し、「ニュースが無い」と断定する記事ではないため、取得できたフィードが閾値を満たせばニュースを載せる。
+ * code は、記事側の理由コード（newsReason）に使う: 'feeds-failed'（公式・メディアの取得失敗）／'below-threshold'（取得できたが、
+ *   本数・サービス数・公式/メディアの本数が閾値に満たない）／'not-covering'（対象日の始まりまで遡れない）。健全なら null。
+ * @param {Array<{source: string, category: string, platform: string, status: 'ok'|'empty'|'failed'|'unparseable', count: number, coversWindow?: boolean}>} feeds
+ * @returns {{healthy: boolean, reason: string|null, code: string|null, okFeeds: number, platforms: string[], officialOrMediaFeeds: number}}
  */
-export function assessEdgeHealth(feeds) {
+export function assessEdgeHealth(feeds, { tolerateFailedFeeds = false } = {}) {
   const ok = feeds.filter((f) => f.status === 'ok');
   const platforms = [...new Set(ok.map((f) => f.platform))].sort();
   const coveringFeeds = ok.filter((f) => f.coversWindow !== false).length;
@@ -40,9 +44,12 @@ export function assessEdgeHealth(feeds) {
   const needCovering = Math.max(MIN_COVERING, Math.ceil(ok.length / 2));
   const officialOrMediaFeeds = ok.filter((f) => f.category === 'official' || f.category === 'media').length;
 
-  const failedOfficialOrMedia = feeds.filter((f) => f.status === 'failed' && (f.category === 'official' || f.category === 'media'));
+  const failedOfficialOrMedia = tolerateFailedFeeds
+    ? []
+    : feeds.filter((f) => (f.status === 'failed' || f.status === 'unparseable') && (f.category === 'official' || f.category === 'media'));
 
   let reason = null;
+  let code = null;
   if (failedOfficialOrMedia.length > 0) reason = `公式・メディアのフィードの取得に失敗しました（${failedOfficialOrMedia.map((f) => f.source).join('・')}）。「ニュースが無い」のか判断できません`;
   else if (ok.length < MIN_OK_FEEDS) reason = `新着を取得できたフィードが${ok.length}本です（${MIN_OK_FEEDS}本以上が必要）`;
   else if (platforms.length < MIN_PLATFORMS) reason = `取得できたフィードが${platforms.join('・')}の1つのサービスに偏っています（${MIN_PLATFORMS}サービス以上が必要）`;
@@ -50,5 +57,11 @@ export function assessEdgeHealth(feeds) {
   else if (coveringPlatforms.length < MIN_PLATFORMS || !coveringHasOfficialOrMedia) reason = `対象日の始まりまで遡れるフィードが、複数のサービスにまたがっていない、または公式・メディアを含んでいません（遡れるサービス: ${coveringPlatforms.join('・') || 'なし'}）`;
   else if (coveringFeeds < needCovering) reason = `対象日の始まりまで遡れるフィードが${coveringFeeds}/${ok.length}本です（${needCovering}本以上が必要。過去日の再生成では、フィードが対象日まで遡れないことがあります）`;
 
-  return { healthy: reason === null, reason, okFeeds: ok.length, platforms, officialOrMediaFeeds, coveringFeeds, coveringPlatforms };
+  if (reason !== null) {
+    if (failedOfficialOrMedia.length > 0) code = 'feeds-failed';
+    else if (ok.length >= MIN_OK_FEEDS && platforms.length >= MIN_PLATFORMS && officialOrMediaFeeds >= MIN_OFFICIAL_OR_MEDIA) code = 'not-covering';
+    else code = 'below-threshold';
+  }
+
+  return { healthy: reason === null, reason, code, okFeeds: ok.length, platforms, officialOrMediaFeeds, coveringFeeds, coveringPlatforms };
 }

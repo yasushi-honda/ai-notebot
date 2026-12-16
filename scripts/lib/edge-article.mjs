@@ -292,7 +292,34 @@ export function collectUsedIds(markdownParts) {
  * content.config.ts と同期させること。mode が proposal のときは proposal 必須、news のときは proposal なし。
  * @returns {string[]} 問題点（空なら適合）
  */
-export function validateEdgeFrontmatter(fm) {
+export const NEWS_STATUSES = ['complete', 'none', 'incomplete'];
+export const NEWS_REASONS = ['feeds-failed', 'not-covering', 'unparseable', 'below-threshold', 'generation-failed', 'timeout'];
+
+/** proposal が、提案の形式（comboKey・tools・title・summary・steps・humanCheck・privacyNote。任意で scene・check・origin・flow）を満たすか */
+function proposalFormOk(p) {
+  return Boolean(
+    p &&
+      typeof p === 'object' &&
+      isNonEmptyString(p.comboKey) &&
+      isStringArray(p.tools) &&
+      isNonEmptyString(p.title) &&
+      isNonEmptyString(p.summary) &&
+      isStringArray(p.steps) &&
+      p.steps.length > 0 &&
+      p.steps.every(isNonEmptyString) &&
+      isNonEmptyString(p.humanCheck) &&
+      isNonEmptyString(p.privacyNote) &&
+      (p.scene === undefined || isNonEmptyString(p.scene)) &&
+      (p.check === undefined || isNonEmptyString(p.check)) &&
+      (p.origin === undefined || p.origin === 'ai' || p.origin === 'machine') &&
+      (p.evidence === undefined || isNonEmptyString(p.evidence)) &&
+      (p.privacyKinds === undefined || isStringArray(p.privacyKinds)) &&
+      (p.flow === undefined ||
+        (p.flow && isNonEmptyString(p.flow.input) && isNonEmptyString(p.flow.processing) && isNonEmptyString(p.flow.transfer))),
+  );
+}
+
+export function validateEdgeFrontmatter(fm, edition = EDITIONS.edge) {
   const problems = [];
   if (!isNonEmptyString(fm.title)) problems.push('title が空です');
   if (!DATE_PATTERN.test(fm.date ?? '')) problems.push('date が YYYY-MM-DD ではありません');
@@ -310,25 +337,20 @@ export function validateEdgeFrontmatter(fm) {
     problems.push('themes が {title, sourceCount} の配列ではありません');
   }
   if (fm.mode !== 'news' && fm.mode !== 'proposal') problems.push('mode が news / proposal のどちらでもありません');
-  if (fm.mode === 'proposal') {
-    const p = fm.proposal;
-    const ok =
-      p &&
-      typeof p === 'object' &&
-      isNonEmptyString(p.comboKey) &&
-      isStringArray(p.tools) &&
-      isNonEmptyString(p.title) &&
-      isNonEmptyString(p.summary) &&
-      isStringArray(p.steps) &&
-      p.steps.length > 0 &&
-      p.steps.every(isNonEmptyString) &&
-      isNonEmptyString(p.humanCheck) &&
-      isNonEmptyString(p.privacyNote) &&
-      (p.scene === undefined || isNonEmptyString(p.scene));
-    if (!ok) problems.push('mode が proposal なのに、proposal が提案の形式（comboKey・tools・title・summary・steps・humanCheck・privacyNote）ではありません');
+  if (edition.proposalPolicy === 'daily') {
+    // 毎日構成案を出す版: proposal は news・proposal の両モードで必須。ニュースの完了状態（newsStatus）を持つ
+    if (!proposalFormOk(fm.proposal)) problems.push('proposal が提案の形式ではありません（この版は、ニュースの日も構成案が必須です）');
+    if (!NEWS_STATUSES.includes(fm.newsStatus)) problems.push('newsStatus が complete / none / incomplete のいずれでもありません');
+    if (fm.mode === 'news' && fm.newsStatus !== 'complete') problems.push('mode が news なのに、newsStatus が complete ではありません');
+    if (fm.mode === 'proposal' && fm.newsStatus === 'complete') problems.push('mode が proposal なのに、newsStatus が complete です');
+    if (fm.newsStatus === 'incomplete' && !NEWS_REASONS.includes(fm.newsReason)) problems.push('newsStatus が incomplete なのに、newsReason が不正です');
+    if (fm.newsStatus !== 'incomplete' && fm.newsReason !== undefined) problems.push('newsReason は newsStatus が incomplete のときだけ付けます');
+  } else if (fm.mode === 'proposal') {
+    if (!proposalFormOk(fm.proposal)) problems.push('mode が proposal なのに、proposal が提案の形式（comboKey・tools・title・summary・steps・humanCheck・privacyNote）ではありません');
   } else if (fm.mode === 'news' && fm.proposal !== undefined) {
     problems.push('mode が news なのに proposal があります');
   }
+  if (fm.feedIssues !== undefined && !isStringArray(fm.feedIssues)) problems.push('feedIssues が文字列の配列ではありません');
   if (fm.stats !== undefined) {
     const s = fm.stats;
     if (!s || !Number.isInteger(s.candidates) || !Number.isInteger(s.selected) || s.candidates < 0 || s.selected < 0) {
@@ -357,6 +379,10 @@ export function renderEdgeFrontmatter(fm) {
     `sourceIds: [${fm.sourceIds.map((id) => JSON.stringify(id)).join(', ')}]`,
     `mode: ${JSON.stringify(fm.mode)}`,
     // 1行の JSON にする（parseFrontmatter が読めるため。提案の履歴による重複回避で使う）
+    ...(fm.newsStatus ? [`newsStatus: ${JSON.stringify(fm.newsStatus)}`] : []),
+    ...(fm.newsReason ? [`newsReason: ${JSON.stringify(fm.newsReason)}`] : []),
+    // 取得に失敗した（または解析できなかった）フィードの名前。ページが「網羅していません」の注意書きに使う
+    ...(fm.feedIssues && fm.feedIssues.length > 0 ? [`feedIssues: ${JSON.stringify(fm.feedIssues)}`] : []),
     ...(fm.proposal ? [`proposal: ${JSON.stringify(fm.proposal)}`] : []),
     ...(fm.stats ? [`stats: ${JSON.stringify(fm.stats)}`] : []),
     '---',

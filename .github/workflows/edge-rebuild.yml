@@ -1,8 +1,8 @@
 name: Rebuild edge digest article
 
-# 独立版「毎日のローカルAI・フィジカルAI」（build-edge.mjs）だけを、指定した日付で再生成・デプロイするための workflow。
+# 独立版（ローカルAI・フィジカルAI の edge と、フィジカルAI の physical。build-edge.mjs）だけを、指定した日付で再生成・デプロイするための workflow。
 # daily.yml は全ての版を一括で実行するため、独立版だけを狙って動かせない（手動実行は他の版も再生成して上書きする）。
-# この workflow は data/raw-edge/<date>.json と site/src/content/edge/<date>.md の2ファイルだけを変更し、
+# この workflow は、選んだ版の data/raw-<版>/<date>.json と site/src/content/<版>/<date>.md の2ファイルだけを変更し、
 # AIトレンド・介護版・セキュリティ版の記事には触れない。
 on:
   workflow_dispatch:
@@ -11,6 +11,12 @@ on:
         description: '対象日 (YYYY-MM-DD)。省略時は当日（JST）。取得できる新着は実行時点のフィードの範囲（日が経つほど材料は減る）'
         required: false
         type: string
+      edition:
+        description: '再生成する版（edge: ローカルAI・フィジカルAI / physical: フィジカルAI）'
+        required: false
+        type: choice
+        options: [edge, physical]
+        default: edge
       regenerate:
         description: 'true: build-edge.mjs で再収集・再生成する / false: 既にコミット済みの内容でビルド・デプロイのみ行う'
         required: false
@@ -43,6 +49,7 @@ jobs:
       built: ${{ steps.build.outcome == 'success' }}
       date: ${{ steps.resolve_date.outputs.date }}
       article_exists: ${{ steps.article.outputs.exists }}
+      issue_title: ${{ steps.article.outputs.issue_title }}
     steps:
       - uses: actions/checkout@v4
 
@@ -95,11 +102,26 @@ jobs:
       - name: Build edge digest article
         # --strict: 失敗したら exit 1 でジョブを止める（復元に成功していても、再生成が成功したと誤認させない）
         if: ${{ inputs.regenerate }}
-        run: node scripts/build-edge.mjs "$TARGET_DATE" --strict
+        run: node scripts/build-edge.mjs "$TARGET_DATE" "--edition=$EDITION" --strict
         env:
+          EDITION: ${{ inputs.edition }}
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
           GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           GCP_PROJECT: ai-notebot-yh
+
+      - name: Require resolved news (physical)
+        # 手動の再生成は、ニュース付きの記事（または、正常にニュースの採用がゼロだった記事）を作る目的。
+        # フィジカルAI版は、ニュースを出せなかった記事（newsStatus: incomplete）も定時実行では公開するが、ここでは成功として扱わず、
+        # コミット・デプロイの前にジョブを失敗させる。
+        if: ${{ inputs.regenerate && inputs.edition == 'physical' }}
+        run: |
+          FILE="site/src/content/physical/${TARGET_DATE}.md"
+          if [ ! -f "$FILE" ] || ! grep -Eq '^newsStatus: "(complete|none)"' "$FILE"; then
+            echo "::error::フィジカルAI版の ${TARGET_DATE} は、ニュースを確定できませんでした（newsStatus が complete / none ではありません）。コミット・デプロイしません"
+            exit 1
+          fi
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
 
       - name: Install site dependencies
         run: npm ci
@@ -116,24 +138,33 @@ jobs:
         run: |
           git config user.name "ai-notebot-bot"
           git config user.email "actions@github.com"
-          for p in "data/raw-edge/${TARGET_DATE}.json" "site/src/content/edge/${TARGET_DATE}.md"; do
+          for p in "data/raw-${EDITION}/${TARGET_DATE}.json" "site/src/content/${EDITION}/${TARGET_DATE}.md"; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if git diff --cached --quiet; then
             echo "変更なし。コミットをスキップします。"
           else
-            git commit -m "chore: ローカルAI版daily digest ${TARGET_DATE}"
+            git commit -m "chore: ${EDITION} 版 daily digest ${TARGET_DATE}"
             git push || { echo "::error::push が拒否されました。最新の main から edge-rebuild.yml を再実行してください"; exit 1; }
           fi
         env:
+          EDITION: ${{ inputs.edition }}
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
 
       - name: Check article exists
         # 記事が存在するか（デプロイ成功後に失敗 Issue を閉じる判断に使う。ここでは閉じない）
         id: article
         run: |
-          if [ -f "site/src/content/edge/${TARGET_DATE}.md" ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+          # physical は、ニュースが確定した記事（newsStatus が complete / none）だけを「解決済み」とする
+          if [ "$EDITION" = physical ]; then
+            echo "issue_title=フィジカルAI版生成失敗" >> "$GITHUB_OUTPUT"
+            if [ -f "site/src/content/physical/${TARGET_DATE}.md" ] && grep -Eq '^newsStatus: "(complete|none)"' "site/src/content/physical/${TARGET_DATE}.md"; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+          else
+            echo "issue_title=ローカルAI版生成失敗" >> "$GITHUB_OUTPUT"
+            if [ -f "site/src/content/edge/${TARGET_DATE}.md" ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+          fi
         env:
+          EDITION: ${{ inputs.edition }}
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
 
       - name: Upload Pages artifact
@@ -163,7 +194,7 @@ jobs:
         if: ${{ needs.generate.outputs.article_exists == 'true' }}
         continue-on-error: true
         run: |
-          TITLE="ローカルAI版生成失敗: ${RESOLVED_DATE}"
+          TITLE="${ISSUE_TITLE}: ${RESOLVED_DATE}"
           EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --body "手動再生成（edge-rebuild.yml）で記事（${RESOLVED_DATE}）が公開されました。自動クローズします。"
@@ -171,5 +202,6 @@ jobs:
           fi
         env:
           RESOLVED_DATE: ${{ needs.generate.outputs.date }}
+          ISSUE_TITLE: ${{ needs.generate.outputs.issue_title }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
