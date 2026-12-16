@@ -1,58 +1,128 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/url';
+
+// 版のカード。tone は global.css の .about-card[data-tone] が色を割り当てる
+const editions = [
+  {
+    tone: 'verify',
+    name: 'AIトレンド',
+    href: '',
+    body: '毎朝、AI のニュース・ハック・話題を30以上のソースから集めてまとめます。',
+    note: '全ての主張に出典の脚注が付きます。',
+  },
+  {
+    tone: 'verify',
+    name: '週刊まとめ',
+    href: 'weekly/',
+    body: '1週間の日次記事を、毎週日曜に振り返ります。',
+    note: 'その週に実際に公開した記事だけが材料です。',
+  },
+  {
+    tone: 'care',
+    name: '介護AIハック',
+    href: 'care/',
+    body: '介護の現場で使える AI 活用のヒントを、毎朝1つ紹介します。',
+    note: '出典は、公開前にリンク先へ到達できるか確認します。',
+  },
+  {
+    tone: 'security',
+    name: 'セキュリティ',
+    href: 'security/',
+    body: 'その日の出来事、すぐできる対策、知っておきたい用語を、公的機関とニュースからまとめます。',
+    note: '対策と用語は、出典に書かれたものだけを載せます。',
+  },
+  {
+    tone: 'edge',
+    name: 'ローカルAI',
+    href: 'edge/',
+    body: 'クラウドを使わず、手元の端末の中で動かす AI（Ollama・llama.cpp など）の動向を伝えます。',
+    note: '個人の実践記事は筆者の報告で、内容の正しさまでは検証していません。',
+  },
+  {
+    tone: 'physical',
+    name: 'フィジカルAI',
+    href: 'physical/',
+    body: 'センサー・ウェアラブル・Raspberry Pi・M5Stack・カメラ・ロボットなど、機器を使う AI のニュースと、毎日の組み合わせ案を載せます。',
+    note: '「AIからの提案」は出典のない未検証のアイデアで、本文とは別の囲みに入れます。',
+  },
+];
 ---
 
 <BaseLayout title="About" description="ai-notebot について">
-  <h1 class="font-display text-2xl font-medium text-ink mb-6">About</h1>
-  <div class="prose-post space-y-4">
-    <p>
-      ai-notebot は、毎日 AI 関連のニュース・ハック・話題を自動収集し、出典を脚注で紐付けた
-      日本語ブログとして自動生成・公開するプロジェクトです。
-    </p>
-    <h2>仕組み</h2>
-    <p>
-      Hacker News・arXiv・GitHub Trending・各社公式ブログ・公式 YouTube チャンネル・技術メディア・日本語メディアなど
-      30以上のソースから毎朝収集し、その日集めたエントリだけを根拠として記事を生成します。
-      本文中の全ての主張には出典（脚注）が付き、記事末尾の「この記事の出典」からたどれます。
-    </p>
-    <p>
-      記事本文の全脚注が、その日実際に収集したエントリに解決することを公開前に機械検証しており、
-      収集していない情報を含む記事は公開されない設計になっています。
-    </p>
-    <h2>5つの記事</h2>
-    <p>
-      毎日のAIトレンド（AI版）のほか、毎朝の「介護AIハック」「毎日のセキュリティニュース」「毎日のローカルAI」「毎日のフィジカルAI」も同じ仕組みで公開しています。
-      どの版も、本文の全ての文に出典の脚注が付き、脚注が実在するエントリに解決することを公開前に機械検証します。
-    </p>
-    <p>
-      例外は、毎日のAIトレンドの末尾にある「ローカルAI・フィジカルAI」欄の「AIからの提案」です。該当するニュースが無い日に、
-      端末とAIを組み合わせた介護福祉向けの活用案をAIが提案します。提案は本文とは別の囲みに入れ、出典のない未検証のアイデア
-      として明示します。その前提となる端末やソフトの事実は、公式ページで確認した内容だけを脚注つきで載せます。
-    </p>
-    <p>
-      セキュリティ版は、JPCERT/CC・IPA・JVN・CISA などの公的機関と、国内外のセキュリティニュースから収集し、
-      一般の利用者・小規模事業者向けに、その日の出来事、出典に書かれた「すぐできる対策」、知っておきたい用語を
-      まとめます。対策や用語は、出典に書かれているものだけを載せます。用語は
-      <a href={url('security/glossary/')}>用語集</a>に五十音順で集約されます。
-    </p>
-    <p>
-      ローカルAI版は、クラウドを使わず手元の端末の中で動かすAI（Ollama・llama.cpp・オンデバイスAIなど）の動向を、公式発表・報道・個人の実践記事
-      （Zenn・Qiita）から収集してまとめます。実践記事は筆者の報告として書き、内容の正しさまでは検証していません。
-      新しい動きが無い日は、端末とAIを組み合わせた介護福祉向けの活用案を「AIからの提案」として載せます。この提案は
-      出典のない未検証のアイデアで、本文とは別の囲みに入れて明示します。その前提となる端末やソフトの事実は、
-      公式ページで確認した内容だけを脚注つきで載せます。
-    </p>
-    <p>
-      フィジカルAI版は、センサー・スマートフォン・スマートウォッチなどのウェアラブル・Raspberry Pi・M5Stack・Webカメラ・ロボットなど、
-      物理の機器を使ったAIのニュースを、公式発表・報道・個人の実践記事（Zenn・Qiita）から収集してまとめます。さらに毎日、
-      「どんな機器を組み合わせて作ると良いか」の組み合わせ案を紹介します。案は、公式資料で確認した部品の事実（脚注つき）をもとにした、
-      出典のない未検証のアイデアで、本文とは別の囲みに入れて明示します。組み合わせ全体が動くことは保証しません。
-      ニュースを載せられなかった日は、その理由と、取得できなかったフィードを記事に明記します。
-    </p>
-    <h2>使用モデル</h2>
-    <p>
-      テキスト生成・画像生成ともに Google Cloud の Vertex AI（Gemini）を利用しています。
-    </p>
-  </div>
+  <h1 class="font-display text-2xl font-medium text-ink mb-3">About</h1>
+  <p class="about-lead">
+    ai-notebot は、AI 関連のニュースを毎日自動で集め、<strong>出典の付いた日本語記事</strong>にして公開するサイトです。
+  </p>
+
+  <section class="about-promise" aria-labelledby="about-promise-title">
+    <h2 id="about-promise-title" class="about-h2">このサイトの約束</h2>
+    <ul>
+      <li>記事の全ての文に、出典の脚注が付いています。</li>
+      <li>脚注が、その日実際に集めた情報に結び付くことを、公開前に機械で検証します。</li>
+      <li>結び付かない記事は公開しません。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="about-editions-title">
+    <h2 id="about-editions-title" class="about-h2">6つの版</h2>
+    <p class="about-section-lead">読みたい版を選べます。ヘッダーのタブからも移動できます。</p>
+    <ul class="about-cards">
+      {editions.map((e) => (
+        <li class="about-card" data-tone={e.tone}>
+          <div class="about-card-head">
+            <span class="about-card-dot" aria-hidden="true"></span>
+            <h3 class="about-card-name">{e.name}</h3>
+          </div>
+          <p class="about-card-body">{e.body}</p>
+          <p class="about-card-note">{e.note}</p>
+          <a class="about-card-link" href={url(e.href)}>{e.name}を読む →</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="about-flow-title">
+    <h2 id="about-flow-title" class="about-h2">記事ができるまで</h2>
+    <ol class="about-steps">
+      <li>
+        <strong>集める</strong>
+        <span>Hacker News・arXiv・公式ブログ・公的機関・Zenn や Qiita などから、毎朝集めます。</span>
+      </li>
+      <li>
+        <strong>書く</strong>
+        <span>集めた情報だけを根拠に、AI が記事を書きます。使うのは Google Cloud の Gemini です。</span>
+      </li>
+      <li>
+        <strong>検証して公開する</strong>
+        <span>全ての脚注が実在する情報に結び付くか確認し、通ったものだけを公開します。</span>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="about-more-title">
+    <h2 id="about-more-title" class="about-h2">補足</h2>
+    <details class="about-details">
+      <summary>「AIからの提案」とは</summary>
+      <p>
+        ローカルAI版とフィジカルAI版には、AI が考えた活用案を載せる囲みがあります。出典のない未検証のアイデアなので、本文とは分けて表示します。
+      </p>
+      <p>案の前提になる機器やソフトの事実だけは、公式ページで確認した内容を脚注つきで載せます。組み合わせ全体が動くことは保証しません。</p>
+    </details>
+    <details class="about-details">
+      <summary>ニュースを載せられなかった日</summary>
+      <p>ローカルAI版とフィジカルAI版は、情報源を取得できなかった日に、その理由と取得できなかったフィードを記事に書きます。</p>
+      <p>取得できなかった日を「ニュースが無い日」と取り違えないための扱いです。</p>
+    </details>
+    <details class="about-details">
+      <summary>過去のAIトレンド記事の末尾にある欄</summary>
+      <p>
+        2026年12月16日までのAIトレンド記事には、末尾に「ローカルAI・フィジカルAI」欄があります。現在は独立した2つの版に置き換えたため、新しい記事には付きません。
+      </p>
+    </details>
+    <details class="about-details">
+      <summary>セキュリティ版の用語集</summary>
+      <p>記事に出てきた用語は、<a href={url('security/glossary/')}>用語集</a>に五十音順で集約されます。</p>
+    </details>
+  </section>
 </BaseLayout>

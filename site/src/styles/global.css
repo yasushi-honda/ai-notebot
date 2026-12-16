@@ -1136,3 +1136,102 @@ html {
   font-size: 13px;
   color: var(--color-ink);
 }
+
+/*
+ * About ページ専用（2026-12-16）。本文が長い1段落の連続で読みづらいとの指摘を受け、
+ * 約束・版のカード・手順・補足（折りたたみ）に構造化した。.prose-post の外で組むため、
+ * 見出しの点・段落の最大幅・リンク下線は当たらない。見出し書体は太さ500のみ読み込む方針に合わせる。
+ */
+.about-lead {
+  @apply text-[17px] leading-[1.9] text-ink mb-8;
+  max-width: 38em;
+}
+.about-h2 {
+  font-family: var(--font-display);
+  @apply text-xl font-medium text-ink mt-12 mb-3;
+}
+.about-section-lead {
+  @apply text-[15px] leading-[1.8] text-ink-soft mb-5;
+}
+.about-promise {
+  @apply border border-rule border-l-[3px] bg-paper-deep px-5 py-4;
+  border-left-color: var(--color-verify);
+}
+.about-promise .about-h2 {
+  @apply mt-0 text-base mb-2;
+}
+.about-promise ul {
+  @apply list-disc pl-5 space-y-1.5 text-[16px] leading-[1.8] text-ink;
+}
+.about-cards {
+  @apply grid gap-3 list-none p-0 m-0;
+}
+@media (min-width: 640px) {
+  .about-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.about-card {
+  --tone: var(--color-verify);
+  @apply border border-rule border-l-[3px] bg-paper px-4 py-4 flex flex-col;
+  border-left-color: var(--tone);
+}
+.about-card[data-tone='care'] { --tone: var(--color-care); }
+.about-card[data-tone='security'] { --tone: var(--color-security); }
+.about-card[data-tone='edge'] { --tone: var(--color-edge); }
+.about-card[data-tone='physical'] { --tone: var(--color-physical); }
+.about-card-head {
+  @apply flex items-center gap-2 mb-2;
+}
+.about-card-dot {
+  @apply w-2 h-2 rounded-full flex-shrink-0;
+  background: var(--tone);
+}
+.about-card-name {
+  font-family: var(--font-display);
+  @apply text-[17px] font-medium text-ink m-0;
+}
+.about-card-body {
+  @apply text-[15px] leading-[1.8] text-ink m-0 mb-2;
+}
+.about-card-note {
+  @apply text-[14px] leading-[1.7] text-ink-soft m-0 mb-3;
+}
+.about-card-link {
+  @apply mt-auto text-[14px] font-semibold no-underline;
+  color: var(--tone);
+}
+.about-card-link:hover {
+  @apply underline underline-offset-[3px];
+}
+.about-steps {
+  @apply list-none p-0 m-0 space-y-3;
+  counter-reset: step;
+}
+.about-steps li {
+  @apply relative pl-10 text-[16px] leading-[1.8] text-ink;
+  counter-increment: step;
+}
+.about-steps li::before {
+  content: counter(step);
+  @apply absolute left-0 top-0.5 w-7 h-7 rounded-full bg-verify-soft text-verify text-sm font-semibold flex items-center justify-center;
+}
+.about-steps strong {
+  @apply block font-semibold text-ink;
+}
+.about-steps span {
+  @apply block text-ink-soft text-[15px];
+}
+.about-details {
+  @apply border-b border-rule py-3;
+}
+.about-details summary {
+  @apply cursor-pointer text-[16px] font-medium text-ink;
+}
+.about-details p {
+  @apply text-[15px] leading-[1.85] text-ink-soft mt-2 mb-0;
+  max-width: 38em;
+}
+.about-details a {
+  @apply text-verify underline underline-offset-[3px];
+}
