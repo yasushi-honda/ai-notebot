@@ -80,6 +80,11 @@ export function effectiveMaxAgeDays(profile, targetDate) {
   return weekend && profile.weekendMaxAgeDays ? profile.weekendMaxAgeDays : profile.maxAgeDays;
 }
 
+/** 対象日（JST）の始まりの時刻（ms）。targetDate は JST 日付を UTC 0時として持つため、9時間戻した時刻が JST 0時。 */
+export function dayStartMs(targetDate) {
+  return targetDate.getTime() - JST_OFFSET_HOURS * 60 * 60 * 1000;
+}
+
 /**
  * 鮮度フィルタ・既出 URL 除外・当日内の重複除外・1ソース上限をかけ、アーカイブ項目の形に整える。
  *
@@ -148,6 +153,8 @@ export function selectCandidates({ all, targetDate, recentUrls, maxAgeDays, maxP
  *   しきい値判定が通った後に1回だけ呼ぶ補足収集（AI 版のローカルAI・フィジカルAI欄）。戻りの items は
  *   しきい値・sourceSuccessCount に数えず候補の末尾に足し、payload はアーカイブの最上位に追記する。
  *   例外・時間超過は握って本体の収集を成功させ、profile.supplementFailurePayload を追記する
+ * @param {object|(() => object)} [profile.extraPayload] アーカイブの最上位に追記する静的な追加フィールド（関数なら書き出し時に評価）。
+ *   date・collectedAt・sourceSuccessCount・items は上書きさせない（独立版の references・feedStatus 用）
  * @param {number} [profile.supplementTimeoutMs] 補足収集の時間上限（既定 120000）
  * @param {object} [profile.supplementFailurePayload] 補足収集が失敗したときにアーカイブへ追記する内容
  * @param {string} [dateArg] YYYY-MM-DD（省略時は今日・JST）
@@ -166,7 +173,11 @@ export async function runCollection(profile, dateArg) {
   let candidates;
   for (;;) {
     const rss = await collectRssFeeds(profile.feeds);
-    const extra = profile.collectExtra ? await profile.collectExtra() : { items: [], successCount: 0 };
+    // collectExtra には対象日と、その始まり（JST 0時）を渡す（独立版が、フィードが対象日まで遡れるかを判定するために使う。
+    // 既存の collectExtra は引数を取らないので影響しない）
+    const extra = profile.collectExtra
+      ? await profile.collectExtra({ targetDate, dayStartMs: dayStartMs(targetDate) })
+      : { items: [], successCount: 0 };
     const all = [...rss.items, ...extra.items];
     successCount = rss.successCount + extra.successCount;
     console.log(`ソース成功数: ${successCount} / 生データ件数: ${all.length}`);
@@ -229,11 +240,16 @@ export async function runCollection(profile, dateArg) {
     }
   }
 
+  // プロファイルの追加フィールド。本体の項目（date・collectedAt・sourceSuccessCount・items）は上書きさせない
+  const extraRaw = typeof profile.extraPayload === 'function' ? profile.extraPayload() : (profile.extraPayload ?? {});
+  const { date: _d, collectedAt: _c, sourceSuccessCount: _s, items: _i, ...extraPayload } = extraRaw ?? {};
+
   await mkdir(profile.rawDir, { recursive: true });
   const payload = {
     date: dateStr,
     collectedAt: new Date().toISOString(),
     sourceSuccessCount: successCount,
+    ...extraPayload,
     ...supplementPayload,
     items: candidates,
   };

@@ -165,6 +165,10 @@ export function evaluateNewsBody(bodyMarkdown, validIds) {
   // 後ろに付く脚注定義（本体の出典を含む）が壊れる。本文には書かせない
   if (/^\s*(`{3,}|~{3,})/m.test(bodyMarkdown)) problems.push('コードブロック（``` や ~~~）は使わないでください');
   if (/^\s*\[\^[^\]]*\]:/m.test(bodyMarkdown)) problems.push('脚注の定義行（[^id]: …）は書かないでください。脚注の定義は自動で付きます');
+  // 脚注の記号をバックスラッシュでエスケープしたり、段落を4文字以上インデントしてコードブロックにすると、検査（出典ゲートを
+  // 含む）は脚注として数えるが、Astro は文字のまま描画する（読者に使えるリンクが出ないのに「検証済み」になる）
+  if (/\\[\[\]]/.test(bodyMarkdown)) problems.push('角括弧のバックスラッシュによるエスケープは使わないでください');
+  if (/^(?: {4,}|\t)\S/m.test(bodyMarkdown)) problems.push('行頭を4文字以上（またはタブで）インデントしないでください（コードブロックになり、脚注が文字のまま出る）');
   // 太字は本文の後処理で <strong>語</strong> に変換される（同一行内で閉じた対）。許可するのはその形だけで、
   // 単独の <strong> など、それ以外の HTML は書かせない（行頭の単独タグは HTML ブロックになり、
   // 以降の行が生の HTML として扱われて、脚注が文字のまま公開される）
@@ -326,7 +330,7 @@ function buildProposalPrompt(combo, factRefs, extra) {
   ].join('\n');
 }
 
-async function generateProposal({ combo, references, recentTitles, generate }) {
+export async function generateProposal({ combo, references, recentTitles, generate }) {
   const facts = renderProposalFacts(combo, references);
   if (!facts) return null;
   const byKey = new Map(references.map((r) => [r.key, r]));
@@ -348,7 +352,7 @@ async function generateProposal({ combo, references, recentTitles, generate }) {
  * 直近 days 日の記事から、提案の履歴（組み合わせの key と題名）を読む。
  * edgeProposal は frontmatter に1行 JSON で入っているため、軽量パーサ parseFrontmatter で読める。
  */
-export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_PROPOSAL_DAYS }) {
+export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_PROPOSAL_DAYS, proposalKey = 'edgeProposal' }) {
   const comboKeys = [];
   const titles = [];
   let files;
@@ -367,10 +371,10 @@ export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_P
     if (!(t < target && t >= target - days * 86_400_000)) continue;
     try {
       const { frontmatter } = parseFrontmatter(await readFile(join(postsDir, f), 'utf8'));
-      const p = frontmatter.edgeProposal;
+      const p = frontmatter[proposalKey];
       // frontmatter パーサは JSON が壊れていると例外ではなく文字列を返す。履歴から黙って落とさず警告する
       if (p !== undefined && (p === null || typeof p !== 'object')) {
-        console.warn(`  ⚠ ローカルAI欄: ${f} の edgeProposal を読めません（履歴に使いません）`);
+        console.warn(`  ⚠ ローカルAI欄: ${f} の ${proposalKey} を読めません（履歴に使いません）`);
       }
       if (p && typeof p === 'object') {
         if (typeof p.comboKey === 'string') comboKeys.push(p.comboKey);

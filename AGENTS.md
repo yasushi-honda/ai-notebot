@@ -71,7 +71,27 @@ Astro build → /security/YYYY-MM-DD/ と /security/glossary/（全記事の用�
 `orchestrate.mjs`）を使い、版ごとにプロファイルだけを持つ。対策は出典に書かれた読者向けの行動だけ。用語は固定辞書（`lib/security-glossary.mjs`）の語のうち記事本文に
 出てきたものを、その文の脚注つきで載せる（LLM に定義を書かせない）。詳細: `docs/adr/adr-2026-10-29-security-digest.md`。
 
-### 「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾）
+### ローカルAI・フィジカルAI版「毎日のローカルAI・フィジカルAI」（別枠パイプライン）
+
+```
+build-edge.mjs（オーケストレータ。失敗・時間超過しても他の版は止めず、常に exit 0。復元失敗のみ exit 1）
+  ├─ collect-edge.mjs (公式・メディア＋Zenn/Qiita の RSS 11本 → 要約を補強) → data/raw-edge/YYYY-MM-DD.json
+  │    （参照カタログ references とフィードごとの取得状態 feedStatus も保存。収集が健全でない日は失敗）
+  ├─ curate-edge.mjs
+  │    ├─ ニュース記事: 選定（最大12件）→ Stage A（1〜4テーマ）→ Stage B。全文に脚注
+  │    └─ 提案記事: 選定が正常に0件の日。事実は references から脚注つきで機械描画、アイデアは frontmatter の proposal
+  │    → site/src/content/edge/YYYY-MM-DD.md
+  └─ validate-citations.mjs --type=edge（AI版と共有のゲート。変更していない）
+    ↓
+Astro build → /edge/YYYY-MM-DD/（proposal はページのテンプレートが「AIからの提案（出典なし・未検証）」の囲みで描画）
+```
+
+「ニュースが無い」と「取得できなかった」を取り違えないため、取得の健全性（3本以上・2サービス以上・公式/メディア2本以上・対象日の始まりまで遡れるフィードが過半数）を
+満たさない日は、提案にも流さず記事を作らない。外部の文字列は全段で隔離して渡す。独立版だけを再生成するときは
+`gh workflow run edge-rebuild.yml -f date=YYYY-MM-DD`（他の版は変更されない）。
+詳細: `docs/adr/adr-2026-12-16-edge-edition.md`。
+
+### 「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾。独立版に置き換え中）
 
 ```
 collect.mjs（本体のしきい値判定が通った後）→ supplement（lib/edge-collect.mjs）

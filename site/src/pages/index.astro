@@ -13,6 +13,9 @@ const latestCare = carePosts[0];
 const securityPosts = (await getCollection('security')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const latestSecurity = securityPosts[0];
 
+const edgePosts = (await getCollection('edge')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const latestEdge = edgePosts[0];
+
 const weeklyPosts = (await getCollection('weekly')).sort((a, b) => b.data.weekStart.localeCompare(a.data.weekStart));
 const latestWeekly = weeklyPosts[0];
 
@@ -81,6 +84,14 @@ const todayThemes = latest
       <div class="kicker">セキュリティニュース・{latestSecurity.data.date}</div>
       <h3>{latestSecurity.data.title}</h3>
       <p>{latestSecurity.data.description}</p>
+    </a>
+  )}
+
+  {latestEdge && (
+    <a href={url(`edge/${latestEdge.data.date}/`)} class="callout callout-edge block no-underline mb-4.5">
+      <div class="kicker">ローカルAI・フィジカルAI・{latestEdge.data.date}・{latestEdge.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}</div>
+      <h3>{latestEdge.data.title}</h3>
+      <p>{latestEdge.data.description}</p>
     </a>
   )}
 

@@ -48,6 +48,9 @@
   /* セキュリティ版アクセント: 琥珀。注意・警戒を連想させつつ、検証レッド・介護グリーンと見分けられる差し色 */
   --color-security: #a85a00;
   --color-security-soft: #f5e8d3;
+  /* ローカルAI・フィジカルAI版アクセント: 青緑。端末の中で動くAIを連想させつつ、他の3版の差し色と見分けられる */
+  --color-edge: #1f6a73;
+  --color-edge-soft: #dcebed;
 }
 
 body {
@@ -198,6 +201,15 @@ li:last-child > .list-link {
 }
 .callout-security:hover h3 {
   @apply text-security decoration-current;
+}
+.callout-edge {
+  border-left-color: var(--color-edge);
+}
+.callout-edge .kicker {
+  @apply text-edge;
+}
+.callout-edge:hover h3 {
+  @apply text-edge decoration-current;
 }
 .callout-weekly {
   border-left-color: var(--color-verify);
@@ -987,4 +999,16 @@ li:last-child > .list-link {
   margin-top: 0.8rem;
   font-size: 12px;
   color: var(--color-ink-soft);
+}
+
+/* 独立版「ローカルAI・フィジカルAI」の提案ページ: 「AIからの提案」の囲みの差し色（枠線は .edge-proposal を流用） */
+.edge-page .edge-proposal {
+  border-left-color: var(--color-edge);
+}
+.edge-page .edge-proposal-kicker {
+  color: var(--color-edge);
+}
+/* .prose-post の外にある囲みでは、Tailwind のリセットで手順の番号が消える */
+.edge-page .edge-proposal ol {
+  list-style: decimal;
 }

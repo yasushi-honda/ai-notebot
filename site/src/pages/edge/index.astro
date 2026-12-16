@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/url';
+
+const posts = (await getCollection('edge')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout title="毎日のローカルAI・フィジカルAI" description="端末の中で動くAI（ローカルAI）と、ロボットなど実世界で動くAI（フィジカルAI）の動向を、出典付きでまとめます">
+  <h1 class="font-display text-2xl font-medium text-ink mb-2">
+    毎日のローカルAI・フィジカルAI（全{posts.length}件）
+  </h1>
+  <p class="text-ink-soft mb-3">
+    端末の中で動くAI（ローカルAI）と、ロボットなど実世界で動くAI（フィジカルAI）の動向を、出典付きでまとめます。
+    新しい動きがある日は「ニュース」、無い日は、端末とAIを組み合わせた介護福祉向けの活用案を「AIからの提案」として載せます。
+  </p>
+  <p class="text-ink-soft text-sm mb-8">
+    ニュースには、公式発表・報道のほか、個人の実践記事（Zenn・Qiita）が含まれます。実践記事は筆者の報告であり、
+    内容の正しさまでは検証していません。「AIからの提案」は、出典のない未検証のアイデアです。
+  </p>
+
+  <ul>
+    {posts.map((post) => (
+      <li>
+        <a href={url(`edge/${post.data.date}/`)} class="list-link">
+          <div class="list-link-meta mb-1">
+            <span class="font-mono tabular-nums">{post.data.date}</span>
+            <span class="ml-2 text-edge font-semibold">{post.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}</span>
+          </div>
+          <div class="list-link-title">{post.data.title}</div>
+          <div class="text-sm text-ink-soft mt-1">{post.data.description}</div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {posts.length === 0 && <p class="text-ink-soft">まだ記事がありません。</p>}
+</BaseLayout>
