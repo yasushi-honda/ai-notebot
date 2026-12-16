@@ -88,3 +88,11 @@ test('edge-rebuild.yml: 失敗 Issue はデプロイ成功後（deploy ジョブ
   assert.match(deployPart, /issues: write/);
   assert.ok(deployPart.indexOf('Deploy to GitHub Pages') < deployPart.indexOf('Close edge digest failure issue if resolved'));
 });
+
+test('edge-rebuild.yml: main 以外のブランチからの手動実行は受け付けない。未来の日付は拒否する', async () => {
+  const yaml = await read('edge-rebuild.yml');
+  assert.match(yaml, /generate:\n(?: {4}#.*\n)+ {4}if: \$\{\{ github\.ref == 'refs\/heads\/main' \}\}/);
+  const resolve = step(yaml, 'Resolve target date');
+  assert.match(resolve, /"\$TARGET_DATE" > "\$\(TZ=Asia\/Tokyo date \+%F\)"/);
+  assert.match(resolve, /未来の日付は指定できません/);
+});

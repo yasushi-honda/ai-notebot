@@ -238,7 +238,7 @@ async function runEdgeStageB(theme, itemsById, generate) {
     schema: STAGE_B_SCHEMA,
     generate,
     postprocess: (r) => ({ ...r, bodyMarkdown: normalizeBoldEmphasis(normalizeLiteralNewlines(r.bodyMarkdown)) }),
-    evaluate: (r) => [...evaluateNewsBody(r.bodyMarkdown, validIds), ...findUnsafeMarkup(r.bodyMarkdown.replace(/<\/?strong>/g, ''))],
+    evaluate: (r) => fixedProblemMessages([...evaluateNewsBody(r.bodyMarkdown, validIds), ...findUnsafeMarkup(r.bodyMarkdown.replace(/<\/?strong>/g, ''))]),
   });
 }
 
@@ -256,6 +256,24 @@ export async function buildNewsSections({ selectedItems, itemsById, generate = g
     minThemes: MIN_THEMES_EDGE,
   });
   return { sections, themes, droppedTitles };
+}
+
+
+/**
+ * 再生成の修正指示に入る問題点を、固定の文言にする。出典チェックの診断には、未引用の文や不正な表記など、
+ * モデルが外部の抜粋から写した文字列がそのまま含まれる。それを「必ず従う修正指示」として隔離の外（次のプロンプトの
+ * 命令の位置）に入れると、外部の文字列が命令として扱われうる。コロン以降（引用部分）と、括弧内の語を落とす。
+ */
+export function fixedProblemMessages(problems) {
+  return problems.map((p) => p.replace(/[:：][\s\S]*$/, '').replace(/（[^）]*）(?=が混入)/, '').trim());
+}
+
+/**
+ * Stage B が実際に引用した脚注 id から、節ごとの出典を求める。Stage A が割り当てた出典のうち、本文で引用されたものだけを
+ * 数える（概要表・frontmatter の出典数が、脚注のリンクと一致するように）。
+ */
+export function citedSections(sections) {
+  return sections.map((s) => ({ ...s, sourceIds: [...extractFootnoteIds(s.bodyMarkdown)] }));
 }
 
 /** セクション群が実際に引用した脚注 id（frontmatter の sourceIds 用） */

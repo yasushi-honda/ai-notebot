@@ -30,6 +30,7 @@ import {
   selectEdgeEditionNews,
   buildNewsSections,
   collectUsedIds,
+  citedSections,
   validateEdgeFrontmatter,
   renderEdgeFrontmatter,
 } from './lib/edge-article.mjs';
@@ -109,7 +110,9 @@ async function main() {
     if (selection.status === 'news') {
       const selectedItems = selection.ids.map((id) => itemsById.get(id));
       console.log(`ニュースモード: ${selectedItems.length}件を採用しました`);
-      const { sections } = await buildNewsSections({ selectedItems, itemsById });
+      const { sections: offered } = await buildNewsSections({ selectedItems, itemsById });
+      // Stage A が割り当てた出典のうち、本文で実際に引用されたものだけを数える（概要表と出典数を脚注に合わせる）
+      const sections = citedSections(offered);
       // メタデータは、出典チェックを通ったセクションから作る（Stage A の見出しが無害化後に重複し、片方だけが
       // 除外されたとき、タイトルで除外すると両方が消えて説明文が空になる）
       const themes = sections.map((s) => ({ title: s.title, angle: s.angle, sourceIds: s.sourceIds }));

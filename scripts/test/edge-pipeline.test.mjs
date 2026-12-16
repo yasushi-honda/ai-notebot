@@ -257,3 +257,17 @@ test('curate-edge: 公開済みのニュース記事は、提案記事で上書�
     await cleanup();
   }
 });
+
+test('build-edge: 概要表と出典数は、Stage A が割り当てた出典ではなく、本文で実際に引用された脚注の件数（脚注のリンクと一致する）', async () => {
+  try {
+    const r = await run('build-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', STUB_EDGE_B: 'cite_first' });
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    const { markdown } = await readPost();
+    // スタブの Stage A は、テーマ甲に2件の出典を割り当てる。本文は先頭の1件だけを引用する
+    const row = markdown.split('\n').find((l) => l.startsWith('| 1 |'));
+    assert.match(row, /\| 1件 \|/, row);
+    assert.ok(!/\| 2件 \|/.test(row), '割り当てた件数（2件）ではなく、引用された件数');
+  } finally {
+    await cleanup();
+  }
+});

@@ -15,7 +15,7 @@
  *     hang（選定の応答を返さず、タイマーでプロセスを生かし続ける＝時間超過の経路）
  * - 独立版（ローカルAI・フィジカルAI）: STUB_EDGE_EDITION=1 のときだけ、EDGE_EDITION_FEEDS の URL にも決定的な RSS を返す
  *   （AI版の旧補足収集が同じ URL を使うため、既定では返さず AI版の golden を変えない）。
- *   Stage A（テーマ分け）・Stage B（本文）の応答: STUB_EDGE_TITLE=evil（見出しに悪意のある記法）/ STUB_EDGE_B=bad（本文が常に不合格）
+ *   Stage A（テーマ分け）・Stage B（本文）の応答: STUB_EDGE_TITLE=evil（見出しに悪意のある記法）/ STUB_EDGE_B=bad（本文が常に不合格）/ cite_first（先頭の出典だけを引用）
  * - STUB_LOG に、Vertex AI へ送ったリクエスト（prompt と temperature）を JSON Lines で追記する。
  */
 import { appendFileSync } from 'node:fs';
@@ -101,6 +101,8 @@ function edgeStageBResponse(prompt) {
   const ids = edgeIds(prompt);
   const cite = ids.map((id) => `[^${id}]`).join('');
   if (process.env.STUB_EDGE_B === 'bad') return { bodyMarkdown: '脚注のない文です。' };
+  // cite_first: 与えられた出典のうち、先頭の1件だけを引用する（Stage A が割り当てた出典の数と、実際の引用数がずれる）
+  if (process.env.STUB_EDGE_B === 'cite_first') return { bodyMarkdown: `導入です[^${ids[0]}]。\n\n次の文です[^${ids[0]}]。` };
   return { bodyMarkdown: `導入です${cite}。\n\n**重要語**について説明します${cite}。` };
 }
 

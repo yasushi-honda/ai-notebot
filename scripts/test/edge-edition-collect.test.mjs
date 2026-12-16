@@ -197,3 +197,18 @@ test('runCollection: collectExtra に対象日と、その始まり（JST 0時�
     await rm(rawDir, { recursive: true, force: true });
   }
 });
+
+test('assessEdgeHealth: 遡れるフィードが1つのサービスだけ・公式/メディアを含まない場合は、過半数でも不健全（過去日に、一部のサービスの新着だけが見える）', () => {
+  // 取得できた5本のうち、遡れる3本が全て Zenn（コミュニティ）。公式・IEEE は新しい項目しか返さない
+  const oneService = [
+    f('z1', 'community', 'zenn', 'ok', 3, true), f('z2', 'community', 'zenn', 'ok', 3, true), f('z3', 'community', 'zenn', 'ok', 3, true),
+    f('o', 'official', 'github', 'ok', 3, false), f('m', 'media', 'ieee', 'ok', 3, false),
+  ];
+  const r = assessEdgeHealth(oneService);
+  assert.equal(r.healthy, false);
+  assert.match(r.reason, /複数のサービスにまたがっていない/);
+  // 遡れるのが2サービス・公式を含むなら健全
+  assert.equal(assessEdgeHealth([f('z1', 'community', 'zenn', 'ok', 3, true), f('o', 'official', 'github', 'ok', 3, true), f('m', 'media', 'ieee', 'ok', 3, false)]).healthy, true);
+  // 遡れるのが2サービスでも、公式・メディアを含まなければ不健全
+  assert.equal(assessEdgeHealth([f('z1', 'community', 'zenn', 'ok', 3, true), f('q1', 'community', 'qiita', 'ok', 3, true), f('o', 'official', 'github', 'ok', 3, false), f('m', 'media', 'ieee', 'ok', 3, false), f('z2', 'community', 'zenn', 'ok', 3, true)]).healthy, false);
+});

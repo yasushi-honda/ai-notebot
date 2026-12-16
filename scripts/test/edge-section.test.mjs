@@ -90,6 +90,10 @@ test('evaluateNewsBody: 閉じていないコードフェンス・脚注の定�
   assert.ok(evaluateNewsBody(`${ok}\n\n[^s-aaaaaaaaaa]: 偽の定義`, ids).some((p) => p.includes('脚注の定義')));
   assert.ok(evaluateNewsBody('導入です<img src=x onerror=alert(1)>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
   assert.ok(evaluateNewsBody('導入です<script>alert(1)</script>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
+  // エスケープされた脚注・インデントされた段落（コードブロック）は、脚注として数えられるのに文字のまま描画される
+  assert.ok(evaluateNewsBody('導入です\\[^s-aaaaaaaaaa\\]。', ids).some((p) => p.includes('エスケープ')));
+  assert.ok(evaluateNewsBody('導入です[^s-aaaaaaaaaa]。\n\n    インデントした段落です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('インデント')));
+  assert.ok(evaluateNewsBody('導入です[^s-aaaaaaaaaa]。\n\n\t段落です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('インデント')));
   // Markdown のリンク・URL・参照式リンクの定義（javascript: を含む）は不合格
   assert.ok(evaluateNewsBody('[詳細](javascript:alert(1))です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
   assert.ok(evaluateNewsBody('[詳細](https://evil.example)です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
