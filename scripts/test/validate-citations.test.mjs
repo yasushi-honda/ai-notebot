@@ -563,3 +563,63 @@ test('validate-citations: --type= （空値）や大文字小文字違いも不�
     );
   }
 });
+
+// --- ローカルAI・フィジカルAI欄（参照カタログ archive.references の解決） ---
+
+test('validate-citations: アーカイブの references にある id（公式情報）は解決済みとして扱われる', async () => {
+  await mkdir(dirname(rawPath), { recursive: true });
+  await mkdir(dirname(postPath), { recursive: true });
+  await writeFile(
+    rawPath,
+    JSON.stringify({ ...archive, references: [{ id: 's-cccccccccc', source: '公式情報', title: '参照', url: 'https://example.com/ref' }] }),
+    'utf8',
+  );
+  try {
+    const md = `---\ntitle: test\n---\n\n## 見出し\n\n本文です[^s-aaaaaaaaaa]。\n\n## ローカルAI・フィジカルAI\n\n- 端末：確認済みの事実です[^s-cccccccccc]。\n\n## この記事の出典\n\n[^s-aaaaaaaaaa]: A\n[^s-cccccccccc]: C\n`;
+    await writeFile(postPath, md, 'utf8');
+    const { stdout } = await execFileAsync('node', [SCRIPT, FIXTURE_DATE]);
+    assert.match(stdout, /unresolved: 0 \/ total: 2/);
+  } finally {
+    await teardown();
+  }
+});
+
+test('validate-citations: references に無い id は従来どおり未解決で exit 1（参照の追加でゲートは緩まない）', async () => {
+  await mkdir(dirname(rawPath), { recursive: true });
+  await mkdir(dirname(postPath), { recursive: true });
+  await writeFile(rawPath, JSON.stringify({ ...archive, references: [{ id: 's-cccccccccc' }] }), 'utf8');
+  try {
+    const md = `---\ntitle: test\n---\n\n## 見出し\n\n本文です[^s-aaaaaaaaaa]。\n\n## ローカルAI・フィジカルAI\n\n- 端末：捏造された事実です[^s-dddddddddd]。\n`;
+    await writeFile(postPath, md, 'utf8');
+    await assert.rejects(
+      () => execFileAsync('node', [SCRIPT, FIXTURE_DATE]),
+      (err) => {
+        assert.equal(err.code, 1);
+        assert.match(err.stderr, /unresolved citations: s-dddddddddd/);
+        return true;
+      },
+    );
+  } finally {
+    await teardown();
+  }
+});
+
+test('validate-citations: 欄の中で脚注のない文（AIの提案文を本文に書いた場合など）は従来どおり exit 1', async () => {
+  await mkdir(dirname(rawPath), { recursive: true });
+  await mkdir(dirname(postPath), { recursive: true });
+  await writeFile(rawPath, JSON.stringify({ ...archive, references: [{ id: 's-cccccccccc' }] }), 'utf8');
+  try {
+    const md = `---\ntitle: test\n---\n\n## 見出し\n\n本文です[^s-aaaaaaaaaa]。\n\n## ローカルAI・フィジカルAI\n\n- 端末：確認済みの事実です[^s-cccccccccc]。\n\n> **AIからの提案（出典なし）**\n>\n> この端末で見守りができます。\n`;
+    await writeFile(postPath, md, 'utf8');
+    await assert.rejects(
+      () => execFileAsync('node', [SCRIPT, FIXTURE_DATE]),
+      (err) => {
+        assert.equal(err.code, 1);
+        assert.match(err.stderr, /裏取り率が100%未満/);
+        return true;
+      },
+    );
+  } finally {
+    await teardown();
+  }
+});

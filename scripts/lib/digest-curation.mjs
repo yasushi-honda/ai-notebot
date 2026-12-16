@@ -413,7 +413,9 @@ export function buildFootnoteDefs(usedIds, itemsById) {
     .map((id) => {
       const item = itemsById.get(id);
       if (!item) return null;
-      return `[^${id}]: [${sanitizeFootnoteTitle(item.title)}](${sanitizeFootnoteUrl(item.url)}) — ${item.source}（${item.publishedAt.slice(0, 10)}）`;
+      // 参照カタログ（公式情報）には公開日が無いため、公開日の代わりに確認日を出す
+      const dateLabel = item.confirmedAt ? `${item.confirmedAt} 確認` : item.publishedAt.slice(0, 10);
+      return `[^${id}]: [${sanitizeFootnoteTitle(item.title)}](${sanitizeFootnoteUrl(item.url)}) — ${item.source}（${dateLabel}）`;
     })
     .filter(Boolean)
     .join('\n');

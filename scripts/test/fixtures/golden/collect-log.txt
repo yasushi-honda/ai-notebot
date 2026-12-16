@@ -5,3 +5,7 @@ data/raw/2097-06-10.json を書き出しました（232件 / 29ソース成功�
 
 ---stderr---
 ✗ API ソース失敗: HTTP 404
+✗ Raspberry Pi News: 取得失敗またはゼロ件
+✗ IEEE Spectrum Robotics: 取得失敗またはゼロ件
+✗ Ollama (GitHub Releases): 取得失敗またはゼロ件
+✗ ローカルAI・フィジカルAI欄: 補足フィードが全て取得できませんでした（欄は作りません）

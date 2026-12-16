@@ -127,3 +127,82 @@ test('curate.mjs: 残るテーマが最小数未満なら exit 1 で記事を書
     await rm(postPath, { force: true });
   }
 });
+
+// --- ローカルAI・フィジカルAI欄（curate.mjs の3経路。実 CLI・スタブ LLM で end-to-end） ---
+
+import { buildReferences } from '../lib/edge-topics.mjs';
+
+function edgeFixtureArchive(edgeStatus = 'ok') {
+  const archive = curateFixtureArchive();
+  const edgeItems = [1, 2].map((n) => ({
+    id: `s-e${String(n).padStart(9, '0')}`,
+    source: 'Edgeソース',
+    sourceType: 'edge',
+    title: `エッジ候補${n}`,
+    url: `https://edge.example.test/e${n}`,
+    publishedAt: `${CURATE_DATE}T0${n}:00:00.000Z`,
+    summary: `エッジ候補${n}の概要`,
+  }));
+  return { ...archive, references: buildReferences(), edgeStatus, items: [...archive.items, ...edgeItems] };
+}
+
+async function runEdgeCurate(archive, env = {}) {
+  const rawPath = join(ROOT, 'data', 'raw', `${CURATE_DATE}.json`);
+  const postPath = join(ROOT, 'site', 'src', 'content', 'posts', `${CURATE_DATE}.md`);
+  const logPath = join(tmpdir(), `curate-edge-${process.pid}-${Math.random().toString(36).slice(2)}.jsonl`);
+  try {
+    await mkdir(dirname(rawPath), { recursive: true });
+    await writeFile(rawPath, JSON.stringify(archive, null, 2), 'utf8');
+    const r = await run('curate.mjs', [CURATE_DATE], { GEMINI_ACCESS_TOKEN: 'stub', STUB_LOG: logPath, ...env });
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    const post = await readFile(postPath, 'utf8');
+    const prompts = (await readFile(logPath, 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
+    // 公開前ゲート（validate-citations.mjs。変更していない既存のゲート）もそのまま通ること
+    const gate = await run('validate-citations.mjs', [CURATE_DATE], {});
+    return { post, prompts, stdout: r.stdout, stderr: r.stderr, gate };
+  } finally {
+    await rm(rawPath, { force: true });
+    await rm(postPath, { force: true });
+    await rm(logPath, { force: true });
+  }
+}
+
+const EDGE_HEADING_LINE = '## ローカルAI・フィジカルAI';
+
+test('curate.mjs: ローカルAI欄 ニュースモード — 欄が末尾に付き、公開前ゲートを通り、Stage A の入力は従来と同じ', async () => {
+  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'news' });
+  assert.equal(r.post.split('\n').filter((l) => l === EDGE_HEADING_LINE).length, 1);
+  assert.match(r.post, /^edgeSection: \{"mode":"news"/m);
+  assert.doesNotMatch(r.post, /^edgeProposal:/m);
+  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
+  // Stage A（最初のリクエスト）は、edge 項目が無かった従来の golden と同じプロンプト
+  const golden = JSON.parse(await readFile(join(GOLDEN_DIR, 'curate-llm-requests.json'), 'utf8'));
+  assert.equal(r.prompts[0].prompt, golden[0].prompt, 'edge 項目は Stage A の候補に混ざらない');
+});
+
+test('curate.mjs: ローカルAI欄 提案モード（候補はあるが採用ゼロ）— アイデアは frontmatter、本文は脚注つきの事実だけ、ゲートを通る', async () => {
+  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'none' });
+  assert.match(r.post, /^edgeSection: \{"mode":"proposal"/m);
+  const line = r.post.split('\n').find((l) => l.startsWith('edgeProposal: '));
+  assert.ok(line, 'edgeProposal が frontmatter にある');
+  const proposal = JSON.parse(line.slice('edgeProposal: '.length));
+  assert.equal(proposal.title, '音声メモから記録の下書きを作る');
+  const body = r.post.slice(r.post.indexOf(EDGE_HEADING_LINE));
+  assert.ok(!body.includes(proposal.summary), 'アイデアの文は記事本文に入らない');
+  assert.match(r.post, /— 公式情報（2026-12-16 確認）/, '参照の脚注定義は公開日でなく確認日を出す');
+  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
+});
+
+test('curate.mjs: ローカルAI欄 欄なし — 選定が failed のとき提案に流さず欄を省略し、本体は従来どおり公開してゲートを通る', async () => {
+  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'failed' });
+  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
+  assert.doesNotMatch(r.post, /^edgeSection:/m);
+  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
+});
+
+test('curate.mjs: ローカルAI欄 欄なし — 補足収集が failed のアーカイブでは、欄の LLM を一度も呼ばない', async () => {
+  const r = await runEdgeCurate(edgeFixtureArchive('failed'));
+  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
+  assert.ok(!r.prompts.some((p) => p.prompt.includes('## ローカルAI・フィジカルAI候補一覧') || p.prompt.includes('## 提案の条件')));
+  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
+});

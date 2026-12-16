@@ -31,7 +31,9 @@ try {
   process.exit(1);
 }
 
-const items = data.items ?? [];
+// ローカルAI・フィジカルAI欄の補足項目（sourceType: 'edge'）は本体のしきい値に数えない。
+// 数えると、本体が基準未満の日でも補足分で通ってしまう（collect-core の supplement と同じ方針）。
+const items = (data.items ?? []).filter((i) => i.sourceType !== 'edge');
 const uniqueSources = new Set(items.map((i) => i.source));
 
 const sourcesOk = uniqueSources.size >= MIN_SOURCES;

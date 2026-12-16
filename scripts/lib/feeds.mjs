@@ -67,6 +67,24 @@ export const RSS_FEEDS = [
   { source: 'はてなブックマーク (IT)', category: 'japanese', urls: ['https://b.hatena.ne.jp/hotentry/it.rss'] },
 ];
 
+/**
+ * 「ローカルAI・フィジカルAI」欄用の補足フィード（collect.mjs の supplement が取得する）。
+ * 本体の RSS_FEEDS とは別枠で、成功ソース数・候補件数のしきい値には数えない。
+ * 2026-12-16 に fetchFeed 経由で疎通確認（直近の記事は 12-14〜12-16、全件に要約あり）。
+ *
+ * 除外した候補と理由（2026-12-16 時点）:
+ * - The Robot Report・ロボスタ・M5Stack ニュース: fetchFeed 経由でゼロ件（フィード形式が合わない、または取得不可）
+ * - llama.cpp のリリース Atom: ほぼ毎日ビルド番号だけのリリースが出てノイズになるため見送り（Ollama のみ採用）
+ * - NVIDIA Developer Blog: 100件規模で AI 全般を含み、欄の主題に絞れないため見送り
+ * - Hackaday: AI が主題でない工作記事が大半で、採用条件に合う記事が少ないため見送り
+ */
+/** @type {Array<{source: string, category: 'vendor'|'media'|'japanese'|'official', urls: string[]}>} */
+export const EDGE_FEEDS = [
+  { source: 'Raspberry Pi News', category: 'vendor', urls: ['https://www.raspberrypi.com/news/feed/'] },
+  { source: 'IEEE Spectrum Robotics', category: 'media', urls: ['https://spectrum.ieee.org/feeds/topic/robotics.rss'] },
+  { source: 'Ollama (GitHub Releases)', category: 'vendor', urls: ['https://github.com/ollama/ollama/releases.atom'] },
+];
+
 /** arXiv の対象カテゴリ */
 export const ARXIV_CATEGORIES = ['cs.AI', 'cs.CL', 'cs.LG'];
 

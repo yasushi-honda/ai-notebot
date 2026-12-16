@@ -942,3 +942,49 @@ li:last-child > .list-link {
 .prose-security .sec-glossary li:last-child {
   margin-bottom: 0;
 }
+
+/*
+ * AIトレンド版「ローカルAI・フィジカルAI」欄の「AIからの提案」の囲み
+ * （site/src/lib/rehype-edge-proposal.mjs が脚注セクションの直前に差し込む）。
+ * 出典のない文は本文ではなくこの囲みの中だけに現れるため、破線の枠と地色で本文と区別する。
+ * 対象は .edge-proposal のみ（.prose-post は週刊・セキュリティ版と共用のため触らない）。
+ */
+.edge-proposal {
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  border: 1.5px dashed var(--color-rule-strong);
+  border-left: 4px solid var(--color-care);
+  background: var(--color-paper-deep);
+  border-radius: 4px;
+}
+.edge-proposal-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-care);
+}
+.edge-proposal h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+.edge-proposal h4 {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.9rem;
+}
+.edge-proposal p {
+  margin: 0.4rem 0;
+}
+.edge-proposal ol {
+  margin: 0.3rem 0 0.6rem;
+  padding-left: 1.4rem;
+}
+.edge-proposal-meta {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+.edge-proposal-note {
+  margin-top: 0.8rem;
+  font-size: 12px;
+  color: var(--color-ink-soft);
+}

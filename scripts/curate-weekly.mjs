@@ -123,9 +123,15 @@ export async function collectWeeklyPool({ dates, readPostMarkdown, readRawArchiv
 
     presentDates.push(date);
     dailyThemes.push({ date, themeTitles });
-    for (const id of sourceIds) wantedIds.add(id);
 
     const archive = await readRawArchive(date);
+    // 日次のローカルAI・フィジカルAI欄が引用した参照カタログ（公式情報）は、ニュースではないので
+    // 週次の候補にしない。archive.references にある id は解決済みとして扱い、未解決の警告にも
+    // 候補上限（poolIds の切り詰め）にも影響させない。欄で引用した edge ニュース（archive.items 側）は
+    // 通常の候補になり得る
+    const referenceIds = new Set((archive?.references ?? []).map((r) => r.id));
+    for (const id of sourceIds) if (!referenceIds.has(id)) wantedIds.add(id);
+
     for (const item of archive?.items ?? []) {
       if (wantedIds.has(item.id) && !itemsById.has(item.id)) {
         itemsById.set(item.id, item);

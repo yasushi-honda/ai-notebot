@@ -10,6 +10,8 @@
  *     Stage B は「見出し『…』」のテーマ名で振る舞いを変える。
  *       テーマ名に「再生成」を含む: 初回は脚注のない文を返し（再生成ループを通す）、修正指示付きの2回目で正常に返す
  *       テーマ名に「除外」を含む: 常に脚注のない文を返す（再生成を使い切ってテーマが除外される）
+ * - ローカルAI・フィジカルAI欄（AI 版）: 候補一覧つきの選定プロンプトと「## 提案の条件」の提案プロンプトに応答する。
+ *     STUB_EDGE=news（既定: 先頭2件を採用）/ none（0件→提案モード）/ failed（存在しない id だけ）
  * - STUB_LOG に、Vertex AI へ送ったリクエスト（prompt と temperature）を JSON Lines で追記する。
  */
 import { appendFileSync } from 'node:fs';
@@ -72,6 +74,25 @@ function securityStageBResponse(prompt) {
   return { bodyMarkdown: body, ...headline, actions, terms };
 }
 
+/** ローカルAI・フィジカルAI欄の選定。STUB_EDGE で採用の有無を切り替える */
+function edgeSelectResponse(prompt) {
+  const ids = [...prompt.matchAll(/^(s-[0-9a-f]+) \[/gm)].map((m) => m[1]);
+  const mode = process.env.STUB_EDGE ?? 'news';
+  if (mode === 'none') return { selected: [] };
+  if (mode === 'failed') return { selected: [{ id: 's-ffffffffff', reason: '実在しない' }] };
+  return { selected: ids.slice(0, 2).map((id) => ({ id, reason: '採用' })) };
+}
+
+function edgeProposalResponse() {
+  return {
+    title: '音声メモから記録の下書きを作る',
+    summary: '申し送りの音声メモを、端末の中だけで文字にして、記録の下書きとして整える使い方です。',
+    steps: ['架空の利用者の申し送りを、ダミーの文章で用意する', 'ダミーの音声を文字にする', '出てきた文章を人が読んで直す'],
+    humanCheck: '固有名詞や数値の聞き間違いがないか、必ず職員が確認します。',
+    privacyNote: '音声は端末内で処理し、外部へ送りません。利用者や家族の同意を得てから使います。',
+  };
+}
+
 function stageBResponse(prompt) {
   const title = prompt.match(/見出し「(.+?)」/)?.[1] ?? '';
   const ids = [...prompt.matchAll(/^(s-[0-9a-f]+) \[/gm)].map((m) => m[1]);
@@ -94,9 +115,13 @@ globalThis.fetch = async (url, init = {}) => {
     }
     const payload = prompt.includes('## すぐできる対策（actions）のルール')
       ? securityStageBResponse(prompt)
-      : prompt.includes('## 参照可能な一次情報')
-        ? stageBResponse(prompt)
-        : stageAResponse(prompt);
+      : prompt.includes('## ローカルAI・フィジカルAI候補一覧')
+        ? edgeSelectResponse(prompt)
+        : prompt.includes('## 提案の条件')
+          ? edgeProposalResponse()
+          : prompt.includes('## 参照可能な一次情報')
+            ? stageBResponse(prompt)
+            : stageAResponse(prompt);
     return jsonResponse({ candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }] });
   }
   const feedIndex = RSS_FEEDS.findIndex((f) => f.urls.includes(u));

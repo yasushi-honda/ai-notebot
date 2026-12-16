@@ -26,6 +26,21 @@ const posts = defineCollection({
     /** 本文の脚注が引用する出典 id（data/raw/<date>.json の id と対応） */
     sourceIds,
     heroImagePrompt: z.string().optional(),
+    /** ローカルAI・フィジカルAI欄（任意）。mode は news（出典つきのニュース）か proposal（AIからの提案） */
+    edgeSection: z.object({ mode: z.enum(['news', 'proposal']), title: z.string() }).optional(),
+    /** 提案モードの「AIからの提案」本体。記事本文には入れず、site/src/lib/rehype-edge-proposal.mjs が囲みとして描画する */
+    edgeProposal: z
+      .object({
+        comboKey: z.string(),
+        tools: z.array(z.string()).default([]),
+        scene: z.string().optional(),
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        steps: z.array(z.string().min(1)).min(1),
+        humanCheck: z.string().min(1),
+        privacyNote: z.string().min(1),
+      })
+      .optional(),
   }),
 });
 

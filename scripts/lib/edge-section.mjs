@@ -1,0 +1,379 @@
+/**
+ * 「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾）の生成。
+ *
+ * 3つの結果がある（curate.mjs はどれでも本体の記事を公開する）:
+ *   - ニュースモード: 端末系の候補から採用したニュースを、本体と同じ「全文に脚注」の規則で書く
+ *   - 提案モード: 採用ニュースが正常に0件だった日に、端末×介護福祉の活用案を提案する
+ *   - 欄なし（null）: 補足収集の失敗・旧アーカイブ・選定/生成の失敗。提案モードには流さない
+ *
+ * 提案モードの設計（出典ゲート citation-gate.mjs は一切変えない）:
+ *   - 記事本文（Markdown）に入れるのは、参照カタログの事実を脚注つきで機械描画した文だけ
+ *   - AI が書くアイデア（題名・概要・手順・人が確認する箇所・プライバシーの注意）は frontmatter の
+ *     edgeProposal に構造化データとして持たせ、サイト側（rehype-edge-proposal.mjs）が
+ *     「AIからの提案（出典なし・未検証）」の囲みとして描画する。本文には出典のない文が入らない
+ *   - アイデアの自由文には、数字・URL・脚注・端末名やソフト名を書かせない（evaluateProposal）。
+ *     端末・ソフトの名前と事実は、カタログから機械的に出す
+ */
+
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { generateText } from './vertex.mjs';
+import {
+  CITATION_RULES,
+  FAITHFULNESS_RULES,
+  FORMAT_RULES,
+  formatCandidateList,
+  normalizeLiteralNewlines,
+  normalizeBoldEmphasis,
+  evaluateStageBCitations,
+  findUncitedListItems,
+  generateWithCitationRetry,
+  StageBExhaustedError,
+} from './digest-curation.mjs';
+import { findSimplifiedChinese, findChineseOnlyTerms } from './style-guard.mjs';
+import { parseFrontmatter } from './frontmatter.mjs';
+import { isEdgeItem, pickProposalCombo } from './edge-topics.mjs';
+
+export const EDGE_HEADING = 'ローカルAI・フィジカルAI';
+export const MAX_EDGE_NEWS = 4;
+export const RECENT_PROPOSAL_DAYS = 14;
+
+const FOOTNOTE_PATTERN = /\[\^(s-[0-9a-f]+)\]/g;
+
+export function extractFootnoteIds(markdown) {
+  return new Set([...markdown.matchAll(FOOTNOTE_PATTERN)].map((m) => m[1]));
+}
+
+/** 本体の記事で既に引用した出典を除き、端末系の候補（補足フィードの項目と、キーワードに当たる本体候補）を返す。 */
+export function edgeCandidates(items, usedIds = new Set()) {
+  return items.filter(
+    (i) => i.sourceType !== 'reference' && !usedIds.has(i.id) && (i.sourceType === 'edge' || isEdgeItem(i)),
+  );
+}
+
+const SELECT_SCHEMA = {
+  type: 'object',
+  properties: {
+    selected: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string', description: '採用する候補の id（候補一覧に実在するものだけ）' },
+          reason: { type: 'string', description: '採用理由（1文）' },
+        },
+        required: ['id', 'reason'],
+      },
+    },
+  },
+  required: ['selected'],
+};
+
+/**
+ * 端末系の候補から、欄に載せるニュースを0〜MAX_EDGE_NEWS件選ぶ。
+ * 戻りの status: 'news'（1件以上）/ 'none'（候補が無い、または正常に0件を選んだ）/
+ * 'failed'（応答が壊れている、存在しない id しか無い）。failed は提案モードに流さない。
+ */
+export async function selectEdgeNews({ candidates, mainTitles = [], generate = generateText }) {
+  if (candidates.length === 0) return { status: 'none', ids: [] };
+
+  const prompt = [
+    'あなたはAI業界の動向を横断的に見る日本語テックブログの編集者です。',
+    '以下は、ローカルAI（端末内での推論）とフィジカルAI（ロボットなど実世界で動くAI）の話題の候補です。',
+    `読者に伝える価値のあるニュースを 0〜${MAX_EDGE_NEWS} 件選び、候補の id と採用理由を返してください。`,
+    '',
+    '## 採用条件（全て満たすものだけ）',
+    '- ローカルAI または フィジカルAI が記事の主題である（端末名やロボットという語が出るだけでは採用しない）',
+    '- 読者に伝えるべき新機能・変更・活用事例が、候補の概要から確認できる',
+    '- 軽微なバージョン更新、AIが主題でない工作記事、告知だけの記事は採用しない',
+    '- 本日の本編で扱った話題（下の一覧）と同じ発表の再掲は採用しない',
+    '- 条件を満たす候補が無ければ、selected は空配列にする（無理に選ばない）',
+    '',
+    '## 本日の本編で扱った見出し',
+    mainTitles.length > 0 ? mainTitles.map((t) => `- ${t}`).join('\n') : '- （なし）',
+    '',
+    '## ローカルAI・フィジカルAI候補一覧',
+    formatCandidateList(candidates),
+  ].join('\n');
+
+  let parsed;
+  try {
+    parsed = JSON.parse(await generate({ prompt, responseSchema: SELECT_SCHEMA, temperature: 0.2 }));
+  } catch (err) {
+    console.warn(`  ⚠ ローカルAI欄: ニュースの選定に失敗しました: ${err.message}`);
+    return { status: 'failed', ids: [] };
+  }
+  if (!Array.isArray(parsed?.selected)) return { status: 'failed', ids: [] };
+  if (parsed.selected.length === 0) return { status: 'none', ids: [] };
+
+  const valid = new Set(candidates.map((c) => c.id));
+  const ids = [...new Set(parsed.selected.map((s) => s?.id).filter((id) => valid.has(id)))].slice(0, MAX_EDGE_NEWS);
+  return ids.length > 0 ? { status: 'news', ids } : { status: 'failed', ids: [] };
+}
+
+const NEWS_SCHEMA = {
+  type: 'object',
+  properties: {
+    bodyMarkdown: {
+      type: 'string',
+      description:
+        'この欄の本文（Markdown、400〜800字、2〜4個の短い段落。段落の間は本物の空行を1行）。' +
+        '全ての文の文末に [^s-<id>] 形式の脚注を付け、与えられたid以外は使わない。見出し(#)・引用(>)は含めない。',
+    },
+  },
+  required: ['bodyMarkdown'],
+};
+
+/** ニュースモードの本文の問題点（出典チェックに加え、提案ブロックを偽装できる引用行を禁止する）。 */
+export function evaluateNewsBody(bodyMarkdown, validIds) {
+  const problems = evaluateStageBCitations(bodyMarkdown, validIds);
+  if (/^\s*>/m.test(bodyMarkdown)) problems.push('引用（> で始まる行）は使わないでください');
+  if (/^\s*#/m.test(bodyMarkdown)) problems.push('見出し（# で始まる行）は含めないでください');
+  const uncitedItems = findUncitedListItems(bodyMarkdown);
+  if (uncitedItems.length > 0) {
+    problems.push(`箇条書きの行末に脚注がありません: ${uncitedItems.map((l) => l.slice(0, 60)).join(' | ')}`);
+  }
+  return problems;
+}
+
+async function generateNewsBody({ ids, itemsById, generate }) {
+  const items = ids.map((id) => itemsById.get(id)).filter(Boolean);
+  const validIds = new Set(ids);
+  const theme = { title: EDGE_HEADING };
+  const buildPrompt = (extra) =>
+    [
+      'あなたはAI業界の動向を横断的に見る日本語テックブログの筆者です。',
+      `見出し「${EDGE_HEADING}」（ローカルAI・フィジカルAIの新着）について、以下の一次情報だけを根拠に本文を書いてください。`,
+      '',
+      '## 執筆ルール',
+      '- 400〜800字。Markdown本文のみ（見出し記号・引用記号は含めない）',
+      '- 2〜4個の短い段落に分け、段落と段落の間は空行を1行入れる',
+      ...CITATION_RULES,
+      ...FAITHFULNESS_RULES,
+      '- ノンエンジニアにも伝わる平易な日本語。専門用語は短く補足する',
+      ...FORMAT_RULES,
+      extra.length > 0 ? `\n## 重要な修正指示（前回の生成の問題点。必ず修正すること）\n${extra.map((n) => `- ${n}`).join('\n')}` : '',
+      '',
+      '## 参照可能な一次情報',
+      formatCandidateList(items),
+    ].join('\n');
+
+  return generateWithCitationRetry({
+    theme,
+    buildPrompt,
+    schema: NEWS_SCHEMA,
+    generate,
+    postprocess: (r) => ({ ...r, bodyMarkdown: normalizeBoldEmphasis(normalizeLiteralNewlines(r.bodyMarkdown)) }),
+    evaluate: (r) => evaluateNewsBody(r.bodyMarkdown, validIds),
+  });
+}
+
+// --- 提案モード ---
+
+const PROPOSAL_SCHEMA = {
+  type: 'object',
+  properties: {
+    title: { type: 'string', description: '提案の題名（日本語、25字前後）' },
+    summary: { type: 'string', description: 'どんな場面で何を助けるか（日本語、80〜160字）' },
+    steps: {
+      type: 'array',
+      items: { type: 'string' },
+      description: '架空のデータで安全に試せる手順（3〜5個。1個は1文）',
+    },
+    humanCheck: { type: 'string', description: '人が必ず確認する箇所（1〜2文）' },
+    privacyNote: { type: 'string', description: 'プライバシー・同意についての注意（1〜2文）' },
+  },
+  required: ['title', 'summary', 'steps', 'humanCheck', 'privacyNote'],
+};
+
+/** 自由文に書かせない端末・ソフト・事業者の名前（名前と事実はカタログから機械的に出す）。 */
+const FORBIDDEN_NAMES =
+  /M5Stack|CoreS3|ESP32|Ollama|whisper|Raspberry|ラズベリー|Gemini|Android|アンドロイド|iPhone|iOS|OpenAI|Llama|GPT|Jetson|Qwen|Gemma/i;
+
+/**
+ * 提案（LLM の構造化出力）の問題点を返す純関数。空配列なら採用できる。
+ * @param {object} idea title/summary/steps/humanCheck/privacyNote
+ * @param {{usesCamera: boolean, usesMic: boolean}} combo
+ * @param {{recentTitles?: string[]}} [opts]
+ */
+export function evaluateProposal(idea, combo, { recentTitles = [] } = {}) {
+  const problems = [];
+  const isText = (v) => typeof v === 'string' && v.trim().length > 0;
+  for (const key of ['title', 'summary', 'humanCheck', 'privacyNote']) {
+    if (!isText(idea?.[key])) problems.push(`${key} が空です`);
+  }
+  const steps = Array.isArray(idea?.steps) ? idea.steps : [];
+  if (steps.length < 3 || steps.length > 5 || !steps.every(isText)) {
+    problems.push('steps は空でない文字列を3〜5個にしてください');
+  }
+  if (problems.length > 0) return problems;
+
+  const text = [idea.title, idea.summary, ...steps, idea.humanCheck, idea.privacyNote].join('\n');
+  if (/[0-9０-９]/.test(text)) problems.push('数字（算用数字・全角数字）を含めないでください。性能・価格・台数などの数値は書かない');
+  if (/https?:\/\/|www\./i.test(text)) problems.push('URL を含めないでください');
+  if (/\[\^/.test(text)) problems.push('脚注（[^…]）を含めないでください');
+  const chinese = [...findSimplifiedChinese(text), ...findChineseOnlyTerms(text)];
+  if (chinese.length > 0) problems.push(`中国語（${chinese.join('、')}）が混入しています`);
+  const names = text.match(FORBIDDEN_NAMES);
+  if (names) problems.push(`端末・ソフトの名前（${names[0]}）を書かないでください。「この端末」「このソフト」と呼ぶ`);
+  if (!/架空|ダミー|仮のデータ/.test(steps.join('\n'))) {
+    problems.push('手順は、実際の利用者の情報を使わず、架空のデータで試す形にし、「架空」または「ダミー」と明記してください');
+  }
+  if (combo.usesCamera || combo.usesMic) {
+    if (!/端末内/.test(idea.privacyNote) || !/同意/.test(idea.privacyNote)) {
+      problems.push('カメラ・マイクを使う案なので、privacyNote に「端末内」で完結させることと、本人・家族の「同意」を必ず書いてください');
+    }
+  }
+  if (recentTitles.includes(idea.title.trim())) problems.push('直近の提案と同じ題名です。別の切り口にしてください');
+  return problems;
+}
+
+/** 提案の前提となる事実を、カタログの文から脚注つきで機械描画する（LLM は関与しない）。 */
+export function renderProposalFacts(combo, references) {
+  const byKey = new Map(references.map((r) => [r.key, r]));
+  const refs = [combo.deviceKey, combo.runtimeKey].filter(Boolean).map((k) => byKey.get(k));
+  if (refs.some((r) => !r)) return null; // 旧アーカイブ等でカタログが揃っていない
+  const lines = refs.map((r) => `- ${r.label}：${r.fact}[^${r.id}]。`);
+  return { markdown: lines.join('\n'), usedIds: new Set(refs.map((r) => r.id)), labels: refs.map((r) => r.label) };
+}
+
+function buildProposalPrompt(combo, factRefs, extra) {
+  return [
+    'あなたは介護・福祉の現場に詳しい日本語テックブログの編集者です。',
+    '次の「端末とAIの組み合わせ」と「場面」について、現場の職員が安全に試せる活用案を1つ提案してください。',
+    '',
+    '## 提案の条件',
+    `- 場面: ${combo.scene}`,
+    '- 端末・ソフトの名前（製品名・事業者名・モデル名）は一切書かない。「この端末」「このソフト」と呼ぶ',
+    '- 数字・URL・脚注は書かない。性能・価格・対応可否の断定もしない（それらは別に、確認済みの事実として掲載される）',
+    '- 手順は、実際の利用者の情報を使わず、架空のデータ（ダミー）で試す形にし、手順の中に「架空」または「ダミー」と書く',
+    '- AIの出力は下書きであり、人が必ず確認する前提で書く',
+    ...(combo.usesCamera || combo.usesMic
+      ? ['- 利用者の映像や音声に触れる案なので、privacyNote に「端末内」で完結させること（外部に送らない）と、本人・家族の「同意」を必ず書く']
+      : []),
+    '- 本文は自然な日本語のみ。専門用語は短く補足する',
+    extra.length > 0 ? `\n## 重要な修正指示（前回の生成の問題点。必ず修正すること）\n${extra.map((n) => `- ${n}`).join('\n')}` : '',
+    '',
+    '## 前提（参考。本文に写さない）',
+    ...factRefs.map((r) => `- ${r.label}: ${r.fact}`),
+  ].join('\n');
+}
+
+async function generateProposal({ combo, references, recentTitles, generate }) {
+  const facts = renderProposalFacts(combo, references);
+  if (!facts) return null;
+  const byKey = new Map(references.map((r) => [r.key, r]));
+  const factRefs = [combo.deviceKey, combo.runtimeKey].filter(Boolean).map((k) => byKey.get(k));
+
+  const idea = await generateWithCitationRetry({
+    theme: { title: '提案' },
+    buildPrompt: (extra) => buildProposalPrompt(combo, factRefs, extra),
+    schema: PROPOSAL_SCHEMA,
+    generate,
+    temperature: 0.7,
+    postprocess: (r) => r,
+    evaluate: (r) => evaluateProposal(r, combo, { recentTitles }),
+  });
+  return { idea, facts };
+}
+
+/**
+ * 直近 days 日の記事から、提案の履歴（組み合わせの key と題名）を読む。
+ * edgeProposal は frontmatter に1行 JSON で入っているため、軽量パーサ parseFrontmatter で読める。
+ */
+export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_PROPOSAL_DAYS }) {
+  const comboKeys = [];
+  const titles = [];
+  let files;
+  try {
+    files = await readdir(postsDir);
+  } catch {
+    return { comboKeys, titles };
+  }
+  const target = new Date(`${dateStr}T00:00:00Z`).getTime();
+  for (const f of files.sort()) {
+    const m = f.match(/^(\d{4}-\d{2}-\d{2})\.md$/);
+    if (!m) continue;
+    const t = new Date(`${m[1]}T00:00:00Z`).getTime();
+    if (!(t < target && t >= target - days * 86_400_000)) continue;
+    try {
+      const { frontmatter } = parseFrontmatter(await readFile(join(postsDir, f), 'utf8'));
+      const p = frontmatter.edgeProposal;
+      if (p && typeof p === 'object') {
+        if (typeof p.comboKey === 'string') comboKeys.push(p.comboKey);
+        if (typeof p.title === 'string') titles.push(p.title);
+      }
+    } catch {
+      // 読めない記事は履歴に使わない（欄の生成は続ける）
+    }
+  }
+  return { comboKeys, titles };
+}
+
+/**
+ * 欄を作る。null は「欄なし」（本体の記事はそのまま公開する）。
+ *
+ * @param {object} opts
+ * @param {object} opts.archive data/raw/<date>.json（references・edgeStatus を持つ）
+ * @param {Map<string, object>} opts.itemsById 収集アーカイブの項目（参照カタログは含めない）
+ * @param {Set<string>} opts.usedIds 本体の記事が既に引用した出典 id
+ * @param {string[]} opts.mainTitles 本体のテーマ見出し
+ * @param {string} opts.dateStr
+ * @param {{comboKeys: string[], titles: string[]}} opts.history 直近の提案履歴
+ * @returns {Promise<null | {mode: 'news'|'proposal', title: string, markdown: string, usedIds: Set<string>, proposal: object|null}>}
+ */
+export async function buildEdgeSection({ archive, itemsById, usedIds, mainTitles, dateStr, history, generate = generateText }) {
+  if (archive.edgeStatus !== 'ok' || !Array.isArray(archive.references)) {
+    console.log(`ローカルAI・フィジカルAI欄: 補足収集の状態が ${archive.edgeStatus ?? '（なし）'} のため欄を作りません`);
+    return null;
+  }
+
+  const candidates = edgeCandidates([...itemsById.values()], usedIds);
+  const selection = await selectEdgeNews({ candidates, mainTitles, generate });
+  if (selection.status === 'failed') return null;
+
+  try {
+    if (selection.status === 'news') {
+      const { bodyMarkdown } = await generateNewsBody({ ids: selection.ids, itemsById, generate });
+      console.log(`ローカルAI・フィジカルAI欄: ニュースモード（${selection.ids.length}件）`);
+      return {
+        mode: 'news',
+        title: `採用ニュース${selection.ids.length}件`,
+        markdown: `## ${EDGE_HEADING}\n\n${bodyMarkdown}`,
+        usedIds: extractFootnoteIds(bodyMarkdown),
+        proposal: null,
+      };
+    }
+
+    const combo = pickProposalCombo(dateStr, history.comboKeys);
+    const generated = await generateProposal({ combo, references: archive.references, recentTitles: history.titles, generate });
+    if (!generated) {
+      console.warn('  ⚠ ローカルAI欄: 参照カタログが揃っていないため提案を作りません');
+      return null;
+    }
+    const { idea, facts } = generated;
+    console.log(`ローカルAI・フィジカルAI欄: 提案モード（${combo.key}）`);
+    return {
+      mode: 'proposal',
+      title: idea.title.trim(),
+      markdown: `## ${EDGE_HEADING}\n\n${facts.markdown}`,
+      usedIds: facts.usedIds,
+      proposal: {
+        comboKey: combo.key,
+        tools: facts.labels,
+        scene: combo.scene,
+        title: idea.title.trim(),
+        summary: idea.summary.trim(),
+        steps: idea.steps.map((s) => s.trim()),
+        humanCheck: idea.humanCheck.trim(),
+        privacyNote: idea.privacyNote.trim(),
+      },
+    };
+  } catch (err) {
+    // 再生成を使い切った（StageBExhaustedError）場合も、API 障害等も、欄だけを省略して本体は公開する
+    const kind = err instanceof StageBExhaustedError ? '品質基準を満たせませんでした' : err.message;
+    console.warn(`  ⚠ ローカルAI・フィジカルAI欄を省略します: ${kind}`);
+    return null;
+  }
+}

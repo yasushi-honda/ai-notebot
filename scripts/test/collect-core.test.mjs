@@ -279,3 +279,79 @@ test('selectCandidates: 直近7日に youtu.be で既出の動画は、公式フ
   });
   assert.equal(out.length, 0);
 });
+
+// --- 補足収集（supplement: ローカルAI・フィジカルAI欄） ---
+
+const supItem = (n) => ({ id: `s-sup${n}`, source: 'Edge', sourceType: 'edge', title: `e${n}`, url: `https://edge.test/p${n}`, publishedAt: '2099-03-10T10:00:00.000Z', summary: '' });
+
+test('runCollection: 補足項目はしきい値に数えない（本体が1件不足なら補足が何件あっても ok:false で何も書かない）', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    const profile = profileWith(rawDir, [item(1)], {
+      minTotalItems: 2, // 本体は1件で不足
+      supplement: async () => ({ items: [supItem(1), supItem(2), supItem(3)], payload: { edgeStatus: 'ok' } }),
+    });
+    const r = await runCollection(profile, '2099-03-10');
+    assert.equal(r.ok, false);
+    assert.equal(await exists(join(rawDir, '2099-03-10.json')), false);
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});
+
+test('runCollection: しきい値ちょうどの本体に補足を足して書き出し、payload を最上位に、count と sourceSuccessCount は本体のまま', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    const profile = profileWith(rawDir, [item(1), item(2)], {
+      minTotalItems: 2, // 本体はちょうど2件
+      supplement: async () => ({ items: [supItem(1)], payload: { references: [{ id: 's-ref1' }], edgeStatus: 'ok' } }),
+    });
+    const r = await runCollection(profile, '2099-03-10');
+    assert.equal(r.ok, true);
+    assert.equal(r.count, 2, '戻り値の count は本体の件数');
+    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
+    assert.equal(archive.sourceSuccessCount, 1, '補足は成功ソース数に数えない');
+    assert.equal(archive.items.length, 3);
+    assert.equal(archive.items.at(-1).sourceType, 'edge');
+    assert.equal(archive.edgeStatus, 'ok');
+    assert.deepEqual(archive.references, [{ id: 's-ref1' }]);
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});
+
+test('runCollection: 補足収集が例外でも本体は成功し、supplementFailurePayload を書く', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    const profile = profileWith(rawDir, [item(1), item(2)], {
+      supplement: async () => {
+        throw new Error('boom');
+      },
+      supplementFailurePayload: { references: [], edgeStatus: 'failed' },
+    });
+    const r = await runCollection(profile, '2099-03-10');
+    assert.equal(r.ok, true);
+    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
+    assert.equal(archive.edgeStatus, 'failed');
+    assert.equal(archive.items.length, 2);
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});
+
+test('runCollection: 補足収集が時間上限を超えても本体は成功する', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    const profile = profileWith(rawDir, [item(1), item(2)], {
+      supplement: () => new Promise(() => {}), // 終わらない
+      supplementTimeoutMs: 20,
+      supplementFailurePayload: { edgeStatus: 'failed' },
+    });
+    const r = await runCollection(profile, '2099-03-10');
+    assert.equal(r.ok, true);
+    const archive = JSON.parse(await readFile(join(rawDir, '2099-03-10.json'), 'utf8'));
+    assert.equal(archive.edgeStatus, 'failed');
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});

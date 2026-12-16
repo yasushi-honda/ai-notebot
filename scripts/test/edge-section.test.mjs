@@ -1,0 +1,282 @@
+import { test, mock } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+for (const method of ['log', 'warn', 'error']) mock.method(console, method, () => {});
+
+import {
+  EDGE_HEADING,
+  edgeCandidates,
+  selectEdgeNews,
+  evaluateNewsBody,
+  evaluateProposal,
+  renderProposalFacts,
+  loadRecentEdgeHistory,
+  buildEdgeSection,
+} from '../lib/edge-section.mjs';
+import { buildReferences, PROPOSAL_COMBOS } from '../lib/edge-topics.mjs';
+import { checkCitations } from '../lib/citation-gate.mjs';
+
+const item = (n, extra = {}) => ({
+  id: `s-e${String(n).padStart(9, '0')}`,
+  source: 'Edge',
+  sourceType: 'edge',
+  title: `エッジ${n}`,
+  url: `https://edge.test/${n}`,
+  publishedAt: '2099-03-10T00:00:00.000Z',
+  summary: `エッジ${n}の概要`,
+  ...extra,
+});
+const json = (obj) => async () => JSON.stringify(obj);
+
+// --- edgeCandidates ---
+
+test('edgeCandidates: edge と、キーワードに当たる本体候補を拾い、引用済み・参照・無関係なものは除く', () => {
+  const items = [
+    item(1),
+    item(2, { sourceType: 'media', title: 'Ollama の新機能' }),
+    item(3, { sourceType: 'media', title: '無関係な話' }),
+    item(4),
+    item(5, { sourceType: 'reference', title: 'Ollama 参照' }),
+  ];
+  const out = edgeCandidates(items, new Set([item(4).id]));
+  assert.deepEqual(out.map((i) => i.id), [item(1).id, item(2).id]);
+});
+
+// --- selectEdgeNews ---
+
+test('selectEdgeNews: 候補が無ければ LLM を呼ばず none', async () => {
+  const generate = mock.fn(async () => '{}');
+  const r = await selectEdgeNews({ candidates: [], generate });
+  assert.equal(r.status, 'none');
+  assert.equal(generate.mock.callCount(), 0);
+});
+
+test('selectEdgeNews: 採用あり→news（実在する id だけ、重複排除、上限4件）', async () => {
+  const candidates = [1, 2, 3, 4, 5, 6].map((n) => item(n));
+  const selected = [...candidates.map((c) => ({ id: c.id, reason: 'r' })), { id: candidates[0].id, reason: '重複' }, { id: 's-ffffffffff', reason: '実在しない' }];
+  const r = await selectEdgeNews({ candidates, generate: json({ selected }) });
+  assert.equal(r.status, 'news');
+  assert.equal(r.ids.length, 4);
+  assert.ok(!r.ids.includes('s-ffffffffff'));
+});
+
+test('selectEdgeNews: 候補があっても正常に0件を選んだ場合は none（提案モードへ進める）', async () => {
+  const r = await selectEdgeNews({ candidates: [item(1)], generate: json({ selected: [] }) });
+  assert.equal(r.status, 'none');
+});
+
+test('selectEdgeNews: 存在しない id しか無い・形式が壊れている・例外は failed（提案モードに流さない）', async () => {
+  const candidates = [item(1)];
+  assert.equal((await selectEdgeNews({ candidates, generate: json({ selected: [{ id: 's-ffffffffff', reason: 'x' }] }) })).status, 'failed');
+  assert.equal((await selectEdgeNews({ candidates, generate: json({ nothing: 1 }) })).status, 'failed');
+  assert.equal((await selectEdgeNews({ candidates, generate: async () => 'JSONではない' })).status, 'failed');
+  assert.equal(
+    (await selectEdgeNews({ candidates, generate: async () => { throw new Error('API 障害'); } })).status,
+    'failed',
+  );
+});
+
+// --- evaluateNewsBody ---
+
+test('evaluateNewsBody: 全文に脚注があれば問題なし。引用行・見出し行・脚注のない箇条書きは不合格', () => {
+  const ids = new Set(['s-aaa']);
+  assert.deepEqual(evaluateNewsBody('導入です[^s-aaa]。\n\n次の文です[^s-aaa]。', ids), []);
+  assert.ok(evaluateNewsBody('> **AIからの提案（出典なし）**\n\n導入です[^s-aaa]。', ids).some((p) => p.includes('引用')));
+  assert.ok(evaluateNewsBody('## 見出し\n\n導入です[^s-aaa]。', ids).some((p) => p.includes('見出し')));
+  assert.ok(evaluateNewsBody('導入です[^s-aaa]。\n\n- 脚注のない項目', ids).length > 0);
+});
+
+// --- evaluateProposal ---
+
+const goodIdea = () => ({
+  title: '音声メモから記録の下書きを作る',
+  summary: '申し送りの音声メモを、端末の中だけで文字にして、記録の下書きとして整える使い方です。',
+  steps: ['架空の利用者の申し送りを、ダミーの文章で用意する', 'ダミーの音声を文字にする', '出てきた文章を人が読んで直す'],
+  humanCheck: '固有名詞や数値の聞き間違いがないか、必ず職員が確認します。',
+  privacyNote: '音声は端末内で処理し、外部へ送りません。利用者や家族の同意を得てから使います。',
+});
+const combo = (key) => PROPOSAL_COMBOS.find((c) => c.key === key);
+
+test('evaluateProposal: 条件を満たす提案は問題なし', () => {
+  assert.deepEqual(evaluateProposal(goodIdea(), combo('whisper-record')), []);
+});
+
+test('evaluateProposal: 数字・URL・脚注・端末名・中国語・架空の記載なしを、それぞれ不合格にする', () => {
+  const c = combo('nano-record');
+  const bad = (patch) => evaluateProposal({ ...goodIdea(), ...patch }, c);
+  assert.ok(bad({ summary: '3台の端末で試す使い方です。' }).some((p) => p.includes('数字')));
+  assert.ok(bad({ summary: '全角数字３台で試します。' }).some((p) => p.includes('数字')));
+  assert.ok(bad({ summary: 'https://example.com を見る使い方です。' }).some((p) => p.includes('URL')));
+  assert.ok(bad({ summary: '出典つきの説明です[^s-aaa]。' }).some((p) => p.includes('脚注')));
+  assert.ok(bad({ title: 'Ollamaで下書きを作る' }).some((p) => p.includes('名前')));
+  assert.ok(bad({ summary: 'Raspberry Pi で動かす使い方です。' }).some((p) => p.includes('名前')));
+  assert.ok(bad({ summary: '这个功能可以帮助护理人员。' }).some((p) => p.includes('中国語')));
+  assert.ok(
+    bad({ steps: ['利用者の記録を用意する', '文字にする', '人が読んで直す'] }).some((p) => p.includes('架空')),
+  );
+});
+
+test('evaluateProposal: steps の個数の境界（2個は不合格、3個・5個は合格、6個は不合格）と空文字', () => {
+  const c = combo('nano-record');
+  const steps = (n) => Array.from({ length: n }, (_, i) => (i === 0 ? 'ダミーの文章を用意する' : `手順${'ア'.repeat(i)}`));
+  assert.notDeepEqual(evaluateProposal({ ...goodIdea(), steps: steps(2) }, c), []);
+  assert.deepEqual(evaluateProposal({ ...goodIdea(), steps: steps(3) }, c), []);
+  assert.deepEqual(evaluateProposal({ ...goodIdea(), steps: steps(5) }, c), []);
+  assert.notDeepEqual(evaluateProposal({ ...goodIdea(), steps: steps(6) }, c), []);
+  assert.notDeepEqual(evaluateProposal({ ...goodIdea(), steps: ['ダミー', '', 'ダミー'] }, c), []);
+  assert.notDeepEqual(evaluateProposal({ ...goodIdea(), title: '  ' }, c), []);
+  assert.notDeepEqual(evaluateProposal(null, c), []);
+});
+
+test('evaluateProposal: カメラ・マイクを使う案は privacyNote に「端末内」と「同意」の両方が必要', () => {
+  const camera = combo('cores3-watch');
+  assert.deepEqual(evaluateProposal(goodIdea(), camera), []);
+  assert.ok(evaluateProposal({ ...goodIdea(), privacyNote: '利用者や家族の同意を得て使います。' }, camera).some((p) => p.includes('端末内')));
+  assert.ok(evaluateProposal({ ...goodIdea(), privacyNote: '映像は端末内だけで扱います。' }, camera).some((p) => p.includes('同意')));
+  // カメラ・マイクを使わない案では要求しない
+  assert.deepEqual(evaluateProposal({ ...goodIdea(), privacyNote: '個人情報は入力しません。' }, combo('nano-record')), []);
+});
+
+test('evaluateProposal: 直近と同じ題名は不合格', () => {
+  const idea = goodIdea();
+  assert.ok(evaluateProposal(idea, combo('whisper-record'), { recentTitles: [idea.title] }).some((p) => p.includes('直近')));
+});
+
+// --- renderProposalFacts ---
+
+test('renderProposalFacts: 機械描画した事実の欄は、出典ゲート（既存のまま）を通る', () => {
+  const refs = buildReferences();
+  for (const c of PROPOSAL_COMBOS) {
+    const facts = renderProposalFacts(c, refs);
+    const markdown = `---\ntitle: x\n---\n## ${EDGE_HEADING}\n\n${facts.markdown}\n`;
+    const result = checkCitations({ markdown, validIds: new Set(refs.map((r) => r.id)), exemptTableHeading: '今日のトピック' });
+    assert.equal(result.ok, true, `${c.key}: ${JSON.stringify(result.uncited)}`);
+    assert.equal(result.backingRate, 100);
+  }
+});
+
+test('renderProposalFacts: カタログが揃っていなければ null（旧アーカイブで例外にしない）', () => {
+  assert.equal(renderProposalFacts(combo('ollama-shift'), []), null);
+});
+
+// --- loadRecentEdgeHistory ---
+
+test('loadRecentEdgeHistory: 直近14日（当日を除く）の edgeProposal の comboKey と題名を読む', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'edge-history-'));
+  try {
+    const post = (proposal) =>
+      `---\ntitle: "t"\nedgeProposal: ${JSON.stringify(proposal)}\n---\n本文\n`;
+    await writeFile(join(dir, '2099-03-09.md'), post({ comboKey: 'a', title: '昨日の提案' }));
+    await writeFile(join(dir, '2099-02-24.md'), post({ comboKey: 'b', title: '窓の先頭（14日前）' }));
+    await writeFile(join(dir, '2099-02-23.md'), post({ comboKey: 'c', title: '15日前' }));
+    await writeFile(join(dir, '2099-03-10.md'), post({ comboKey: 'd', title: '当日' }));
+    await writeFile(join(dir, '2099-03-08.md'), '---\ntitle: "提案なしの日"\n---\n本文\n');
+    const h = await loadRecentEdgeHistory({ postsDir: dir, dateStr: '2099-03-10' });
+    assert.deepEqual(h.comboKeys.sort(), ['a', 'b']);
+    assert.deepEqual(h.titles.sort(), ['昨日の提案', '窓の先頭（14日前）'].sort());
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('loadRecentEdgeHistory: ディレクトリが無ければ空', async () => {
+  const h = await loadRecentEdgeHistory({ postsDir: join(tmpdir(), 'no-such-edge-dir'), dateStr: '2099-03-10' });
+  assert.deepEqual(h, { comboKeys: [], titles: [] });
+});
+
+// --- buildEdgeSection（3経路） ---
+
+function scenario({ items = [], edgeStatus = 'ok', references = buildReferences() } = {}) {
+  const itemsById = new Map(items.map((i) => [i.id, i]));
+  return { archive: { edgeStatus, references, items }, itemsById };
+}
+const baseOpts = { usedIds: new Set(), mainTitles: ['本編の話'], dateStr: '2099-03-10', history: { comboKeys: [], titles: [] } };
+
+/** プロンプトの種類で応答を振り分けるスタブ LLM */
+function stubLlm({ select, news, proposal }) {
+  return async ({ prompt }) => {
+    if (prompt.includes('## ローカルAI・フィジカルAI候補一覧')) return JSON.stringify(select);
+    if (prompt.includes('## 参照可能な一次情報')) {
+      const ids = [...prompt.matchAll(/^(s-[0-9a-f]+) \[/gm)].map((m) => m[1]);
+      return JSON.stringify({ bodyMarkdown: news ? news(ids) : '' });
+    }
+    return JSON.stringify(proposal);
+  };
+}
+
+test('buildEdgeSection: ニュースモード（採用あり）。本文は全文に脚注があり、提案は付かない', async () => {
+  const { archive, itemsById } = scenario({ items: [item(1), item(2)] });
+  const generate = stubLlm({
+    select: { selected: [{ id: item(1).id, reason: 'r' }] },
+    news: (ids) => `導入です${ids.map((i) => `[^${i}]`).join('')}。\n\n詳細です${ids.map((i) => `[^${i}]`).join('')}。`,
+  });
+  const r = await buildEdgeSection({ ...baseOpts, archive, itemsById, generate });
+  assert.equal(r.mode, 'news');
+  assert.equal(r.proposal, null);
+  assert.ok(r.markdown.startsWith(`## ${EDGE_HEADING}\n\n`));
+  assert.deepEqual([...r.usedIds], [item(1).id]);
+});
+
+test('buildEdgeSection: 提案モード（候補はあるが採用ゼロ）。事実は脚注つき、アイデアは proposal に入り本文には入らない', async () => {
+  const { archive, itemsById } = scenario({ items: [item(1)] });
+  const generate = stubLlm({ select: { selected: [] }, proposal: goodIdea() });
+  const r = await buildEdgeSection({ ...baseOpts, archive, itemsById, generate });
+  assert.equal(r.mode, 'proposal');
+  assert.ok(!r.markdown.includes(goodIdea().summary), 'アイデアの文は記事本文に入れない');
+  assert.ok(r.markdown.includes('[^s-'));
+  assert.equal(r.proposal.title, goodIdea().title);
+  assert.ok(PROPOSAL_COMBOS.some((c) => c.key === r.proposal.comboKey));
+  assert.ok(r.proposal.tools.length >= 1);
+  const refIds = new Set(archive.references.map((x) => x.id));
+  assert.ok([...r.usedIds].every((id) => refIds.has(id)));
+});
+
+test('buildEdgeSection: 提案モード（端末系の候補が1件も無い日）でも提案する', async () => {
+  const { archive, itemsById } = scenario({ items: [] });
+  const generate = stubLlm({ proposal: goodIdea() });
+  const r = await buildEdgeSection({ ...baseOpts, archive, itemsById, generate });
+  assert.equal(r.mode, 'proposal');
+});
+
+test('buildEdgeSection: 欄なし — 選定が failed のとき、提案モードに流さず null', async () => {
+  const { archive, itemsById } = scenario({ items: [item(1)] });
+  const generate = stubLlm({ select: { selected: [{ id: 's-ffffffffff', reason: 'x' }] }, proposal: goodIdea() });
+  assert.equal(await buildEdgeSection({ ...baseOpts, archive, itemsById, generate }), null);
+});
+
+test('buildEdgeSection: 欄なし — edgeStatus が failed・references が無い旧アーカイブ・LLM の例外・提案が品質基準を満たさない', async () => {
+  const generate = stubLlm({ select: { selected: [] }, proposal: goodIdea() });
+  const failed = scenario({ items: [item(1)], edgeStatus: 'failed' });
+  assert.equal(await buildEdgeSection({ ...baseOpts, ...failed, generate }), null);
+
+  const legacy = scenario({ items: [item(1)] });
+  delete legacy.archive.references;
+  delete legacy.archive.edgeStatus;
+  assert.equal(await buildEdgeSection({ ...baseOpts, ...legacy, generate }), null);
+
+  const ok = scenario({ items: [item(1)] });
+  const throwing = async () => {
+    throw new Error('API 障害');
+  };
+  assert.equal(await buildEdgeSection({ ...baseOpts, ...ok, generate: throwing }), null);
+
+  const alwaysBad = stubLlm({ select: { selected: [] }, proposal: { ...goodIdea(), summary: '3台で試す。' } });
+  assert.equal(await buildEdgeSection({ ...baseOpts, ...ok, generate: alwaysBad }), null);
+});
+
+test('buildEdgeSection: 提案の組み合わせは直近の履歴を避ける', async () => {
+  const { archive, itemsById } = scenario({ items: [] });
+  const generate = stubLlm({ proposal: goodIdea() });
+  const first = await buildEdgeSection({ ...baseOpts, archive, itemsById, generate });
+  const second = await buildEdgeSection({
+    ...baseOpts,
+    archive,
+    itemsById,
+    generate,
+    history: { comboKeys: [first.proposal.comboKey], titles: [] },
+  });
+  assert.notEqual(second.proposal.comboKey, first.proposal.comboKey);
+});

@@ -119,6 +119,9 @@ if (isWeekly) {
   }
 
   validIds = new Set((archive.items ?? []).map((i) => i.id));
+  // AIトレンド版のローカルAI・フィジカルAI欄は、公式ページで確認した参照カタログ（archive.references）を
+  // 脚注で引用する。参照も収集アーカイブに保存された実在のエントリなので、解決先に含める
+  for (const ref of archive.references ?? []) validIds.add(ref.id);
 }
 
 const result = checkCitations({ markdown, validIds, exemptTableHeading });
