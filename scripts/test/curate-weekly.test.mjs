@@ -257,3 +257,63 @@ test('collectWeeklyPool: 候補が上限を超える場合、新しい日を優�
   assert.ok(result.poolIds[0].startsWith('s-20260914'));
   assert.ok(result.poolIds[result.poolIds.length - 1].startsWith('s-20260919'));
 });
+
+test('collectWeeklyPool: 日次のローカルAI欄が引用した参照カタログ（archive.references）の id は、未解決にも候補にもしない', async () => {
+  const dates = ['2026-09-13'];
+  const posts = { '2026-09-13': fixturePost(['s-news', 's-ref'], ['テーマA']) };
+  const archives = {
+    '2026-09-13': {
+      items: [{ id: 's-news', title: 't', url: 'https://x', source: 's', summary: 's', publishedAt: '2026-09-13T00:00:00Z' }],
+      references: [{ id: 's-ref', source: '公式情報', title: '参照', url: 'https://ref', confirmedAt: '2026-09-13', fact: 'f' }],
+    },
+  };
+
+  const result = await collectWeeklyPool({
+    dates,
+    readPostMarkdown: async (d) => posts[d] ?? null,
+    readRawArchive: async (d) => archives[d] ?? null,
+  });
+
+  assert.deepEqual(result.unresolvedIds, [], '参照の id は未解決の警告にしない');
+  assert.deepEqual(result.poolIds, ['s-news'], '参照は週次の候補にしない');
+});
+
+test('collectWeeklyPool: 参照の id でも、references に無ければ従来どおり未解決として報告する', async () => {
+  const dates = ['2026-09-13'];
+  const posts = { '2026-09-13': fixturePost(['s-news', 's-ghost'], ['テーマA']) };
+  const archives = {
+    '2026-09-13': {
+      items: [{ id: 's-news', title: 't', url: 'https://x', source: 's', summary: 's', publishedAt: '2026-09-13T00:00:00Z' }],
+      references: [{ id: 's-other' }],
+    },
+  };
+
+  const result = await collectWeeklyPool({
+    dates,
+    readPostMarkdown: async (d) => posts[d] ?? null,
+    readRawArchive: async (d) => archives[d] ?? null,
+  });
+
+  assert.deepEqual(result.unresolvedIds, ['s-ghost']);
+});
+
+test('collectWeeklyPool: 日次のローカルAI欄が引用した edge ニュース（archive.items の sourceType edge）は、通常の候補として週次に入る', async () => {
+  const dates = ['2026-09-13'];
+  const posts = { '2026-09-13': fixturePost(['s-news', 's-edge1', 's-ref'], ['テーマA']) };
+  const archives = {
+    '2026-09-13': {
+      items: [
+        { id: 's-news', title: 't', url: 'https://x', source: 's', summary: 's', publishedAt: '2026-09-13T00:00:00Z' },
+        { id: 's-edge1', sourceType: 'edge', title: 'e', url: 'https://e', source: 'Edge', summary: 's', publishedAt: '2026-09-13T00:00:00Z' },
+      ],
+      references: [{ id: 's-ref' }],
+    },
+  };
+  const result = await collectWeeklyPool({
+    dates,
+    readPostMarkdown: async (d) => posts[d] ?? null,
+    readRawArchive: async (d) => archives[d] ?? null,
+  });
+  assert.deepEqual(result.poolIds.sort(), ['s-edge1', 's-news']);
+  assert.deepEqual(result.unresolvedIds, []);
+});

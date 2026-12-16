@@ -18,6 +18,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { todayJst } from './lib/date.mjs';
+import { withTimeout, exitSoon } from './lib/timeout.mjs';
+import { referenceToItem } from './lib/edge-topics.mjs';
+import { buildEdgeSection, loadRecentEdgeHistory, assembleWithEdgeGate, warnOmitted, isExpectedEdgeFailure } from './lib/edge-section.mjs';
 import {
   MIN_THEMES,
   CITATION_RULES,
@@ -49,6 +52,10 @@ export {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW_DIR = join(ROOT, 'data', 'raw');
 const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
+
+// ローカルAI・フィジカルAI欄の生成に使える時間の上限。超えたら欄だけ省略して本体は公開する
+// （テストが実時間で待たないよう環境変数で上書きできる。本番は未設定で 300 秒）
+const EDGE_SECTION_TIMEOUT_MS = Number(process.env.EDGE_SECTION_TIMEOUT_MS) > 0 ? Number(process.env.EDGE_SECTION_TIMEOUT_MS) : 300_000;
 
 const STAGE_B_SCHEMA = {
   type: 'object',
@@ -125,10 +132,13 @@ async function main() {
 
   const items = archive.items ?? [];
   const itemsById = new Map(items.map((i) => [i.id, i]));
+  // ローカルAI・フィジカルAI欄用の補足項目（sourceType: 'edge'）は本体のテーマに混ぜない。
+  // 除くだけで、残りの候補の内容と順序は従来と同じ（Stage A に渡す件数・並びを変えない）
+  const mainItems = items.filter((i) => i.sourceType !== 'edge');
 
-  console.log(`Stage A: ${items.length}件からテーマをクラスタリング中...`);
+  console.log(`Stage A: ${mainItems.length}件からテーマをクラスタリング中...`);
   const candidateThemes = await runStageA({
-    items,
+    items: mainItems,
     personaLine: STAGE_A_PERSONA,
     candidateKind: STAGE_A_CANDIDATE_KIND,
   });
@@ -154,62 +164,108 @@ async function main() {
   // validate-citations.mjs はテーブル行を脚注検証の対象外として扱う）
   const overviewTable = buildOverviewTable(sections, itemsById);
 
-  const bodyParts = [overviewTable, ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`)];
-  const footnotes = buildFootnoteDefs(usedIds, itemsById);
-  const totalChars = bodyParts.join('').replace(/[#|\-\s]/g, '').length;
+  // ローカルAI・フィジカルAI欄（任意）。どの失敗でも欄だけを省略し、本体は公開する。
+  // 障害で欄が欠けた日は、後続の定時実行が記事の存在を見てスキップするため、その日は欄なしのままになる
+  let edge = null;
+  try {
+    edge = await withTimeout(
+      buildEdgeSection({
+        archive,
+        itemsById,
+        usedIds: new Set(usedIds),
+        mainTitles: themes.map((t) => t.title),
+        dateStr: dateArg,
+        history: await loadRecentEdgeHistory({ postsDir: POSTS_DIR, dateStr: dateArg }),
+      }),
+      EDGE_SECTION_TIMEOUT_MS,
+      'ローカルAI・フィジカルAI欄の生成',
+    );
+  } catch (err) {
+    if (!isExpectedEdgeFailure(err)) console.error(`✗ 想定外のエラー（コードの不具合の可能性）:\n${err.stack ?? err}`);
+    console.warn(`⚠ ローカルAI・フィジカルAI欄を省略します: ${err.message}`);
+    warnOmitted(err.message);
+  }
+
+  // 参照カタログ（公式情報）は items ではなく archive.references にある。脚注定義・検証用に同じ形へ揃える
+  const references = Array.isArray(archive.references) ? archive.references : [];
+  const footnoteItemsById = new Map([...itemsById, ...references.map((r) => [r.id, referenceToItem(r)])]);
+  const validIds = new Set(footnoteItemsById.keys());
+
+  const assemble = (edgePart) => {
+    const used = new Set([...usedIds, ...(edgePart?.usedIds ?? [])]);
+    const bodyParts = [
+      overviewTable,
+      ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`),
+      ...(edgePart ? [edgePart.markdown] : []),
+    ];
+    const frontmatter = buildFrontmatter(used, edgePart);
+    // 出典見出しは Astro 側の remark-rehype footnoteLabel 設定で自動描画されるため、
+    // ここでは脚注定義のみを本文末尾に追記する（見出しの重複を避ける）
+    const markdown =
+      frontmatter + bodyParts.join('\n\n') + '\n\n' + buildFootnoteDefs(used, footnoteItemsById) + '\n';
+    return { markdown, used, totalChars: bodyParts.join('').replace(/[#|\-\s]/g, '').length };
+  };
 
   // frontmatter の値は LLM 出力（テーマ見出し等）を含むため、二重引用符等が混じっても
   // 壊れないよう必ず JSON.stringify でエスケープする（手動でのクォート組み立てはしない。
   // codex reviewで指摘・修正: LLMがタイトルに " を含めると手動組み立てのYAML風frontmatterが壊れ、
   // Astroビルドが失敗しうる）。
-  const frontmatter = [
-    '---',
-    `title: ${JSON.stringify(`${dateArg} のAIトレンド`)}`,
-    `date: ${JSON.stringify(dateArg)}`,
-    `description: ${JSON.stringify(themes.map((t) => t.title).join(' / '))}`,
-    `tags: [${slugifyTags(themes).map((t) => JSON.stringify(t)).join(', ')}]`,
-    // tags は文字数制限・記号除去で見出しが欠けることがあるため、シェア用テキスト等
-    // 元の見出しをそのまま必要とする用途向けに、加工しないテーマ見出しの配列を別途保持する
-    `themeTitles:`,
-    ...themes.map((t) => `  - ${JSON.stringify(t.title)}`),
-    // ホームの「本日の記録」一覧がテーマ名だけでなく出典件数（実データ）も表示するために
-    // 追加した（themeTitlesと違い{title, sourceCount}のオブジェクト配列。2026-09-11）。
-    `themes:`,
-    ...themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceIds.length}`),
-    `sourceIds: [${[...usedIds].map((id) => JSON.stringify(id)).join(', ')}]`,
-    // 画像生成モデル（gemini-3.1-flash-lite-image）は「文字なし」を明示しても、
-    // プロンプト文中に列挙可能な具体的要素が複数含まれていると、それぞれを見出し付きの
-    // 区画として描き分ける「インフォグラフィック」的レイアウトを自発的に選ぶことが
-    // 実機検証で判明していた（2026-09-11）。そのため一時的に「単一テーマ・文字なし」の
-    // 抽象イラストに切り替えたが、(1) 実際に3日分を比較したところ、複数テーマ列挙型の
-    // プロンプトは2/2で文字化けなく完全に正しい日本語のインフォグラフィックを生成できていた
-    // 一方、(2) 「文字なし」を明示した単一テーマ版でもモデルが指示を無視してラベルを
-    // 追加することがあり、その際は（プロンプト自体が英語のため）日本語ではなく英語の
-    // ラベルになってしまい、日本語サイトとして体裁が崩れる方が実害が大きいと判断した
-    // （ユーザーとの相談の上、2026-09-11 再変更）。複数テーマ列挙型に戻しつつ、
-    // 「文字を入れるなら必ず日本語、英語は使うな」を明記することで、テキストが入ること
-    // 自体は許容しつつ言語の一貫性だけは担保する設計にした。
-    // このモデルの generateContent API には Imagen 系のような negativePrompt 専用
-    // パラメータは存在しない（公式ドキュメント確認済み。Imagen自体も2026-08-17に
-    // 廃止されGemini 3.1 Flash Imageへの移行が推奨されており、乗り換え候補にもならない）。
-    // 2026-12-11: プロンプトに日付が無いため、モデルが見出し帯に「2024年」と学習データ由来の
-    // 古い年を描いた。年・日付の数字を画像内に入れないことを明記して再発を防ぐ。
-    `heroImagePrompt: ${JSON.stringify(
-      `Flat-design tech blog hero illustration summarizing today's AI trends: ${themes.map((t) => t.angle).join('; ')}. Clean, modern, blue and white palette, 16:9. If the image includes any text, labels, or captions, they must be written in natural, grammatically correct Japanese only — never English, and never garbled or illegible characters. Do not include any year, date, or numeric dates anywhere in the image (no "2024", no "2026", etc.).`,
-    )}`,
-    '---',
-    '',
-  ].join('\n');
+  function buildFrontmatter(used, edgePart) {
+    return [
+      '---',
+      `title: ${JSON.stringify(`${dateArg} のAIトレンド`)}`,
+      `date: ${JSON.stringify(dateArg)}`,
+      `description: ${JSON.stringify(themes.map((t) => t.title).join(' / '))}`,
+      `tags: [${slugifyTags(themes).map((t) => JSON.stringify(t)).join(', ')}]`,
+      // tags は文字数制限・記号除去で見出しが欠けることがあるため、シェア用テキスト等
+      // 元の見出しをそのまま必要とする用途向けに、加工しないテーマ見出しの配列を別途保持する
+      `themeTitles:`,
+      ...themes.map((t) => `  - ${JSON.stringify(t.title)}`),
+      // ホームの「本日の記録」一覧がテーマ名だけでなく出典件数（実データ）も表示するために
+      // 追加した（themeTitlesと違い{title, sourceCount}のオブジェクト配列。2026-09-11）。
+      `themes:`,
+      ...themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceIds.length}`),
+      `sourceIds: [${[...used].map((id) => JSON.stringify(id)).join(', ')}]`,
+      // ローカルAI・フィジカルAI欄。parseFrontmatter（週刊版・提案の履歴）が読めるよう1行の JSON にする。
+      // 提案のアイデア本体（edgeProposal）は記事本文に入れず、サイト側が「AIからの提案」の囲みとして描画する
+      ...(edgePart
+        ? [
+            `edgeSection: ${JSON.stringify({ mode: edgePart.mode, title: edgePart.title })}`,
+            ...(edgePart.proposal ? [`edgeProposal: ${JSON.stringify(edgePart.proposal)}`] : []),
+          ]
+        : []),
+      // 画像生成モデル（gemini-3.1-flash-lite-image）は「文字なし」を明示しても、
+      // プロンプト文中に列挙可能な具体的要素が複数含まれていると、それぞれを見出し付きの
+      // 区画として描き分ける「インフォグラフィック」的レイアウトを自発的に選ぶことが
+      // 実機検証で判明していた（2026-09-11）。そのため一時的に「単一テーマ・文字なし」の
+      // 抽象イラストに切り替えたが、(1) 実際に3日分を比較したところ、複数テーマ列挙型の
+      // プロンプトは2/2で文字化けなく完全に正しい日本語のインフォグラフィックを生成できていた
+      // 一方、(2) 「文字なし」を明示した単一テーマ版でもモデルが指示を無視してラベルを
+      // 追加することがあり、その際は（プロンプト自体が英語のため）日本語ではなく英語の
+      // ラベルになってしまい、日本語サイトとして体裁が崩れる方が実害が大きいと判断した
+      // （ユーザーとの相談の上、2026-09-11 再変更）。複数テーマ列挙型に戻しつつ、
+      // 「文字を入れるなら必ず日本語、英語は使うな」を明記することで、テキストが入ること
+      // 自体は許容しつつ言語の一貫性だけは担保する設計にした。
+      // このモデルの generateContent API には Imagen 系のような negativePrompt 専用
+      // パラメータは存在しない（公式ドキュメント確認済み。Imagen自体も2026-08-17に
+      // 廃止されGemini 3.1 Flash Imageへの移行が推奨されており、乗り換え候補にもならない）。
+      // 2026-12-11: プロンプトに日付が無いため、モデルが見出し帯に「2024年」と学習データ由来の
+      // 古い年を描いた。年・日付の数字を画像内に入れないことを明記して再発を防ぐ。
+      `heroImagePrompt: ${JSON.stringify(
+        `Flat-design tech blog hero illustration summarizing today's AI trends: ${themes.map((t) => t.angle).join('; ')}. Clean, modern, blue and white palette, 16:9. If the image includes any text, labels, or captions, they must be written in natural, grammatically correct Japanese only — never English, and never garbled or illegible characters. Do not include any year, date, or numeric dates anywhere in the image (no "2024", no "2026", etc.).`,
+      )}`,
+      '---',
+      '',
+    ].join('\n');
+  }
 
-  // 出典見出しは Astro 側の remark-rehype footnoteLabel 設定で自動描画されるため、
-  // ここでは脚注定義のみを本文末尾に追記する（見出しの重複を避ける）
-  const markdown = frontmatter + bodyParts.join('\n\n') + '\n\n' + footnotes + '\n';
+  const { markdown, used: finalUsed, totalChars, edge: finalEdge } = assembleWithEdgeGate({ assemble, edge, validIds });
 
   await mkdir(POSTS_DIR, { recursive: true });
   const outPath = join(POSTS_DIR, `${dateArg}.md`);
   await writeFile(outPath, markdown, 'utf8');
 
-  console.log(`site/src/content/posts/${dateArg}.md を書き出しました（本文約${totalChars}字 / 脚注${usedIds.size}件）`);
+  console.log(`site/src/content/posts/${dateArg}.md を書き出しました（本文約${totalChars}字 / 脚注${finalUsed.size}件${finalEdge ? ` / ローカルAI欄: ${finalEdge.mode}` : ''}）`);
 }
 
 // `node scripts/curate.mjs` として直接実行された場合のみ main() を走らせる。
@@ -219,8 +275,11 @@ async function main() {
 // 生のUTF-8かつ相対パスのこともあるため、単純な文字列比較ではなく
 // fileURLToPath + resolve で正規化してから比較する。
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  main().catch((err) => {
-    console.error('記事生成が失敗しました:', err);
-    process.exit(1);
-  });
+  main()
+    // 欄の生成が時間超過で打ち切られた場合、残った処理を待たずに終了する（本体は書き出し済み）
+    .then(() => exitSoon())
+    .catch((err) => {
+      console.error('記事生成が失敗しました:', err);
+      process.exit(1);
+    });
 }

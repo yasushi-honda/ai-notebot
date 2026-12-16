@@ -71,6 +71,22 @@ Astro build → /security/YYYY-MM-DD/ と /security/glossary/（全記事の用�
 `orchestrate.mjs`）を使い、版ごとにプロファイルだけを持つ。対策は出典に書かれた読者向けの行動だけ。用語は固定辞書（`lib/security-glossary.mjs`）の語のうち記事本文に
 出てきたものを、その文の脚注つきで載せる（LLM に定義を書かせない）。詳細: `docs/adr/adr-2026-10-29-security-digest.md`。
 
+### 「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾）
+
+```
+collect.mjs（本体のしきい値判定が通った後）→ supplement（lib/edge-collect.mjs）
+  ├─ 端末系フィード3本の新着を items に追記（sourceType: 'edge'。しきい値・verify-archive には数えない）
+  └─ 参照カタログ（lib/edge-topics.mjs、公式ページで確認した事実）を data/raw/<date>.json の references に保存
+curate.mjs: 本体の Stage A/B（edge を除く）→ lib/edge-section.mjs
+  ├─ ニュースモード: 採用ニュースを全文に脚注つきで書く
+  ├─ 提案モード: 採用ゼロの日。事実は references から脚注つきで機械描画、アイデアは frontmatter の edgeProposal
+  └─ 欄なし: 補足収集・選定・生成のどれかが失敗した日（本体は公開する）
+site: rehype-edge-proposal.mjs が edgeProposal を「AIからの提案（出典なし・未検証）」の囲みとして描画
+```
+
+出典ゲート（citation-gate.mjs）は変更していない。提案のアイデア文は本文に入れない。詳細:
+`docs/adr/adr-2026-12-16-edge-ai-section.md`。
+
 ## GCP / GitHub
 
 - GCP プロジェクト: `ai-notebot-yh`（アカウント `hy.unimail.11@gmail.com`）

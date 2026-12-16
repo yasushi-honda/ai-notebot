@@ -13,12 +13,17 @@ import { join } from 'node:path';
 import { fetchFeed } from './rss.mjs';
 import { todayJst } from './date.mjs';
 import { normalizeUrl, makeId } from './source-id.mjs';
+import { withTimeout } from './timeout.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const JST_OFFSET_HOURS = 9;
 
-/** 直近 lookbackDays 日のアーカイブに既出の URL（正規化済み）を集める。壊れたファイルは無視する。 */
-export async function loadRecentUrls({ rawDir, targetDate, lookbackDays }) {
+/**
+ * 直近 lookbackDays 日のアーカイブに既出の URL（正規化済み）を集める。壊れたファイルは無視する。
+ * excludeSourceTypes に挙げた sourceType の項目は集めない。本体の収集は 'edge'（ローカルAI欄の補足項目）を
+ * 除く: 前日に補足だけで拾った URL が、翌日の本体候補を落とし、しきい値の判定に影響しないようにする。
+ */
+export async function loadRecentUrls({ rawDir, targetDate, lookbackDays, excludeSourceTypes = [] }) {
   const seen = new Set();
   let files;
   try {
@@ -34,7 +39,10 @@ export async function loadRecentUrls({ rawDir, targetDate, lookbackDays }) {
     if (fileDate.getTime() >= cutoff && fileDate.getTime() < targetDate.getTime()) {
       try {
         const data = JSON.parse(await readFile(join(rawDir, f), 'utf8'));
-        for (const item of data.items ?? []) seen.add(normalizeUrl(item.url));
+        for (const item of data.items ?? []) {
+          if (excludeSourceTypes.includes(item.sourceType)) continue;
+          seen.add(normalizeUrl(item.url));
+        }
       } catch {
         // 壊れたアーカイブファイルは無視して続行
       }
@@ -136,6 +144,12 @@ export function selectCandidates({ all, targetDate, recentUrls, maxAgeDays, maxP
  * @param {(ms: number) => Promise<void>} [profile.sleep] 待機関数（テスト用）
  * @param {(candidates: Array) => Promise<Array>} [profile.enrich] しきい値を満たした候補に対する補強（要約の取得等）。
  *   書き出し直前に1回だけ呼ぶ。失敗しても候補を返す責任は enrich 側が持つ
+ * @param {(ctx: {targetDate: Date, candidates: Array, profile: object}) => Promise<{items: Array, payload: object}>} [profile.supplement]
+ *   しきい値判定が通った後に1回だけ呼ぶ補足収集（AI 版のローカルAI・フィジカルAI欄）。戻りの items は
+ *   しきい値・sourceSuccessCount に数えず候補の末尾に足し、payload はアーカイブの最上位に追記する。
+ *   例外・時間超過は握って本体の収集を成功させ、profile.supplementFailurePayload を追記する
+ * @param {number} [profile.supplementTimeoutMs] 補足収集の時間上限（既定 120000）
+ * @param {object} [profile.supplementFailurePayload] 補足収集が失敗したときにアーカイブへ追記する内容
  * @param {string} [dateArg] YYYY-MM-DD（省略時は今日・JST）
  */
 export async function runCollection(profile, dateArg) {
@@ -166,6 +180,7 @@ export async function runCollection(profile, dateArg) {
         rawDir: profile.rawDir,
         targetDate,
         lookbackDays: profile.dedupLookbackDays,
+        excludeSourceTypes: ['edge'],
       });
       candidates = selectCandidates({
         all,
@@ -194,14 +209,35 @@ export async function runCollection(profile, dateArg) {
 
   if (profile.enrich) candidates = await profile.enrich(candidates);
 
+  const mainCount = candidates.length;
+  let supplementPayload = {};
+  if (profile.supplement) {
+    try {
+      const sup = await withTimeout(
+        profile.supplement({ targetDate, candidates, profile }),
+        profile.supplementTimeoutMs ?? 120_000,
+        '補足収集',
+      );
+      candidates = [...candidates, ...sup.items];
+      // 補足の payload は追加のフィールドだけ。本体の項目（date・collectedAt・sourceSuccessCount・items）は上書きさせない
+      const { date: _d, collectedAt: _c, sourceSuccessCount: _s, items: _i, ...extra } = sup.payload ?? {};
+      supplementPayload = extra;
+    } catch (err) {
+      // 補足は本体の公開を止めない。失敗は payload（edgeStatus: 'failed' 等）で記事生成側に伝える
+      console.warn(`✗ 補足収集が失敗しました（本体の収集は成功として続行）: ${err.message}`);
+      supplementPayload = profile.supplementFailurePayload ?? {};
+    }
+  }
+
   await mkdir(profile.rawDir, { recursive: true });
   const payload = {
     date: dateStr,
     collectedAt: new Date().toISOString(),
     sourceSuccessCount: successCount,
+    ...supplementPayload,
     items: candidates,
   };
   await writeFile(join(profile.rawDir, `${dateStr}.json`), JSON.stringify(payload, null, 2) + '\n', 'utf8');
   console.log(`${profile.rawLabel}/${dateStr}.json を書き出しました（${candidates.length}件 / ${successCount}ソース成功）`);
-  return { ok: true, dateStr, count: candidates.length, successCount };
+  return { ok: true, dateStr, count: mainCount, successCount };
 }

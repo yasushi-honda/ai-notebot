@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import pagefind from 'astro-pagefind';
 import sitemap from '@astrojs/sitemap';
 import rehypeSecuritySections from './src/lib/rehype-security-sections.mjs';
+import rehypeEdgeProposal from './src/lib/rehype-edge-proposal.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,7 +23,8 @@ export default defineConfig({
   integrations: [pagefind(), sitemap()],
   markdown: {
     // セキュリティ版の記事だけ、h2 ごとにセクションを包む（ダークパネル・番号付きカード用。対象外の記事は無変更）
-    rehypePlugins: [rehypeSecuritySections],
+    // AIトレンド版の記事だけ、frontmatter の edgeProposal を「AIからの提案」の囲みとして脚注の直前に描画する
+    rehypePlugins: [rehypeSecuritySections, rehypeEdgeProposal],
     // GFM footnotes（[^id] / [^id]: ...）の自動生成セクションを日本語化する
     remarkRehype: {
       footnoteLabel: 'この記事の出典',
