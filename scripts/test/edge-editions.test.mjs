@@ -25,6 +25,9 @@ test('editionFromArgv: --edition= を読む。省略時は edge。日付など�
   assert.equal(editionFromArgv(['2026-12-16', '--strict']).key, 'edge');
   assert.equal(editionFromArgv(['--edition=edge', '2026-12-16']).key, 'edge');
   assert.throws(() => editionFromArgv(['--edition=nope']), /未知の版/);
+  // スペース区切り・値なしは、黙って edge にしない
+  assert.throws(() => editionFromArgv(['2026-12-16', '--edition', 'physical']), /--edition=<key>/);
+  assert.throws(() => editionFromArgv(['--edition']), /--edition=<key>/);
 });
 
 test('edge プロファイル: 保存先・検証の種別・題名・提案の頻度は、従来の独立版の値のまま', () => {

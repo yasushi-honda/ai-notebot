@@ -4,13 +4,14 @@
  * ページ側（pages/<版>/[date]/index.astro）が getStaticPaths とコレクションの読み込みを持ち、版ごとの違い
  * （パンくず・見出しの帯・色）をプロパティで渡す。色のクラス名は Tailwind が静的に検出できるよう、完全な形で書く。
  */
-import { render } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleBreadcrumb from './ArticleBreadcrumb.astro';
 import VerifyLabel from './VerifyLabel.astro';
 
 interface Props {
-  post: any;
+  /** 独立版のコレクションの記事（現在は edge。版を足すときはユニオンにする） */
+  post: CollectionEntry<'edge'>;
   section: { label: string; href: string; hoverClass: string };
   /** 日付の隣に出す版の名前（例: 毎日のローカルAI・フィジカルAI） */
   kicker: string;

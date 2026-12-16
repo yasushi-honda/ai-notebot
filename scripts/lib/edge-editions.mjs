@@ -64,6 +64,8 @@ export function getEdition(key = 'edge') {
 
 /** コマンドライン引数の `--edition=<key>` から版を決める（省略時は edge）。 */
 export function editionFromArgv(argv) {
+  // `--edition physical`（スペース区切り）や `--edition`（値なし）は、指定が無いものとして edge に流さず、エラーにする
+  if (argv.includes('--edition')) throw new Error('--edition には --edition=<key> の形で版を指定してください');
   const arg = argv.find((a) => a.startsWith('--edition='));
   return getEdition(arg ? arg.slice('--edition='.length) : 'edge');
 }
