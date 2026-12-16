@@ -16,6 +16,8 @@
  *         当日の分は全て見えているため（coversWindow が false のフィードは数えない。未指定は遡れるとみなす）
  *       遡れるフィードも、複数のサービスにまたがり、公式・メディアを含むこと（遡れるのが1つのサービスだけだと、
  *       公式発表・他のサービスの新着が見えないまま「ニュース無し」と誤認する）
+ *   (e) 公式・メディアのフィードに取得失敗（failed: 通信エラー・HTTP エラー・解析失敗）が1本もないこと
+ *       → 物理AI側（IEEE Spectrum 等）だけが落ちた日を、残りの閾値を満たすからと「ニュース無し」に流さない
  * 「ゼロ件を返した」フィード（empty）は、正常な空なのか障害なのかを区別できないため、健全性には数えない。
  */
 
@@ -38,8 +40,11 @@ export function assessEdgeHealth(feeds) {
   const needCovering = Math.max(MIN_COVERING, Math.ceil(ok.length / 2));
   const officialOrMediaFeeds = ok.filter((f) => f.category === 'official' || f.category === 'media').length;
 
+  const failedOfficialOrMedia = feeds.filter((f) => f.status === 'failed' && (f.category === 'official' || f.category === 'media'));
+
   let reason = null;
-  if (ok.length < MIN_OK_FEEDS) reason = `新着を取得できたフィードが${ok.length}本です（${MIN_OK_FEEDS}本以上が必要）`;
+  if (failedOfficialOrMedia.length > 0) reason = `公式・メディアのフィードの取得に失敗しました（${failedOfficialOrMedia.map((f) => f.source).join('・')}）。「ニュースが無い」のか判断できません`;
+  else if (ok.length < MIN_OK_FEEDS) reason = `新着を取得できたフィードが${ok.length}本です（${MIN_OK_FEEDS}本以上が必要）`;
   else if (platforms.length < MIN_PLATFORMS) reason = `取得できたフィードが${platforms.join('・')}の1つのサービスに偏っています（${MIN_PLATFORMS}サービス以上が必要）`;
   else if (officialOrMediaFeeds < MIN_OFFICIAL_OR_MEDIA) reason = `公式・メディアのフィードが${officialOrMediaFeeds}本しか取得できていません（${MIN_OFFICIAL_OR_MEDIA}本以上が必要）`;
   else if (coveringPlatforms.length < MIN_PLATFORMS || !coveringHasOfficialOrMedia) reason = `対象日の始まりまで遡れるフィードが、複数のサービスにまたがっていない、または公式・メディアを含んでいません（遡れるサービス: ${coveringPlatforms.join('・') || 'なし'}）`;

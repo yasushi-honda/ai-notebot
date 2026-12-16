@@ -16,7 +16,7 @@ import { dirname, join, resolve } from 'node:path';
 
 import { EDGE_EDITION_FEEDS } from './lib/feeds.mjs';
 import { runCollection } from './lib/collect-core.mjs';
-import { fetchFeed } from './lib/rss.mjs';
+import { parseFeed } from './lib/rss.mjs';
 import { assessEdgeHealth } from './lib/edge-health.mjs';
 import { buildReferences } from './lib/edge-topics.mjs';
 import { enrichSummaries } from './lib/summary-enrich.mjs';
@@ -28,6 +28,32 @@ const EXCERPT_LENGTH = 1500;
 
 const warn = (message) => console.warn(`::warning::[collect-edge] ${message}`);
 
+/**
+ * 失敗の理由を区別するフィード取得。共有の fetchFeed は、通信エラー・HTTP エラー・解析失敗をすべて握りつぶして
+ * [] を返すため、正常な空と障害を区別できない。ここでは、1つ以上の URL で取得・解析できて項目が0件なら []（empty）、
+ * 全 URL が失敗したら例外（failed）にする。
+ */
+export async function fetchFeedStrict(feed) {
+  const errors = [];
+  let reachedEmpty = false;
+  for (const url of feed.urls) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'user-agent': 'ai-notebot/0.1 (+https://github.com/yasushi-honda/ai-notebot)' },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!res.ok) { errors.push(`HTTP ${res.status}`); continue; }
+      const items = parseFeed(await res.text());
+      if (items.length > 0) return items.map((i) => ({ ...i, source: feed.source }));
+      reachedEmpty = true;
+    } catch (e) {
+      errors.push(e?.message ?? String(e));
+    }
+  }
+  if (reachedEmpty) return [];
+  throw new Error(errors.join(' / ') || '取得できませんでした');
+}
+
 /** 直近の収集で作った、フィードごとの取得状態（アーカイブの feedStatus に書く） */
 let lastFeedStatus = null;
 
@@ -35,14 +61,14 @@ let lastFeedStatus = null;
  * 全フィードを取得し、フィードごとの状態を記録する。健全性を満たさない日は successCount を0にして
  * runCollection のしきい値（minSuccessSources: 1）で失敗させる（古い・薄いアーカイブを書かない）。
  */
-export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetchFeed, { dayStartMs } = {}) {
+export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetchFeedStrict, { dayStartMs } = {}) {
   const results = await Promise.allSettled(feeds.map((f) => fetch(f)));
   const statuses = [];
   const items = [];
   feeds.forEach((feed, i) => {
     const r = results[i];
     if (r.status === 'rejected') {
-      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'failed', count: 0 });
+      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'failed', count: 0, reason: String(r.reason?.message ?? r.reason).slice(0, 200) });
       console.warn(`✗ ${feed.source}: 取得失敗（${r.reason?.message ?? r.reason}）`);
     } else if (r.value.length === 0) {
       statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'empty', count: 0 });
@@ -82,7 +108,7 @@ export const PROFILE = {
   rawDir: join(ROOT, 'data', 'raw-edge'),
   rawLabel: 'data/raw-edge',
   feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
-  collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(EDGE_EDITION_FEEDS, fetchFeed, { dayStartMs }),
+  collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(EDGE_EDITION_FEEDS, fetchFeedStrict, { dayStartMs }),
   enrich,
   // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
   extraPayload: () => ({ references: buildReferences(), feedStatus: lastFeedStatus }),

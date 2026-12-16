@@ -153,8 +153,12 @@ async function main() {
   // 候補が0件になって提案モードに変わる。材料が減っただけで記事の種類が変わるのは、既存の記事を失うことになる
   const outPath = join(POSTS_DIR, `${dateArg}.md`);
   if (article.mode === 'proposal') {
-    const existing = await readFile(outPath, 'utf8').catch(() => null);
-    if (existing && parseFrontmatter(existing).frontmatter.mode === 'news') {
+    const existing = await readFile(outPath, 'utf8').catch((e) => {
+      if (e?.code === 'ENOENT') return null;
+      return fail(`既存の記事 ${dateArg}.md を読めません（${e?.message}）。提案記事で上書きしません。`);
+    });
+    // 既存ファイルがあるのに frontmatter の mode が読めない（壊れている・形式が違う）場合も、上書きせず止める
+    if (existing && parseFrontmatter(existing).frontmatter.mode !== 'proposal') {
       fail(`${dateArg} には公開済みのニュース記事があります。提案記事で上書きしません（再実行で新着が取得できなくなった可能性があります）。`);
     }
   }

@@ -212,3 +212,26 @@ test('assessEdgeHealth: 遡れるフィードが1つのサービスだけ・公�
   // 遡れるのが2サービスでも、公式・メディアを含まなければ不健全
   assert.equal(assessEdgeHealth([f('z1', 'community', 'zenn', 'ok', 3, true), f('q1', 'community', 'qiita', 'ok', 3, true), f('o', 'official', 'github', 'ok', 3, false), f('m', 'media', 'ieee', 'ok', 3, false), f('z2', 'community', 'zenn', 'ok', 3, true)]).healthy, false);
 });
+
+test('assessEdgeHealth: 公式・メディアのフィードが取得失敗なら、他の閾値を満たしても不健全（物理AI側の障害を「ニュース無し」にしない）', () => {
+  const healthy = [f('a', 'official', 'github'), f('m', 'media', 'ieee'), f('c', 'community', 'zenn'), f('d', 'community', 'qiita')];
+  assert.equal(assessEdgeHealth(healthy).healthy, true);
+  const r = assessEdgeHealth([...healthy, { source: 'RPi', category: 'media', platform: 'raspberrypi', status: 'failed', count: 0 }]);
+  assert.equal(r.healthy, false);
+  assert.match(r.reason, /取得に失敗/);
+  // コミュニティのフィードの失敗は、障害でも公式・メディアの判断を妨げない
+  assert.equal(assessEdgeHealth([...healthy, { source: 'Q', category: 'community', platform: 'qiita', status: 'failed', count: 0 }]).healthy, true);
+});
+
+test('fetchFeedStrict: HTTP エラーは失敗（例外）、取得できて0件なら empty（[]）を区別する', async () => {
+  const { fetchFeedStrict } = await import('../collect-edge.mjs');
+  const orig = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ ok: false, status: 503, text: async () => '' });
+    await assert.rejects(() => fetchFeedStrict({ source: 'x', urls: ['https://x.invalid/feed'] }), /HTTP 503/);
+    globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => '<rss><channel></channel></rss>' });
+    assert.deepEqual(await fetchFeedStrict({ source: 'x', urls: ['https://x.invalid/feed'] }), []);
+  } finally {
+    globalThis.fetch = orig;
+  }
+});
