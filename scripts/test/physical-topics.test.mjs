@@ -127,6 +127,9 @@ test('提案の検査: 端末内の普通の手順（ローカルサーバー・
     base({ privacyNote: '映像は端末内で処理し、外部へ送りません。映る職員の同意を事前に得る。' }),
     base({ privacyNote: '映像は端末内で処理して、保存も送信もしません。映る職員の同意を事前に得る。' }),
     base({ privacyNote: '映像は端末内で処理して、クラウドへ送信しない。映る職員の同意を事前に得る。' }),
+    base({ privacyNote: '映像は端末内で処理し、外部へ送られません。映る職員の同意を事前に得る。' }),
+    base({ privacyNote: '映像は端末内で処理し、外部へ送信されません。映る職員の同意を事前に得る。' }),
+    base({ privacyNote: '映像は端末内で処理し、外部へ送ることなく扱う。映る職員の同意を事前に得る。' }),
   ];
   for (const idea of okIdeas) assert.deepEqual(evaluateProposal(idea, noTransfer, opts), [], JSON.stringify(idea));
 });
