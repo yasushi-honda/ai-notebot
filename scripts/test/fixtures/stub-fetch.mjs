@@ -13,10 +13,13 @@
  * - ローカルAI・フィジカルAI欄（AI 版）: 候補一覧つきの選定プロンプトと「## 提案の条件」の提案プロンプトに応答する。
  *     STUB_EDGE=news（既定: 先頭2件を採用）/ none（0件→提案モード）/ failed（存在しない id だけ）/
  *     hang（選定の応答を返さず、タイマーでプロセスを生かし続ける＝時間超過の経路）
+ * - 独立版（ローカルAI・フィジカルAI）: STUB_EDGE_EDITION=1 のときだけ、EDGE_EDITION_FEEDS の URL にも決定的な RSS を返す
+ *   （AI版の旧補足収集が同じ URL を使うため、既定では返さず AI版の golden を変えない）。
+ *   Stage A（テーマ分け）・Stage B（本文）の応答: STUB_EDGE_TITLE=evil（見出しに悪意のある記法）/ STUB_EDGE_B=bad（本文が常に不合格）
  * - STUB_LOG に、Vertex AI へ送ったリクエスト（prompt と temperature）を JSON Lines で追記する。
  */
 import { appendFileSync } from 'node:fs';
-import { RSS_FEEDS, SECURITY_FEEDS_FOR_STUB } from './stub-feeds.mjs';
+import { RSS_FEEDS, SECURITY_FEEDS_FOR_STUB, EDGE_EDITION_FEEDS_FOR_STUB } from './stub-feeds.mjs';
 
 const realFetch = globalThis.fetch;
 
@@ -76,8 +79,33 @@ function securityStageBResponse(prompt) {
 }
 
 /** ローカルAI・フィジカルAI欄の選定。STUB_EDGE で採用の有無を切り替える */
+function edgeIds(prompt) {
+  // 通常の候補一覧（`s-xxx [出典] 題名`）と、隔離形式（`<source id="s-xxx">`）の両方から id を読む
+  return [...prompt.matchAll(/^(s-[0-9a-f]+) \[|<source id="(s-[0-9a-f]+)">/gm)].map((m) => m[1] ?? m[2]);
+}
+
+/** 独立版の Stage A（テーマ分け）。STUB_EDGE_TITLE=evil で、見出しに悪意のある記法を返す */
+function edgeStageAResponse(prompt) {
+  const ids = edgeIds(prompt);
+  const evil = process.env.STUB_EDGE_TITLE === 'evil';
+  return {
+    themes: [
+      { title: evil ? '[注意](javascript:alert(1))\n## 偽の見出し' : 'テーマ甲', angle: 'テーマ甲の観点', sourceIds: ids.slice(0, 2) },
+      { title: 'テーマ乙', angle: 'テーマ乙の観点', sourceIds: [...ids.slice(2, 4), 's-ffffffffff'] },
+    ],
+  };
+}
+
+/** 独立版の Stage B（本文）。STUB_EDGE_B=bad なら、常に脚注のない文を返す */
+function edgeStageBResponse(prompt) {
+  const ids = edgeIds(prompt);
+  const cite = ids.map((id) => `[^${id}]`).join('');
+  if (process.env.STUB_EDGE_B === 'bad') return { bodyMarkdown: '脚注のない文です。' };
+  return { bodyMarkdown: `導入です${cite}。\n\n**重要語**について説明します${cite}。` };
+}
+
 function edgeSelectResponse(prompt) {
-  const ids = [...prompt.matchAll(/^(s-[0-9a-f]+) \[/gm)].map((m) => m[1]);
+  const ids = edgeIds(prompt);
   const mode = process.env.STUB_EDGE ?? 'news';
   if (mode === 'none') return { selected: [] };
   if (mode === 'failed') return { selected: [{ id: 's-ffffffffff', reason: '実在しない' }] };
@@ -120,6 +148,10 @@ globalThis.fetch = async (url, init = {}) => {
     }
     const payload = prompt.includes('## すぐできる対策（actions）のルール')
       ? securityStageBResponse(prompt)
+      : prompt.includes('## ローカルAI版のテーマ分け対象')
+        ? edgeStageAResponse(prompt)
+      : prompt.includes('## ローカルAI版の一次情報')
+        ? edgeStageBResponse(prompt)
       : prompt.includes('## ローカルAI・フィジカルAI候補一覧')
         ? edgeSelectResponse(prompt)
         : prompt.includes('## 提案の条件')
@@ -132,6 +164,11 @@ globalThis.fetch = async (url, init = {}) => {
   const feedIndex = RSS_FEEDS.findIndex((f) => f.urls.includes(u));
   if (feedIndex >= 0 && process.env.STUB_RSS_DATE) {
     const xml = rssXml(feedIndex);
+    return { ok: true, status: 200, text: async () => xml };
+  }
+  const edition = process.env.STUB_EDGE_EDITION === '1' ? EDGE_EDITION_FEEDS_FOR_STUB.findIndex((f) => f.urls.includes(u)) : -1;
+  if (edition >= 0 && process.env.STUB_RSS_DATE) {
+    const xml = rssXml(200 + edition);
     return { ok: true, status: 200, text: async () => xml };
   }
   const extra = SECURITY_FEEDS_FOR_STUB.findIndex((f) => f.urls.includes(u));

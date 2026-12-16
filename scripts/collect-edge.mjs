@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+/**
+ * 独立版「毎日のローカルAI・フィジカルAI」の収集スクリプト。EDGE_EDITION_FEEDS（公式・メディア・Zenn/Qiita）を
+ * 収集し、要約が短い項目は元ページの本文で補ったうえで data/raw-edge/YYYY-MM-DD.json に書き出す。
+ * 収集ロジック本体は AI 版・セキュリティ版と共通（lib/collect-core.mjs）。違いはソース一覧・保存先・しきい値だけ。
+ *
+ * - 新着が0件でも書き出す（その日は「提案」の記事を作るため。minTotalItems: 0）。代わりに、取得の健全性
+ *   （lib/edge-health.mjs）を満たさない日は失敗にする（「ニュースが無い」と「取得できなかった」を取り違えない）。
+ * - アーカイブには、参照カタログ（references）とフィードごとの取得状態（feedStatus）も保存する。
+ *
+ * 使い方: node scripts/collect-edge.mjs [YYYY-MM-DD]（省略時は今日の日付・JST基準）
+ */
+
+import { fileURLToPath } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+
+import { EDGE_EDITION_FEEDS } from './lib/feeds.mjs';
+import { runCollection } from './lib/collect-core.mjs';
+import { fetchFeed } from './lib/rss.mjs';
+import { assessEdgeHealth } from './lib/edge-health.mjs';
+import { buildReferences } from './lib/edge-topics.mjs';
+import { enrichSummaries } from './lib/summary-enrich.mjs';
+import { resolveSource } from './lib/source-resolver.mjs';
+import { extractMainText } from './lib/article-text.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const EXCERPT_LENGTH = 1500;
+
+const warn = (message) => console.warn(`::warning::[collect-edge] ${message}`);
+
+/** 直近の収集で作った、フィードごとの取得状態（アーカイブの feedStatus に書く） */
+let lastFeedStatus = null;
+
+/**
+ * 全フィードを取得し、フィードごとの状態を記録する。健全性を満たさない日は successCount を0にして
+ * runCollection のしきい値（minSuccessSources: 1）で失敗させる（古い・薄いアーカイブを書かない）。
+ */
+export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetchFeed) {
+  const results = await Promise.allSettled(feeds.map((f) => fetch(f)));
+  const statuses = [];
+  const items = [];
+  feeds.forEach((feed, i) => {
+    const r = results[i];
+    if (r.status === 'rejected') {
+      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'failed', count: 0 });
+      console.warn(`✗ ${feed.source}: 取得失敗（${r.reason?.message ?? r.reason}）`);
+    } else if (r.value.length === 0) {
+      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'empty', count: 0 });
+      console.warn(`✗ ${feed.source}: ゼロ件`);
+    } else {
+      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'ok', count: r.value.length });
+      items.push(...r.value.map((it) => ({ ...it, sourceType: feed.category })));
+    }
+  });
+
+  const health = assessEdgeHealth(statuses);
+  lastFeedStatus = { feeds: statuses, healthy: health.healthy, reason: health.reason, platforms: health.platforms };
+  if (!health.healthy) warn(`収集の健全性を満たしません: ${health.reason}。記事は作りません（提案にも流しません）。`);
+  return { items, successCount: health.healthy ? health.okFeeds : 0 };
+}
+
+async function enrich(candidates) {
+  const { items, attempted, enriched, failures } = await enrichSummaries(candidates, {
+    resolve: (url) => resolveSource(url, { extractText: (html) => extractMainText(html, EXCERPT_LENGTH) }),
+  });
+  console.log(`要約の補強: ${attempted}件を取得し、${enriched}件で本文の抜粋に置き換えました`);
+  if (attempted > 0 && enriched * 2 < attempted) {
+    const reasons = Object.entries(failures).map(([r, n]) => `${r}×${n}`).join(' / ');
+    warn(`要約の補強が${attempted}件中${enriched}件しか成功しませんでした（失敗の内訳: ${reasons}）。材料が薄い記事になる可能性があります。`);
+  }
+  return items;
+}
+
+export const PROFILE = {
+  rawDir: join(ROOT, 'data', 'raw-edge'),
+  rawLabel: 'data/raw-edge',
+  feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
+  collectExtra: () => collectEdgeFeeds(),
+  enrich,
+  // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
+  extraPayload: () => ({ references: buildReferences(), feedStatus: lastFeedStatus }),
+  maxAgeDays: 3,
+  weekendMaxAgeDays: 5,
+  dedupLookbackDays: 7,
+  maxPerSource: 8,
+  minSuccessSources: 1, // 健全性は collectEdgeFeeds が判定し、満たさない日は successCount を0にして失敗させる
+  minTotalItems: 0, // 新着が0件の日も書き出す（提案の記事を作る）
+  shortfallRetries: 1,
+  shortfallRetryDelayMs: Number(process.env.COLLECT_SHORTFALL_RETRY_DELAY_MS ?? 180_000),
+};
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  runCollection(PROFILE, process.argv[2])
+    .then((result) => {
+      if (!result.ok) process.exit(1);
+    })
+    .catch((err) => {
+      console.error('独立版（ローカルAI）の収集処理が失敗しました:', err);
+      process.exit(1);
+    });
+}

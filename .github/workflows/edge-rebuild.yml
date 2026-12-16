@@ -1,0 +1,154 @@
+name: Rebuild edge digest article
+
+# 独立版「毎日のローカルAI・フィジカルAI」（build-edge.mjs）だけを、指定した日付で再生成・デプロイするための workflow。
+# daily.yml は全ての版を一括で実行するため、独立版だけを狙って動かせない（手動実行は他の版も再生成して上書きする）。
+# この workflow は data/raw-edge/<date>.json と site/src/content/edge/<date>.md の2ファイルだけを変更し、
+# AIトレンド・介護版・セキュリティ版の記事には触れない。
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日 (YYYY-MM-DD)。省略時は当日（JST）。取得できる新着は実行時点のフィードの範囲（日が経つほど材料は減る）'
+        required: false
+        type: string
+      regenerate:
+        description: 'true: build-edge.mjs で再収集・再生成する / false: 既にコミット済みの内容でビルド・デプロイのみ行う'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation（Vertex AI 呼び出し、API キー不使用）
+  pages: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+  # daily.yml・weekly.yml・care-rebuild.yml と同じグループ・同じ設定。queue: max で、待機中の run を互いに退避させず
+  # 順番に処理する（詳細: docs/adr/adr-2026-09-14-schedule-reliability.md）。
+  queue: max
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # data/raw-edge・独立版の記事のコミットに必要
+      id-token: write
+      issues: write # daily.yml が起票した失敗 Issue の自動クローズに必要
+    outputs:
+      built: ${{ steps.build.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync to latest main
+        # キュー待ちの間に他の workflow が commit・push すると、古い SHA のままビルド・コミットして
+        # git push が non-fast-forward で失敗する。ジョブ開始時点の最新 main を、fetch で常に更新される
+        # FETCH_HEAD に対して reset して取り直す（refspec の設定に依存しない）。
+        run: |
+          git fetch origin main
+          git reset --hard FETCH_HEAD
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: site/package-lock.json
+
+      - name: Resolve target date
+        id: resolve_date
+        # 存在する暦日か検査し、パスを作る前に1回だけ確定する（../ などをパスに混ぜさせない）
+        run: |
+          if [ -n "$TARGET_DATE" ]; then
+            if ! [[ "$TARGET_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [ "$(date -u -d "$TARGET_DATE" +%F 2>/dev/null)" != "$TARGET_DATE" ]; then
+              echo "::error::date は存在する暦日（YYYY-MM-DD）で指定してください: $TARGET_DATE"
+              exit 1
+            fi
+            echo "date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
+          else
+            echo "date=$(TZ=Asia/Tokyo date +%F)" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          TARGET_DATE: ${{ inputs.date }}
+
+      - name: Authenticate to Google Cloud (WIF)
+        id: auth
+        if: ${{ inputs.regenerate }}
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/297750025000/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: ai-notebot-ci@ai-notebot-yh.iam.gserviceaccount.com
+          token_format: access_token
+
+      - name: Build edge digest article
+        # --strict: 失敗したら exit 1 でジョブを止める（復元に成功していても、再生成が成功したと誤認させない）
+        if: ${{ inputs.regenerate }}
+        run: node scripts/build-edge.mjs "$TARGET_DATE" --strict
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+          GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCP_PROJECT: ai-notebot-yh
+
+      - name: Close edge digest failure issue if resolved
+        # daily.yml が起票した「ローカルAI版生成失敗: <日付>」issue を、手動復旧成功時に自動クローズする。
+        # continue-on-error: Issue 操作の失敗でサイトビルド・デプロイまで止めないため。
+        continue-on-error: true
+        run: |
+          TITLE="ローカルAI版生成失敗: ${RESOLVED_DATE}"
+          if [ -f "site/src/content/edge/${RESOLVED_DATE}.md" ]; then
+            EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "手動再生成（edge-rebuild.yml）で記事（${RESOLVED_DATE}）が生成されました。自動クローズします。"
+              gh issue close "$EXISTING"
+            fi
+          fi
+        env:
+          RESOLVED_DATE: ${{ steps.resolve_date.outputs.date }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install site dependencies
+        run: npm ci
+        working-directory: site
+
+      - name: Build site
+        id: build
+        run: npm run build
+        working-directory: site
+
+      - name: Commit archive and article
+        # コミットはその日の2ファイルに限定する（他の版・他の日付の記事には触れない）
+        if: ${{ inputs.regenerate }}
+        run: |
+          git config user.name "ai-notebot-bot"
+          git config user.email "actions@github.com"
+          for p in "data/raw-edge/${TARGET_DATE}.json" "site/src/content/edge/${TARGET_DATE}.md"; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "変更なし。コミットをスキップします。"
+          else
+            git commit -m "chore: ローカルAI版daily digest ${TARGET_DATE}"
+            git push || { echo "::error::push が拒否されました。最新の main から edge-rebuild.yml を再実行してください"; exit 1; }
+          fi
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

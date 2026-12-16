@@ -99,6 +99,51 @@ const security = defineCollection({
 });
 
 /**
+ * 独立版「毎日のローカルAI・フィジカルAI」日次記事コレクション。frontmatter は scripts/curate-edge.mjs が機械生成し、
+ * 書き出す前に validateEdgeFrontmatter（scripts/lib/edge-article.mjs）で同じ条件を検査する（違反したままだと
+ * サイト全体のビルドが落ちるため。両者を同期させること）。
+ * mode が news（出典つきのニュース記事）か proposal（AIからの提案記事）かで、proposal の有無が決まる。
+ * proposal は記事本文（Markdown）には入れず、ページのテンプレートが「AIからの提案」の囲みとして描画する
+ * （本文の全ての文に出典の脚注、という出典ゲートの原則を保つため）。
+ */
+const edge = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/edge' }),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      date: isoDate,
+      description: z.string().min(1),
+      tags: z.array(z.string()).default([]),
+      themeTitles: z.array(z.string()).default([]),
+      themes: z.array(z.object({ title: z.string(), sourceCount: z.number() })).default([]),
+      sourceIds,
+      mode: z.enum(['news', 'proposal']),
+      proposal: z
+        .object({
+          comboKey: z.string().min(1),
+          tools: z.array(z.string()).default([]),
+          scene: z.string().min(1).optional(),
+          title: z.string().min(1),
+          summary: z.string().min(1),
+          steps: z.array(z.string().min(1)).min(1),
+          humanCheck: z.string().min(1),
+          privacyNote: z.string().min(1),
+        })
+        .optional(),
+      /** 提案の頻度を運用で判断するための記録（候補の件数と、採用した件数） */
+      stats: z.object({ candidates: z.number().int().min(0), selected: z.number().int().min(0) }).optional(),
+    })
+    .superRefine((data, ctx) => {
+      if (data.mode === 'proposal' && !data.proposal) {
+        ctx.addIssue({ code: 'custom', path: ['proposal'], message: 'mode が proposal の記事には proposal が必要です' });
+      }
+      if (data.mode === 'news' && data.proposal) {
+        ctx.addIssue({ code: 'custom', path: ['proposal'], message: 'mode が news の記事に proposal は置けません' });
+      }
+    }),
+});
+
+/**
  * 週刊AIトレンドまとめコレクション。frontmatter は scripts/curate-weekly.mjs が機械生成する。
  * ファイル名（拡張子除く）は「週の開始日」（weekStart。通常は前の日曜、cronは日曜のみ発火
  * するため）。公開日ではない（公開日をスラッグにすると手動再実行のたびに同じ週の記事が
@@ -133,4 +178,4 @@ const weekly = defineCollection({
   }),
 });
 
-export const collections = { posts, care, weekly, security };
+export const collections = { posts, care, weekly, security, edge };

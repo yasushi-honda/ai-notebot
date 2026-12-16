@@ -130,10 +130,17 @@ jobs:
           else
             echo "security_exists=false" >> "$GITHUB_OUTPUT"
           fi
+          if [ -f "site/src/content/edge/${TODAY}.md" ]; then
+            echo "ローカルAI・フィジカルAI版（${TODAY}）は生成済みのためスキップします。"
+            echo "edge_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "edge_exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Authenticate to Google Cloud (WIF)
         id: auth
-        if: steps.check_existing.outputs.posts_exists != 'true' || steps.check_existing.outputs.care_exists != 'true' || steps.check_existing.outputs.security_exists != 'true'
+        # 独立版（edge）だけが未生成の日の再試行でも認証が必要（条件に含めないと GEMINI_ACCESS_TOKEN が空になる）
+        if: steps.check_existing.outputs.posts_exists != 'true' || steps.check_existing.outputs.care_exists != 'true' || steps.check_existing.outputs.security_exists != 'true' || steps.check_existing.outputs.edge_exists != 'true'
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/297750025000/locations/global/workloadIdentityPools/github/providers/github-actions
@@ -236,6 +243,41 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Build edge digest article（失敗しても他の版の生成・公開は止めない）
+        # 独立版「ローカルAI・フィジカルAI」。セキュリティ版と同じ設計: build-edge.mjs は失敗・時間超過しても既定で exit 0 を返し
+        # （復元に失敗したときだけ exit 1）、公開済みの記事・アーカイブは実行前の状態に復元する。判定は他の版と別（edge_exists）にし、
+        # 1回目で他の版が成功・独立版が失敗でも2回目で再試行できるようにする。
+        # continue-on-error は付けない: 復元に失敗して exit 1 になった作業ツリーは、ビルド・コミットしてはならない。
+        # timeout-minutes は build-edge.mjs 自身の時間予算（8分）の外側の保険（共有の concurrency グループを塞がないため）。
+        if: steps.check_existing.outputs.edge_exists != 'true'
+        timeout-minutes: 12
+        run: node scripts/build-edge.mjs
+        env:
+          GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCP_PROJECT: ai-notebot-yh
+
+      - name: Track edge digest generation failure
+        # 他の版の失敗通知と同じ。build-edge.mjs は常に exit 0（復元失敗を除く）のためジョブの成否では検知できない。
+        # 同日タイトルのopen issueがあれば再作成しない。continue-on-error で他の版のビルド・デプロイを巻き込まない。
+        # 手動復旧は edge-rebuild.yml（独立版だけを再生成する。他の版は変更されない）。
+        continue-on-error: true
+        run: |
+          TODAY=$(TZ=Asia/Tokyo date +%F)
+          TITLE="ローカルAI版生成失敗: ${TODAY}"
+          EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
+          if [ -f "site/src/content/edge/${TODAY}.md" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "ローカルAI・フィジカルAI版の記事（${TODAY}）が生成されました。自動クローズします。"
+              gh issue close "$EXISTING"
+            fi
+          elif [ -z "$EXISTING" ]; then
+            # shellcheck disable=SC2016 # printfの書式文字列はバックティックを bash のコマンド置換にさせないため意図的にシングルクオート
+            BODY=$(printf '本日（%s）分の「毎日のローカルAI・フィジカルAI」が、この時点のスケジュール実行では生成できませんでした。収集の健全性（取得できたフィードの数・サービスの偏り）を満たさない日は、提案にも流さず記事を作りません。残りの実行枠で自動リカバリされる可能性があります。\n\nすべて失敗した場合の手動復旧コマンド（独立版だけが再生成され、他の版は変更されない）:\n```\ngh workflow run edge-rebuild.yml -f date=%s\n```\n\nこのワークフロー実行: %s/%s/actions/runs/%s\n' "$TODAY" "$TODAY" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            gh issue create --title "$TITLE" --label "bug" --body "$BODY"
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Install site dependencies
         run: npm ci
         working-directory: site
@@ -252,7 +294,7 @@ jobs:
           git add data/raw data/raw-care site/src/content/posts site/src/content/care site/public/images
           # セキュリティ版は失敗時に復元されて、新規ディレクトリが存在しないことがある。存在しないパスを渡すと
           # git add が失敗し、本体（AI版）のコミット・公開まで止まるため、存在するものだけを add する
-          for p in data/raw-security site/src/content/security; do
+          for p in data/raw-security site/src/content/security data/raw-edge site/src/content/edge; do
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if git diff --cached --quiet; then

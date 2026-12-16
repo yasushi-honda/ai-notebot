@@ -85,6 +85,33 @@ export const EDGE_FEEDS = [
   { source: 'Ollama (GitHub Releases)', category: 'vendor', urls: ['https://github.com/ollama/ollama/releases.atom'] },
 ];
 
+/**
+ * 独立版「毎日のローカルAI・フィジカルAI」（collect-edge.mjs）のソース。上の EDGE_FEEDS（AIトレンド記事の末尾セクション用の
+ * 旧補足収集が使う）とは別枠で管理する。EDGE_FEEDS を広げると、旧セクションにも Zenn/Qiita が入ってしまうため。
+ * 2026-12-16 に fetchFeed 経由で疎通確認（Zenn 各20件・直近7日内に全件、Qiita 各4件、公式・メディア3本）。
+ *
+ * category: 'official'（公式）/ 'media'（メディア）/ 'community'（個人の実践記事）。収集の健全性判定と、
+ *   記事での扱い（実践記事は筆者の報告として帰属を残す）に使う。
+ * platform: 同じサービスのフィードが複数取れただけで「取得できた」と判定しないための区分。
+ *
+ * 除外した候補と理由: llama.cpp のリリース（ほぼ毎日ビルド番号だけ）・NVIDIA Developer Blog（AI全般で主題に絞れない）・
+ * Hackaday（更新が少なくAI以外が大半）・The Robot Report / ロボスタ / ロボスタ Watch（fetchFeed 経由でゼロ件）。
+ */
+/** @type {Array<{source: string, category: 'official'|'media'|'community', platform: string, urls: string[]}>} */
+export const EDGE_EDITION_FEEDS = [
+  { source: 'Raspberry Pi News', category: 'official', platform: 'raspberrypi', urls: ['https://www.raspberrypi.com/news/feed/'] },
+  { source: 'Ollama (GitHub Releases)', category: 'official', platform: 'github', urls: ['https://github.com/ollama/ollama/releases.atom'] },
+  { source: 'IEEE Spectrum Robotics', category: 'media', platform: 'ieee', urls: ['https://spectrum.ieee.org/feeds/topic/robotics.rss'] },
+  { source: 'Zenn（ローカルLLM）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/ローカルllm/feed'] },
+  { source: 'Zenn（Ollama）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/ollama/feed'] },
+  { source: 'Zenn（Raspberry Pi）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/raspberrypi/feed'] },
+  { source: 'Qiita（ローカルLLM）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ローカルLLM/feed'] },
+  { source: 'Qiita（Ollama）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ollama/feed'] },
+  { source: 'Qiita（Raspberry Pi）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/raspberrypi/feed'] },
+  { source: 'Qiita（M5Stack）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/m5stack/feed'] },
+  { source: 'Qiita（ロボット）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ロボット/feed'] },
+];
+
 /** arXiv の対象カテゴリ */
 export const ARXIV_CATEGORIES = ['cs.AI', 'cs.CL', 'cs.LG'];
 

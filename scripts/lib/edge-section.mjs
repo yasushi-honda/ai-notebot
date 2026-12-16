@@ -326,7 +326,7 @@ function buildProposalPrompt(combo, factRefs, extra) {
   ].join('\n');
 }
 
-async function generateProposal({ combo, references, recentTitles, generate }) {
+export async function generateProposal({ combo, references, recentTitles, generate }) {
   const facts = renderProposalFacts(combo, references);
   if (!facts) return null;
   const byKey = new Map(references.map((r) => [r.key, r]));
@@ -348,7 +348,7 @@ async function generateProposal({ combo, references, recentTitles, generate }) {
  * 直近 days 日の記事から、提案の履歴（組み合わせの key と題名）を読む。
  * edgeProposal は frontmatter に1行 JSON で入っているため、軽量パーサ parseFrontmatter で読める。
  */
-export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_PROPOSAL_DAYS }) {
+export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_PROPOSAL_DAYS, proposalKey = 'edgeProposal' }) {
   const comboKeys = [];
   const titles = [];
   let files;
@@ -367,10 +367,10 @@ export async function loadRecentEdgeHistory({ postsDir, dateStr, days = RECENT_P
     if (!(t < target && t >= target - days * 86_400_000)) continue;
     try {
       const { frontmatter } = parseFrontmatter(await readFile(join(postsDir, f), 'utf8'));
-      const p = frontmatter.edgeProposal;
+      const p = frontmatter[proposalKey];
       // frontmatter パーサは JSON が壊れていると例外ではなく文字列を返す。履歴から黙って落とさず警告する
       if (p !== undefined && (p === null || typeof p !== 'object')) {
-        console.warn(`  ⚠ ローカルAI欄: ${f} の edgeProposal を読めません（履歴に使いません）`);
+        console.warn(`  ⚠ ローカルAI欄: ${f} の ${proposalKey} を読めません（履歴に使いません）`);
       }
       if (p && typeof p === 'object') {
         if (typeof p.comboKey === 'string') comboKeys.push(p.comboKey);
