@@ -59,7 +59,7 @@ const editions = [
     <h2 id="about-promise-title" class="about-h2">このサイトの約束</h2>
     <ul>
       <li>記事の全ての文に、出典の脚注が付いています。</li>
-      <li>脚注が、その日実際に集めた情報に結び付くことを、公開前に機械で検証します。</li>
+      <li>脚注が、その記事の対象期間（日次は当日、週刊は直近1週間）に実際に集めた情報に結び付くことを、公開前に機械で検証します。</li>
       <li>結び付かない記事は公開しません。</li>
     </ul>
   </section>
@@ -67,7 +67,7 @@ const editions = [
   <section aria-labelledby="about-editions-title">
     <h2 id="about-editions-title" class="about-h2">6つの版</h2>
     <p class="about-section-lead">読みたい版を選べます。ヘッダーのタブからも移動できます。</p>
-    <ul class="about-cards">
+    <ul class="about-cards" role="list">
       {editions.map((e) => (
         <li class="about-card" data-tone={e.tone}>
           <div class="about-card-head">
@@ -110,14 +110,14 @@ const editions = [
       <p>案の前提になる機器やソフトの事実だけは、公式ページで確認した内容を脚注つきで載せます。組み合わせ全体が動くことは保証しません。</p>
     </details>
     <details class="about-details">
-      <summary>ニュースを載せられなかった日</summary>
-      <p>ローカルAI版とフィジカルAI版は、情報源を取得できなかった日に、その理由と取得できなかったフィードを記事に書きます。</p>
-      <p>取得できなかった日を「ニュースが無い日」と取り違えないための扱いです。</p>
+      <summary>情報源を取得できなかった日</summary>
+      <p>フィジカルAI版は、ニュースを載せられなかった日も、組み合わせ案だけの記事を出し、その理由と取得できなかったフィードを書きます。</p>
+      <p>ローカルAI版は、取得が不十分な日は記事を出しません。「ニュースが無い日」と取り違えないための扱いです。</p>
     </details>
     <details class="about-details">
       <summary>過去のAIトレンド記事の末尾にある欄</summary>
       <p>
-        2026年12月16日までのAIトレンド記事には、末尾に「ローカルAI・フィジカルAI」欄があります。現在は独立した2つの版に置き換えたため、新しい記事には付きません。
+        以前のAIトレンド記事の一部には、末尾に「ローカルAI・フィジカルAI」欄が残っています。現在は独立した2つの版に置き換えたため、新しい記事には付きません。
       </p>
     </details>
     <details class="about-details">
