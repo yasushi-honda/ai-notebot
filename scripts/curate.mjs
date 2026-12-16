@@ -19,7 +19,7 @@ import { dirname, join, resolve } from 'node:path';
 
 import { todayJst } from './lib/date.mjs';
 import { checkCitations } from './lib/citation-gate.mjs';
-import { withTimeout } from './lib/timeout.mjs';
+import { withTimeout, exitSoon } from './lib/timeout.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
 import { buildEdgeSection, loadRecentEdgeHistory } from './lib/edge-section.mjs';
 import {
@@ -55,7 +55,8 @@ const RAW_DIR = join(ROOT, 'data', 'raw');
 const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
 
 // ローカルAI・フィジカルAI欄の生成に使える時間の上限。超えたら欄だけ省略して本体は公開する
-const EDGE_SECTION_TIMEOUT_MS = 300_000;
+// （テストが実時間で待たないよう環境変数で上書きできる。本番は未設定で 300 秒）
+const EDGE_SECTION_TIMEOUT_MS = Number(process.env.EDGE_SECTION_TIMEOUT_MS ?? 300_000);
 
 const STAGE_B_SCHEMA = {
   type: 'object',
@@ -285,8 +286,11 @@ async function main() {
 // 生のUTF-8かつ相対パスのこともあるため、単純な文字列比較ではなく
 // fileURLToPath + resolve で正規化してから比較する。
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  main().catch((err) => {
-    console.error('記事生成が失敗しました:', err);
-    process.exit(1);
-  });
+  main()
+    // 欄の生成が時間超過で打ち切られた場合、残った処理を待たずに終了する（本体は書き出し済み）
+    .then(() => exitSoon())
+    .catch((err) => {
+      console.error('記事生成が失敗しました:', err);
+      process.exit(1);
+    });
 }

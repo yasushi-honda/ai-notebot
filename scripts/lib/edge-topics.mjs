@@ -13,7 +13,7 @@
  * Raspberry Pi は、whisper.cpp の公式 README が対応環境として挙げている事実の側で扱う。
  */
 
-import { makeId } from './source-id.mjs';
+import { createHash } from 'node:crypto';
 
 export const EDGE_CONFIRMED_AT = '2026-12-16';
 
@@ -57,10 +57,19 @@ export const EDGE_REFERENCES = [
   },
 ];
 
-/** 参照カタログを、アーカイブの `references` に保存する形にする（id は出典URLから決定的に採番）。 */
+/**
+ * 参照カタログの id。脚注の形式 `s-<hex>` に合わせつつ、収集した出典（id は URL の sha1）とは衝突しない
+ * 名前空間にする。カタログの URL（例: github.com/ollama/ollama）は GitHub Trending などで実際に収集される
+ * ことがあり、URL から採番すると本体の出典と同じ id になって、脚注定義や週刊版の候補が取り違えられる。
+ */
+export function referenceId(key) {
+  return 's-' + createHash('sha1').update(`edge-reference:${key}`).digest('hex').slice(0, 10);
+}
+
+/** 参照カタログを、アーカイブの `references` に保存する形にする。 */
 export function buildReferences() {
   return EDGE_REFERENCES.map((r) => ({
-    id: makeId(r.url),
+    id: referenceId(r.key),
     key: r.key,
     kind: r.kind,
     label: r.label,
@@ -75,7 +84,11 @@ export function buildReferences() {
 /**
  * 提案の組み合わせ。deviceKey / runtimeKey は EDGE_REFERENCES の key。
  * usesCamera / usesMic は、利用者の映像・音声に触れる案かどうか（プライバシーの注意を必須にする）。
- * 実行できる組み合わせだけを並べる（例: ESP32 系の端末は、LLM を端末内で動かす案にしない）。
+ * 実行できる組み合わせだけを並べる。AI の実行環境（ランタイム）が公式資料で確認できないものは入れない。
+ * M5Stack CoreS3 は、カメラ付きの開発キットという事実しか確認できておらず、組み合わせられる AI の
+ * 実行環境を公式資料で確認できていないため、カタログには残すが提案の組み合わせには入れていない
+ * （入れると、AI の無いカメラ案か、読者が再現できない AI の手順になる）。
+ * Raspberry Pi・Webカメラ・フィジカルAI（ロボット）も同じ理由で、公式資料で組み合わせを確認できてから足す。
  */
 export const PROPOSAL_COMBOS = [
   { key: 'whisper-record', runtimeKey: 'whisper-cpp', deviceKey: null, scene: '申し送りや面談の音声メモを、端末内で文字に起こして記録の下書きにする', usesCamera: false, usesMic: true },
@@ -85,8 +98,6 @@ export const PROPOSAL_COMBOS = [
   { key: 'ollama-care-plan', runtimeKey: 'ollama', deviceKey: null, scene: '事業所のパソコンの中だけで、ケアプランの文案の下書きを作る', usesCamera: false, usesMic: false },
   { key: 'ollama-shift', runtimeKey: 'ollama', deviceKey: null, scene: '事業所のパソコンの中だけで、シフト調整の連絡文や論点の整理をする', usesCamera: false, usesMic: false },
   { key: 'ollama-recreation', runtimeKey: 'ollama', deviceKey: null, scene: '事業所のパソコンの中だけで、レクリエーションの企画案を出す', usesCamera: false, usesMic: false },
-  { key: 'cores3-watch', runtimeKey: null, deviceKey: 'm5-cores3', scene: 'カメラ付きの小型端末を見守りの入口として使い、映像を外に出さず、端末の画面で状況を知らせる', usesCamera: true, usesMic: false },
-  { key: 'cores3-meal', runtimeKey: null, deviceKey: 'm5-cores3', scene: 'カメラ付きの小型端末で食事の様子を確認する手順を試し、栄養や食事量の記録の補助にする', usesCamera: true, usesMic: false },
 ];
 
 /**

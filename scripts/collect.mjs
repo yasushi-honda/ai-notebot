@@ -18,6 +18,7 @@ import { fetchHackerNews, fetchArxiv, fetchGitHubTrending } from './lib/collecto
 import { runCollection } from './lib/collect-core.mjs';
 import { collectEdge } from './lib/edge-collect.mjs';
 import { buildReferences } from './lib/edge-topics.mjs';
+import { exitSoon } from './lib/timeout.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW_DIR = join(ROOT, 'data', 'raw');
@@ -65,6 +66,8 @@ const PROFILE = {
 runCollection(PROFILE, process.argv[2])
   .then((result) => {
     if (!result.ok) process.exit(1);
+    // 補足収集が時間超過で打ち切られても、残った取得を待たずに終了する（本体のアーカイブは書き出し済み）
+    exitSoon();
   })
   .catch((err) => {
     console.error('収集処理が失敗しました:', err);

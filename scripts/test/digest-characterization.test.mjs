@@ -206,3 +206,12 @@ test('curate.mjs: ローカルAI欄 欄なし — 補足収集が failed のア�
   assert.ok(!r.prompts.some((p) => p.prompt.includes('## ローカルAI・フィジカルAI候補一覧') || p.prompt.includes('## 提案の条件')));
   assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
 });
+
+test('curate.mjs: ローカルAI欄 時間超過 — 欄を省略して本体を書き出し、打ち切られた処理を待たずに終了する（exit 0・ゲートを通る）', async () => {
+  const started = Date.now();
+  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'hang', EDGE_SECTION_TIMEOUT_MS: '300' });
+  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
+  assert.match(r.stderr, /ローカルAI・フィジカルAI欄を省略します.*以内に終わりませんでした/);
+  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
+  assert.ok(Date.now() - started < 30_000, 'プロセスが居残らず、時間内に終了する');
+});

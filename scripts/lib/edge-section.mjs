@@ -129,6 +129,12 @@ const NEWS_SCHEMA = {
 export function evaluateNewsBody(bodyMarkdown, validIds) {
   const problems = evaluateStageBCitations(bodyMarkdown, validIds);
   if (/^\s*>/m.test(bodyMarkdown)) problems.push('引用（> で始まる行）は使わないでください');
+  // 欄は脚注定義の直前に置かれる。閉じていないコードフェンスや、モデルが書いた脚注定義があると、
+  // 後ろに付く脚注定義（本体の出典を含む）が壊れる。本文には書かせない
+  if (/^\s*(`{3,}|~{3,})/m.test(bodyMarkdown)) problems.push('コードブロック（``` や ~~~）は使わないでください');
+  if (/^\s*\[\^[^\]]*\]:/m.test(bodyMarkdown)) problems.push('脚注の定義行（[^id]: …）は書かないでください。脚注の定義は自動で付きます');
+  // 太字は本文の後処理で <strong> に変換するため、ここでは許可し、それ以外の HTML は書かせない
+  if (/<\/?[a-zA-Z!]/.test(bodyMarkdown.replace(/<\/?strong>/g, ''))) problems.push('HTML タグは使わないでください（太字は **語** で書く）');
   if (/^\s*#/m.test(bodyMarkdown)) problems.push('見出し（# で始まる行）は含めないでください');
   const uncitedItems = findUncitedListItems(bodyMarkdown);
   if (uncitedItems.length > 0) {
@@ -189,7 +195,10 @@ const PROPOSAL_SCHEMA = {
 
 /** 自由文に書かせない端末・ソフト・事業者の名前（名前と事実はカタログから機械的に出す）。 */
 const FORBIDDEN_NAMES =
-  /M5Stack|CoreS3|ESP32|Ollama|whisper|Raspberry|ラズベリー|Gemini|Android|アンドロイド|iPhone|iOS|OpenAI|Llama|GPT|Jetson|Qwen|Gemma/i;
+  /M5Stack|CoreS3|ESP32|Ollama|whisper|Raspberry|ラズベリー|Gemini|Android|アンドロイド|iPhone|\biOS\b|OpenAI|Llama|GPT|Jetson|Qwen|Gemma|ChatGPT|Claude|Copilot|Pixel|Alexa|Siri|Google|NVIDIA/i;
+
+/** 性能・可否の断定になりやすい表現。提案は「試せるか確かめる」立場で書かせる */
+const ASSERTIVE = /確実|絶対|間違いなく|自動で|自動的に|検知でき|判定でき|診断でき|認識でき|100%/;
 
 /**
  * 提案（LLM の構造化出力）の問題点を返す純関数。空配列なら採用できる。
@@ -217,6 +226,9 @@ export function evaluateProposal(idea, combo, { recentTitles = [] } = {}) {
   if (chinese.length > 0) problems.push(`中国語（${chinese.join('、')}）が混入しています`);
   const names = text.match(FORBIDDEN_NAMES);
   if (names) problems.push(`端末・ソフトの名前（${names[0]}）を書かないでください。「この端末」「このソフト」と呼ぶ`);
+  const assertive = text.match(ASSERTIVE);
+  if (assertive) problems.push(`性能・可否を断定する表現（${assertive[0]}）は使わないでください。「試して確かめる」立場で書く`);
+  if (/同意(は|が)?(不要|いらない|必要ない)|同意なし/.test(idea.privacyNote)) problems.push('privacyNote で同意を不要としないでください');
   if (!/架空|ダミー|仮のデータ/.test(steps.join('\n'))) {
     problems.push('手順は、実際の利用者の情報を使わず、架空のデータで試す形にし、「架空」または「ダミー」と明記してください');
   }
@@ -246,7 +258,7 @@ function buildProposalPrompt(combo, factRefs, extra) {
     '## 提案の条件',
     `- 場面: ${combo.scene}`,
     '- 端末・ソフトの名前（製品名・事業者名・モデル名）は一切書かない。「この端末」「このソフト」と呼ぶ',
-    '- 数字・URL・脚注は書かない。性能・価格・対応可否の断定もしない（それらは別に、確認済みの事実として掲載される）',
+    '- 数字・URL・脚注は書かない。性能・価格・対応可否の断定もしない（それらは別に、確認済みの事実として掲載される）。「〜できる」と言い切らず、試して確かめる立場で書く',
     '- 手順は、実際の利用者の情報を使わず、架空のデータ（ダミー）で試す形にし、手順の中に「架空」または「ダミー」と書く',
     '- AIの出力は下書きであり、人が必ず確認する前提で書く',
     ...(combo.usesCamera || combo.usesMic

@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { makeId } from '../lib/source-id.mjs';
 import {
   EDGE_REFERENCES,
+  referenceId,
   PROPOSAL_COMBOS,
   buildReferences,
   pickProposalCombo,
@@ -58,4 +60,17 @@ test('referenceToItem: 脚注定義で使う形（確認日つき）になる', 
   assert.equal(item.sourceType, 'reference');
   assert.equal(item.source, '公式情報');
   assert.match(item.confirmedAt, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('参照 id: 収集した出典の id（URL から採番）と衝突しない。実際に収集される URL（Ollama の GitHub）でも別の id', () => {
+  const refs = buildReferences();
+  for (const r of refs) {
+    assert.notEqual(r.id, makeId(r.url), `${r.key}: URL から採番した id と同じになっている`);
+    assert.equal(r.id, referenceId(r.key));
+    assert.match(r.id, /^s-[0-9a-f]{10}$/);
+  }
+});
+
+test('組み合わせ: AI の実行環境（ランタイム）が確認できないものは入れない（端末だけの組み合わせが無い）', () => {
+  for (const c of PROPOSAL_COMBOS) assert.ok(c.runtimeKey, `${c.key}: runtimeKey が無い`);
 });

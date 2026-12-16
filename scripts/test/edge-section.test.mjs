@@ -81,6 +81,18 @@ test('selectEdgeNews: 存在しない id しか無い・形式が壊れている
 
 // --- evaluateNewsBody ---
 
+test('evaluateNewsBody: 閉じていないコードフェンス・脚注の定義行・生の HTML は不合格（後ろの脚注定義や公開ページを壊すため）', () => {
+  const ids = new Set(['s-aaaaaaaaaa']);
+  const ok = '導入です[^s-aaaaaaaaaa]。';
+  assert.ok(evaluateNewsBody(`${ok}\n\n\`\`\`\n続きです[^s-aaaaaaaaaa]。`, ids).some((p) => p.includes('コードブロック')));
+  assert.ok(evaluateNewsBody(`${ok}\n\n~~~\n続きです[^s-aaaaaaaaaa]。`, ids).some((p) => p.includes('コードブロック')));
+  assert.ok(evaluateNewsBody(`${ok}\n\n[^s-aaaaaaaaaa]: 偽の定義`, ids).some((p) => p.includes('脚注の定義')));
+  assert.ok(evaluateNewsBody('導入です<img src=x onerror=alert(1)>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
+  assert.ok(evaluateNewsBody('導入です<script>alert(1)</script>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
+  // 本文の後処理が付ける <strong> は許可する
+  assert.deepEqual(evaluateNewsBody('<strong>語</strong>の説明です[^s-aaaaaaaaaa]。', ids), []);
+});
+
 test('evaluateNewsBody: 全文に脚注があれば問題なし。引用行・見出し行・脚注のない箇条書きは不合格', () => {
   const ids = new Set(['s-aaa']);
   assert.deepEqual(evaluateNewsBody('導入です[^s-aaa]。\n\n次の文です[^s-aaa]。', ids), []);
@@ -132,12 +144,26 @@ test('evaluateProposal: steps の個数の境界（2個は不合格、3個・5�
 });
 
 test('evaluateProposal: カメラ・マイクを使う案は privacyNote に「端末内」と「同意」の両方が必要', () => {
-  const camera = combo('cores3-watch');
+  const camera = { key: 'synthetic-camera', usesCamera: true, usesMic: false }; // 現在の組み合わせにカメラ案は無いため、条件だけを検証する
+  const mic = combo('whisper-record');
+  assert.equal(mic.usesMic, true);
   assert.deepEqual(evaluateProposal(goodIdea(), camera), []);
   assert.ok(evaluateProposal({ ...goodIdea(), privacyNote: '利用者や家族の同意を得て使います。' }, camera).some((p) => p.includes('端末内')));
   assert.ok(evaluateProposal({ ...goodIdea(), privacyNote: '映像は端末内だけで扱います。' }, camera).some((p) => p.includes('同意')));
+  assert.ok(evaluateProposal({ ...goodIdea(), privacyNote: '個人情報は入力しません。' }, mic).some((p) => p.includes('端末内')), 'マイクを使う案にも要求する');
   // カメラ・マイクを使わない案では要求しない
   assert.deepEqual(evaluateProposal({ ...goodIdea(), privacyNote: '個人情報は入力しません。' }, combo('nano-record')), []);
+});
+
+test('evaluateProposal: 性能・可否の断定、主要サービス名、同意を不要とする記述を不合格にする', () => {
+  const c = combo('nano-record');
+  const bad = (patch) => evaluateProposal({ ...goodIdea(), ...patch }, c);
+  assert.ok(bad({ summary: '食事量を自動で判定する使い方です。' }).some((p) => p.includes('断定')));
+  assert.ok(bad({ summary: '転倒を検知できる使い方です。' }).some((p) => p.includes('断定')));
+  assert.ok(bad({ summary: 'ChatGPTの代わりに使います。' }).some((p) => p.includes('名前')));
+  assert.ok(bad({ privacyNote: '端末内で処理します。同意は不要です。' }).some((p) => p.includes('同意')));
+  // iOS は単語として禁止するが、他の語の一部には反応しない
+  assert.deepEqual(evaluateProposal({ ...goodIdea(), summary: 'radiosのような言葉を含む説明ですが、記録の下書きを整える使い方です。' }, c), []);
 });
 
 test('evaluateProposal: 直近と同じ題名は不合格', () => {

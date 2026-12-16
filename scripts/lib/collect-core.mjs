@@ -18,8 +18,12 @@ import { withTimeout } from './timeout.mjs';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const JST_OFFSET_HOURS = 9;
 
-/** 直近 lookbackDays 日のアーカイブに既出の URL（正規化済み）を集める。壊れたファイルは無視する。 */
-export async function loadRecentUrls({ rawDir, targetDate, lookbackDays }) {
+/**
+ * 直近 lookbackDays 日のアーカイブに既出の URL（正規化済み）を集める。壊れたファイルは無視する。
+ * excludeSourceTypes に挙げた sourceType の項目は集めない。本体の収集は 'edge'（ローカルAI欄の補足項目）を
+ * 除く: 前日に補足だけで拾った URL が、翌日の本体候補を落とし、しきい値の判定に影響しないようにする。
+ */
+export async function loadRecentUrls({ rawDir, targetDate, lookbackDays, excludeSourceTypes = [] }) {
   const seen = new Set();
   let files;
   try {
@@ -35,7 +39,10 @@ export async function loadRecentUrls({ rawDir, targetDate, lookbackDays }) {
     if (fileDate.getTime() >= cutoff && fileDate.getTime() < targetDate.getTime()) {
       try {
         const data = JSON.parse(await readFile(join(rawDir, f), 'utf8'));
-        for (const item of data.items ?? []) seen.add(normalizeUrl(item.url));
+        for (const item of data.items ?? []) {
+          if (excludeSourceTypes.includes(item.sourceType)) continue;
+          seen.add(normalizeUrl(item.url));
+        }
       } catch {
         // 壊れたアーカイブファイルは無視して続行
       }
@@ -173,6 +180,7 @@ export async function runCollection(profile, dateArg) {
         rawDir: profile.rawDir,
         targetDate,
         lookbackDays: profile.dedupLookbackDays,
+        excludeSourceTypes: ['edge'],
       });
       candidates = selectCandidates({
         all,

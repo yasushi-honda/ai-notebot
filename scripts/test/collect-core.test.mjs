@@ -355,3 +355,33 @@ test('runCollection: 補足収集が時間上限を超えても本体は成功�
     await rm(rawDir, { recursive: true, force: true });
   }
 });
+
+test('loadRecentUrls: excludeSourceTypes に挙げた sourceType（edge）の URL は集めない。指定しなければ全件', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    await writeFile(
+      join(rawDir, '2099-03-09.json'),
+      JSON.stringify({ items: [{ url: 'https://e.test/main', sourceType: 'media' }, { url: 'https://e.test/edge', sourceType: 'edge' }] }),
+    );
+    const base = { rawDir, targetDate: day('2099-03-10'), lookbackDays: 7 };
+    assert.deepEqual([...(await loadRecentUrls(base))].sort(), ['https://e.test/edge', 'https://e.test/main']);
+    assert.deepEqual([...(await loadRecentUrls({ ...base, excludeSourceTypes: ['edge'] }))], ['https://e.test/main']);
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});
+
+test('runCollection: 前日に補足（edge）だけで拾った URL は、翌日の本体候補を落とさない（しきい値ちょうどの本体が不足しない）', async () => {
+  const rawDir = await tmpRaw();
+  try {
+    await writeFile(
+      join(rawDir, '2099-03-09.json'),
+      JSON.stringify({ items: [{ url: 'https://e.test/p2', sourceType: 'edge' }] }), // 本体の item(2) と同じ URL
+    );
+    const r = await runCollection(profileWith(rawDir, [item(1), item(2)], { minTotalItems: 2 }), '2099-03-10');
+    assert.equal(r.ok, true, '前日の edge の URL で本体が1件落ちて、しきい値を割らない');
+    assert.equal(r.count, 2);
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
+});

@@ -3,7 +3,7 @@
   "sourceSuccessCount": 29,
   "references": [
     {
-      "id": "s-18a3b2af7b",
+      "id": "s-8321e10113",
       "key": "m5-cores3",
       "kind": "device",
       "label": "M5Stack CoreS3",
@@ -14,7 +14,7 @@
       "fact": "ESP32-S3（デュアルコア・240MHz）を搭載し、16MBのFlashと8MBのPSRAM、2.0インチのタッチパネル、前面の0.3メガピクセルのカメラ（GC0308）を備えた開発キットです"
     },
     {
-      "id": "s-6af93ea43b",
+      "id": "s-ba2a176bd6",
       "key": "ollama",
       "kind": "runtime",
       "label": "Ollama",
@@ -25,7 +25,7 @@
       "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
     },
     {
-      "id": "s-c4ca4f607a",
+      "id": "s-1eb8f76f80",
       "key": "whisper-cpp",
       "kind": "runtime",
       "label": "whisper.cpp",
@@ -36,7 +36,7 @@
       "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
     },
     {
-      "id": "s-cc3fb7b0da",
+      "id": "s-34b7376910",
       "key": "android-gemini-nano",
       "kind": "runtime",
       "label": "Gemini Nano（Android）",

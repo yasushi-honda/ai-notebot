@@ -11,7 +11,8 @@
  *       テーマ名に「再生成」を含む: 初回は脚注のない文を返し（再生成ループを通す）、修正指示付きの2回目で正常に返す
  *       テーマ名に「除外」を含む: 常に脚注のない文を返す（再生成を使い切ってテーマが除外される）
  * - ローカルAI・フィジカルAI欄（AI 版）: 候補一覧つきの選定プロンプトと「## 提案の条件」の提案プロンプトに応答する。
- *     STUB_EDGE=news（既定: 先頭2件を採用）/ none（0件→提案モード）/ failed（存在しない id だけ）
+ *     STUB_EDGE=news（既定: 先頭2件を採用）/ none（0件→提案モード）/ failed（存在しない id だけ）/
+ *     hang（選定の応答を返さず、タイマーでプロセスを生かし続ける＝時間超過の経路）
  * - STUB_LOG に、Vertex AI へ送ったリクエスト（prompt と temperature）を JSON Lines で追記する。
  */
 import { appendFileSync } from 'node:fs';
@@ -112,6 +113,10 @@ globalThis.fetch = async (url, init = {}) => {
     const prompt = body.contents[0].parts[0].text;
     if (process.env.STUB_LOG) {
       appendFileSync(process.env.STUB_LOG, JSON.stringify({ prompt, temperature: body.generationConfig.temperature }) + '\n');
+    }
+    if (process.env.STUB_EDGE === 'hang' && prompt.includes('## ローカルAI・フィジカルAI候補一覧')) {
+      setInterval(() => {}, 1000); // 打ち切られた処理が Node プロセスを生かし続ける状況を再現する
+      return new Promise(() => {});
     }
     const payload = prompt.includes('## すぐできる対策（actions）のルール')
       ? securityStageBResponse(prompt)
