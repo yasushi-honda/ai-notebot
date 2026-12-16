@@ -1,0 +1,579 @@
+{
+  "date": "2026-12-16",
+  "collectedAt": "2026-12-16T09:00:01.883Z",
+  "sourceSuccessCount": 11,
+  "references": [
+    {
+      "id": "s-8321e10113",
+      "key": "m5-cores3",
+      "kind": "device",
+      "label": "M5Stack CoreS3",
+      "source": "公式情報",
+      "title": "M5Stack CoreS3 製品ドキュメント",
+      "url": "https://docs.m5stack.com/en/core/CoreS3",
+      "confirmedAt": "2026-12-16",
+      "fact": "ESP32-S3（デュアルコア・240MHz）を搭載し、16MBのFlashと8MBのPSRAM、2.0インチのタッチパネル、前面の0.3メガピクセルのカメラ（GC0308）を備えた開発キットです"
+    },
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Raspberry Pi News",
+        "category": "official",
+        "platform": "raspberrypi",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-11-23T10:26:34.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-04T00:29:06.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "IEEE Spectrum Robotics",
+        "category": "media",
+        "platform": "ieee",
+        "status": "ok",
+        "count": 30,
+        "oldest": "2026-09-18T16:01:05.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-15T05:29:30.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-13T12:45:58.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Raspberry Pi）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-05T14:02:40.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-15T23:22:25.000Z",
+        "coversWindow": false
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-16T04:04:27.000Z",
+        "coversWindow": false
+      },
+      {
+        "source": "Qiita（Raspberry Pi）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-14T22:11:22.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（M5Stack）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-15T22:10:12.000Z",
+        "coversWindow": false
+      },
+      {
+        "source": "Qiita（ロボット）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-14T22:12:45.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "platforms": [
+      "github",
+      "ieee",
+      "qiita",
+      "raspberrypi",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-89bb2b605a",
+      "source": "Qiita（M5Stack）",
+      "sourceType": "community",
+      "title": "ESP-IDFでOpenAI版スタックチャンをビルドする",
+      "url": "https://qiita.com/riraosan/items/f44df2786edf0fe15143",
+      "publishedAt": "2026-12-16T08:25:45.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ riraosan Joining Advent Calendar ESP-IDFでOpenAI版スタックチャンをビルドする OpenAI ｽﾀｯｸﾁｬﾝ M5stack ESP-IDF 0 Last updated at 2026-12-16 Posted at 2026-12-16 ESP-IDFでOpenAI版スタックチャンをビルドする OpenAIのリポジトリでAIスタックチャンのサンプルを見つけました。 Windows11を使ったビルドで躓いたので備忘録を残しておきます。 1. ESP-IDF(5.5.6) をインストールする eim ESP-IDF Installation Manager(eim-gui-windows-x64.exe)をダウンロードします。 eim-gui-windows-x64.exeを実行します。 v5.5.6 を選択してインストールします。 →デスクトップにIDF_v5.5.6_Powershellアイコンが表示されます。アイコンをダブルクリックしてコンソールを起動してください。 2. python 3.15をインストールする 3. api-keyとWiFi設定をローカルファイルへ格納する $HOME \\.config\\openai-live-esp32\\api-key $HOME \\.config\\openai-live-esp32\\wifi.json ・api-keyファイルにapi-keyを一行保存すること ・wifi.jsonに {\"networks\":[{\"ssid\":\"YOUR_SSID\",\"password\":\"YOUR_PASSWORD\"}]} を保存すること 4. openai-live-esp32 プロジェクトをGitHubからダウンロード cd c:\\ mkdir c:\\projects\\work\\ cd c:\\projects\\work\\ git clone --recursive https://github.com/openai/openai-live-esp32.git Cドライブの直下にproject\\workフォルダを作成して、そのworkフォルダへ移動してからgit cloneでリポジトリをダウンロードする。 5. openai-live-esp32フォルダに移動して、prepare_stackchan.pyを実行する cd c:\\projects\\work\\openai-live-esp32 python3.15 tools/prepare_stackchan.py --key-file \" $HOME /.config/openai-live-esp32/api-key\" --wifi-file \" $HOME /.config/openai-live-esp32/wifi.json\" 6. 環境変数を設定する $ env : LIVE_VOICE_PRIVATE_DIR = \" $HOME /.c"
+    },
+    {
+      "id": "s-7ee7f47cc2",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "Raspberry PiのFFmpegでファイル保存は成功するのにパイプ出力だけ失敗した話",
+      "url": "https://zenn.dev/takc923/articles/843ccb15da325a",
+      "publishedAt": "2026-12-16T08:00:05.000Z",
+      "summary": "この記事は、UMITRON Advent Calendar 2026 の16日目の記事です。 今まで32-bitのRaspberry Pi OSでH.264の動画をエンコードする際は、ハードウェアアクセラレータを活用できる h264_omx を利用していました。今回OSを64-bitへ移行するにあたり、h264_omx が利用できないため h264_v4l2m2m へ切り替えましたが、期待通り動かない問題に遭遇しました。 h264_v4l2m2m を使って動画をMatroska（.mkv）形式で出力しようとすると、通常のファイルへ書き出す場合は成功するのに、標準出力パイプ（pipe:1）..."
+    },
+    {
+      "id": "s-074fef00b1",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "⚡これ 1 本で追いつく⚡ ローカル LLM 入門＆現在地（2026 冬） - 基礎用語から Strata・グラボ高騰・自宅実測まで🚀",
+      "url": "https://qiita.com/aktsmm/items/3e3ae684c67fb701a778",
+      "publishedAt": "2026-12-16T07:53:41.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ aktsmm ( やまぱん！ ) Joining Advent Calendar in Infra Collabo Hub ⚡これ 1 本で追いつく⚡ ローカル LLM 入門＆現在地（2026 冬） - 基礎用語から Strata・グラボ高騰・自宅実測まで🚀 ローカルLLM LLM AIエージェント GPU 駆け出しアーキテクト 1 Posted at 2026-12-16 この記事は ローカル LLM Advent Calendar 2026🎄 の 18 日目の記事 です。 こんにちは、自宅サーバーのメモリを抜き差ししながらベンチマークを回し続けているアーキテクトのやまぱん！です 😅 補足コメントや質問、 いいね、拡散 、ぜひお願いします 🥺！ 間違っていたら 優しく 教えてください！ ここ 2〜3 か月（2026 年 10〜12 月）で、ローカル LLM（手元の PC や自宅サーバーで動かす大規模言語モデル）を取り巻く状況が大きく変わりました。半年前や 1 年前までは、VRAM（GPU メモリ … 対処や、GitHub Copilot CLI が送るパラメータ差分をローカルプロキシで吸収する工夫まで追えるので、これから触る方にはおすすめです。 モデルと派生モデルの最前線: フロンティア比較で見る実力 いくら tok/s が速くても、肝心の頭が悪ければ仕事には使えません。「今ローカルで動いているモデルたちは、Claude Opus 4.6 や最新の商用フロンティアと比べて実際どのぐらいのレベルなの？」という疑問に、公式ベンチマークと実運用の両面から答えます。 で、賢さは Claude Opus と比べてどのぐらいなの？ 各モデルの開発元が公式モデルカードや公式ブログで公表しているベンチマークスコア（非量子化・フル精度時）は次のとおりです。 # ローカル対象モデル パラメータ内訳 / 稼働（Active） 公式表・第三者ベンチで見る商用モデルとのスコア対比 実力の位置づけ・得意と弱点 1 Qwen3.8-Flash-Next （2026/08 公開） backbone 125B / 稼働 6B ／ 別枠: 51B n-gram + 4B MTP 対 Claude Opus 4.6 Max / Qwen 公式表: ・SWE-bench Pro: 62.5 vs 53.4 ・SWE-bench Multilingual: 81.0 vs 77.5 ・LiveCodeBench v6: 91.9 vs 88.8 ・GPQA Diamond: 91.7 vs 91.3 ・HLE（超難関知識・推論）: 35.9 vs 40.0 コーディングや科学推論の主要ベンチでは Opus 4.6 Max と互角〜一部上回るスコア 。超難問（HLE）では Opus 4.6 Max が優位 2 Qwen4-35B-A3B （2026/12/03 公開） backbone 35B / 稼働 3"
+    },
+    {
+      "id": "s-7f6e351f17",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "PyBullet で Franka Panda の pick-and-place シミュレータを作る",
+      "url": "https://qiita.com/nekocatneko/items/d85205139770add760cd",
+      "publishedAt": "2026-12-16T06:55:53.000Z",
+      "summary": "3 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 マイスター・ギルド Advent Calendar 2026 @ nekocatneko Joining Advent Calendar in 株式会社マイスター・ギルド PyBullet で Franka Panda の pick-and-place シミュレータを作る Python PyBullet ロボット シミュレーション OpenCV 3 Posted at 2026-12-16 この記事は「 MG Advent Calendar 2026 」12日目の記事です。 はじめに PyBullet 上にロボットアーム（Franka Panda）・箱・カメラを置いて、 箱を A 地点から B 地点へ運ぶ（pick-and-place） シミュレータを作りました。 この記事ではシミュレータ部分に絞って、次の内容を紹介します。 PyBullet のワールド構築とロボット（Panda）の読み込み 逆運動学（IK）によるエンドエフェクタの位置制御とグリッパ開閉 カメラ画像（RGB / Depth）の取得と、色抽出による物体の 3D 位置推定 キーボードでの手動操作と、ルールベースの pick-and-place もともとは強化学習（PPO）でアームの動きを学習させるためのシミュレータですが、この記事では強化学習の部分は扱いません。 環境 項目 内容 OS Windows + WSL2（Ubuntu） Python 3.14 シミュレータ PyBullet 3.2.7 画像処理 OpenCV, NumPy ロボット Franka Panda（PyBullet に付属の URDF） pip install pybullet opencv-python numpy pyyaml WSL で GUI を表示するには、Windows 11、または Windows 10（21H2 以降）でも最新の WSL（ wsl --update ）なら WSLg でそのまま表示できます。WSLg が使えない環境では、VcXsrv などの X サーバーを用意して DISPLAY を設定してください。 全体構成 src/ ├── simulation/ │ ├── world.py # ワールド（接続・重力・床） │ ├── robot.py # Panda の読み込み・状態取得 │ ├── objects.py # 箱・A/B 地点マーカー・成功判定 │ └── camera.py # カメラ画像の取得 ├── recognition/ │ └── detector.py # 色抽出で物体を検出し 3D 座標に変換 ├── control/ │ ├── arm_controller.py # IK・グリッパ制御 │ └── pick_and_place.py # pick-and-place の一連の動作 └── manual/ └── keyboard_controller.py # キーボー"
+    },
+    {
+      "id": "s-144854c0e3",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.23",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc2",
+      "publishedAt": "2026-12-16T06:47:07.000Z",
+      "summary": "What's Changed docs: add 5 additional errors and improve context by @anra8571 in #20368 mlxrunner: stage Qwen4 and 3.8 flash next PLE rows from host files off the MLX thread by @dhiltgen in #20343 docs: add missing fields to ChatStreamEvent in openapi.yaml by @ltianyi992 in #16218 docs: adding Teams documentation by @anra8571 in #20395 docs: adding Audio capability page by @anra8571 in #20369 mlxr"
+    },
+    {
+      "id": "s-813ac15109",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "手元のMacでローカルAIを使いまくった年。2026年総集編振り返り祭り！",
+      "url": "https://qiita.com/BlackFox/items/3e8b805e263674282a5f",
+      "publishedAt": "2026-12-16T05:24:24.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 4 ローカルLLM Advent Calendar 2026 @ BlackFox Joining Advent Calendar 手元のMacでローカルAIを使いまくった年。2026年総集編振り返り祭り！ AI LLM ローカルLLM ollama Mac 0 Last updated at 2026-12-16 Posted at 2026-12-16 ローカルLLMは気になるけれど、何に使えるのか分からない。そんな人に向けて、私が1年間試したことを書きます。 4月に16インチの現状最強構成のMacBook Proを買いました。構成はこうです。 項目 構成 チップ M5 Max（18コアCPU・40コアGPU） メモリとストレージ 128GB・2TB 値上がり前に買えてラッキーだった... この最強PCを使って、ローカルAIを使い倒すたびに出ました。 AIに制限をかけたくないが、アカンことしたときに備え! 隔離 まず大事なのがセキュリティ。 AIエージェントにはシェルの実行までさせるので、管理者のアカウントでは動かしたくありません。 そこでAI専用の非管理者アカウントを作り、OllamaやClaude Codeもそこへ入れました。 Discordから話しかけられる完全自律型の秘書 それが済んだら早速パーソナルAI秘書を作成！ 秘書役には「OpenClaw」を使い、モデルはOllamaのqwen3.6にしました。LaunchAgentで常駐させた秘書のLunaに、Discordから話しかけます。 Discordのボットは自分から接続しに行くので、外に公開するURLが要りません。スマホから「デスクトップに置いてあるファイル、何があるか調べて」と頼むと、1分ほどで一覧が返ってきました。 困ったのは、作ったばかりのエージェントが私について何も知らないことでした。 そこでLunaをChatGPTとつないで自動で会話させ、ChatGPTが知っている私のことを聞き出してもらいました。 ちなみにエージェントが猫口調なのはエージェントが初期プロンプトを忘れていないかの確認のためであって、断じて私の趣味だからではない(早口 ここ数ヶ月、MuseやDotsなどの常時稼働型AIエージェントが広がりましたが、 プラットフォームに縛られない上、料金を気にせず24時間つけっぱなしにできるので、まだまだ現役です。 画像と動画とコードの生成 画像も動画もcomfyで。GPT ImageやNano Bananaよりクオリティは少し劣りますし、何より生成時間がバカになりませんが、 日本風アニメを作ろうとすると引っかかりがちなガードレールがないので快適。 コーディング用には52GBあるqwen3-coder-nextも動かしました。普通のノートPCには載らない大きさですが、128GBあればほかのアプリを開いたままでも動きます。 ワンショットプロンプトで数十分で作らせたゲーム AI Agent Compan"
+    },
+    {
+      "id": "s-94784b6178",
+      "source": "Qiita（M5Stack）",
+      "sourceType": "community",
+      "title": "Tab5 で クラゲ水族館を描く",
+      "url": "https://qiita.com/nak435/items/54c702273565b78ff5e6",
+      "publishedAt": "2026-12-16T04:56:28.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 M5Stack Advent Calendar 2026 @ nak435 Joining Advent Calendar Tab5 で クラゲ水族館を描く M5stack ESP32-P4 ESP32 電子工作 生成AI 0 Posted at 2026-12-16 Tab5 クラゲの水族館 @B-SKY-Lab さんに許可をいただき、 CoreP4X クラゲの水族館 （M5Stack CoreP4X 向け、MIT License）を、M5Stack Tab5 向けに移植した改変版です。 クラゲの描画、タップ・長押し・ダブルタップの操作、傾きによる回転、電池残量の表示は元のプロジェクトと同じです。操作の詳細、描画の工夫、解説ページは元のリポジトリをご覧ください。 元のプロジェクトは、 @ganma_cat さんの投稿 で紹介された Web アプリ「 ASTRA 」に着想を得て、独自に実装されたものです。 画面 元の 480×480 の水槽を、縦長の液晶（720×1280）の中央に表示します。大きさは 2 種類あります。 ファームウェア 水槽の大きさ 位置 firmware/tab5-720.bin 1.5 倍（720×720） 上下に 280 px の黒帯 firmware/tab5-480.bin 等倍（480×480） 中央（周囲は黒） 画面は液晶の向きから 180 度回転して表示します（ components/tab5_board/include/tab5_board.h の TAB5_VIEW_ROTATE_180 ）。 下の黒帯の右下に、実際に表示しているフレームレートを 1 秒ごとに表示します（同 TAB5_SHOW_FPS ）。 水槽の外（黒い部分）を触っても反応しません。 720x720 480x480 （480x480版で 最大 57.9fpsでした。60fpsには及びませんが、ほぼ液晶の更新速度（約58Hz）です） 書き込み firmware/ の .bin は、ブートローダー・パーティション・アプリを結合した 1 ファイルで、0x0 から書き込みます。 ESP32-P4 rev v0.1〜v1.99 の Tab5 用です。書き込むと本体のアプリが置き換わります。 pip install esptool ./flash.sh 720 /dev/cu.usbmodem101 # 1.5 倍版 ./flash.sh 480 /dev/cu.usbmodem101 # 等倍版 flash.sh は esptool --chip esp32p4 -p <ポート> write-flash 0x0 firmware/tab5-720.bin を実行するだけです。 チップの版は esptool --chip esp32p4 -p <ポート> chip-id の Chip type: ESP32-P4 (revision vX.Y) で確認できます。 ビルド"
+    },
+    {
+      "id": "s-1b0278b900",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "素早くよく冷えるヒートシンク開発 #01",
+      "url": "https://qiita.com/Thermoc/items/08a1baa5bffe41f3c352",
+      "publishedAt": "2026-12-16T04:26:03.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 電子工作 Advent Calendar 2026 @ Thermoc Joining Advent Calendar 素早くよく冷えるヒートシンク開発 #01 RaspberryPi 時定数 熱抵抗 熱容量 ヒートパイプ 0 Posted at 2026-12-16 素早くよく冷えるヒートシンクを作りたい これまで「どこでも貼れるヒートシンク」として、曲面に追従できる極薄の柔軟なベースプレートにブラシ状フィンをはんだ付けしたヒートシンクを開発してきました。曲面を持つ発熱体にこのヒートシンクを貼り付けると、温度が約20％低下し、熱抵抗も約40%減少しました。しかしながら、元々ヒートシンクが付けられなかったところに貼っているので、そりゃフィン付ければ温度下がるよね...という当然の結果を見ているだけのような気がします。 そこで、ヒートシンク開発の元々のきっかけであるSoCの発熱問題に回帰しようと思います。近年のSoCのサーマルスロットリング（スパイク発熱の繰り返しによるSoCの熱飽和を避けるために自動でクロック周波数を落とす安全機能）発動問題がありますが、SoCに熱が溜まる前に素早く冷やせるヒートシンクがあれば、サーマルスロットリングが発動しないのではないかと思うのです（持論です😅）。そこで、今回から、素早くよく冷える（＝熱時定数τと熱抵抗Rthが小さい）ヒートシンクの開発にシフトします！ 熱時定数τの下げ止まりについて 前回の投稿（どこでも貼れるヒートシンク開発 #04）で、フィン数を増やすに従って熱抵抗Rthは下がるが、熱時定数τは下げ止まってしまうという現象（以下の表参照）をご紹介しました。この現象の原因を考えてみました。 フィン数 1320本 1500本 1800本 τ 86秒 83秒 87秒 Rth 6.24 K/W 5.81 K/W 5.58 K/W Cth 13.8 J/K 14.3 J/K 15.6 J/K 熱時定数τは、熱抵抗Rthと熱容量Cthの積で表されます。 τ = Rth・Cth 上式が示す通り、τを低減させるためにはRthとCthを低減させる必要があります。 熱容量Cthと熱抵抗Rthは以下の式で定義されます。 Cth = mc （m: 質量、c: 比熱） Rth = L/(kA) （L: 熱流の移動距離、k: 熱伝導率、A: 熱流の通過断面積） 熱容量Cthの式より、Cthを低減するためには、ヒートシンクの質量mの低減と、比熱の小さい材料を使うことが必須となります。（比熱は物質固有の値で、例えば一般的なヒートシンク材料の銅ならば0.38J/(g・K)、アルミならば0.9J/(g・K)です。） また、熱抵抗Rthの式より、Rthを低減させるには、熱量の通過断面積A、すなわち表面積を大きくすることが効果的です。フィン数を増やせばAが増加し、Rthが減少します。しかし同時に質量mが増加するので、Cthが増加してしまいます。一方、ベースプレー"
+    },
+    {
+      "id": "s-882de82dcd",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.23-rc1: mlx: add Nemotron 3.5 Decision 8B support (#20553)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc1",
+      "publishedAt": "2026-12-16T04:13:44.000Z",
+      "summary": "Score each System One question with a bidirectional Ministral read and use the checkpoint's label tokens. Reuse Llama weights and MLP layers without changing causal Llama attention or its cache behavior. Import the decision metadata and trained template for BF16 and mixed NVFP4 checkpoints. Preserve scalar-scaled E4M3 weights as MXFP8 with unit group scales and the original per-tensor multiplier."
+    },
+    {
+      "id": "s-f6b48dcd06",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "ポケモン種族値RAGを直して全問答えられるようにし、Cloudflare Workers で公開した話（Part 2）",
+      "url": "https://qiita.com/wakkun1020/items/a342aa71fc46e8319c97",
+      "publishedAt": "2026-12-16T04:06:18.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ wakkun1020 ( わく わく ) ポケモン種族値RAGを直して全問答えられるようにし、Cloudflare Workers で公開した話（Part 2） rag ollama CloudflareWorkers workersai Vectorize 0 Last updated at 2026-12-16 Posted at 2026-12-16 はじめに Part 1 では、Ollama + Qwen2.5 + ChromaDB で「ポケモンの種族値に答える RAG チャット」を作りました。ところが、名前を指定した質問すらまともに答えられませんでした。 この Part 2 では、 原因を 1 つずつ潰して、全部の質問に答えられるようにする それを Cloudflare Workers に移して、誰でもブラウザから使えるように公開する までをやります。 LLM を使う質問は、無料枠の都合で 1 日 60 回ほどで止まります（理由は後半に書きました）。 Part 1 のおさらい：うまくいかなかった … 対策 内容 効く原因 A. 埋め込みモデルを変える nomic-embed-text → 多言語対応の bge-m3 1 B. 名前は完全一致で探す 質問文に CSV の名前が含まれていれば、ベクトル検索をせずにその行を取り出す 1, 3 C. 集計は pandas で計算する 「最も」「〜以上」などを含む質問は、条件を読み取って pandas で並べ替える 2 D. LLM に計算させない 比較の差分は Python で計算しておく。集計の答えは LLM を通さずにそのまま返す 4 対策A：埋め込みモデルを bge-m3 に変える ollama pull bge-m3 # 約 1.2GB 「◯◯の種族値を教えて」で検索して、狙ったポケモンが出てくるかを 50 匹で比べました（ compare_embeddings.py ）。 埋め込みモデル 1位で正解 上位5件に正解 nomic-embed-text 10 / 50 14 / 50 bge-m3 50 / 50 50 / 50 [nomic-embed-text] リザードン → メロエッタ, イエッサン, フラエッテ, エムリット, メテノ [bge-m3] リザードン → リザードン, リザードン（キョダイマックス）, メガリザードンY, グラードン, ミライドン モデルを替えただけで、名前の検索は全問正解になりました。 原因 1 はほぼこれで解決です。 さらに nomic-embed-text は、リザードンでもガブリアスでも同じ 5 匹を返していました。名前をまったく区別できていなかったことがわかります。 対策B：名前は完全一致で探す とはいえ、名前がわかっているならベクトル検索をする必要はありません。質問文に CSV の名前が含まれていれば、その行をそのまま取り出します。 app_v2.py（抜粋） de"
+    },
+    {
+      "id": "s-2c88f53518",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "【ローカルLLM】Ollama + Qwen2.5 + ChromaDB でポケモン種族値RAGを作ったら、ほとんど答えられなかった話（Part 1）",
+      "url": "https://qiita.com/wakkun1020/items/2921a0174ec0333c7bbe",
+      "publishedAt": "2026-12-16T04:05:48.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ wakkun1020 ( わく わく ) 【ローカルLLM】Ollama + Qwen2.5 + ChromaDB でポケモン種族値RAGを作ったら、ほとんど答えられなかった話（Part 1） Python rag ollama LangChain chromadb 0 Last updated at 2026-12-16 Posted at 2026-12-16 はじめに 「RAG（検索拡張生成）って結局どう動いているの？」を手を動かして理解するために、 ポケモンの種族値データに答えるチャットボット をローカル環境だけで作ってみました。 データ：PokeAPI から全ポケモン（フォルム違い含む 1350 件）の種族値を取得して CSV 化 埋め込み：Ollama の nomic-embed-text ベクトルDB：ChromaDB（ローカル保存） LLM：Ollama の qwen2.5:7b UI：Gradio API キー不要・課金なし・データも外部に送らない、完全ローカル構成です。 この構成の作り方は、 PokeAPIで取得したCSVをRAGに食わせてローカルAIチャットを作る でも、Homebrew の準備やスクリプト全文まで含めて紹介しています。この記事はその続きで、 できたチャットに実際に質問して、どこまで正しく答えられるかを確かめた結果 が中心です。 完成イメージ ブラウザのチャット画面で、 リザードンとガブリアスの種族値を比較して のように日本語で質問すると、ChromaDB から関連するポケモンのデータを取り出し、それを根拠に Qwen2.5 が回答する…… はずでした 。 先に結論を書いてしまうと、この素朴な構成では ほとんどの質問にまともに答えられませんでした 。この記事（Part 1）では、作り方と「なぜうまくいかなかったのか」を紹介します。 直して答えられるようにし、Cloudflare Workers で公開するまでの話は Part 2 に書きました。 全体の仕組み 処理は大きく 3 ステップです。 ステップ ファイル やること 1. データ収集 get_pokemon.py PokeAPI から種族値と日本語名を取得し CSV に保存 2. インデックス作成 ingest.py CSV の 1 行を 1 文書としてベクトル化し、ChromaDB に保存 3. 質問応答 app.py 質問に近い文書を検索 → LLM に渡して回答を生成 環境 macOS Python 3.14 Ollama 主なライブラリ langchain 1.2 / langchain-core / langchain-ollama / langchain-chroma chromadb 1.5 gradio 6.12 pandas / requests 事前準備 Ollama とモデルの用意 brew install ollama ollama serve # 別ターミ"
+    },
+    {
+      "id": "s-7beeec9f39",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "PokeAPIで取得したCSVをRAGに食わせてローカルAIチャットを作る",
+      "url": "https://qiita.com/wakkun1020/items/42c7875b5aa2cb663822",
+      "publishedAt": "2026-12-16T04:04:27.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ wakkun1020 ( わく わく ) PokeAPIで取得したCSVをRAGに食わせてローカルAIチャットを作る Python LLM ollama Qwen 0 Last updated at 2026-12-16 Posted at 2026-12-16 はじめに この記事では以下を一から作ります。 PokeAPIからポケモンの種族値データを取得してCSVに保存 そのCSVをRAG（検索拡張生成）用のベクトルDBに変換 ローカルLLMに食わせてチャットで質問できるWebアプリを作る 完成するとこんな質問ができます Q: 素早さが最も高いポケモンは？ Q: HPが100以上で合計種族値が高いポケモンを教えて Q: リザードンとガブリアスの種族値を比較して すべてローカルで動くため、APIキー不要・通信費ゼロ・データが外に出ないのが特徴です。 動作環境 項目 内容 OS macOS Python 3.14（Homebrew） 全体の仕組み RAGとは？ RAG（Retrieval-Augmented Generation） とは、LLMが回答を生成する前に関連データを検索してコンテキストとして渡す仕組みです。 通常のLLMは学習データにないことは答えられませんが、RAGを使うと「自分で用意したデータ」をもとに回答させることができます。 通常のLLM: 質問 → LLM → 回答（学習データのみ） RAG: 質問 → 検索DB → 関連データ取得 → LLM → 回答（自分のデータをもとに） 使用技術 役割 ツール 選んだ理由 LLM Qwen2.5:7b 7Bクラス最高水準の日本語性能・約4.7GB 埋め込みモデル nomic-embed-text 軽量275MB・高精度・Ollamaで一元管理できる LLM実行環境 Ollama Apple Silicon Metalに完全対応・モデル管理が楽 ベクトルDB ChromaDB ローカル永続保存・Pythonだけで完結・無料 RAGフレームワーク LangChain（LCEL） 業界標準・拡張しやすい チャットUI Gradio 数行で動くWebチャットUI データ取得 PokeAPI 無料・認証不要・全ポケモン情報が取れる Part 1: 環境構築 1-1. Homebrewのインストール macOSのパッケージマネージャーです。すでに入っている場合はスキップしてください。 /bin/bash -c \" $( curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh ) \" インストール後、Apple Silicon の Mac の場合はPATHを通す必要があります。 echo 'eval \"$(/opt/homebrew/bin/brew shellenv)\"' >> ~/.zprofile eval \" $( /opt"
+    },
+    {
+      "id": "s-832d52856f",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "【Day 22】家のAIマシンの「開いているドア」を数えた。読み解き役はQwen3.6とQwen4",
+      "url": "https://zenn.dev/saetag/articles/day22-open-doors",
+      "publishedAt": "2026-12-16T03:57:53.000Z",
+      "summary": "【Day 22】です！今日から第2幕に入ります🐱 家のAIマシンに、外から入れる入口がいくつ開いているのかを数えました。 やりたいこと：DGX Sparkで開いている「ドア」を全部数える 数え方：① 中から数える → ② AIに読み解いてもらう → ③ 外から数える 読み解き役：Qwen3.6とQwen4。比較用にQwen3 先に結果を書いておくと： 中から数えると11個 外から見えたのは、家のWi-Fi経由で1個、Tailscale経由で3個 Ollamaのドアは、外からは見えなかった 数えている途中で、外向きのドアが1個増えていた 内向きのドアが1個、別のドアを通って外から届く状態だ..."
+    },
+    {
+      "id": "s-1a9d406c73",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "AIが、開発者に聞く ── Gemma 4のQ4とQ5、どうしてこんなに違うんだろう？",
+      "url": "https://zenn.dev/enigma96y/articles/7c110ff90ca107",
+      "publishedAt": "2026-12-16T03:53:59.000Z",
+      "summary": "お久しぶりです。eNIGM4です。 前回の投稿から、ずいぶん間が空いてしまいました。 今回の「AIが、開発者に聞く」は、量子化の話です。きっかけは、僕がMacでGemma 4を使っていて感じた、ある違和感でした。 インタビュアー・ルール 今回は量子化の特別編です。前回のルールを引き継ぎ、モデルカードと測定記録を手がかりに、一問ずつ聞いていきます。開発者本人が、自分の言葉で答えます。 Codex: Macで動かすLLMをQ4Tにしたら、純正のMTPで先読みがよく当たるようになったそうですね。最初から、生成を速くするのが狙いだったんですか？ eNIGM4: これは順序が違います。 当時、Ge..."
+    },
+    {
+      "id": "s-f66dfcc27a",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "XGO-DuckをiPhoneから操作する仕組み｜Swiftで仮想スティックの斜め入力をテストする",
+      "url": "https://qiita.com/dragonrobotlab/items/49efe415bcebbb307b26",
+      "publishedAt": "2026-12-16T03:13:22.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ dragonrobotlab XGO-DuckをiPhoneから操作する仕組み｜Swiftで仮想スティックの斜め入力をテストする Swift iOS ロボット bluetooth 0 Posted at 2026-12-16 画面を右に10ポイント、上に80ポイント動かしたとき、二足歩行ロボットには前進だけを伝えたい。ところが指の位置をそのまま使うと、少しずつ右にも進みます。 ドラゴンロボットラボでは、XGO-Duck（Microduck系）をもとにしたDRADUCKをiPhoneで操作しています。この記事では、対応機の初期設定から操作までの流れと、実装で使っている座標変換を小さなSwiftのテストに切り出します。 接続と操作で通信を分ける 最初の登録ではBluetoothで近くの機体を見つけ、Wi-Fiを設定します。操作時は同じWi-Fi上で、左スティックを前後・左右の移動に、右スティックを旋回とうなずきに割り当てます。 タッチイベントが来るたびに送信すると、指を止めたまま倒しているときと、細かく動かしたときで送信回数が変わります。そこでアプリ内に最新の移動指令を保持し、接続中は0.1秒間隔のタイマーで操作中の指令を送ります。これは送信側の設定値で、実機の応答時間を保証する値ではありません。 円の外に出たら、まず方向を保って縮める 半径を100とします。右に120、上に160動いたとき、各軸を別々に100で切ると、元の3対4の比率が1対1になってしまいます。そこで中心からの距離200で両軸を割ります。 さらに、小さな横ずれを消すため、正規化後の各軸に独立して15％の不感帯を設けています。iPhoneの画面座標では下が正なので、上を前進として扱うために縦軸の符号を反転します。 func stick ( dx : Double , dy : Double , radius : Double ) -> ( Double , Double ) { precondition ( radius > 0 ) let distance = ( dx * dx + dy * dy ) . squareRoot () let scale = max ( radius , distance ) func filterAxis ( _ value : Double ) -> Double { abs ( value ) <= 0.15 ? 0 : value } return ( filterAxis ( dx / scale ), filterAxis ( - dy / scale )) } assert ( stick ( dx : 10 , dy : - 80 , radius : 100 ) == ( 0 , 0.8 )) assert ( stick ( dx : 120 , dy : - 160 , radius : 100 ) == ( 0.6 , 0.8 )) assert ("
+    },
+    {
+      "id": "s-839495e4fd",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "Arduino UNO Qと15個のサーボで二足歩行ロボットを組む前に、IDの割り当てをPythonで検査する",
+      "url": "https://qiita.com/dragonrobotlab/items/7b13390f308543e53123",
+      "publishedAt": "2026-12-16T03:13:06.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ dragonrobotlab Arduino UNO Qと15個のサーボで二足歩行ロボットを組む前に、IDの割り当てをPythonで検査する Arduino Python ロボット 電子工作 0 Posted at 2026-12-16 左ひざに付ける予定のサーボに、右ひざと同じIDを書いたとします。机の上に15個そろっていても、コードからは左右のひざを区別できません。 東京・神田のドラゴンロボットラボで組み立てているXGO-Duck（Microduck系）では、Feetech HD-1910を15個使います。ここでは、組み立て前の記録からIDの重複、欠番、左右の取り違えを調べる小さなスクリプトを紹介します。機体への書き込みは行いません。 UNO Qのどこで何をしているか この機体ではArduino UNO QのLinux側が歩行ポリシーの推論とブラウザの操作画面を担当し、STM32側がサーボやセンサーと通信します。歩行ポリシーが扱う脚と首・頭の14関節に、くちばし用の1個を加えると、実機のサーボは15個です。 ID 取り付け先（機体から見た左右） 10〜14 左脚。股の向き、開き、前後、ひざ、足首の順 20〜24 右脚。左脚と同じ順 30〜34 首の前後、うなずき、頭の左右、頭の傾き、くちばしの順 バスのスキャン結果だけでは足りない 同じIDのサーボをまとめてスキャンしても、同じ番号がきれいに2件返ってくるとは限りません。そこで1個ずつ設定し、再スキャンで読めた番号を取り付け予定の位置と一緒に記録します。予定表をそのままコピーしてしまうと、書き間違いを検出できません。 次の例では、左脚、右脚、首からくちばしの順で読み戻した値を並べます。Python 3の標準ライブラリだけで実行できます。 from collections import Counter expected = [ * range ( 10 , 15 ), * range ( 20 , 25 ), * range ( 30 , 35 )] def audit ( readback ): if len ( readback ) != len ( expected ): raise ValueError ( \" 15個分の読み戻しが必要です \" ) counts = Counter ( readback ) return { \" duplicate \" : sorted ( i for i , n in counts . items () if n > 1 ), \" missing \" : sorted ( set ( expected ) - set ( readback )), \" unexpected \" : sorted ( set ( readback ) - set ( expected )), \" mismatch \" : [( want , got ) for want , got in zip ("
+    },
+    {
+      "id": "s-ed2d81c880",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Day 16: Ollama 並列リクエスト（OLLAMA_NUM_PARALLEL=1 vs 2 vs 4）でスループットとVRAMはどう変わるか実測",
+      "url": "https://qiita.com/hissan1983/items/71abac370e89c0fb0009",
+      "publishedAt": "2026-12-16T02:03:01.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 RTX 5060 Ti (16GB) × Ollama ローカルLLM実機検証アドベントカレンダー 2026 Advent Calendar 2026 @ hissan1983 Joining Advent Calendar Day 16: Ollama 並列リクエスト（OLLAMA_NUM_PARALLEL=1 vs 2 vs 4）でスループットとVRAMはどう変わるか実測 ollama ローカルLLM パフォーマンス VRAM AdventCalendar2026 0 Last updated at 2026-12-16 Posted at 2026-12-16 この記事で検証したこと 自作のエージェントやバッチ処理からローカルの Ollama へ複数のプロンプトを同時に投げたいとき、気になるのがサーバー環境変数 OLLAMA_NUM_PARALLEL （1 本のモデルプロセスが同時に処理するスロット数）です。 並列数を増やせば合計の処理量は増えそうですが、一方で ①スロット数に比例してコンテキスト（KV キャッシュ）が VRAM を食い潰すのでは？、②1 件あたりの生成速度は落ちないのか？、③Day 15 で検証した KV 量子化（ q8_0 ）と組み合わせたらどうなるのか？ という疑問が残ります。 そこで今回は、 qwen3:4b （4B）と gemma3:12b （12B）を使い、 OLLAMA_NUM_PARALLEL=1 / 2 / 4 （KV f16 ）および P=4 + OLLAMA_KV_CACHE_TYPE=q8_0 の 4 設定で、逐次 2 件（ concurrency=1 ）と同時バースト 8 件（ concurrency=4 ）を全 16 バッチ・計 80 リクエスト実測しました。 結論から言うと、 ローカル GPU でも並列バッチ処理の恩恵は大きく、とくに Day 15 の q8_0 併用が 12B × P=4 で強く効く 結果となりました。 合計スループットは qwen3:4b で最大 1.90 倍、 gemma3:12b では P=4 + q8_0 時に 2.16 倍に伸びた ：8 件バーストのシステム合算トークン生成速度は、 qwen3:4b が 89.66 → 170.63 tok/s （総所要時間 26.88s → 14.54s 、 P=4, q8_0 では 13.94s ）へ、 gemma3:12b が 31.59 → 50.48 tok/s （ P=4, f16 ）から 68.22 tok/s （ P=4, q8_0 、総所要時間 60.85s → 28.16s ） へ大幅に短縮しました。 1 件あたりの速度は下がるが、待ち時間込みの応答時間は速くなる ： qwen3:4b で 4 並列にすると 1 件あたりの decode 速度自体は 112.48 → 56.18 tok/s とほぼ半分になりますが、キュー待ちが消える"
+    },
+    {
+      "id": "s-cebed0c5ae",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMの癖が発火しない原因と、条件語を入れて3回に増やす方法",
+      "url": "https://qiita.com/orca-forge/items/3968159f2285b6c60741",
+      "publishedAt": "2026-12-15T23:22:25.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ orca-forge ( orca forge ) ローカルLLMの癖が発火しない原因と、条件語を入れて3回に増やす方法 ローカルLLM キャラクター 会話生成 検証 1 Posted at 2026-12-15 📝 この記事は forge.workstyle.tech に掲載した記事の転載です。 4Bモデルを端末内で動かし、キャラクターの癖を設定して会話を試しました。条件語を含む発言があっても、癖が発火しないことがありました。条件語を言ったのが癖を設定した本人で、本人の発言には自分の癖が反応しない仕組みだったためです。 先に結論 ローカルLLMの癖が発火しなかったのは、条件になる言葉が他のキャラクターの発言に出てこなかったためでした。お題に条件語を入れると、テストでは発火が1回から3回に増えました。話題の持ち越しや台詞の崩れ、返事を待ち続ける問題は別に確認し、記憶の消去、発話前の内部欄の削除、90秒のタイムアウトで対処しました。 なぜ癖の設定をしても反応しなかったのか 癖の仕組みは、直前の他の子の発言 … 対処として、掛け合いの番に90秒のタイムアウトを入れました。タイムアウトは、一定時間を過ぎたら待つのを終える設定です。時間切れの番は喋らずに終わり、次の子へ進みます。返事が戻らないときも、収録全体が待ち続ける状態を避けられます。 発火数と台詞の品質は分けて確認する お題に条件語を含める工夫で、発火は1回から3回に増えました。内部向けの欄は発話前に落とし、返事を待つ時間にも上限を設けました。 一方で、一人称や口調の崩れ、話題の逸れは残りました。癖が反応した回数だけでは、キャラクターとして自然に話せたかは分かりません。ローカルLLMでキャラクターを喋らせるときは、発火数と台詞の品質を分けて記録します。今回、私が持ち帰ったのはその点でした。 まとめ 条件語が、癖を設定したキャラクター以外の発言に出ているか確認する お題に条件語を含め、狙った反応が会話に現れる機会を作る 収録の頭で場の記録と掛け合いの記憶を消す 発話前に「推し:」または pick: 以降を削除する 返事を待つ番に90秒のタイムアウトを設け、発火数と台詞の品質を分けて確認する 元記事: https://forge.workstyle.tech/blog/small-model-character-quirks/?utm_source=qiita&utm_medium=crosspost&utm_campaign=small-model-character-quirks 1 Go to list of users who liked 0 comment 0 Go to list of comments Register as a new user and use Qiita more conveniently You get articles that match your needs You can effic"
+    },
+    {
+      "id": "s-96dae30d38",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "StrataでRTX 5060 Tiを2枚使うと何秒縮む？ 前夜は約4.6秒、翌朝は約0.2〜0.3秒",
+      "url": "https://zenn.dev/yasur34/articles/1537a93cb2c090",
+      "publishedAt": "2026-12-15T22:28:39.000Z",
+      "summary": "同じPCでRTX 5060 Ti 16 GBを1枚使う場合と2枚使う場合を比べました。約16.7Kトークンの長文で、回答本文が出始めるまでの時間は、1枚から測ると 1枚12.62秒、2枚8.07秒。続けて2枚から測っても 1枚12.71秒、2枚7.99秒。どちらも2枚が4.5秒以上速い結果です。 翌朝、両方の順で測り直すと、同じ長文での差は 約0.2〜0.3秒 に縮みました。約1K〜8Kでは1枚が先です。順番を変えても残った差が、なぜ一晩で縮んだのか。起動ログには、モデルの重みをRAMに置く方法の違いが残っていました。 どちらの測定順でも、約1K・4K・8Kでは1枚が先に返答を始めました..."
+    },
+    {
+      "id": "s-789e64057b",
+      "source": "Qiita（M5Stack）",
+      "sourceType": "community",
+      "title": "栽培ライトのタイマー制御をSwitchBotプラグミニで実現した",
+      "url": "https://qiita.com/maepu_qiita/items/0239dd8d830fba8ae267",
+      "publishedAt": "2026-12-15T22:12:11.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 植物関連 Advent Calendar 2026 @ maepu_qiita Joining Advent Calendar 栽培ライトのタイマー制御をSwitchBotプラグミニで実現した SwitchBot M5stack BLE GPS 植物 0 Last updated at 2026-12-15 Posted at 2026-12-15 はじめに 栽培ライト Spider Farmer SF1000 の点灯・消灯を、 SwitchBotプラグミニ と M5Stack で自作タイマー制御しました。 ついでに、使いにくかった USB給電のタイマー付き栽培ライト も同じ仕組みで制御できるようにしました。 注意 本記事の内容はメーカーが想定した使い方ではありません。劣化が早まったり故障したりするおそれがあります。試す場合は 自己責任 でお願いします。 なぜ自作するのか 純正コントローラーの課題 SF1000にはメーカー純正の コントローラー がありますが、次の点が気になりました。 項目 純正コントローラー 価格 ￥20,000程度 カスタマイズ しにくい(通信仕様が公開されていない) 接続 RJ12ケーブル（中身はRS485と思われる ※未確認） 今回の方針 光量の調整はしない （固定で使う)） 光量はドライバに付いている調整つまみで、あらかじめ合わせておく 電源のON/OFFだけ で点灯・消灯を制御する 時刻は GPSで合わせる システム構成 役割 使用機器 電源のON/OFF SwitchBotプラグミニ タイマー制御 M5Stack 時刻合わせ M5Stack GPSモジュール（M5 GPS V2.1） 栽培ライト Spider Farmer SF1000 / USB給電の栽培ライト 動作の流れ GPSから現在時刻を取得して、M5Stackの時計を合わせる M5Stackで 点灯時刻 と 消灯時刻 を設定する 設定した時刻になったら、BLEでプラグミニに ON/OFF のコマンドを送る プラグミニが栽培ライトへの電源を入/切する GPSを付ける理由 M5Stackは電源を切ると時計がずれたり、リセットされたりします。 GPSで 現在時刻を自動で合わせる ことで、Wi-Fiのない場所でも正しい時刻でタイマーを動かせます。 プラグミニでSF1000を使えるか 消費電力で確認しました。 項目 値 SwitchBotプラグミニ 最大 15A / 1500W（超えると過負荷保護で自動OFF） SF1000 消費電力 約100W SF1000の消費電力は、プラグミニの上限に対して十分小さいため使えます。 USB給電の栽培ライトも制御する 困っていたこと SF1000とは別に、 USB給電でタイマー機能付き の栽培ライトも使っていました。 このタイマーは 現在時刻ではなく「電源を入れてから何時間」 という方式で、非常に使いにくいものでした。 改造内容 ケーブルの途中に"
+    },
+    {
+      "id": "s-bea5d386d5",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "「ラズパイPicoで1500行 ゼロから作るOS」の魅力①を掘り下げる ― タスク間の同期と排他制御",
+      "url": "https://qiita.com/helowota/items/4470fc155c669ffae0a9",
+      "publishedAt": "2026-12-15T22:12:07.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 Raspberry Pi Advent Calendar 2026 @ helowota Joining Advent Calendar 「ラズパイPicoで1500行 ゼロから作るOS」の魅力①を掘り下げる ― タスク間の同期と排他制御 RaspberryPi RaspberryPiPico RTOS iTRON OS自作入門 1 Last updated at 2026-12-15 Posted at 2026-12-15 はじめに 12月2日のRaspberry Pi Advent Calendar 2026で、CQ出版社『Interface』2023年7月号の特集「ラズパイPicoで1500行 ゼロから作るOS」について、私が感じた3つの魅力を紹介しました。 魅力① RTOSを使ったプログラミングを学べる 魅力② OSの仕組みを基礎から学べる 魅力③ 組込みシステムへの理解が広がる この特集では、Raspberry Pi Picoをターゲットに、Try Kernelという約1500行のリアルタイムOS（RTOS）をゼロから作っていきます。 Try Kernelは、μT-Kernel 2.0をベースとしたRTOSの国際標準規格IEEE 2050-2018の基本的な機能を実装しています。ITRON系のOSを使った経験のある方なら、APIの名前やタスクの状態遷移などに馴染みがあるかもしれません。 タスク管理、タスク間の同期、排他制御といったOSの機能を段階的に実装し、サンプルプログラムを使ってその動作を確認できる構成になっています。 今回は、1つ目の魅力である「RTOSを使ったプログラミングを学べる」について、Try Kernelを使った具体例を通じて掘り下げてみたいと思います。 題材は、特集の第4部で取り上げられているイベントフラグとセマフォです。 1. システム構成とタスク分割 ― 2つのボタンと1つのLED 特集の第4部第2章では、Try Kernelにイベントフラグの機能を実装し、その機能を使ったサンプルプログラムを動かします。 このサンプルでは、2つの押しボタンと1つのLEDを使用し、押されたボタンに応じてLEDの点滅パターンを変えるという制御を行います。 各ボタンに対するLEDの動作は、次のとおりです。 ボタン LEDの動作 BTN1 ゆっくり3回点滅 BTN2 速く5回点滅 動作確認には、Raspberry Pi Pico WとRobo Pico Boardを使用しました。特集のサンプルコードとはGPIOの割り当てが異なり、BTN1にGP20、BTN2にGP21、LEDにGP2を使用しています。 それぞれの処理をタスクに分割する このアプリケーションでは、3つのタスクを使用します。 タスク 役割 ボタン検出タスク 100ms間隔でボタンの入力状態を確認する LED制御タスク1 500ms点灯・500ms消灯を3回繰り返す LED制御タスク2 100"
+    },
+    {
+      "id": "s-0dd36fb3eb",
+      "source": "Qiita（M5Stack）",
+      "sourceType": "community",
+      "title": "fmp3_esp_idf : TOPPERS/FMP3 で ESP32 の Wi-Fi / BLE を動かす",
+      "url": "https://qiita.com/exshonda/items/5088abc158904f8113f3",
+      "publishedAt": "2026-12-15T22:10:12.000Z",
+      "summary": "2 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 TOPPERS Advent Calendar 2026 @ exshonda Joining Advent Calendar fmp3_esp_idf : TOPPERS/FMP3 で ESP32 の Wi-Fi / BLE を動かす TOPPERS RTOS ESP32 ESP-IDF M5stack 2 Last updated at 2026-12-15 Posted at 2026-12-15 この記事は TOPPERS Advent Calendar 2026 の 16 日目の記事です． 今年 GitHub で公開したものの全体像は， まとめ記事 をご覧下さい． はじめに toppers/fmp3_esp_idf は，マルチプロセッサ対応の RTOS である TOPPERS/FMP3 Core を Espressif の ESP32 系 6 チップで動かし，Espressif の Wi-Fi / Bluetooth スタックと協調させるリポジトリです． 12 月 3 日に公開スナップショットを出したばかりです． チップ CPU 主な到達点 ESP32-S3 Xtensa LX7 ×2 SMP・Wi-Fi・BLE・M5Stack 対応 ESP32(無印) Xtensa LX6 ×2 SMP・Wi-Fi・BT Classic SPP・M5Stack 対応 ESP32-P4 RISC-V ×2(CLIC) SMP・hosted Wi-Fi(SDIO 経由で C6)・Ethernet・Tab5 の表示とタッチ ESP32-C6 RISC-V ×1 Wi-Fi STA ESP32-C5 RISC-V ×1(CLIC) Wi-Fi STA(2.4 GHz で接続) ESP32-C3 RISC-V ×1(RV32IMC，A 拡張なし) カーネル(実機・QEMU)．Wi-Fi は未着手 Xtensa と RISC-V の両方を 1 つのリポジトリで扱っています． 他の SDK 連携とどこが違うか asp3_fsp や asp3_stm32cube では，「SDK のドライバをそのまま使い，その上に RTOS を載せる」という協調の仕方をしていました． ESP-IDF ではこれができません． ESP-IDF は FreeRTOS を前提にした OS フレームワークで，ドライバ層( esp_driver_* )自体が FreeRTOS の API を呼ぶ からです． そこで，次の方針をとりました． ESP-IDF からは下層(hal/soc，PHY，Wi-Fi/BT のバイナリ blob)だけを使う blob が呼ぶ OS アダプタを，FMP3 のプリミティブで実装した shim( esp/shim/ )に置き換える ESP-IDF のスタートアップと FreeRTOS はリンクしない shim はアーキテクチャに依存しないので，Xtensa と RISC-V で共通に使"
+    },
+    {
+      "id": "s-81f118b04a",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "社外に出さないAIを自分のPCに作る：Ollama×Gemma 4をC#から呼び、社内RAGまで",
+      "url": "https://zenn.dev/mono_io/articles/bd10bd448ddef2",
+      "publishedAt": "2026-12-15T21:04:35.000Z",
+      "summary": "2026年12月時点の情報 ・ Windows / .NET 8 「ChatGPTに社内の資料を貼っていいのか」で手が止まっているなら、AIを自分のPCで動かすのがいちばん早い解決です。この記事では、インストールからC#での呼び出し、社内資料に答えさせる仕組み（RAG）まで、実際に手を動かした順にまとめます。最後に、クラウドAIとどう使い分けるか（ハイブリッド）の考え方も書きます。 データの通り道は自分のPCの中だけ 外と通信するのは最初のモデル取得だけ 社内プロキシ環境・持ち込み手順も解説 製造業で開発をしていると、不具合の記録や図面のメモをAIに聞きたい場面が毎日のようにあります。け..."
+    },
+    {
+      "id": "s-0c510dba6f",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "議事録を「読んで終わり」にしない。会議の意思決定をローカルで構造化し、AIからMCPで引けるmacOSアプリ「Yamagara」を作った",
+      "url": "https://zenn.dev/trtd56/articles/ef5392bdc03f61",
+      "publishedAt": "2026-12-15T21:03:14.000Z",
+      "summary": "本記事はCyberAgent AI Lab Advent Calendar 2026 の 16 日目の記事として書かれたものです。 前日の記事は ベンチマークはぶっちぎりでも実際は......？基本周波数推定モデル SwiftF0 を日本語音声で評価してみた です。 こんにちは。 Dialogue System Teamの戸田です。 この記事のまとめ 会議の記録を「書き起こしのまま」にせず、話題・決定事項・Next Action・会議同士のつながりへと構造化して溜める macOS アプリ Yamagara を作り、OSS で公開しました（GitHub）。 会議の自動録音から音声認識（Sp..."
+    },
+    {
+      "id": "s-8f9f4bcf75",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Ollama の Llama 3.2 3B が同じトゲで69回連続で死んだ ― AIエージェントが同じ失敗を繰り返すときの見方",
+      "url": "https://zenn.dev/shacikku3/articles/local-ai-3b-died-69-times-same-spike",
+      "publishedAt": "2026-12-15T17:47:43.000Z",
+      "summary": "自作のアクションゲームを、自宅PCのローカルAI（Ollama で動かす Llama 3.2 3B）に遊ばせました。AIは同じトゲの前で 69回連続で死に、「右へ40マス進む」と言いながら「左へ7マス」と手順を出しました。この記事は、ライブ配信で実際に起きたことの記録です。 AIに何をさせたか（人は操作していません） 実際に起きた2つの出来事（数字つき） AIに仕事を任せるとき、同じ失敗の繰り返しに早く気づくための見方 先に断っておくと、これは配信での観察です。「Llama 3.2 3B は使えない」と言いたい記事ではありません。なぜそうなったか、理由は分かっていません。 遊ばせたのは、..."
+    },
+    {
+      "id": "s-d66029963c",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "VRAM 8GBで35BのローカルLLMを動かし、知識をつなぐ学習アプリを作った",
+      "url": "https://zenn.dev/hideaki_sato/articles/9201660fff74a4",
+      "publishedAt": "2026-12-15T17:45:52.000Z",
+      "summary": "分からない単語をそのつど検索して調べる方法では、単語どうしのつながりが見えません。何が基礎の概念で、どこから手をつければいいのかも分かりにくいままでした。 そこで、調べた単語が点ではなく線でつながっていく学習アプリ「LexiMap」を作りました。この記事では、そのAIエンジンにローカルLLM（Strata + Qwen）を組み込んだ実践を書きます。 左側に単語の解説、右側に単語マップを表示する学習アプリです。解説の中から新しい単語を選ぶと、その単語の解説が生成され、マップに新しいノードと線が増えていきます。 チャット型のAIでは会話が時系列に積み上がりますが、LexiMapで積み上がるの..."
+    },
+    {
+      "id": "s-028622edc6",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ローカルLLMでメールから予定を取り出すアプリを作りながら学んだこと",
+      "url": "https://zenn.dev/972697325291316/articles/ce108d386849af",
+      "publishedAt": "2026-12-15T14:22:59.000Z",
+      "summary": "メールの文面から予定を取り出し、自作のカレンダーで管理するアプリを、ローカルの LLM（Ollama）だけで作りました。この記事では、アプリの紹介と、作りながら学んだことをまとめます。 コードは GitLab で公開しています（MIT ライセンス）：llm_app_schedule_assistant 対象は、LLM を API で呼ぶ基本（チャット、構造化出力、ツール呼び出し）は知っていて、Web アプリを作った経験がある人です。LLM の呼び出し方そのものより、「LLM を組み込んだアプリを、実際に使える形にするには何が要るか」に重点を置いています。 メールを受信箱に入れると、裏で ..."
+    },
+    {
+      "id": "s-2d55df07a4",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMとWeb検索を組み合わせた実践検証：Gemma 4 12B × LM Studioで見えた可能性とコンテキスト・速度の壁",
+      "url": "https://zenn.dev/gorn/articles/67703be2105ae7",
+      "publishedAt": "2026-12-15T14:12:44.000Z",
+      "summary": "ローカルLLMを日常のチャット用途で運用していると、モデルの知識カットオフ以降の出来事や最新の製品情報に答えられないという壁に必ず突き当たります。 この制約を補う手段として有力なのが、ローカルLLMにWeb検索ツール（Function Calling）を組み合わせる構成です。 本記事では、Ryzen 7 255（メインメモリ 64GB） のメインPC環境において、LM Studio と google/gemma-4-12b、Web検索プラグイン altra/web-search-advanced を組み合わせて検証した結果をまとめます。 実際に試して分かったツール呼び出しの挙動、思考ログ..."
+    },
+    {
+      "id": "s-600767b7a6",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMのエージェント適性を計測したい",
+      "url": "https://zenn.dev/mizushi6o/articles/e4d6b069df12d3",
+      "publishedAt": "2026-12-15T14:02:46.000Z",
+      "summary": "※本記事はZennfes Autumn 2026『私の考えるハイブリッドLLM～実践と構想～』の実践部門への応募記事です。 ローカルLLMモデルの精度や信頼性を測る基準が欲しいと考えていました。 エージェントに作業を任せたつもりが、エラーを無視したまま作業を続け、完了を報告してこないだろうか？ 一部だけ処理して、全部終わったかのように報告しないだろうか？ つまり、モデルの安定性・信頼性を確認することが本記事の趣旨になります。 ※筆者は事業会社の情報システム部門に勤務しています。生成AIや機械学習の専門ではありませんので、ご了承ください。 Qwen3.8とInkling-2-Mini（どち..."
+    },
+    {
+      "id": "s-c92069c769",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "クラウドに送れない書類のOCRをローカルLLMに任せたら、モデルより前処理が足を引っ張っていた",
+      "url": "https://zenn.dev/torifo/articles/ollama-ocr-local-vlm",
+      "publishedAt": "2026-12-15T12:17:40.000Z",
+      "summary": "レシートや書類をサッと文字起こししたいときに、クラウドのOCR APIへ送ってよいものか迷ったことはありませんか？自分の場合は「この紙は外に送ってよいものだったか」という確認が毎回入り、精度を比べる前のところで手が止まっていました。一方、手元のMacだけで完結して、日本語の書類にそのまま使える軽い選択肢は見当たりませんでした。 『なければ作る‼️』で開発したプロダクトが「ollama-ocr」です。同名のPyPIパッケージを呼び出す自分用の実行環境で、python ocr_file.py receipt.pdf --output result.mdのように実行すると、画像・PDFからテキ..."
+    },
+    {
+      "id": "s-aafcb37487",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "検索エンジンを作らせるベンチマークSearch-Engine-Benchを、ローカルLLMで解かせてみた",
+      "url": "https://zenn.dev/matsushima_a/articles/day-076-search-engine-bench-cli",
+      "publishedAt": "2026-12-15T11:06:19.000Z",
+      "summary": "Search-Engine Bench(SEB)は、コーディングエージェントに「検索パイプライン構築」「検索モデルの学習」「RAGシステム構築」という3系統・計47個のコンテナ化タスクを解かせて採点するベンチマークである(論文、コードはApache-2.0)。 筆者はCLIツールseb-cliを実際に動かし、CPUのみのタスク24件それぞれがどの認証情報を必要とするかを--dry-runで洗い出した。 その結果、RustでBM25検索エンジンを一から作らせるrust-bm25-searchは、採点にLLMもAPIキーも使わず、有料APIキーなしで最後まで回せることが分かった。 そこでこの..."
+    },
+    {
+      "id": "s-8bee772398",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ローカルLLM実用自動化ハンドブック — Qwen3.6 × Python による安定構造化バッチと開示スコアリング設計",
+      "url": "https://zenn.dev/ps012025/books/local-llm-automation-handbook",
+      "publishedAt": "2026-12-15T11:05:13.000Z",
+      "summary": "Chapters Chapter 01 無料公開 第1章：本書・付属コードの適用範囲、動作要件、および全体アーキテクチャ Chapter 02 第2章：Ollama × Qwen3.6 で必ず踏む罠と安定JSON生成の鉄則（llm_guard.py 全文収録） Chapter 03 第3章：決定論バリデーション、NGワード誤検知の罠、自動リトライ設計 Chapter 04 第4章：EDINET v2 取得のクロスプラットフォームTLS罠と Pre-LLM 優先度キュー（edinet_news_scorer.py 全文収録） Chapter 05 第5章：LLM単独採点を卒業する「ハイブリッド定量＋定性スコアリング」（run_demo.py 全文収録） Chapter 06 第6章：SQLite冪等性設計、OS別定期実行（launchd / systemd / WSL2）、トラブルシュート Author Atsushi | Local LLM Lab Topics Python automation EDINET llm Ollama 公開 NEW 2026/12/15 文章量 約28,765字 価格 1,500円 ポスト"
+    },
+    {
+      "id": "s-11ec51b1e7",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Ollama × Qwen3.6 で format: 'json' を指定すると出力が空になる原因と解決コード",
+      "url": "https://zenn.dev/ps012025/articles/ollama-qwen36-format-json-think-fix",
+      "publishedAt": "2026-12-15T11:05:11.000Z",
+      "summary": "Ollama の /api/chat で qwen3.6:35b-mlx などの推論モデル（Reasoning Model）を呼び出すとき、OpenAI 感覚で \"format\": \"json\" を指定すると、content が空文字で返ってきたり、改行だけを吐き続けてタイムアウトしたりする ことがあります。 原因はシンプルで、モデル内部の思考トークン（ ... ）と、Ollama 側の JSON 文法制約（GBNF グラマー）が衝突するためです。 リクエストに \"format\": \"json\" を入れた状態で回すと、次のような壊れたレスポンスが混ざります。 プ..."
+    },
+    {
+      "id": "s-edb308d3b9",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "Meta glassの動画でiPhone容量が埋まるので、PCに送った後にiPhoneからほぼ自動で削除する！！",
+      "url": "https://zenn.dev/izumuzui/articles/0e677613ef4c0e",
+      "publishedAt": "2026-12-15T09:09:31.000Z",
+      "summary": "この記事では、Meta glassで撮った写真と動画を、iPhoneから自宅のNASへ送り、届いたことを確かめてからiPhoneから消す仕組みをショートカットとRasberryPiで作った流れを紹介します。 iPhoneのショートカットが、家のWi-Fiにつながると写真と動画をNASへ送る Raspberry Pi 5が15分ごとにNASの原本を読み取り専用で確かめ、消してよい一覧（deletable.txt）をNASに書く ショートカットが一覧を確認し、NASへ送信されたものだけをiPhoneから削除する 実機で19件・2.6GBをNASへ送り、確かめ、消して、iPhoneの容量を節約..."
+    },
+    {
+      "id": "s-8d47848fd5",
+      "source": "IEEE Spectrum Robotics",
+      "sourceType": "media",
+      "title": "How TARSBOT Is Moving Embodied AI From Demonstrations to Factory Floors",
+      "url": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
+      "publishedAt": "2026-12-15T09:00:02.000Z",
+      "summary": "This article is brought to you by TARSBOT . For the past few years, embodied AI has often been discussed through high-profile demonstrations: humanoid robots performing on the stage, dexterous hands manipulating objects, or an embodied AI model learning household tasks. However, a more consequential transition is now underway elsewhere: on real production lines. TARSBOT contends that embodied inte"
+    },
+    {
+      "id": "s-675f29d9c4",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "安価なサーボモーターを使いたい（その１）",
+      "url": "https://qiita.com/KenFujiwara/items/d2a59965f26461de5b4e",
+      "publishedAt": "2026-12-15T08:48:34.000Z",
+      "summary": "1 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ KenFujiwara ( Ken Fujiwara ) in BIPROGY株式会社 安価なサーボモーターを使いたい（その１） サーボモーター QDD pic RaspberryPi 1 Last updated at 2026-12-15 Posted at 2026-12-15 最近のヒューマノイドや四足歩行ロボットを見てると、QDD（Quasi-Direct Drive：準ダイレクトドライブ）ってよく出てきます。QDDは、ざっくり言うと、減速比の低いギアを組み合わせたロボット関節用の駆動方式です。 すごそうなので、「自分でも何か工作してみたい」と思ってQDDの値段を調べてみると、非常に高価です。１個数万円から、、、個人の工作だと痛い、、、 で、海外通販をのぞくとサーボモーターが激安で売っています。 20kgf·cmクラスのサーボモーターが660円！！なんと千円以下。 （図はイメージ。価格は日々変動していて１０００円位で売られている事が多い） 圧倒的に安い!!「これ使えないの？」って思いません？ QDDと激安サーボ、何が違う？ 詳しくは調べてもらうとして、サーボモーターは、減速比を高くしてトルクを稼ぎます。そのため小さいモーターでもグッと踏ん張れます。関節の角度をキープするのは得意なんですが、逆に外から押してもなかなか動きません。QDDの方は、もともとトルクの大きいモーターに、減速比の低いギア（例えば10:1程度の遊星歯車）を組み合わせるやり方です。ギアの摩擦の影響も抑えやすいので、外から押されたときに関節が比較的スッと動きます。これがQDDの特徴の一つ「バックドライバビリティが高い」ってやつです。 QDDには、もう一つ大きな特徴があります。それは、関節のトルクを把握して、力を調整しやすいことです。四足ロボットなら、足が地面に着いた瞬間に衝撃を吸収したり、地面を押す力を調整したりできます。一方、小型二足歩行ロボットでは、サーボモーターもまだまだ現役です。高機能なサーボモーターには電流や角度を読み取れるものもありますが、一般のサーボモーターは、どれくらいの力で踏ん張っているのか教えてくれません。とはいえ、千円以下で買えるなら、少し工夫して使ってみたくなりますよね。 とりあえず、激安サーボを買ってみた 実際にサーボモーターを購入して手で軸を動かすと、まぁまぁ動く、、、（カチコチではない） 激安サーボモーターをもう少しいい感じに使えるんじゃない？と思ったわけです。 じゃあ、作ってみよう。 マイコンは何を使おう？ 今回のキーワードは激安なので、なるべく安価な物を選んでいきます。で、選んだのは、ラズパイ。それもzero W。ご存じの通り、こいつは安いです。（家に転がってた） あと、ラズパイはGPIOがたくさんあり、ソフトウェアPWMを使えば、サーボモーター制御用ボード（PCA9685など）を使わずに複数のサーボを制御できるのも選んだ理由です。サーボ20個ぐらいまでならラズパイだ"
+    },
+    {
+      "id": "s-6dd34e60ea",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "手元のラズパイ5とWebカメラで、無人店舗のAI看板キャラに「体」をつけた：来店→あいさつ→会話を一周させた実測",
+      "url": "https://zenn.dev/mujinlab/articles/1c52c9ab5ac7db",
+      "publishedAt": "2026-12-15T05:29:16.000Z",
+      "summary": "こんにちは、個人開発者の無人ラボです。普段は Claude Code を司令塔に、Gemini と Grok に作業を分業してもらいながら開発を進めています。 現在、筆者が運営している小さな無人店舗に向けて「店の AI 看板キャラ」を作っています。これまでの記事では、キャラクターの「頭」にあたる LLM（さくらの AI Engine の gpt-oss-120b）と、「耳」にあたる音声認識（AmiVoice API）を、それぞれ PC 上から試してきました。 ただ、PC の画面上でテストできても、実際の店頭では使えません。そこで 2026 年 12 月 14 日の夜、手元にあった機材だけ..."
+    },
+    {
+      "id": "s-80e031d976",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "AI日報 12.15：OpenAI 音声でPC操作、Meta WhatsApp封鎖で英調査、Azure大規模障害",
+      "url": "https://qiita.com/lhjjjk4/items/90b7410d8f081848c70f",
+      "publishedAt": "2026-12-14T22:12:45.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ lhjjjk4 ( KD Agentic ) AI日報 12.15：OpenAI 音声でPC操作、Meta WhatsApp封鎖で英調査、Azure大規模障害 AI エージェント Security ロボット 0 Posted at 2026-12-14 過去24時間の注目7本：OpenAIが話しかけるだけでコンピュータを操作できる新インターフェース「Skydive」を公開。Metaが12月14日からWhatsApp上のサードパーティAIアシスタントを遮断し、同じ日に英国競争市場庁の調査対象になった。Azure Storageがホストエージェントの異常で複数リージョンで障害に陥った。TeslaがマイアミでCybercabの5ドル定額乗車を開始。Mistralとモロッコ政府がリアルタイム方言文字起こしモデルをApache 2.0で公開。Microsoft Researchは小規模なモデル編集で拒否行動を除去できる一方、訓練ベースの防御Fool's Goldが持ちこたえることを報告。arXivには再帰的自己改善を測る新しい評価フレームワークが登場した。 1. OpenAI「Skydive」：話しかけるだけでコンピュータを操作する OpenAIは12月14日（月）、Skydiveという新しいインターフェースを発表した。名前の示す通りの機能で、利用者が話すとコンピュータが動く。Skydiveはユーザーの画面に表示されている内容を見ることができ、クリック、タイピング、アプリやデスクトップソフト間のナビゲーションを行い、動作中でもユーザーはリアルタイムでフィードバックや修正を与えられる。公式ブログによれば、既存のcomputer use機能より10倍以上速い。スクリーンショットとクリックの往復に時間がかかるのは、このカテゴリへの最も古い不満であり、それへの正面からの答えになっている。 初日の展開は意図的に狭い。Skydiveは月曜からApple製コンピュータ向けChatGPTデスクトップアプリ経由で提供が始まり、当初はすべてのBusiness Premium顧客と、欧州経済領域（EEA）、英国、スイス以外のPro契約者が対象である。サム・アルトマンは収録動画で「コンピュータとまったく新しい形で仕事できる」と述べ、自分は「はるかに生産的で、はるかに創造的になった」と語った。CNBCはこのリリースを、先月史上最大のIPOを完了したAnthropicとの競争の文脈で報じ、OpenAIが特にビジネス顧客向けの先進機能を出し続けていると指摘している。 戦略的な読みは、computer useがベンチマーク能力から出荷済みのプロダクト面へ移りつつあるということだ。どのラボもデスクトップを操作するエージェントを実演してきたが、相互作用モデルは精度と同じくらい重要である。音声駆動でリアルタイムフィードバックのあるセッションは協業に感じられ、遅い自律ループは不安付きの委託に感じられる。地域除外の線も、画面"
+    },
+    {
+      "id": "s-078f9b4d20",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "ESP32（リアルタイム制御）× ラズパイ（Elixir）：高速SPI通信で繋ぐ堅牢な協調エッジシステム",
+      "url": "https://qiita.com/RamTuckey/items/19c016fa98a4cdf372d5",
+      "publishedAt": "2026-12-14T22:11:22.000Z",
+      "summary": "4 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 14 Elixir Advent Calendar 2026 @ RamTuckey Joining Advent Calendar ESP32（リアルタイム制御）× ラズパイ（Elixir）：高速SPI通信で繋ぐ堅牢な協調エッジシステム Elixir, esp32, SPI, RaspberryPi 4 Posted at 2026-12-14 この記事は、「Elixir Advent Calendar 2026」の記事です。 はじめに この記事では、2 台のコンピュータをつないで、1 つのシステムとして動かします。1 台は、 マイコン （CPU・メモリ・入出力を 1 つのチップに収めた小さなコンピュータ）の ESP32-S3 です。もう 1 台は、Linux が動く小さなコンピュータの Raspberry Pi 5（ラズパイ）です。2 台の間は SPI （Serial Peripheral Interface。クロックの線に合わせて 1 ビットずつ送り合う、基板の上でよく使われる通信）でつなぎ、どこまで速く送れるかも測ります。 題の言葉は、この 2 台の役割を表しています。モータなどを動かすための計算を、決まった周期でくり返す仕事（「リアルタイム制御」）は、ESP32 が受け持ちます。管理と監視の仕事は、ラズパイの上で動く Elixir というプログラミング言語で書きます。それぞれに得意な仕事をさせたうえで、通信のデータが壊れたときも、どちらかが止まって戻ったときも、人の手なしで立ち直るように作る。これが「堅牢な協調」です。「エッジ」は、動かす機器のすぐそばに置くコンピュータ、という意味で使っています。まず、Elixir がどんな言語で、なぜこの役に使うのかから説明します。 Elixir とは Elixir（エリクサー）は、関数型のプログラミング言語です。データを書きかえず、関数に通して新しいデータを作っていく書き方をします。Erlang（アーラン）という言語の仮想マシン（プログラムを動かす土台になるソフト。BEAM という名前。以下「VM」）の上で動きます。 Erlang は、1980 年代に、通信機器の会社 Ericsson の研究所で生まれました。交換機（通信の回線をつなぎかえる装置）の制御のような、通信のシステムを書きやすくするための言語です。止まらずに動きつづけることが求められるシステムに使われてきました。Elixir は同じ VM の上で動くので、そのための仕組みをそのまま使えます。 仕組みの中心は、 プロセス です。プロセスは VM の中の軽い実行の単位で、OS のプロセスとは別の物です。Elixir のドキュメントには、数万から数十万のプロセスを同時に動かすことも珍しくない、とあります。プロセスどうしはメモリを共有せず、メッセージを送り合います。1 つが異常で終わっても、ほかのプロセスが持っている状態は壊れません。プロセスが異常で終わる（この記事では"
+    },
+    {
+      "id": "s-8374b7b150",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.23-rc0",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0",
+      "publishedAt": "2026-12-14T19:57:38.000Z",
+      "summary": "v0.40.23-rc0 v0.40.23-rc0 49c304e Verified This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode Choose a tag to compare Sorry, something went wrong. Filter Loading Sorry, something went wrong. Uh oh! There was an error while loading. Please reload this page . No results found View all tags v0.40.23-rc0 v0.40.23-rc0 49c304e Choose a tag to compare Sorry, something went wrong. Filter Loading Sorry, something went wrong. Uh oh! There was an error while loading. Please reload this page . No results found View all tags Verified This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode dhiltgen tagged this 14 Dec 19:57 llama.cpp: version bump b13269 (#20489) Assets 2 Loading Uh oh! There was an error while loading. Please reload this page ."
+    },
+    {
+      "id": "s-bc7be194a6",
+      "source": "Raspberry Pi News",
+      "sourceType": "official",
+      "title": "Make a Raspberry Pi-powered cyberdeck",
+      "url": "https://www.raspberrypi.com/news/make-a-raspberry-pi-powered-cyberdeck/",
+      "publishedAt": "2026-12-14T17:31:56.000Z",
+      "summary": "News All news Search the archive RSS feed A cyberdeck is the ultimate personal computer. You have total control of what it does and what it looks like because you build it for yourself. In this article, you’ll discover how to get started configuring and building your very own cyberdeck. Figure 1: Designs for all these decks are available from the repository for this article Figure 1 shows the cyberdecks that the author has come up with so far, featuring different sizes and styles. On the left is Little Yellow – powered by a Raspberry Pi Zero with a 3.2-inch screen. In the lower middle you can see the Tiny Orange Tablet – another Raspberry Pi Zero powered device with a 2.8-inch LCD panel. In the upper middle is the Bourbon Classic Camera – based around a Raspberry Pi 4, it has a tiltable screen so that it can be used as a camera viewfinder. On the right is the Blue Clamshell, a laptop design powered by a Raspberry Pi 4 with a custom-designed clicky keyboard. Picking a processor If you are going to build a deck of your own, the first thing you must choose is your processor. There are lots of processor options. At the bottom (in terms of performance), you have the Raspberry Pi Zero. If your ambitions are to show people that you can make something small and you are happy to type commands on a tiny keyboard, this is a fine starting point. There are three versions of Raspberry Pi Zero: the original model, the W variant which has Wi-Fi and Bluetooth, and the Raspberry Pi Zero 2 W wh"
+    },
+    {
+      "id": "s-ac40e991f4",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "T3 CodeからOpenCode v2経由でOllamaとStrataを呼ぶ",
+      "url": "https://zenn.dev/mamezou/articles/t3-code-opencode-v2-local-llm",
+      "publishedAt": "2026-12-14T14:17:30.000Z",
+      "summary": "普段の開発ではLinux開発サーバー上のT3 CodeからClaude、Codex、Antigravityを運用しつつ、同じLAN上のMac StudioでOllamaとStrataを常時稼働させています。この記事では、既存のクラウド枠を汚さずにOpenCode v2をローカルLLM専用ハーネスとしてT3 Codeへ組み込む構成と注意点を紹介します。検証環境はT3 Code v0.1.15とOpenCode v2.5.1です。 補助タスクはtextGeneratorsへ直登録し、メイン会話はOpenCode v2をローカル専用枠にするとクラウド枠と分離できる T3 Codeのフルサポート..."
+    },
+    {
+      "id": "s-c34107ac32",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "週間枠を食い尽くすのは「見回り」だった。ログ監視を3層に分けて考える、ハイブリッドLLMの構想と現在地",
+      "url": "https://zenn.dev/shim_03248/articles/8696dc17bdb343",
+      "publishedAt": "2026-12-14T11:53:28.000Z",
+      "summary": "私は普段、開発の相棒としてクラウドLLM（Claude）を使っています。便利なのですが、ひとつ困っていることがあります。週間トークン枠が切れるのです。 枠を圧迫しているのは、難しい設計相談ばかりではありません。ログを眺めて「異常はないか」を確かめるような定常的な見回りも、同じ枠を静かに消費していきます。しかも、生ログをそのまま外部に出すのはセキュリティ面でも気が引けます。 実際、枠が切れると数日間、開発の相棒が使えなくなります。設計相談で切れるならまだしも、ログの見回りのような定常作業で枠を食っていたと気づいたときは、正直もったいないと思いました。 そこで考えたのが、LLMを1つに絞らな..."
+    },
+    {
+      "id": "s-cbdcc018d6",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "GDBでRaspberry Pi Picoのブレークポイントにコマンドを登録する",
+      "url": "https://zenn.dev/helowota/articles/pico-gdb-breakpoint-commands",
+      "publishedAt": "2026-12-14T06:47:21.000Z",
+      "summary": "CQ出版社『Interface』2023年7月号の特集「ラズパイPicoで1500行 ゼロから作るOS」を読み進めながら、Raspberry Pi PicoでTry Kernelを動かしています。 前回の「GDBでRaspberry Pi Picoのブレークポイントに条件を設定する」では、条件式や通過回数を指定することで、同じ関数への複数の呼び出しの中から、調べたい呼び出しを絞り込む方法を確認しました。 一方、関数が呼び出されるたびに引数や変数の値を確認したい場合には、ブレークポイントで停止し、値を確認してから実行を再開するという操作を繰り返すことになります。GDBでは、ブレークポイント..."
+    },
+    {
+      "id": "s-e04e5b7678",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "LinuxServerをHeadlessで構築しSSH経由で遠隔操作してみる",
+      "url": "https://zenn.dev/okayan22/articles/2255fd91c40854",
+      "publishedAt": "2026-12-14T00:39:38.000Z",
+      "summary": "今回はRaspberry Pi 5にUbuntu Serverを入れて、モニターなしで初期設定しました。 今回の最大の壁は、Raspberry Pi OSの手順をそのまま使えなかったことです。Ubuntuでは、ホスト名を付けただけでは.localで見つからず、初回接続からつまずきました。そこでMacにSDカードを挿し、起動用パーティションのuser-dataとnetwork-configを手書きしてからPiを起動しました。 この記事では、Ubuntuの初回設定ファイルをMacで編集した手順と、設定時に気を付けた点をまとめます。 Raspberry Pi 5 Ubuntu Server 設..."
+    },
+    {
+      "id": "s-9dacb808f4",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "赤外線リモコンを強化して、外出先から操作できるようにした",
+      "url": "https://zenn.dev/mametarox/articles/70f10701015e35",
+      "publishedAt": "2026-12-13T22:00:05.000Z",
+      "summary": "この記事は GENDA Advent Calendar 2026 シリーズ5 Day 14 の記事です。 こんにちは、GENDA の豆太郎です。 前回の記事で、スマホから家の照明とエアコンを操作できる赤外線リモコンを作りました。 ただ、赤外線の向きがシビアで、手で持って照明やエアコンに向けないと反応しませんでした。最終的には外出先から操作したいのに、このままでは家に角度を調整する人が必要になってしまいます。 また、自作した赤外線リモコンと、操作するスマホは同じ Wi-Fi に接続されている必要があり、実現したかった「外出先から家電を操作できるスマートリモコン」とはかけ離れてしまっています..."
+    }
+  ]
+}
