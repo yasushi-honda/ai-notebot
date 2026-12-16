@@ -58,6 +58,19 @@
 
 body {
   @apply bg-paper text-ink;
+  /* 日本語の改行を、文節の途中ではなく区切りの良い位置で行う（対応ブラウザのみ。非対応でも通常の改行になる） */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+/* 見出し・題名は行の長さを揃え、段落は最後の行に1語だけが残る（孤立行）のを避ける */
+h1, h2, h3, .list-link-title, .toc-title, .about-card-name, .callout h3 {
+  text-wrap: balance;
+}
+p, li, summary, .about-lead {
+  text-wrap: pretty;
+}
+.about-lead {
+  text-wrap: balance;
 }
 
 .font-display {
@@ -329,6 +342,13 @@ li:last-child > .list-link {
 }
 .prose-post :where(th) {
   @apply bg-paper-deep text-ink font-semibold text-left px-3 py-2 border-b border-rule text-xs;
+  /* 「出典数」のような短い見出しが、列が狭くて「出典/数」と途中で折り返されないようにする */
+  white-space: nowrap;
+}
+/* 番号・件数の列（短い値）も折り返さない。テーマ・情報源の列だけが折り返す */
+.prose-post :where(td:first-child),
+.prose-post :where(td:nth-child(3)) {
+  white-space: nowrap;
 }
 .prose-post :where(td) {
   @apply px-3 py-2 border-b border-rule text-ink-soft align-top;
@@ -1234,4 +1254,17 @@ html {
 }
 .about-details a {
   @apply text-verify underline underline-offset-[3px];
+}
+
+/* 用語集: 「出典（日付の記事）」のリンクと、よみがなは、途中で折り返さない */
+.prose-security a.ml-1, a.ml-1.text-xs {
+  white-space: nowrap;
+}
+span.ml-1.font-normal.text-ink-soft {
+  display: inline-block;
+}
+
+/* 概要表: テーマの列は行の長さを揃え、最後の行に1〜2文字だけが残る（「動向」など）のを避ける */
+.prose-post :where(td:nth-child(2), td:nth-child(4)) {
+  text-wrap: balance;
 }
