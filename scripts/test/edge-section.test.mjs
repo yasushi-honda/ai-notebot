@@ -89,6 +89,12 @@ test('evaluateNewsBody: 閉じていないコードフェンス・脚注の定�
   assert.ok(evaluateNewsBody(`${ok}\n\n[^s-aaaaaaaaaa]: 偽の定義`, ids).some((p) => p.includes('脚注の定義')));
   assert.ok(evaluateNewsBody('導入です<img src=x onerror=alert(1)>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
   assert.ok(evaluateNewsBody('導入です<script>alert(1)</script>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
+  // Markdown のリンク・URL・参照式リンクの定義（javascript: を含む）は不合格
+  assert.ok(evaluateNewsBody('[詳細](javascript:alert(1))です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('[詳細](https://evil.example)です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('https://evil.example を見てください[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody(`${ok}\n\n[x]: javascript:alert(1)`, ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('[詳細][1]です[^s-aaaaaaaaaa]。\n\n[1]: data:text/html,x', ids).some((p) => p.includes('リンク')));
   // 本文の後処理が付ける <strong> は許可する
   assert.deepEqual(evaluateNewsBody('<strong>語</strong>の説明です[^s-aaaaaaaaaa]。', ids), []);
 });

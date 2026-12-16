@@ -135,6 +135,12 @@ export function evaluateNewsBody(bodyMarkdown, validIds) {
   if (/^\s*\[\^[^\]]*\]:/m.test(bodyMarkdown)) problems.push('脚注の定義行（[^id]: …）は書かないでください。脚注の定義は自動で付きます');
   // 太字は本文の後処理で <strong> に変換するため、ここでは許可し、それ以外の HTML は書かせない
   if (/<\/?[a-zA-Z!]/.test(bodyMarkdown.replace(/<\/?strong>/g, ''))) problems.push('HTML タグは使わないでください（太字は **語** で書く）');
+  // 出典のタイトル・概要は外部フィード由来の信頼できない文字列で、モデルがそれを写して本文にリンクを作りうる。
+  // Astro は Markdown のリンクをそのまま出力する（javascript: も含む）ため、リンク・URL・参照式リンクの定義は
+  // 書かせない。出典へのリンクは、脚注定義（自動で付く）だけに限る
+  if (/\]\(|https?:|javascript:|data:|^\s*\[[^\]^][^\]]*\]:/im.test(bodyMarkdown)) {
+    problems.push('リンク・URL は書かないでください（出典は脚注で示す。[語](URL) や https:// は使わない）');
+  }
   if (/^\s*#/m.test(bodyMarkdown)) problems.push('見出し（# で始まる行）は含めないでください');
   const uncitedItems = findUncitedListItems(bodyMarkdown);
   if (uncitedItems.length > 0) {
