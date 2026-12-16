@@ -38,7 +38,10 @@ const PRIVACY_NOTICES: Record<string, string> = {
   cloud: 'この案は、音声などのデータが外部のクラウドサービスに送られることがあります。送られる範囲・保管・個人情報の扱いは、使うサービスの規約と事業所のルールで確認し、本人の同意を得てから使ってください。',
   location: '位置の情報は、生活の様子が分かる個人の情報です。必要なときだけ、本人の同意を得て、端末内で扱ってください。',
 };
-const privacyNotices = (proposal.privacyKinds ?? []).map((k) => PRIVACY_NOTICES[k]).filter(Boolean);
+// クラウドへ送る構成は、「端末内で処理し外部へ送らない」旨の注意書き（camera/mic/wearable）と矛盾するため、クラウド用の注意書きに置き換える
+const kinds = proposal.privacyKinds ?? [];
+const effectiveKinds = kinds.includes('cloud') ? kinds.filter((k) => !['camera', 'mic', 'wearable'].includes(k)) : kinds;
+const privacyNotices = effectiveKinds.map((k) => PRIVACY_NOTICES[k]).filter(Boolean);
 ---
 
 <aside class="edge-proposal">

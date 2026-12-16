@@ -143,7 +143,12 @@ export async function buildNews({ archive, items, edition, generate = generateTe
   if (archive.feedStatus?.healthy !== true) {
     return { status: 'incomplete', reason: newsReasonFromFeedStatus(archive.feedStatus) };
   }
-  if (items.length === 0) return { status: 'none' };
+  // 公式・メディアのフィードが取得できていない日は、「ニュースが無い」と確定しない（後の枠で再試行できるよう incomplete にする）
+  const feedsFailed = (archive.feedStatus?.feeds ?? []).some(
+    (f) => (f.status === 'failed' || f.status === 'unparseable') && (f.category === 'official' || f.category === 'media'),
+  );
+  const noneResult = () => (feedsFailed ? { status: 'incomplete', reason: 'feeds-failed' } : { status: 'none' });
+  if (items.length === 0) return noneResult();
   const itemsById = new Map(items.map((i) => [i.id, i]));
   try {
     return await withTimeout(
@@ -151,7 +156,7 @@ export async function buildNews({ archive, items, edition, generate = generateTe
         console.log(`選定: ${items.length}件の候補からニュースを選びます（最大${MAX_SELECTED}件）...`);
         const selection = await selectNews({ candidates: items, edition, generate });
         if (selection.status === 'failed') return { status: 'incomplete', reason: 'generation-failed' };
-        if (selection.status === 'none') return { status: 'none' };
+        if (selection.status === 'none') return noneResult();
         const selectedItems = selection.ids.map((id) => itemsById.get(id));
         console.log(`ニュースモード: ${selectedItems.length}件を採用しました`);
         const { sections: offered } = await buildSections({ selectedItems, itemsById, edition, generate });

@@ -22,6 +22,8 @@ import { EDITIONS, editionFromArgv } from './lib/edge-editions.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // 収集（要約の補強を含む）＋選定＋記事生成（最大4テーマ×最大3回の再生成）＋検証の合計
 const TIME_BUDGET_MS = 8 * 60 * 1000;
+// フィジカルAI版は、構成案（90秒）とニュース（5分）の枠を別に持つため、収集・検証を含めて余裕を持たせる（ステップの timeout は12分）
+const PHYSICAL_TIME_BUDGET_MS = 10.5 * 60 * 1000;
 
 /** 復元の対象。その日のアーカイブと記事を必ず同じスナップショットとして扱う */
 export function edgePaths(dateArg, edition = EDITIONS.edge) {
@@ -54,7 +56,7 @@ async function main() {
     cwd: ROOT,
     paths: edgePaths(dateArg, edition),
     backupPrefix: 'ai-notebot-edge-backup-',
-    timeoutMs: TIME_BUDGET_MS,
+    timeoutMs: edition.proposalPolicy === 'daily' ? PHYSICAL_TIME_BUDGET_MS : TIME_BUDGET_MS,
     steps: [
       { args: [script('collect-edge.mjs'), dateArg, `--edition=${edition.key}`], failMessage: `収集に失敗しました。${skip}` },
       { args: [script('curate-edge.mjs'), dateArg, `--edition=${edition.key}`], failMessage: `記事生成に失敗しました。${skip}` },

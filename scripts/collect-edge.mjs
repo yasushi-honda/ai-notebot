@@ -19,6 +19,7 @@ import { parseFeed } from './lib/rss.mjs';
 import { assessEdgeHealth } from './lib/edge-health.mjs';
 import { EDITIONS, editionFromArgv } from './lib/edge-editions.mjs';
 import { balanceByCategory } from './lib/edge-pool.mjs';
+import { loadPublishedSourceIds } from './lib/physical-article.mjs';
 import { enrichSummaries } from './lib/summary-enrich.mjs';
 import { resolveSource } from './lib/source-resolver.mjs';
 import { extractMainText } from './lib/article-text.mjs';
@@ -123,14 +124,21 @@ async function enrich(candidates) {
 }
 
 /** 版のプロファイルから、収集のプロファイル（collect-core 向け）を作る。 */
-export function makeProfile(edition) {
+export function makeProfile(edition, { dateStr = null } = {}) {
   return {
     rawDir: join(ROOT, 'data', edition.rawDirName),
     rawLabel: `data/${edition.rawDirName}`,
     feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
     collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(edition.feeds, fetchFeedStrict, { dayStartMs, tolerateFailedFeeds: edition.tolerateFailedFeeds === true }),
     // 候補の枠（種別を考慮した集合と順序）を要約補強の前に適用し、記事生成の選定と同じ候補を補強する
-    enrich: (candidates) => enrich(edition.poolSize ? balanceByCategory(candidates, edition.poolSize) : candidates),
+    enrich: async (candidates) => {
+      // 公開済みのニュースの出典は、枠を適用する前に除く（既出が枠を占めて、未掲載の新着が押し出されないように）
+      if (edition.dedupFromPublished && dateStr) {
+        const published = await loadPublishedSourceIds({ postsDir: join(ROOT, 'site', 'src', 'content', edition.contentDirName), dateStr });
+        candidates = candidates.filter((c) => !published.has(c.id));
+      }
+      return enrich(edition.poolSize ? balanceByCategory(candidates, edition.poolSize) : candidates);
+    },
     // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
     extraPayload: () => ({ references: edition.buildReferences(), feedStatus: lastFeedStatus }),
     maxAgeDays: 3,
@@ -150,7 +158,7 @@ export const PROFILE = makeProfile(EDITIONS.edge);
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const edition = editionFromArgv(process.argv.slice(2));
   const dateArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
-  runCollection(makeProfile(edition), dateArg)
+  runCollection(makeProfile(edition, { dateStr: dateArg ?? null }), dateArg)
     .then((result) => {
       if (!result.ok) process.exit(1);
     })

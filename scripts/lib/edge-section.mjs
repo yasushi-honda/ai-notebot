@@ -302,18 +302,27 @@ export function evaluateProposal(idea, combo, { recentTitles = [], extraForbidde
     if (!/クラウド/.test(idea.privacyNote) || !/同意/.test(idea.privacyNote)) {
       problems.push('データがクラウドに送られうる案なので、privacyNote に「クラウド」に送られることと、本人の「同意」を必ず書いてください');
     }
+    if (/(クラウド|外部)[^。]{0,8}(送らず|送らない|送りません|送信しない|送信しません|送信せず)|端末内で(完結|処理)/.test(idea.privacyNote)) {
+      problems.push('クラウドに送られうる構成なのに、privacyNote が「送らない」「端末内で完結」と書いています。送られうることを正直に書いてください');
+    }
   } else if (kinds.length > 0 && (!/端末内/.test(idea.privacyNote) || !/同意/.test(idea.privacyNote))) {
     problems.push(`${kinds.join('・')}を扱う案なので、privacyNote に「端末内」で扱うことと、本人の「同意」を必ず書いてください`);
   }
   // データフローが「転送なし」の構成では、外部への送信を意味する語を、全ての項目で不採用にする。
   // 「外部へ送らない」のような否定は、注意書きとして必要なので許す（否定を除いたあとに残る語を見る）。
   // 端末内の語（ローカルサーバー、端末上の API）は、送信を意味しないので弾かない
-  if (combo.flow && combo.flow.transfer === 'none') {
-    const stripped = text.replace(
-      /(外部(のサービス)?へ|外部に|クラウドへ|サーバーへ|インターネットへ)?(送らない|送らず|送りません|送られない|送られません|送られず|送ることなく|送信しない|送信せず|送信しません|送信されない|送信されません|送信は行わない|送信は行いません|アップロードしない|アップロードせず|アップロードしません|送信はしない|送信はしません|保存も送信もしない|保存も送信もしません|保存や送信はしない|保存や送信はしません)/g,
+  const noTransfer = combo.flow && combo.flow.transfer === 'none';
+  const wearableLocal = kinds.includes('wearable') && !kinds.includes('cloud');
+  if (noTransfer || wearableLocal) {
+    const stripped = text.replace(/(暗号化された上で)?(提供元(が運用する|の))?クラウドを経由しうる/g, '').replace(
+      /((?:(?:外部(?:の?(?:サービス|サーバー))?|クラウド|サーバー|インターネット)(?:や|・|、)?)+(?:へ|に|上に)?(?:は)?)?(送らない|送らず|送りません|送られない|送られません|送られず|送ることなく|送信しない|送信せず|送信しません|送信されない|送信されません|送信は行わない|送信は行いません|アップロードしない|アップロードせず|アップロードしません|送信はしない|送信はしません|保存も送信もしない|保存も送信もしません|保存や送信はしない|保存や送信はしません)/g,
       '',
     );
-    const sending = stripped.match(/送信|アップロード|外部(の)?サービス|外部(へ|に)(送|出)|クラウド(へ|に|上|サービス)|インターネット(へ|に)(送|出)/);
+    // 転送なしの構成は送る系の語も不採用にする。時計→スマホだけの構成（wearable）は、クラウド系の語を不採用にする
+    const pattern = noTransfer
+      ? /送信|アップロード|クラウド|外部.{0,6}(サーバー|サービス)|外部(へ|に)(送|出)|インターネット(へ|に)(送|出)|(送る|送って|送れ)/
+      : /送信|アップロード|クラウド|外部.{0,6}(サーバー|サービス)/;
+    const sending = stripped.match(pattern);
     if (sending) problems.push(`データを外部へ送らない構成なのに、外部への送信を意味する語（${sending[0]}）があります。端末の中だけで完結する手順にしてください`);
   }
   if (!skipRecentTitleCheck && recentTitles.includes(idea.title.trim())) problems.push('直近の提案と同じ題名です。別の切り口にしてください');
