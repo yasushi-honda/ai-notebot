@@ -16,8 +16,6 @@ import { dirname, join } from 'node:path';
 import { RSS_FEEDS } from './lib/feeds.mjs';
 import { fetchHackerNews, fetchArxiv, fetchGitHubTrending } from './lib/collectors.mjs';
 import { runCollection } from './lib/collect-core.mjs';
-import { collectEdge } from './lib/edge-collect.mjs';
-import { buildReferences } from './lib/edge-topics.mjs';
 import { exitSoon } from './lib/timeout.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,16 +47,6 @@ const PROFILE = {
   rawLabel: 'data/raw',
   feeds: RSS_FEEDS,
   collectExtra: collectApiSources,
-  // ローカルAI・フィジカルAI欄用の補足収集。本体のしきい値・成功ソース数には数えない（lib/edge-collect.mjs）
-  supplement: collectEdge,
-  // 補足カタログの構築がモジュールロード時に失敗しても、本体の収集は落とさない（欄は任意）
-  get supplementFailurePayload() {
-    try {
-      return { references: buildReferences(), edgeStatus: 'failed' };
-    } catch {
-      return { edgeStatus: 'failed' };
-    }
-  },
   maxAgeDays: 3, // 新着とみなす日数（日次収集なので短め）
   weekendMaxAgeDays: 5, // 土日月(JST)だけ広げる。週末明けは新着が少なく候補が閾値ぎりぎりになる（2026-11-23 に 42件で失敗。security 版と同値）
   dedupLookbackDays: 7, // 直近7日に既出のURLは新着から除外

@@ -18,9 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { todayJst } from './lib/date.mjs';
-import { withTimeout, exitSoon } from './lib/timeout.mjs';
-import { referenceToItem } from './lib/edge-topics.mjs';
-import { buildEdgeSection, loadRecentEdgeHistory, assembleWithEdgeGate, warnOmitted, isExpectedEdgeFailure } from './lib/edge-section.mjs';
+import { exitSoon } from './lib/timeout.mjs';
 import {
   MIN_THEMES,
   CITATION_RULES,
@@ -55,7 +53,6 @@ const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
 
 // ローカルAI・フィジカルAI欄の生成に使える時間の上限。超えたら欄だけ省略して本体は公開する
 // （テストが実時間で待たないよう環境変数で上書きできる。本番は未設定で 300 秒）
-const EDGE_SECTION_TIMEOUT_MS = Number(process.env.EDGE_SECTION_TIMEOUT_MS) > 0 ? Number(process.env.EDGE_SECTION_TIMEOUT_MS) : 300_000;
 
 const STAGE_B_SCHEMA = {
   type: 'object',
@@ -164,45 +161,19 @@ async function main() {
   // validate-citations.mjs はテーブル行を脚注検証の対象外として扱う）
   const overviewTable = buildOverviewTable(sections, itemsById);
 
-  // ローカルAI・フィジカルAI欄（任意）。どの失敗でも欄だけを省略し、本体は公開する。
-  // 障害で欄が欠けた日は、後続の定時実行が記事の存在を見てスキップするため、その日は欄なしのままになる
-  let edge = null;
-  try {
-    edge = await withTimeout(
-      buildEdgeSection({
-        archive,
-        itemsById,
-        usedIds: new Set(usedIds),
-        mainTitles: themes.map((t) => t.title),
-        dateStr: dateArg,
-        history: await loadRecentEdgeHistory({ postsDir: POSTS_DIR, dateStr: dateArg }),
-      }),
-      EDGE_SECTION_TIMEOUT_MS,
-      'ローカルAI・フィジカルAI欄の生成',
-    );
-  } catch (err) {
-    if (!isExpectedEdgeFailure(err)) console.error(`✗ 想定外のエラー（コードの不具合の可能性）:\n${err.stack ?? err}`);
-    console.warn(`⚠ ローカルAI・フィジカルAI欄を省略します: ${err.message}`);
-    warnOmitted(err.message);
-  }
-
-  // 参照カタログ（公式情報）は items ではなく archive.references にある。脚注定義・検証用に同じ形へ揃える
-  const references = Array.isArray(archive.references) ? archive.references : [];
-  const footnoteItemsById = new Map([...itemsById, ...references.map((r) => [r.id, referenceToItem(r)])]);
-  const validIds = new Set(footnoteItemsById.keys());
-
-  const assemble = (edgePart) => {
-    const used = new Set([...usedIds, ...(edgePart?.usedIds ?? [])]);
+  // ローカルAI・フィジカルAI欄は独立した版（/edge/）に移したため、この記事では生成しない（docs/adr/adr-2026-12-16-edge-edition.md）。
+  // 過去に生成済みの記事の欄は書き換えない
+  const assemble = () => {
+    const used = new Set(usedIds);
     const bodyParts = [
       overviewTable,
       ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`),
-      ...(edgePart ? [edgePart.markdown] : []),
     ];
-    const frontmatter = buildFrontmatter(used, edgePart);
+    const frontmatter = buildFrontmatter(used);
     // 出典見出しは Astro 側の remark-rehype footnoteLabel 設定で自動描画されるため、
     // ここでは脚注定義のみを本文末尾に追記する（見出しの重複を避ける）
     const markdown =
-      frontmatter + bodyParts.join('\n\n') + '\n\n' + buildFootnoteDefs(used, footnoteItemsById) + '\n';
+      frontmatter + bodyParts.join('\n\n') + '\n\n' + buildFootnoteDefs(used, itemsById) + '\n';
     return { markdown, used, totalChars: bodyParts.join('').replace(/[#|\-\s]/g, '').length };
   };
 
@@ -210,7 +181,7 @@ async function main() {
   // 壊れないよう必ず JSON.stringify でエスケープする（手動でのクォート組み立てはしない。
   // codex reviewで指摘・修正: LLMがタイトルに " を含めると手動組み立てのYAML風frontmatterが壊れ、
   // Astroビルドが失敗しうる）。
-  function buildFrontmatter(used, edgePart) {
+  function buildFrontmatter(used) {
     return [
       '---',
       `title: ${JSON.stringify(`${dateArg} のAIトレンド`)}`,
@@ -226,14 +197,6 @@ async function main() {
       `themes:`,
       ...themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceIds.length}`),
       `sourceIds: [${[...used].map((id) => JSON.stringify(id)).join(', ')}]`,
-      // ローカルAI・フィジカルAI欄。parseFrontmatter（週刊版・提案の履歴）が読めるよう1行の JSON にする。
-      // 提案のアイデア本体（edgeProposal）は記事本文に入れず、サイト側が「AIからの提案」の囲みとして描画する
-      ...(edgePart
-        ? [
-            `edgeSection: ${JSON.stringify({ mode: edgePart.mode, title: edgePart.title })}`,
-            ...(edgePart.proposal ? [`edgeProposal: ${JSON.stringify(edgePart.proposal)}`] : []),
-          ]
-        : []),
       // 画像生成モデル（gemini-3.1-flash-lite-image）は「文字なし」を明示しても、
       // プロンプト文中に列挙可能な具体的要素が複数含まれていると、それぞれを見出し付きの
       // 区画として描き分ける「インフォグラフィック」的レイアウトを自発的に選ぶことが
@@ -259,13 +222,13 @@ async function main() {
     ].join('\n');
   }
 
-  const { markdown, used: finalUsed, totalChars, edge: finalEdge } = assembleWithEdgeGate({ assemble, edge, validIds });
+  const { markdown, used: finalUsed, totalChars } = assemble();
 
   await mkdir(POSTS_DIR, { recursive: true });
   const outPath = join(POSTS_DIR, `${dateArg}.md`);
   await writeFile(outPath, markdown, 'utf8');
 
-  console.log(`site/src/content/posts/${dateArg}.md を書き出しました（本文約${totalChars}字 / 脚注${finalUsed.size}件${finalEdge ? ` / ローカルAI欄: ${finalEdge.mode}` : ''}）`);
+  console.log(`site/src/content/posts/${dateArg}.md を書き出しました（本文約${totalChars}字 / 脚注${finalUsed.size}件）`);
 }
 
 // `node scripts/curate.mjs` として直接実行された場合のみ main() を走らせる。

@@ -91,21 +91,14 @@ Astro build → /edge/YYYY-MM-DD/（proposal はページのテンプレート�
 `gh workflow run edge-rebuild.yml -f date=YYYY-MM-DD`（他の版は変更されない）。
 詳細: `docs/adr/adr-2026-12-16-edge-edition.md`。
 
-### 「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾。独立版に置き換え中）
+### 旧「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾。2026-12-17 以降は生成を停止）
 
-```
-collect.mjs（本体のしきい値判定が通った後）→ supplement（lib/edge-collect.mjs）
-  ├─ 端末系フィード3本の新着を items に追記（sourceType: 'edge'。しきい値・verify-archive には数えない）
-  └─ 参照カタログ（lib/edge-topics.mjs、公式ページで確認した事実）を data/raw/<date>.json の references に保存
-curate.mjs: 本体の Stage A/B（edge を除く）→ lib/edge-section.mjs
-  ├─ ニュースモード: 採用ニュースを全文に脚注つきで書く
-  ├─ 提案モード: 採用ゼロの日。事実は references から脚注つきで機械描画、アイデアは frontmatter の edgeProposal
-  └─ 欄なし: 補足収集・選定・生成のどれかが失敗した日（本体は公開する）
-site: rehype-edge-proposal.mjs が edgeProposal を「AIからの提案（出典なし・未検証）」の囲みとして描画
-```
-
-出典ゲート（citation-gate.mjs）は変更していない。提案のアイデア文は本文に入れない。詳細:
-`docs/adr/adr-2026-12-16-edge-ai-section.md`。
+独立版（`/edge/`）に置き換えたため、`collect.mjs` は補足収集（edge 項目・参照カタログ）を行わず、`curate.mjs` は欄を生成しない。
+**過去に公開された記事の欄の表示は残す**ため、次は互換のために残している: posts の `edgeSection`/`edgeProposal` スキーマ、
+`site/src/lib/rehype-edge-proposal.mjs` と `astro.config.mjs` の登録・CSS、`curate.mjs` の `mainItems`（旧アーカイブの
+`sourceType: 'edge'` を Stage A に混ぜない）、`verify-archive.mjs` の edge 除外、`loadRecentUrls` の `excludeSourceTypes`、
+`validate-citations.mjs` の `references` 合流、週刊版の参照除外。`lib/edge-section.mjs` は独立版と共有している。
+詳細: `docs/adr/adr-2026-12-16-edge-ai-section.md`（置き換え: `adr-2026-12-16-edge-edition.md`）。
 
 ## GCP / GitHub
 

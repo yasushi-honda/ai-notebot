@@ -53,7 +53,7 @@ test('assessEdgeHealth: ゼロ件（empty）と失敗（failed）のフィード
   assert.equal(r.healthy, false);
 });
 
-test('EDGE_EDITION_FEEDS: 全フィードに種別とプラットフォームがあり、公式/メディアと実践記事の両方を含む。旧 EDGE_FEEDS とは別', async () => {
+test('EDGE_EDITION_FEEDS: 全フィードに種別とプラットフォームがあり、公式/メディアと実践記事の両方を含む', async () => {
   for (const feed of EDGE_EDITION_FEEDS) {
     assert.ok(['official', 'media', 'community'].includes(feed.category), feed.source);
     assert.ok(feed.platform, feed.source);
@@ -61,8 +61,6 @@ test('EDGE_EDITION_FEEDS: 全フィードに種別とプラットフォームが
   }
   assert.ok(EDGE_EDITION_FEEDS.some((x) => x.category === 'community'));
   assert.ok(EDGE_EDITION_FEEDS.some((x) => x.category !== 'community'));
-  const { EDGE_FEEDS } = await import('../lib/feeds.mjs');
-  assert.equal(EDGE_FEEDS.length, 3, 'AIトレンドの旧補足収集のフィード定義は変えない');
 });
 
 // --- collectEdgeFeeds ---

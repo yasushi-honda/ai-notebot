@@ -128,7 +128,7 @@ test('curate.mjs: 残るテーマが最小数未満なら exit 1 で記事を書
   }
 });
 
-// --- ローカルAI・フィジカルAI欄（curate.mjs の3経路。実 CLI・スタブ LLM で end-to-end） ---
+// --- ローカルAI・フィジカルAI欄は独立版に移した。旧方式のアーカイブでも欄を生成しないこと ---
 
 import { buildReferences } from '../lib/edge-topics.mjs';
 
@@ -169,49 +169,15 @@ async function runEdgeCurate(archive, env = {}) {
 
 const EDGE_HEADING_LINE = '## ローカルAI・フィジカルAI';
 
-test('curate.mjs: ローカルAI欄 ニュースモード — 欄が末尾に付き、公開前ゲートを通り、Stage A の入力は従来と同じ', async () => {
+test('curate.mjs: 旧補足項目・参照カタログが入った過去のアーカイブから再生成しても、欄は付かず本体は従来と同じ（欄は独立版 /edge/ に移した）', async () => {
+  // 旧方式（〜2026-12-16）で収集されたアーカイブ（edge 項目と references を含む）。AIトレンド記事は欄を生成しない
   const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'news' });
-  assert.equal(r.post.split('\n').filter((l) => l === EDGE_HEADING_LINE).length, 1);
-  assert.match(r.post, /^edgeSection: \{"mode":"news"/m);
+  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
+  assert.doesNotMatch(r.post, /^edgeSection:/m);
   assert.doesNotMatch(r.post, /^edgeProposal:/m);
+  assert.ok(!r.prompts.some((p) => p.prompt.includes('## ローカルAI・フィジカルAI候補一覧') || p.prompt.includes('## 提案の条件')), '欄の LLM を一度も呼ばない');
   assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
   // Stage A（最初のリクエスト）は、edge 項目が無かった従来の golden と同じプロンプト
   const golden = JSON.parse(await readFile(join(GOLDEN_DIR, 'curate-llm-requests.json'), 'utf8'));
   assert.equal(r.prompts[0].prompt, golden[0].prompt, 'edge 項目は Stage A の候補に混ざらない');
-});
-
-test('curate.mjs: ローカルAI欄 提案モード（候補はあるが採用ゼロ）— アイデアは frontmatter、本文は脚注つきの事実だけ、ゲートを通る', async () => {
-  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'none' });
-  assert.match(r.post, /^edgeSection: \{"mode":"proposal"/m);
-  const line = r.post.split('\n').find((l) => l.startsWith('edgeProposal: '));
-  assert.ok(line, 'edgeProposal が frontmatter にある');
-  const proposal = JSON.parse(line.slice('edgeProposal: '.length));
-  assert.equal(proposal.title, '音声メモから記録の下書きを作る');
-  const body = r.post.slice(r.post.indexOf(EDGE_HEADING_LINE));
-  assert.ok(!body.includes(proposal.summary), 'アイデアの文は記事本文に入らない');
-  assert.match(r.post, /— 公式情報（2026-12-16 確認）/, '参照の脚注定義は公開日でなく確認日を出す');
-  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
-});
-
-test('curate.mjs: ローカルAI欄 欄なし — 選定が failed のとき提案に流さず欄を省略し、本体は従来どおり公開してゲートを通る', async () => {
-  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'failed' });
-  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
-  assert.doesNotMatch(r.post, /^edgeSection:/m);
-  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
-});
-
-test('curate.mjs: ローカルAI欄 欄なし — 補足収集が failed のアーカイブでは、欄の LLM を一度も呼ばない', async () => {
-  const r = await runEdgeCurate(edgeFixtureArchive('failed'));
-  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
-  assert.ok(!r.prompts.some((p) => p.prompt.includes('## ローカルAI・フィジカルAI候補一覧') || p.prompt.includes('## 提案の条件')));
-  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
-});
-
-test('curate.mjs: ローカルAI欄 時間超過 — 欄を省略して本体を書き出し、打ち切られた処理を待たずに終了する（exit 0・ゲートを通る）', async () => {
-  const started = Date.now();
-  const r = await runEdgeCurate(edgeFixtureArchive(), { STUB_EDGE: 'hang', EDGE_SECTION_TIMEOUT_MS: '300' });
-  assert.ok(!r.post.includes(EDGE_HEADING_LINE));
-  assert.match(r.stderr, /ローカルAI・フィジカルAI欄を省略します.*以内に終わりませんでした/);
-  assert.equal(r.gate.code, 0, r.gate.stdout + r.gate.stderr);
-  assert.ok(Date.now() - started < 15_000, 'プロセスが居残らず、強制終了（2秒後）を経て時間内に終了する');
 });
