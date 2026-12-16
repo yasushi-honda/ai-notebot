@@ -14,11 +14,10 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
-import { EDGE_EDITION_FEEDS } from './lib/feeds.mjs';
 import { runCollection } from './lib/collect-core.mjs';
 import { parseFeed } from './lib/rss.mjs';
 import { assessEdgeHealth } from './lib/edge-health.mjs';
-import { buildReferences } from './lib/edge-topics.mjs';
+import { EDITIONS, editionFromArgv } from './lib/edge-editions.mjs';
 import { enrichSummaries } from './lib/summary-enrich.mjs';
 import { resolveSource } from './lib/source-resolver.mjs';
 import { extractMainText } from './lib/article-text.mjs';
@@ -61,7 +60,7 @@ let lastFeedStatus = null;
  * 全フィードを取得し、フィードごとの状態を記録する。健全性を満たさない日は successCount を0にして
  * runCollection のしきい値（minSuccessSources: 1）で失敗させる（古い・薄いアーカイブを書かない）。
  */
-export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetchFeedStrict, { dayStartMs } = {}) {
+export async function collectEdgeFeeds(feeds = EDITIONS.edge.feeds, fetch = fetchFeedStrict, { dayStartMs } = {}) {
   const results = await Promise.allSettled(feeds.map((f) => fetch(f)));
   const statuses = [];
   const items = [];
@@ -104,31 +103,38 @@ async function enrich(candidates) {
   return items;
 }
 
-export const PROFILE = {
-  rawDir: join(ROOT, 'data', 'raw-edge'),
-  rawLabel: 'data/raw-edge',
-  feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
-  collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(EDGE_EDITION_FEEDS, fetchFeedStrict, { dayStartMs }),
-  enrich,
-  // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
-  extraPayload: () => ({ references: buildReferences(), feedStatus: lastFeedStatus }),
-  maxAgeDays: 3,
-  weekendMaxAgeDays: 5,
-  dedupLookbackDays: 7,
-  maxPerSource: 8,
-  minSuccessSources: 1, // 健全性は collectEdgeFeeds が判定し、満たさない日は successCount を0にして失敗させる
-  minTotalItems: 0, // 新着が0件の日も書き出す（提案の記事を作る）
-  shortfallRetries: 1,
-  shortfallRetryDelayMs: Number(process.env.COLLECT_SHORTFALL_RETRY_DELAY_MS ?? 180_000),
-};
+/** 版のプロファイルから、収集のプロファイル（collect-core 向け）を作る。 */
+export function makeProfile(edition) {
+  return {
+    rawDir: join(ROOT, 'data', edition.rawDirName),
+    rawLabel: `data/${edition.rawDirName}`,
+    feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
+    collectExtra: ({ dayStartMs } = {}) => collectEdgeFeeds(edition.feeds, fetchFeedStrict, { dayStartMs }),
+    enrich,
+    // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
+    extraPayload: () => ({ references: edition.buildReferences(), feedStatus: lastFeedStatus }),
+    maxAgeDays: 3,
+    weekendMaxAgeDays: 5,
+    dedupLookbackDays: 7,
+    maxPerSource: 8,
+    minSuccessSources: 1, // 健全性は collectEdgeFeeds が判定し、満たさない日は successCount を0にして失敗させる
+    minTotalItems: 0, // 新着が0件の日も書き出す（提案の記事を作る）
+    shortfallRetries: 1,
+    shortfallRetryDelayMs: Number(process.env.COLLECT_SHORTFALL_RETRY_DELAY_MS ?? 180_000),
+  };
+}
+
+export const PROFILE = makeProfile(EDITIONS.edge);
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  runCollection(PROFILE, process.argv[2])
+  const edition = editionFromArgv(process.argv.slice(2));
+  const dateArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+  runCollection(makeProfile(edition), dateArg)
     .then((result) => {
       if (!result.ok) process.exit(1);
     })
     .catch((err) => {
-      console.error('独立版（ローカルAI）の収集処理が失敗しました:', err);
+      console.error('独立版（edge 系）の収集処理が失敗しました:', err);
       process.exit(1);
     });
 }

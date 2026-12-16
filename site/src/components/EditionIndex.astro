@@ -1,0 +1,49 @@
+---
+/**
+ * 独立版（edge 系）の一覧ページ。/edge/ と、将来の /physical/ が共用する。ページ側（pages/<版>/index.astro）が
+ * コレクションを読み、版ごとの違い（題名・説明・見出し・色）をプロパティで渡す。紹介文はスロットで受ける。
+ * 色のクラス名は Tailwind が静的に検出できるよう、このファイルの中に完全な形で書く。
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  posts: Array<{ data: { date: string; mode: string; title: string; description: string } }>;
+  /** サイトの基準からの相対パス（例: 'edge/'）。記事へのリンクは `${base}${date}/` */
+  base: string;
+  tone: 'edge';
+  /** <title> と description */
+  pageTitle: string;
+  pageDescription: string;
+  /** 見出し（件数は付けない。コンポーネントが「（全N件）」を足す） */
+  heading: string;
+}
+
+const { posts, base, tone, pageTitle, pageDescription, heading } = Astro.props;
+const TONE_TEXT = { edge: 'text-edge' } as const;
+const sorted = [...posts].sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <h1 class="font-display text-2xl font-medium text-ink mb-2">
+    {heading}（全{sorted.length}件）
+  </h1>
+  <slot name="intro" />
+
+  <ul>
+    {sorted.map((post) => (
+      <li>
+        <a href={url(`${base}${post.data.date}/`)} class="list-link">
+          <div class="list-link-meta mb-1">
+            <span class="font-mono tabular-nums">{post.data.date}</span>
+            <span class={`ml-2 ${TONE_TEXT[tone]} font-semibold`}>{post.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}</span>
+          </div>
+          <div class="list-link-title">{post.data.title}</div>
+          <div class="text-sm text-ink-soft mt-1">{post.data.description}</div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {sorted.length === 0 && <p class="text-ink-soft">まだ記事がありません。</p>}
+</BaseLayout>

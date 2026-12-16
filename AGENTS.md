@@ -91,6 +91,10 @@ Astro build → /edge/YYYY-MM-DD/（proposal はページのテンプレート�
 `gh workflow run edge-rebuild.yml -f date=YYYY-MM-DD`（他の版は変更されない）。
 詳細: `docs/adr/adr-2026-12-16-edge-edition.md`。
 
+独立版のコードは「版のプロファイル」（`scripts/lib/edge-editions.mjs`）で共用する。`collect-edge.mjs`・`curate-edge.mjs`・`build-edge.mjs` は
+`--edition=<key>`（既定 `edge`。未知の版は exit 1）を受け、保存先・フィード・参照カタログ・選定と本文の文言・題名をプロファイルから読む。
+サイトの `/edge/` ページは共有部品（`components/EditionIndex.astro`・`EditionArticle.astro`）から描画する。
+
 ### 旧「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾。2026-12-17 以降は生成を停止）
 
 独立版（`/edge/`）に置き換えたため、`collect.mjs` は補足収集（edge 項目・参照カタログ）を行わず、`curate.mjs` は欄を生成しない。

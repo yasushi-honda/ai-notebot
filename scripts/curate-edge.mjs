@@ -21,7 +21,8 @@ import { todayJst } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
-import { referenceToItem, pickProposalCombo } from './lib/edge-topics.mjs';
+import { referenceToItem } from './lib/edge-topics.mjs';
+import { editionFromArgv } from './lib/edge-editions.mjs';
 import { generateProposal, loadRecentEdgeHistory, isExpectedEdgeFailure } from './lib/edge-section.mjs';
 import {
   MAX_SELECTED,
@@ -36,8 +37,6 @@ import {
 } from './lib/edge-article.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const RAW_DIR = join(ROOT, 'data', 'raw-edge');
-const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'edge');
 const POOL_SIZE = 40; // 選定に渡す候補の上限（トークン節約。日付の新しい順）
 
 /** Actions のアノテーション（運営者が見える）として警告を出す */
@@ -50,8 +49,8 @@ function fail(message) {
 }
 
 /** 提案記事: 本文は参照カタログの事実（脚注つき・機械描画）だけ。アイデアは frontmatter の proposal に置く */
-async function buildProposalArticle({ archive, dateArg, history, generate }) {
-  const combo = pickProposalCombo(dateArg, history.comboKeys);
+async function buildProposalArticle({ archive, dateArg, history, generate, edition }) {
+  const combo = edition.pickCombo(dateArg, history.comboKeys);
   const generated = await generateProposal({ combo, references: archive.references ?? [], recentTitles: history.titles, generate });
   if (!generated) fail('参照カタログが揃っていないため、提案を作れません。');
   const { idea, facts } = generated;
@@ -77,7 +76,11 @@ async function buildProposalArticle({ archive, dateArg, history, generate }) {
 }
 
 async function main() {
-  const dateArg = process.argv[2] ?? todayJst();
+  const args = process.argv.slice(2);
+  const edition = editionFromArgv(args);
+  const dateArg = args.find((a) => !a.startsWith('--')) ?? todayJst();
+  const RAW_DIR = join(ROOT, 'data', edition.rawDirName);
+  const POSTS_DIR = join(ROOT, 'site', 'src', 'content', edition.contentDirName);
   const rawPath = join(RAW_DIR, `${dateArg}.json`);
 
   let archive;
@@ -102,7 +105,7 @@ async function main() {
   const footnoteItemsById = new Map([...itemsById, ...references.map((r) => [r.id, referenceToItem(r)])]);
 
   console.log(`選定: ${items.length}件の候補からニュースを選びます（最大${MAX_SELECTED}件）...`);
-  const selection = await selectEdgeEditionNews({ candidates: items });
+  const selection = await selectEdgeEditionNews({ candidates: items, edition });
   if (selection.status === 'failed') fail('ニュースの選定に失敗したため、記事を作りません（提案には流しません）。');
 
   let article;
@@ -110,7 +113,7 @@ async function main() {
     if (selection.status === 'news') {
       const selectedItems = selection.ids.map((id) => itemsById.get(id));
       console.log(`ニュースモード: ${selectedItems.length}件を採用しました`);
-      const { sections: offered } = await buildNewsSections({ selectedItems, itemsById });
+      const { sections: offered } = await buildNewsSections({ selectedItems, itemsById, edition });
       // Stage A が割り当てた出典のうち、本文で実際に引用されたものだけを数える（概要表と出典数を脚注に合わせる）
       const sections = citedSections(offered);
       // メタデータは、出典チェックを通ったセクションから作る（Stage A の見出しが無害化後に重複し、片方だけが
@@ -121,7 +124,7 @@ async function main() {
     } else {
       console.log('提案モード: 今回採用できる新着がゼロのため、活用案を提案します');
       const history = await loadRecentEdgeHistory({ postsDir: POSTS_DIR, dateStr: dateArg, proposalKey: 'proposal' });
-      article = await buildProposalArticle({ archive, dateArg, history, generate: generateText });
+      article = await buildProposalArticle({ archive, dateArg, history, generate: generateText, edition });
     }
   } catch (err) {
     // 想定内（品質基準を満たせない・時間超過）以外はスタックトレースを出す。どちらも提案には流さず失敗にする
@@ -131,7 +134,7 @@ async function main() {
 
   const usedIds = collectUsedIds(article.bodyParts);
   const frontmatterData = {
-    title: `${dateArg} のローカルAI・フィジカルAI`,
+    title: edition.articleTitle(dateArg),
     date: dateArg,
     description: article.description,
     tags: slugifyTags(article.themes),
@@ -166,13 +169,13 @@ async function main() {
   await mkdir(POSTS_DIR, { recursive: true });
   await writeFile(outPath, markdown, 'utf8');
   console.log(
-    `site/src/content/edge/${dateArg}.md を書き出しました（${article.mode} / 候補${items.length}件・採用${selection.ids.length}件 / 脚注${usedIds.size}件）`,
+    `site/src/content/${edition.contentDirName}/${dateArg}.md を書き出しました（${article.mode} / 候補${items.length}件・採用${selection.ids.length}件 / 脚注${usedIds.size}件）`,
   );
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   main().catch((err) => {
-    console.error('独立版（ローカルAI）の記事生成が失敗しました:', err);
+    console.error('独立版（edge 系）の記事生成が失敗しました:', err);
     process.exit(1);
   });
 }
