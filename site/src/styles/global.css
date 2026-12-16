@@ -643,6 +643,13 @@ li:last-child > .list-link {
  * 各タブは版のアクセント色の点を持ち、ホバーで淡い背景、現在の版は背景・太字・下の棒で示す。
  * 色は data-tone ごとに --tone / --tone-soft へ割り当て、見た目の定義を1か所にまとめる。
  */
+:root {
+  /* sticky ヘッダーの高さ。脚注へのジャンプ先・用語集の固定コントロールがヘッダーに隠れないよう、これだけ空ける */
+  --header-h: 6.5rem;
+}
+html {
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+}
 .site-header {
   position: sticky;
   top: 0;
@@ -694,21 +701,22 @@ li:last-child > .list-link {
 }
 .nav-link:hover {
   background: var(--tone-soft);
-  color: var(--tone);
+  /* 淡い背景の上で文字のコントラスト 4.5:1 を満たすよう、版の色を黒寄りに混ぜる（点と下の棒は版の色のまま） */
+  color: color-mix(in srgb, var(--tone) 70%, #000);
 }
 .nav-link:hover .nav-dot {
   opacity: 1;
   transform: scale(1.25);
 }
-.nav-link[aria-current='page'] {
+.nav-link[aria-current] {
   background: var(--tone-soft);
-  color: var(--tone);
+  color: color-mix(in srgb, var(--tone) 70%, #000);
   font-weight: 700;
 }
-.nav-link[aria-current='page'] .nav-dot {
+.nav-link[aria-current] .nav-dot {
   opacity: 1;
 }
-.nav-link[aria-current='page']::after {
+.nav-link[aria-current]::after {
   content: '';
   position: absolute;
   left: 8px;

@@ -20,7 +20,9 @@ const canonicalUrl = Astro.url.href;
 // 現在のページがどの版に属するかをナビに示す（/ai-notebot/care/2026-12-16/ なら「介護AIハック」）
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const currentPath = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname;
-const isCurrent = (href: string) => currentPath.replace(/^\//, '').startsWith(href);
+const relPath = currentPath.replace(/^\//, '');
+// 開いているページそのものなら page、その版の下位ページ（記事など）なら location。見た目はどちらも強調する
+const currentOf = (href: string) => (relPath === href ? 'page' : relPath.startsWith(href) ? 'location' : undefined);
 ---
 
 <!doctype html>
@@ -75,7 +77,7 @@ const isCurrent = (href: string) => currentPath.replace(/^\//, '').startsWith(hr
               href={url(link.href)}
               class="nav-link"
               data-tone={link.tone}
-              aria-current={isCurrent(link.href) ? 'page' : undefined}
+              aria-current={currentOf(link.href)}
             >
               <span class="nav-dot" aria-hidden="true"></span>{link.label}
             </a>
@@ -83,6 +85,15 @@ const isCurrent = (href: string) => currentPath.replace(/^\//, '').startsWith(hr
         </nav>
       </div>
     </header>
+    <script is:inline>
+      // 狭い画面で現在のタブが横スクロールの外にあるとき、ページの縦位置を動かさずにタブの帯だけを動かして見せる
+      (function () {
+        var nav = document.querySelector('.site-nav');
+        var cur = nav && nav.querySelector('[aria-current]');
+        if (!nav || !cur) return;
+        nav.scrollLeft = Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
+      })();
+    </script>
     <main class="mx-auto max-w-3xl px-6 py-10" data-pagefind-body>
       <slot />
     </main>
