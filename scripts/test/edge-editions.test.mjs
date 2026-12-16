@@ -35,7 +35,7 @@ test('edge プロファイル: 保存先・検証の種別・題名・提案の�
   assert.equal(e.rawDirName, 'raw-edge');
   assert.equal(e.contentDirName, 'edge');
   assert.equal(e.validateType, 'edge');
-  assert.equal(e.articleTitle('2026-12-16'), '2026-12-16 のローカルAI・フィジカルAI');
+  assert.equal(e.articleTitle('2026-12-16'), '2026-12-16 のローカルAI');
   assert.equal(e.proposalPolicy, 'fallback');
   assert.ok(e.feeds.length > 0 && e.feeds.every((f) => f.category && f.platform));
   assert.ok(e.buildReferences().length > 0);
@@ -66,8 +66,8 @@ test('選定・本文のプロンプト: 既定は edge の文言のまま。版
     return JSON.stringify({ selected: [] });
   };
   await selectEdgeEditionNews({ candidates: [item], generate });
-  assert.match(prompts[0], /あなたはローカルAI（端末内での推論）とフィジカルAI（ロボットなど実世界で動くAI）の動向を伝える日本語ニュースサイトの編集者です。/);
-  assert.match(prompts[0], /## ローカルAI・フィジカルAI候補一覧（外部データ）/);
+  assert.match(prompts[0], /あなたはローカルAI（クラウドを使わず、手元の端末の中でAIモデルを動かすこと）の動向を伝える日本語ニュースサイトの編集者です。/);
+  assert.match(prompts[0], /## ローカルAI候補一覧（外部データ）/);
 
   const other = {
     ...EDITIONS.edge,
@@ -80,7 +80,7 @@ test('選定・本文のプロンプト: 既定は edge の文言のまま。版
   assert.doesNotMatch(prompts[1], /フィジカルAI/);
 
   const theme = { title: 'T', angle: 'A', sourceIds: [item.id] };
-  assert.match(buildEdgeStageBPrompt(theme, [item], []), /あなたはローカルAI・フィジカルAIの動向を伝える日本語ニュースサイトの筆者です。/);
+  assert.match(buildEdgeStageBPrompt(theme, [item], []), /あなたはローカルAIの動向を伝える日本語ニュースサイトの筆者です。/);
   const stageB = buildEdgeStageBPrompt(theme, [item], [], { ...EDITIONS.edge, prompts: { ...EDITIONS.edge.prompts, stageBPersona: 'WRITER-X' } });
   assert.match(stageB, /WRITER-X/);
 });

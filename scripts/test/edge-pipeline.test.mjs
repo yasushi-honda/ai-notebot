@@ -64,7 +64,7 @@ test('build-edge: ニュース記事 — 収集→選定→Stage A/B→出典検
     const archive = JSON.parse(await readFile(rawPath, 'utf8'));
     assert.ok(archive.references.length > 0);
     assert.equal(archive.feedStatus.healthy, true);
-    assert.equal(archive.feedStatus.feeds.length, 11);
+    assert.equal(archive.feedStatus.feeds.length, 13);
     // 公開前ゲートを単独でも通る
     const gate = await run('validate-citations.mjs', [DATE, '--type=edge'], {});
     assert.equal(gate.code, 0, gate.stdout + gate.stderr);

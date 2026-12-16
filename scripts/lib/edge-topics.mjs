@@ -20,16 +20,6 @@ export const EDGE_CONFIRMED_AT = '2026-12-16';
 /** @type {Array<{key: string, kind: 'device'|'runtime', label: string, title: string, url: string, fact: string}>} */
 export const EDGE_REFERENCES = [
   {
-    key: 'm5-cores3',
-    kind: 'device',
-    label: 'M5Stack CoreS3',
-    title: 'M5Stack CoreS3 製品ドキュメント',
-    url: 'https://docs.m5stack.com/en/core/CoreS3',
-    fact:
-      'ESP32-S3（デュアルコア・240MHz）を搭載し、16MBのFlashと8MBのPSRAM、2.0インチのタッチパネル、' +
-      '前面の0.3メガピクセルのカメラ（GC0308）を備えた開発キットです',
-  },
-  {
     key: 'ollama',
     kind: 'runtime',
     label: 'Ollama',
@@ -85,10 +75,7 @@ export function buildReferences() {
  * 提案の組み合わせ。deviceKey / runtimeKey は EDGE_REFERENCES の key。
  * usesCamera / usesMic は、利用者の映像・音声に触れる案かどうか（プライバシーの注意を必須にする）。
  * 実行できる組み合わせだけを並べる。AI の実行環境（ランタイム）が公式資料で確認できないものは入れない。
- * M5Stack CoreS3 は、カメラ付きの開発キットという事実しか確認できておらず、組み合わせられる AI の
- * 実行環境を公式資料で確認できていないため、カタログには残すが提案の組み合わせには入れていない
- * （入れると、AI の無いカメラ案か、読者が再現できない AI の手順になる）。
- * Raspberry Pi・Webカメラ・フィジカルAI（ロボット）も同じ理由で、公式資料で組み合わせを確認できてから足す。
+ * 機器・センサー・ロボット（M5Stack・Raspberry Pi・Webカメラなど）の組み合わせは、フィジカルAI版（lib/physical-topics.mjs）が扱う。
  */
 export const PROPOSAL_COMBOS = [
   { key: 'whisper-record', runtimeKey: 'whisper-cpp', deviceKey: null, scene: '申し送りや面談の音声メモを、端末内で文字に起こして記録の下書きにする', usesCamera: false, usesMic: true },
