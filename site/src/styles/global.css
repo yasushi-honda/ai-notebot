@@ -639,6 +639,99 @@ li:last-child > .list-link {
 }
 
 /*
+ * ヘッダー（ロゴ・検索の1段目と、版ごとのタブの2段目）。スクロールしても上に残す（sticky）。
+ * 各タブは版のアクセント色の点を持ち、ホバーで淡い背景、現在の版は背景・太字・下の棒で示す。
+ * 色は data-tone ごとに --tone / --tone-soft へ割り当て、見た目の定義を1か所にまとめる。
+ */
+:root {
+  /* sticky ヘッダーの高さ。脚注へのジャンプ先・用語集の固定コントロールがヘッダーに隠れないよう、これだけ空ける */
+  --header-h: 6.5rem;
+}
+html {
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-rule);
+}
+.site-nav {
+  display: flex;
+  gap: 2px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none; /* 狭い画面では横にスクロールする */
+  -webkit-overflow-scrolling: touch;
+}
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+.nav-link {
+  --tone: var(--color-ink);
+  --tone-soft: var(--color-paper-deep);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 9px 12px 11px;
+  border-radius: 8px 8px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.nav-link[data-tone='verify'] { --tone: var(--color-verify); --tone-soft: var(--color-verify-soft); }
+.nav-link[data-tone='care'] { --tone: var(--color-care); --tone-soft: var(--color-care-soft); }
+.nav-link[data-tone='security'] { --tone: var(--color-security); --tone-soft: var(--color-security-soft); }
+.nav-link[data-tone='edge'] { --tone: var(--color-edge); --tone-soft: var(--color-edge-soft); }
+.nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--tone);
+  opacity: 0.45;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.nav-link:hover {
+  background: var(--tone-soft);
+  /* 淡い背景の上で文字のコントラスト 4.5:1 を満たすよう、版の色を黒寄りに混ぜる（点と下の棒は版の色のまま） */
+  color: color-mix(in srgb, var(--tone) 70%, #000);
+}
+.nav-link:hover .nav-dot {
+  opacity: 1;
+  transform: scale(1.25);
+}
+.nav-link[aria-current] {
+  background: var(--tone-soft);
+  color: color-mix(in srgb, var(--tone) 70%, #000);
+  font-weight: 700;
+}
+.nav-link[aria-current] .nav-dot {
+  opacity: 1;
+}
+.nav-link[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+.nav-link:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: -2px;
+}
+
+/*
  * アーカイブページの月別開閉（archive/index.astro参照）。ネイティブ<details>のためJS不要。
  * 初版はマーカーが10px・薄色で「クリックできる」ことが伝わらなかった（実機フィードバックで
  * 発覚）。常時薄い背景を敷いたチップ状にし、マーカーも大きく・濃い色にして、ホバーせずとも

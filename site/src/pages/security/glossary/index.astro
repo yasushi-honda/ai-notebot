@@ -25,7 +25,7 @@ const rowId = (row: string) => `row-${row === 'その他' ? 'other' : row}`;
   </p>
 
   {entries.length > 0 && (
-    <div id="glossary-controls" class="hidden sticky top-0 z-10 -mx-4 px-4 py-3 mb-6 bg-paper/95 backdrop-blur border-b border-security-soft">
+    <div id="glossary-controls" class="hidden sticky top-[var(--header-h)] z-10 -mx-4 px-4 py-3 mb-6 bg-paper/95 backdrop-blur border-b border-security-soft">
       <div class="flex items-center gap-2">
         <input
           id="glossary-q"
@@ -49,7 +49,7 @@ const rowId = (row: string) => `row-${row === 'その他' ? 'other' : row}`;
   )}
 
   {groups.map((group) => (
-    <section class="mb-8 scroll-mt-40" id={rowId(group.row)} data-row-section={group.row}>
+    <section class="mb-8 scroll-mt-60" id={rowId(group.row)} data-row-section={group.row}>
       <h2 class="font-display text-lg font-medium text-security border-b border-security-soft pb-1 mb-3">
         {group.row}{group.row === 'その他' ? '' : '行'}
       </h2>
