@@ -1344,6 +1344,12 @@ span.ml-1.font-normal.text-ink-soft {
 .list-card-desc {
   @apply text-[15px] leading-[1.75] text-ink-soft mt-1.5 line-clamp-2;
 }
+/* 週刊まとめは、その週の全テーマが一覧で分かるよう、省略せず全文を出す */
+.list-card-desc-full {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
 
 /* アーカイブ: 月の見出しは帯にし、各日は「日付 ｜ タイトル」の行にする */
 .archive-month > summary {
@@ -1351,10 +1357,16 @@ span.ml-1.font-normal.text-ink-soft {
   border-left-color: var(--color-verify);
 }
 .archive-rows {
-  @apply list-none p-0 m-0;
+  @apply list-none p-0;
 }
 .archive-row {
-  @apply grid gap-x-4 gap-y-0.5 py-3 px-2 border-b border-rule no-underline text-ink transition-colors;
+  @apply relative grid gap-x-4 gap-y-0.5 py-3 pl-2 pr-8 border-b border-rule no-underline text-ink transition-colors;
+}
+/* タッチ端末でもリンクと分かるよう、常に「→」を出す（ホバーに頼らない） */
+.archive-row::after {
+  content: '→';
+  @apply absolute right-2 top-1/2 -translate-y-1/2 text-base;
+  color: var(--color-verify);
 }
 @media (min-width: 640px) {
   .archive-row {

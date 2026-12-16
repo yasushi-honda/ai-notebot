@@ -22,7 +22,7 @@ const posts = (await getCollection('weekly')).sort((a, b) => b.data.weekStart.lo
             <span class="font-mono tabular-nums">{post.data.weekStart} 〜 {post.data.weekEnd}</span>
           </div>
           <div class="list-card-title">{post.data.title}</div>
-          <div class="list-card-desc">{post.data.description}</div>
+          <div class="list-card-desc list-card-desc-full">{post.data.description}</div>
         </a>
       </li>
     ))}
