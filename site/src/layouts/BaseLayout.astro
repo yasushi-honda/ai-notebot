@@ -17,6 +17,10 @@ const siteTitle = 'ai-notebot';
 // Astro.url は静的ビルド時、astro.config.mjs の site（https://yasushi-honda.github.io）と
 // 現在のルートから解決される絶対URL。ページごとに canonicalUrl を計算・受け渡す必要がない。
 const canonicalUrl = Astro.url.href;
+// 現在のページがどの版に属するかをナビに示す（/ai-notebot/care/2026-12-16/ なら「介護AIハック」）
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname;
+const isCurrent = (href: string) => currentPath.replace(/^\//, '').startsWith(href);
 ---
 
 <!doctype html>
@@ -55,18 +59,27 @@ const canonicalUrl = Astro.url.href;
     </script>
   </head>
   <body>
-    <header class="border-b border-rule bg-paper">
-      <div class="mx-auto max-w-3xl px-6 py-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <a href={url('')} class="no-underline shrink-0">
-          <span class="font-mono font-extrabold text-[22px] tracking-tight text-ink whitespace-nowrap">
-            ai<span class="text-verify">-</span>notebot
-          </span>
-        </a>
-        <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] font-medium text-ink-soft whitespace-nowrap">
+    <header class="site-header">
+      <div class="mx-auto max-w-3xl px-6">
+        <div class="flex items-center justify-between gap-4 pt-4 pb-3">
+          <a href={url('')} class="no-underline shrink-0">
+            <span class="font-mono font-extrabold text-[22px] tracking-tight text-ink whitespace-nowrap">
+              ai<span class="text-verify">-</span>notebot
+            </span>
+          </a>
+          <div class="shrink-0"><SiteSearch /></div>
+        </div>
+        <nav class="site-nav" aria-label="サイトのセクション">
           {NAV_LINKS.map((link) => (
-            <a href={url(link.href)} class={link.hoverClass}>{link.label}</a>
+            <a
+              href={url(link.href)}
+              class="nav-link"
+              data-tone={link.tone}
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+            >
+              <span class="nav-dot" aria-hidden="true"></span>{link.label}
+            </a>
           ))}
-          <SiteSearch />
         </nav>
       </div>
     </header>
