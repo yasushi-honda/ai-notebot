@@ -283,27 +283,49 @@ li:last-child > .list-link {
  * 経緯を踏まえる）、ドットと下線だけを記事系統のアクセントカラー
  * （AIトレンド版=verify / 介護版=care）に寄せる。
  */
+/*
+ * セクション見出し（本文中のh2）の区切りを強める（2026-12-16）。以前は小さい点と薄い下線だけで、
+ * 「どこからどこまでが1テーマか」が分かりにくかった。次の3つで、スクロールしながらでも切れ目が分かるようにする:
+ *   ①見出しの前を広く空ける（4rem）②見出しを淡い色の帯＋左の太い線にする ③通し番号の丸（概要表の「#」と対応）
+ * 版ごとの色は --accent で切り替える（AIトレンド・週刊=検証レッド / 介護=緑 / ローカルAI=青緑 / フィジカルAI=藍紫）。
+ * 脚注（出典）の見出しと、直後が表の見出しは、別の規則で上書きする（下の定義）。
+ */
+.prose-post,
+.prose-care {
+  --accent: var(--color-verify);
+  --accent-soft: var(--color-verify-soft);
+  counter-reset: sec;
+}
+.prose-care {
+  --accent: var(--color-care);
+  --accent-soft: var(--color-care-soft);
+}
+.edge-page .prose-post {
+  --accent: var(--color-edge);
+  --accent-soft: var(--color-edge-soft);
+}
+.physical-page .prose-post {
+  --accent: var(--color-physical);
+  --accent-soft: var(--color-physical-soft);
+}
 .prose-post :where(h2),
 .prose-care :where(h2) {
   font-family: var(--font-display);
-  @apply text-xl font-medium mt-12 mb-4 pb-2.5 border-b text-ink flex items-center gap-2.5;
+  @apply text-[21px] font-medium mt-16 mb-5 px-4 py-3 text-ink flex items-center gap-3;
+  background: var(--color-paper-deep);
+  border-left: 4px solid var(--accent);
+  counter-increment: sec;
+  /* 長い見出しは、帯の中で折り返す（flex の子は既定で縮まず、スマホ幅ではみ出すため） */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .prose-post :where(h2)::before,
 .prose-care :where(h2)::before {
-  content: '';
-  @apply w-2 h-2 rounded-full flex-shrink-0;
-}
-.prose-post :where(h2) {
-  @apply border-verify-soft;
-}
-.prose-post :where(h2)::before {
-  @apply bg-verify;
-}
-.prose-care :where(h2) {
-  @apply border-care-soft;
-}
-.prose-care :where(h2)::before {
-  @apply bg-care;
+  content: counter(sec);
+  @apply w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-semibold;
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
 }
 
 /*
@@ -317,6 +339,10 @@ li:last-child > .list-link {
 .prose-care :where(h2:has(+ table)) {
   font-family: var(--font-sans);
   @apply text-base font-semibold tracking-wide text-ink-soft border-none pb-0 mb-3 mt-8 normal-case block;
+  background: none;
+  border-left: 0;
+  padding: 0;
+  counter-increment: none;
 }
 .prose-post :where(h2:has(+ table))::before,
 .prose-care :where(h2:has(+ table))::before {
@@ -365,6 +391,10 @@ li:last-child > .list-link {
 .prose-post :where(section[data-footnotes] > h2),
 .prose-care :where(section[data-footnotes] > h2) {
   @apply text-xs text-verify border-none mt-0 mb-3.5 pb-0 font-bold normal-case block;
+  background: none;
+  border-left: 0;
+  padding: 0;
+  counter-increment: none;
 }
 /* 通常h2用のドット（::before）は出典台帳の見出しには不要 */
 .prose-post :where(section[data-footnotes] > h2)::before,
@@ -1267,4 +1297,9 @@ span.ml-1.font-normal.text-ink-soft {
 /* 概要表: テーマの列は行の長さを揃え、最後の行に1〜2文字だけが残る（「動向」など）のを避ける */
 .prose-post :where(td:nth-child(2), td:nth-child(4)) {
   text-wrap: balance;
+}
+
+/* 表は、文節単位の改行（auto-phrase）だと列の最小幅が広がり、スマホ幅ではみ出すため、通常の改行にする */
+.prose-post :where(table) {
+  word-break: normal;
 }
