@@ -95,6 +95,15 @@ test('evaluateNewsBody: 閉じていないコードフェンス・脚注の定�
   assert.ok(evaluateNewsBody('https://evil.example を見てください[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
   assert.ok(evaluateNewsBody(`${ok}\n\n[x]: javascript:alert(1)`, ids).some((p) => p.includes('リンク')));
   assert.ok(evaluateNewsBody('[詳細][1]です[^s-aaaaaaaaaa]。\n\n[1]: data:text/html,x', ids).some((p) => p.includes('リンク')));
+  // 構文を正規表現で追わず、脚注以外の角括弧を禁止する: リスト内の定義・インデント・参照式・画像でも通らない
+  assert.ok(evaluateNewsBody(`${ok}\n\n- [x]: javascript:alert(1)`, ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody(`${ok}\n\n  1. [x]: data:text/html,x`, ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('![画像](x.png)です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('[詳細][ref]です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('www.evil.example を見てください[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  assert.ok(evaluateNewsBody('[詳細](javascript&colon;alert(1))です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
+  // 通常の文（丸括弧・全角括弧・複数の脚注）は通る
+  assert.deepEqual(evaluateNewsBody('新機能（ベータ版）を公開した (preview)[^s-aaaaaaaaaa][^s-aaaaaaaaaa]。', ids), []);
   // 本文の後処理が付ける <strong> は許可する
   assert.deepEqual(evaluateNewsBody('<strong>語</strong>の説明です[^s-aaaaaaaaaa]。', ids), []);
 });

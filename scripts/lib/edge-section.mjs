@@ -136,10 +136,13 @@ export function evaluateNewsBody(bodyMarkdown, validIds) {
   // 太字は本文の後処理で <strong> に変換するため、ここでは許可し、それ以外の HTML は書かせない
   if (/<\/?[a-zA-Z!]/.test(bodyMarkdown.replace(/<\/?strong>/g, ''))) problems.push('HTML タグは使わないでください（太字は **語** で書く）');
   // 出典のタイトル・概要は外部フィード由来の信頼できない文字列で、モデルがそれを写して本文にリンクを作りうる。
-  // Astro は Markdown のリンクをそのまま出力する（javascript: も含む）ため、リンク・URL・参照式リンクの定義は
-  // 書かせない。出典へのリンクは、脚注定義（自動で付く）だけに限る
-  if (/\]\(|https?:|javascript:|data:|^\s*\[[^\]^][^\]]*\]:/im.test(bodyMarkdown)) {
-    problems.push('リンク・URL は書かないでください（出典は脚注で示す。[語](URL) や https:// は使わない）');
+  // Astro は Markdown のリンクをそのまま出力する（javascript: も含む）。リンク・画像・参照式リンクの定義は
+  // いずれも `[` と `]` を使うので、正規表現で構文を追いかけず許可リスト方式にする: 脚注 [^s-…] を除いた
+  // 本文に `[` `]` を一切書かせない（リスト内の定義や入れ子でも成立しない）。URL の自動リンク
+  // （http(s)・www）と javascript: / data: も書かせない。出典へのリンクは、自動で付く脚注定義だけに限る
+  const withoutFootnoteRefs = bodyMarkdown.replace(/\[\^s-[0-9a-f]+\]/g, '');
+  if (/[[\]]/.test(withoutFootnoteRefs) || /https?:|www\.|javascript:|data:/i.test(bodyMarkdown)) {
+    problems.push('リンク・URL・角括弧は書かないでください（出典は脚注で示す。[語](URL)・https://・[ ] は使わない）');
   }
   if (/^\s*#/m.test(bodyMarkdown)) problems.push('見出し（# で始まる行）は含めないでください');
   const uncitedItems = findUncitedListItems(bodyMarkdown);
