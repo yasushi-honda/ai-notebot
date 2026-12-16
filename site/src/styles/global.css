@@ -1311,7 +1311,7 @@ span.ml-1.font-normal.text-ink-soft {
  * 記事本文の見出し帯（左の太い線）と同じ言語にそろえる。
  */
 .list-cards {
-  @apply list-none p-0 m-0 mt-6 space-y-3;
+  @apply list-none p-0 m-0 mt-6 flex flex-col gap-3;
 }
 .list-card {
   --card-accent: var(--color-verify);
@@ -1320,6 +1320,8 @@ span.ml-1.font-normal.text-ink-soft {
 }
 .list-card[data-tone='edge'] { --card-accent: var(--color-edge); }
 .list-card[data-tone='physical'] { --card-accent: var(--color-physical); }
+.list-card[data-tone='care'] { --card-accent: var(--color-care); }
+.list-card[data-tone='security'] { --card-accent: var(--color-security); }
 .list-card:hover {
   @apply bg-paper-deep;
 }

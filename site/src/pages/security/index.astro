@@ -18,15 +18,15 @@ const posts = (await getCollection('security')).sort((a, b) => b.data.date.local
     <a href={url('security/glossary/')} class="text-security font-semibold">用語集を見る →</a>
   </p>
 
-  <ul>
+  <ul class="list-cards" role="list">
     {posts.map((post) => (
       <li>
-        <a href={url(`security/${post.data.date}/`)} class="list-link">
-          <div class="list-link-meta mb-1">
+        <a href={url(`security/${post.data.date}/`)} class="list-card" data-tone="security">
+          <div class="list-card-meta">
             <span class="font-mono tabular-nums">{post.data.date}</span>
           </div>
-          <div class="list-link-title">{post.data.title}</div>
-          <div class="text-sm text-ink-soft mt-1">{post.data.description}</div>
+          <div class="list-card-title">{post.data.title}</div>
+          <div class="list-card-desc list-card-desc-full">{post.data.description}</div>
         </a>
       </li>
     ))}
