@@ -56,9 +56,13 @@ test('collectEdge: 本体の候補と URL が重なる項目は落とす（正�
         { title: '固有', url: 'https://edge.test/unique', date: fresh },
       ]),
     });
-    const candidates = [{ url: 'https://edge.test/dup' }];
+    const candidates = [{ url: 'https://edge.test/dup', summary: '得票 120' }];
     const r = await collectEdge({ targetDate, candidates, profile: profile(rawDir), feeds });
-    assert.deepEqual(r.items.map((i) => i.title), ['固有']);
+    assert.deepEqual(r.items.map((i) => i.title), ['固有'], '重複は補足の項目として追加しない（同じ id を二重にしない）');
+    // 本体の項目には、補足フィードにも載っていた印と、補足側の概要だけを付ける（本体の summary は変えない）
+    assert.equal(candidates[0].edgeFeed, true);
+    assert.equal(candidates[0].edgeSummary, 'd');
+    assert.equal(candidates[0].summary, '得票 120');
   } finally {
     globalThis.fetch = realFetch;
     await rm(rawDir, { recursive: true, force: true });

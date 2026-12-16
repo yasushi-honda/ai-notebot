@@ -47,9 +47,16 @@ export function extractFootnoteIds(markdown) {
 
 /** 本体の記事で既に引用した出典を除き、端末系の候補（補足フィードの項目と、キーワードに当たる本体候補）を返す。 */
 export function edgeCandidates(items, usedIds = new Set()) {
-  return items.filter(
-    (i) => i.sourceType !== 'reference' && !usedIds.has(i.id) && (i.sourceType === 'edge' || isEdgeItem(i)),
-  );
+  return items
+    .filter(
+      (i) =>
+        i.sourceType !== 'reference' &&
+        !usedIds.has(i.id) &&
+        (i.sourceType === 'edge' || i.edgeFeed === true || isEdgeItem(i)),
+    )
+    // 補足フィードにも載っていた本体の項目（edgeFeed）は、本体側の概要が薄いことがある（HN の得票数だけ等）。
+    // 選定・本文生成には補足フィード側の概要を使う（アーカイブの項目自体は変えない）
+    .map((i) => (i.edgeSummary ? { ...i, summary: i.edgeSummary } : i));
 }
 
 const SELECT_SCHEMA = {
@@ -133,8 +140,12 @@ export function evaluateNewsBody(bodyMarkdown, validIds) {
   // 後ろに付く脚注定義（本体の出典を含む）が壊れる。本文には書かせない
   if (/^\s*(`{3,}|~{3,})/m.test(bodyMarkdown)) problems.push('コードブロック（``` や ~~~）は使わないでください');
   if (/^\s*\[\^[^\]]*\]:/m.test(bodyMarkdown)) problems.push('脚注の定義行（[^id]: …）は書かないでください。脚注の定義は自動で付きます');
-  // 太字は本文の後処理で <strong> に変換するため、ここでは許可し、それ以外の HTML は書かせない
-  if (/<\/?[a-zA-Z!]/.test(bodyMarkdown.replace(/<\/?strong>/g, ''))) problems.push('HTML タグは使わないでください（太字は **語** で書く）');
+  // 太字は本文の後処理で <strong>語</strong> に変換される（同一行内で閉じた対）。許可するのはその形だけで、
+  // 単独の <strong> など、それ以外の HTML は書かせない（行頭の単独タグは HTML ブロックになり、
+  // 以降の行が生の HTML として扱われて、脚注が文字のまま公開される）
+  if (/<\/?[a-zA-Z!]/.test(bodyMarkdown.replace(/<strong>[^<>\n]+<\/strong>/g, ''))) {
+    problems.push('HTML タグは使わないでください（太字は **語** で書く）');
+  }
   // 出典のタイトル・概要は外部フィード由来の信頼できない文字列で、モデルがそれを写して本文にリンクを作りうる。
   // Astro は Markdown のリンクをそのまま出力する（javascript: も含む）。リンク・画像・参照式リンクの定義は
   // いずれも `[` と `]` を使うので、正規表現で構文を追いかけず許可リスト方式にする: 脚注 [^s-…] を除いた
@@ -237,7 +248,16 @@ export function evaluateProposal(idea, combo, { recentTitles = [] } = {}) {
   if (names) problems.push(`端末・ソフトの名前（${names[0]}）を書かないでください。「この端末」「このソフト」と呼ぶ`);
   const assertive = text.match(ASSERTIVE);
   if (assertive) problems.push(`性能・可否を断定する表現（${assertive[0]}）は使わないでください。「試して確かめる」立場で書く`);
-  if (/同意(は|が)?(不要|いらない|必要ない)|同意なし/.test(idea.privacyNote)) problems.push('privacyNote で同意を不要としないでください');
+  // 同意の矛盾は、画面に出る全ての項目で検査する（privacyNote だけでなく、手順や概要で同意を不要とする記述も）
+  if (/同意(は|が)?(不要|いらない|必要ない)|同意(を|は)?(得ず|得ない|取らず)|同意なし/.test(text)) {
+    problems.push('同意を不要とする・省く記述は書かないでください');
+  }
+  // 手順は「架空のデータで試す手順」として公開される。1か所でも架空と書けば通る、という抜け道を塞ぐため、
+  // 実際の利用者・実データを使う指示を、手順の中で検査する
+  const realData = steps.join('\n').match(
+    /実際の(利用者|入居者|ご利用者|患者|家族|データ|記録|音声|映像)|本物の(利用者|データ|音声|記録)|実在の|実データ|本人の(音声|映像|情報|データ)|現場の(利用者|データ|音声)/,
+  );
+  if (realData) problems.push(`手順に実際の利用者・実データを使う指示（${realData[0]}）があります。手順は全て架空のデータで試す形にしてください`);
   if (!/架空|ダミー|仮のデータ/.test(steps.join('\n'))) {
     problems.push('手順は、実際の利用者の情報を使わず、架空のデータで試す形にし、「架空」または「ダミー」と明記してください');
   }
@@ -351,12 +371,13 @@ export async function buildEdgeSection({ archive, itemsById, usedIds, mainTitles
   }
 
   const candidates = edgeCandidates([...itemsById.values()], usedIds);
+  const candidateById = new Map(candidates.map((c) => [c.id, c]));
   const selection = await selectEdgeNews({ candidates, mainTitles, generate });
   if (selection.status === 'failed') return null;
 
   try {
     if (selection.status === 'news') {
-      const { bodyMarkdown } = await generateNewsBody({ ids: selection.ids, itemsById, generate });
+      const { bodyMarkdown } = await generateNewsBody({ ids: selection.ids, itemsById: candidateById, generate });
       console.log(`ローカルAI・フィジカルAI欄: ニュースモード（${selection.ids.length}件）`);
       return {
         mode: 'news',

@@ -104,6 +104,10 @@ test('evaluateNewsBody: 閉じていないコードフェンス・脚注の定�
   assert.ok(evaluateNewsBody('[詳細](javascript&colon;alert(1))です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('リンク')));
   // 通常の文（丸括弧・全角括弧・複数の脚注）は通る
   assert.deepEqual(evaluateNewsBody('新機能（ベータ版）を公開した (preview)[^s-aaaaaaaaaa][^s-aaaaaaaaaa]。', ids), []);
+  // 単独行の <strong>（HTML ブロックになり、後続の脚注が文字のまま出る）は不合格。閉じた対だけ許可
+  assert.ok(evaluateNewsBody('<strong>\n導入です[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
+  assert.ok(evaluateNewsBody('導入です<strong>[^s-aaaaaaaaaa]。', ids).some((p) => p.includes('HTML')));
+  assert.ok(evaluateNewsBody('<strong>語</strong>と<strong>別の語</strong>の説明です[^s-aaaaaaaaaa]。', ids).length === 0);
   // 本文の後処理が付ける <strong> は許可する
   assert.deepEqual(evaluateNewsBody('<strong>語</strong>の説明です[^s-aaaaaaaaaa]。', ids), []);
 });
@@ -179,6 +183,27 @@ test('evaluateProposal: 性能・可否の断定、主要サービス名、同�
   assert.ok(bad({ privacyNote: '端末内で処理します。同意は不要です。' }).some((p) => p.includes('同意')));
   // iOS は単語として禁止するが、他の語の一部には反応しない
   assert.deepEqual(evaluateProposal({ ...goodIdea(), summary: 'radiosのような言葉を含む説明ですが、記録の下書きを整える使い方です。' }, c), []);
+});
+
+test('evaluateProposal: 手順の途中で実際の利用者・実データを使わせる指示や、同意を省く記述は、他に「架空」があっても不合格', () => {
+  const c = combo('whisper-record');
+  const withStep = (step) => ({ ...goodIdea(), steps: [...goodIdea().steps, step] });
+  assert.ok(evaluateProposal(withStep('慣れたら実際の利用者の申し送りを録音する'), c).some((p) => p.includes('実際の利用者')));
+  assert.ok(evaluateProposal(withStep('実データで精度を確かめる'), c).some((p) => p.includes('実データ')));
+  assert.ok(evaluateProposal(withStep('本人の音声をそのまま使う'), c).some((p) => p.includes('本人の音声')));
+  assert.ok(evaluateProposal({ ...goodIdea(), steps: ['ダミーの文章を用意する', '同意を得ずに録音する', '直す'] }, c).some((p) => p.includes('同意')));
+  assert.ok(evaluateProposal({ ...goodIdea(), summary: '同意は不要で、すぐ使える使い方です。' }, c).some((p) => p.includes('同意')));
+  // 「実際の利用者」は、人が確認する箇所などの注意書きには書いてよい（手順だけを検査する）
+  assert.deepEqual(evaluateProposal({ ...goodIdea(), humanCheck: '実際の利用者の好みに合うかを、職員が確認します。' }, c), []);
+});
+
+test('edgeCandidates: 補足フィードにも載っていた本体の項目（edgeFeed）はキーワードに当たらなくても候補になり、補足側の概要を使う', () => {
+  const main = item(1, { sourceType: 'hn', title: '一般的な見出し', summary: '得票 120', edgeFeed: true, edgeSummary: 'ローカルで動くモデルの詳しい概要' });
+  const plain = item(2, { sourceType: 'hn', title: '一般的な見出し', summary: '得票 5' });
+  const out = edgeCandidates([main, plain]);
+  assert.deepEqual(out.map((i) => i.id), [main.id]);
+  assert.equal(out[0].summary, 'ローカルで動くモデルの詳しい概要');
+  assert.equal(main.summary, '得票 120', 'アーカイブの項目自体は書き換えない');
 });
 
 test('evaluateProposal: 直近と同じ題名は不合格', () => {

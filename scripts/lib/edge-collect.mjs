@@ -4,7 +4,7 @@
  * - 本体のしきい値判定が通った後に1回だけ呼ばれる。ここで取れた件数は、成功ソース数・候補件数の
  *   しきい値にも sourceSuccessCount にも数えない（本体の安全弁の意味を変えないため）。
  * - 端末系にも本体と同じ selectCandidates（鮮度・直近7日の既出除外・1ソース上限）を使い、
- *   そのうえで本体の候補と URL が重なるものは落とす（本体を優先）。
+ *   そのうえで本体の候補と URL が重なるものは追加しない（本体を優先。印だけ付ける）。
  * - 参照カタログは items に入れず、アーカイブの `references` に保存する
  *   （既出判定・verify-archive・週刊版の候補に混ざらないようにするため）。
  * - 全フィードが取得できなかった場合は edgeStatus: 'failed'。記事側は「ニュースが無い」ではなく
@@ -39,9 +39,19 @@ export async function collectEdge({ targetDate, candidates, profile, feeds = EDG
     targetDate,
     lookbackDays: profile.dedupLookbackDays,
   });
-  const mainUrls = new Set(candidates.map((c) => normalizeUrl(c.url)));
+  // 本体の候補と URL が重なる項目は、補足の項目としては追加しない（同じ id を二重にアーカイブしない）。
+  // ただし、本体側の概要が薄い（HN の得票数だけ等）と、欄の選定で端末系と判断できず取りこぼすため、
+  // 本体の項目に edgeFeed と補足フィード側の概要（edgeSummary）を印として付ける。
+  // 追加するのは Stage A が読まないフィールドだけで、本体の記事の入力は変わらない
+  const mainByUrl = new Map(candidates.map((c) => [normalizeUrl(c.url), c]));
+  for (const i of rss.items) {
+    const main = mainByUrl.get(normalizeUrl(i.url));
+    if (!main) continue;
+    main.edgeFeed = true;
+    if (i.description) main.edgeSummary = i.description;
+  }
   const picked = selectCandidates({
-    all: rss.items.filter((i) => !mainUrls.has(normalizeUrl(i.url))),
+    all: rss.items.filter((i) => !mainByUrl.has(normalizeUrl(i.url))),
     targetDate,
     recentUrls,
     maxAgeDays: effectiveMaxAgeDays(profile, targetDate),
