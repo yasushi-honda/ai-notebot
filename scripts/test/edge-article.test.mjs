@@ -126,3 +126,17 @@ test('renderEdgeFrontmatter: parseFrontmatter で読み戻せる（提案の履�
   assert.deepEqual(frontmatter.stats, { candidates: 3, selected: 0 });
   assert.equal(frontmatter.mode, 'proposal');
 });
+
+test('renderEdgeFrontmatter: 空の配列（提案記事の themeTitles・themes・tags）は `[]` で書く（`key:` だけだと YAML では null になりサイトのビルドが落ちる）', () => {
+  const proposal = { comboKey: 'k', tools: [], title: 't', summary: 's', steps: ['a'], humanCheck: 'h', privacyNote: 'p' };
+  const out = renderEdgeFrontmatter({ title: 't', date: '2099-01-01', description: 'd', tags: [], themeTitles: [], themes: [], sourceIds: [], mode: 'proposal', proposal });
+  assert.match(out, /^themeTitles: \[\]$/m);
+  assert.match(out, /^themes: \[\]$/m);
+  assert.match(out, /^tags: \[\]$/m);
+  assert.match(out, /^sourceIds: \[\]$/m);
+  assert.ok(!/^(themeTitles|themes):\s*$/m.test(out), '値の無い key: は null になる');
+  // 空でない場合は従来どおりのブロック形式
+  const full = renderEdgeFrontmatter({ title: 't', date: '2099-01-01', description: 'd', tags: ['x'], themeTitles: ['甲'], themes: [{ title: '甲', sourceCount: 2 }], sourceIds: ['s-abc'], mode: 'news' });
+  assert.match(full, /^themeTitles:\n {2}- "甲"$/m);
+  assert.match(full, /^themes:\n {2}- title: "甲"\n {4}sourceCount: 2$/m);
+});

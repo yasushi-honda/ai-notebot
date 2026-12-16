@@ -302,10 +302,14 @@ export function renderEdgeFrontmatter(fm) {
     `date: ${JSON.stringify(fm.date)}`,
     `description: ${JSON.stringify(fm.description)}`,
     `tags: [${fm.tags.map((t) => JSON.stringify(t)).join(', ')}]`,
-    'themeTitles:',
-    ...fm.themeTitles.map((t) => `  - ${JSON.stringify(t)}`),
-    'themes:',
-    ...fm.themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceCount}`),
+    // 空の配列は `[]` と書く。`themeTitles:` だけだと YAML では null になり、サイトのスキーマ（配列）に合わず
+    // ビルドが落ちる（提案記事は、テーマが無いため必ずこうなる）
+    ...(fm.themeTitles.length > 0
+      ? ['themeTitles:', ...fm.themeTitles.map((t) => `  - ${JSON.stringify(t)}`)]
+      : ['themeTitles: []']),
+    ...(fm.themes.length > 0
+      ? ['themes:', ...fm.themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceCount}`)]
+      : ['themes: []']),
     `sourceIds: [${fm.sourceIds.map((id) => JSON.stringify(id)).join(', ')}]`,
     `mode: ${JSON.stringify(fm.mode)}`,
     // 1行の JSON にする（parseFrontmatter が読めるため。提案の履歴による重複回避で使う）

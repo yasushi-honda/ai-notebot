@@ -70,8 +70,9 @@ const proposal = post.data.mode === 'proposal' ? post.data.proposal : undefined;
     */}
     <div class="mt-8 border border-rule border-l-[3px] border-l-edge bg-paper-deep px-5 py-4 text-[13px] text-ink-soft">
       <strong class="text-ink">ご利用にあたって:</strong>
-      この記事は公開されている情報を要約したものです。個人の実践記事は筆者の報告であり、同じ環境・手順で同じ結果になるとは限りません。
-      試す前に、各出典のページと、製品・ソフトの公式情報を確認してください。
+      {proposal
+        ? '上の提案は、AIが考えた出典のないアイデアです。ソフトや端末の最新の対応状況は、公式情報で確認してから試してください。'
+        : 'この記事は公開されている情報を要約したものです。個人の実践記事は筆者の報告であり、同じ環境・手順で同じ結果になるとは限りません。試す前に、各出典のページと、製品・ソフトの公式情報を確認してください。'}
     </div>
 
     <VerifyLabel class="mt-6">
