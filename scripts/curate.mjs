@@ -51,9 +51,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW_DIR = join(ROOT, 'data', 'raw');
 const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
 
-// ローカルAI・フィジカルAI欄の生成に使える時間の上限。超えたら欄だけ省略して本体は公開する
-// （テストが実時間で待たないよう環境変数で上書きできる。本番は未設定で 300 秒）
-
 const STAGE_B_SCHEMA = {
   type: 'object',
   properties: {

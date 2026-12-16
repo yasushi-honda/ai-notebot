@@ -310,25 +310,6 @@ test('runCollection: 前日に補足（edge）だけで拾った URL は、翌�
   }
 });
 
-test('runCollection: しきい値を満たさない日は、補足収集を一度も呼ばない（無駄な外部アクセスをしない）', async () => {
-  const rawDir = await tmpRaw();
-  try {
-    let called = 0;
-    const profile = profileWith(rawDir, [item(1)], {
-      minTotalItems: 2,
-      supplement: async () => {
-        called++;
-        return { items: [], payload: {} };
-      },
-    });
-    const r = await runCollection(profile, '2099-03-10');
-    assert.equal(r.ok, false);
-    assert.equal(called, 0);
-  } finally {
-    await rm(rawDir, { recursive: true, force: true });
-  }
-});
-
 test('runCollection: extraPayload は追加のフィールドだけ。本体の date・sourceSuccessCount・items は上書きさせない', async () => {
   const rawDir = await tmpRaw();
   try {

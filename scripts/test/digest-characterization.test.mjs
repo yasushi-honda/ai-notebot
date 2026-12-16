@@ -132,6 +132,7 @@ test('curate.mjs: 残るテーマが最小数未満なら exit 1 で記事を書
 
 import { buildReferences } from '../lib/edge-topics.mjs';
 
+// 旧方式（〜2026-12-16）のアーカイブの再現。旧アーカイブからの再生成の互換テストが使うため、意図して残している
 function edgeFixtureArchive(edgeStatus = 'ok') {
   const archive = curateFixtureArchive();
   const edgeItems = [1, 2].map((n) => ({
