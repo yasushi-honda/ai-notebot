@@ -24,12 +24,12 @@ for (const post of posts) {
       <summary class="font-mono text-[21px] font-bold text-ink tabular-nums cursor-pointer py-2">
         {ym}（{monthPosts.length}件）
       </summary>
-      <ul class="mt-2 mb-6">
+      <ul class="archive-rows mt-3 mb-8" role="list">
         {monthPosts.map((post) => (
           <li>
-            <a href={url(`posts/${post.data.date}/`)} class="list-link list-link-compact">
-              <div class="list-link-meta font-mono tabular-nums mb-1">{post.data.date}</div>
-              <div class="list-link-title line-clamp-1">{post.data.description}</div>
+            <a href={url(`posts/${post.data.date}/`)} class="archive-row">
+              <span class="archive-row-date font-mono tabular-nums">{post.data.date}</span>
+              <span class="archive-row-title">{post.data.description}</span>
             </a>
           </li>
         ))}

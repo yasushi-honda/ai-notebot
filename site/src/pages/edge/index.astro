@@ -15,13 +15,7 @@ const posts = await getCollection('edge');
   heading="毎日のローカルAI"
 >
   <Fragment slot="intro">
-    <p class="text-ink-soft mb-3">
-      クラウドを使わず、手元の端末の中で動かすAI（ローカルAI）の動向を、出典付きでまとめます。センサーやロボットなど機器を使うAIは、<a href={url('physical/')}>フィジカルAI</a>で扱います。
-      新しい動きがある日は「ニュース」、無い日は、端末とAIを組み合わせた介護福祉向けの活用案を「AIからの提案」として載せます。
-    </p>
-    <p class="text-ink-soft text-sm mb-8">
-      ニュースには、公式発表・報道のほか、個人の実践記事（Zenn・Qiita）が含まれます。実践記事は筆者の報告であり、
-      内容の正しさまでは検証していません。「AIからの提案」は、出典のない未検証のアイデアです。
-    </p>
+    <p class="text-ink-soft text-[16px] leading-[1.8] mb-2">クラウドを使わず、手元の端末の中で動かすAI（ローカルAI）の動向をまとめます。機器を使うAIは<a href={url('physical/')}>フィジカルAI</a>で扱います。</p>
+    <p class="text-ink-soft text-sm leading-[1.8] mb-6">実践記事は筆者の報告で、内容は未検証です。「AIからの提案」は出典のない未検証のアイデアです。</p>
   </Fragment>
 </EditionIndex>
