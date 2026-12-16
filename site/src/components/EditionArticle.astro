@@ -17,7 +17,7 @@ interface Props {
   /** 独立版のコレクションの記事 */
   post: CollectionEntry<'edge'> | CollectionEntry<'physical'>;
   section: { label: string; href: string; hoverClass: string };
-  /** 日付の隣に出す版の名前（例: 毎日のローカルAI・フィジカルAI） */
+  /** 日付の隣に出す版の名前（例: 毎日のローカルAI） */
   kicker: string;
   tone: 'edge' | 'physical';
 }

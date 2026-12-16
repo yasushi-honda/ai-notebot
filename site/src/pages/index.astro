@@ -92,7 +92,7 @@ const todayThemes = latest
 
   {latestEdge && (
     <a href={url(`edge/${latestEdge.data.date}/`)} class="callout callout-edge block no-underline mb-4.5">
-      <div class="kicker">ローカルAI・フィジカルAI・{latestEdge.data.date}・{latestEdge.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}</div>
+      <div class="kicker">ローカルAI・{latestEdge.data.date}・{latestEdge.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}</div>
       <h3>{latestEdge.data.title}</h3>
       <p>{latestEdge.data.description}</p>
     </a>

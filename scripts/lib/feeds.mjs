@@ -82,17 +82,20 @@ export const RSS_FEEDS = [
  */
 /** @type {Array<{source: string, category: 'official'|'media'|'community', platform: string, urls: string[]}>} */
 export const EDGE_EDITION_FEEDS = [
-  { source: 'Raspberry Pi News', category: 'official', platform: 'raspberrypi', urls: ['https://www.raspberrypi.com/news/feed/'] },
+  // --- official / media: 端末の中でAIモデルを動かす話（機器・センサー・ロボットはフィジカルAI版が扱う）---
   { source: 'Ollama (GitHub Releases)', category: 'official', platform: 'github', urls: ['https://github.com/ollama/ollama/releases.atom'] },
-  { source: 'IEEE Spectrum Robotics', category: 'media', platform: 'ieee', urls: ['https://spectrum.ieee.org/feeds/topic/robotics.rss'] },
+  { source: 'Hugging Face blog', category: 'official', platform: 'huggingface', urls: ['https://huggingface.co/blog/feed.xml'] },
+  { source: 'Apple Machine Learning Research', category: 'official', platform: 'apple', urls: ['https://machinelearning.apple.com/rss.xml'] },
+  { source: 'Android Developers Blog', category: 'official', platform: 'android', urls: ['https://android-developers.googleblog.com/feeds/posts/default'] },
+  // --- community ---
   { source: 'Zenn（ローカルLLM）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/ローカルllm/feed'] },
   { source: 'Zenn（Ollama）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/ollama/feed'] },
-  { source: 'Zenn（Raspberry Pi）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/raspberrypi/feed'] },
+  { source: 'Zenn（llama.cpp）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/llamacpp/feed'] },
+  { source: 'Zenn（LM Studio）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/lmstudio/feed'] },
   { source: 'Qiita（ローカルLLM）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ローカルLLM/feed'] },
   { source: 'Qiita（Ollama）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ollama/feed'] },
-  { source: 'Qiita（Raspberry Pi）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/raspberrypi/feed'] },
-  { source: 'Qiita（M5Stack）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/m5stack/feed'] },
-  { source: 'Qiita（ロボット）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ロボット/feed'] },
+  { source: 'Qiita（llama.cpp）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/llama.cpp/feed'] },
+  { source: 'Qiita（LM Studio）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/lmstudio/feed'] },
 ];
 
 /**

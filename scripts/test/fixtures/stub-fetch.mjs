@@ -152,7 +152,7 @@ globalThis.fetch = async (url, init = {}) => {
       setInterval(() => {}, 1000);
       return new Promise(() => {});
     }
-    if (process.env.STUB_EDGE === 'hang' && (prompt.includes('## ローカルAI・フィジカルAI候補一覧') || prompt.includes('## フィジカルAI候補一覧'))) {
+    if (process.env.STUB_EDGE === 'hang' && (prompt.includes('## ローカルAI・フィジカルAI候補一覧') || prompt.includes('## ローカルAI候補一覧') || prompt.includes('## フィジカルAI候補一覧'))) {
       setInterval(() => {}, 1000); // 打ち切られた処理が Node プロセスを生かし続ける状況を再現する
       return new Promise(() => {});
     }
@@ -162,7 +162,7 @@ globalThis.fetch = async (url, init = {}) => {
         ? edgeStageAResponse(prompt)
       : prompt.includes('## ローカルAI版の一次情報') || prompt.includes('## フィジカルAI版の一次情報')
         ? edgeStageBResponse(prompt)
-      : prompt.includes('## ローカルAI・フィジカルAI候補一覧') || prompt.includes('## フィジカルAI候補一覧')
+      : prompt.includes('## ローカルAI・フィジカルAI候補一覧') || prompt.includes('## ローカルAI候補一覧') || prompt.includes('## フィジカルAI候補一覧')
         ? edgeSelectResponse(prompt)
         : prompt.includes('## 提案の条件')
           ? edgeProposalResponse()

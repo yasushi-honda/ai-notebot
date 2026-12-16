@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import EditionIndex from '../../components/EditionIndex.astro';
+import { url } from '../../lib/url';
 
 const posts = await getCollection('edge');
 ---
@@ -9,13 +10,13 @@ const posts = await getCollection('edge');
   posts={posts}
   base="edge/"
   tone="edge"
-  pageTitle="毎日のローカルAI・フィジカルAI"
-  pageDescription="端末の中で動くAI（ローカルAI）と、ロボットなど実世界で動くAI（フィジカルAI）の動向を、出典付きでまとめます"
-  heading="毎日のローカルAI・フィジカルAI"
+  pageTitle="毎日のローカルAI"
+  pageDescription="クラウドを使わず、手元の端末の中で動かすAI（ローカルAI）の動向を、出典付きでまとめます"
+  heading="毎日のローカルAI"
 >
   <Fragment slot="intro">
     <p class="text-ink-soft mb-3">
-      端末の中で動くAI（ローカルAI）と、ロボットなど実世界で動くAI（フィジカルAI）の動向を、出典付きでまとめます。
+      クラウドを使わず、手元の端末の中で動かすAI（ローカルAI）の動向を、出典付きでまとめます。センサーやロボットなど機器を使うAIは、<a href={url('physical/')}>フィジカルAI</a>で扱います。
       新しい動きがある日は「ニュース」、無い日は、端末とAIを組み合わせた介護福祉向けの活用案を「AIからの提案」として載せます。
     </p>
     <p class="text-ink-soft text-sm mb-8">
