@@ -71,11 +71,11 @@ Astro build → /security/YYYY-MM-DD/ と /security/glossary/（全記事の用�
 `orchestrate.mjs`）を使い、版ごとにプロファイルだけを持つ。対策は出典に書かれた読者向けの行動だけ。用語は固定辞書（`lib/security-glossary.mjs`）の語のうち記事本文に
 出てきたものを、その文の脚注つきで載せる（LLM に定義を書かせない）。詳細: `docs/adr/adr-2026-10-29-security-digest.md`。
 
-### ローカルAI・フィジカルAI版「毎日のローカルAI・フィジカルAI」（別枠パイプライン）
+### ローカルAI版「毎日のローカルAI」（別枠パイプライン。2026-12-16 にフィジカルAI版を分離し、ローカルAIだけに絞った）
 
 ```
 build-edge.mjs（オーケストレータ。失敗・時間超過しても他の版は止めず、常に exit 0。復元失敗のみ exit 1）
-  ├─ collect-edge.mjs (公式・メディア＋Zenn/Qiita の RSS 11本 → 要約を補強) → data/raw-edge/YYYY-MM-DD.json
+  ├─ collect-edge.mjs (公式・メディア＋Zenn/Qiita の RSS 12本 → 要約を補強。Hugging Face・Apple ML・Android の広い公式ブログはローカルAIに関係しそうな項目だけを候補にする) → data/raw-edge/YYYY-MM-DD.json
   │    （参照カタログ references とフィードごとの取得状態 feedStatus も保存。収集が健全でない日は失敗）
   ├─ curate-edge.mjs
   │    ├─ ニュース記事: 選定（最大12件）→ Stage A（1〜4テーマ）→ Stage B。全文に脚注
