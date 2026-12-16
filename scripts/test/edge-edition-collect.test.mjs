@@ -161,34 +161,38 @@ test('PROFILE: AI版・セキュリティ版のしきい値は変わらない（
   assert.equal(PROFILE.minTotalItems, 0);
 });
 
-test('assessEdgeHealth: 対象日の窓まで遡れるフィードが2本未満なら不健全（過去日の再生成で、新しい項目しか見えない）', () => {
-  const feeds = (a, b, c) => [f('a', 'official', 'github', 'ok', 3, a), f('m', 'media', 'ieee', 'ok', 3, b), f('c', 'community', 'zenn', 'ok', 3, c)];
-  assert.equal(assessEdgeHealth(feeds(true, true, false)).healthy, true);
+test('assessEdgeHealth: 対象日の始まりまで遡れるフィードが、取得できたフィードの過半数（かつ2本以上）に満たなければ不健全', () => {
+  const feeds = (...covers) => covers.map((c, i) => f(`f${i}`, i < 2 ? (i === 0 ? 'official' : 'media') : 'community', ['github', 'ieee', 'zenn', 'zenn', 'qiita'][i % 5], 'ok', 3, c));
+  assert.equal(assessEdgeHealth(feeds(true, true, false)).healthy, true); // 2/3
   const r = assessEdgeHealth(feeds(true, false, false));
   assert.equal(r.healthy, false);
-  assert.match(r.reason, /見渡せる/);
+  assert.match(r.reason, /遡れる/);
   assert.equal(r.coveringFeeds, 1);
   assert.equal(assessEdgeHealth(feeds(false, false, false)).healthy, false);
+  // 過半数の境界: 5本中3本は健全、2本は不健全。4本中2本は健全（ちょうど半分）、1本は不健全
+  assert.equal(assessEdgeHealth(feeds(true, true, true, false, false)).healthy, true);
+  assert.equal(assessEdgeHealth(feeds(true, true, false, false, false)).healthy, false);
+  assert.equal(assessEdgeHealth(feeds(true, true, false, false)).healthy, true);
+  assert.equal(assessEdgeHealth(feeds(true, false, false, false)).healthy, false);
 });
 
-test('collectEdgeFeeds: 窓の開始より新しい項目しか返さないフィード（過去日の再生成）は見渡せるに数えず、不健全になる', async () => {
-  const windowStartMs = new Date('2099-03-07T15:00:00Z').getTime();
+test('collectEdgeFeeds: 対象日の始まりより新しい項目しか返さないフィード（過去日の再生成）は遡れるに数えず、不健全になる', async () => {
+  const dayStartMs = new Date('2099-03-09T15:00:00Z').getTime(); // 2099-03-10 の JST 0時
   const recentOnly = async () => [mk(1, new Date('2099-03-12T00:00:00Z')), mk(2, new Date('2099-03-13T00:00:00Z'))];
-  assert.equal((await collectEdgeFeeds(feeds3, recentOnly, { windowStartMs })).successCount, 0);
-  const deep = async () => [mk(1, new Date('2099-03-10T00:00:00Z')), mk(2, new Date('2099-03-01T00:00:00Z'))];
-  assert.equal((await collectEdgeFeeds(feeds3, deep, { windowStartMs })).successCount, 3);
-  assert.equal((await collectEdgeFeeds(feeds3, recentOnly)).successCount, 3, '窓を渡さなければ従来どおり');
+  assert.equal((await collectEdgeFeeds(feeds3, recentOnly, { dayStartMs })).successCount, 0);
+  const deep = async () => [mk(1, new Date('2099-03-10T00:00:00Z')), mk(2, new Date('2099-03-09T00:00:00Z'))];
+  assert.equal((await collectEdgeFeeds(feeds3, deep, { dayStartMs })).successCount, 3);
+  assert.equal((await collectEdgeFeeds(feeds3, recentOnly)).successCount, 3, '対象日を渡さなければ従来どおり');
 });
 
-test('runCollection: collectExtra に対象日と鮮度の窓の開始を渡す（既存の引数なしの collectExtra には影響しない）', async () => {
+test('runCollection: collectExtra に対象日と、その始まり（JST 0時）を渡す（既存の引数なしの collectExtra には影響しない）', async () => {
   const rawDir = await mkdtemp(join(tmpdir(), 'edge-ctx-'));
   try {
     let ctx = null;
     const profile = { ...PROFILE, rawDir, collectExtra: async (c) => ((ctx = c), { items: [], successCount: 1 }), enrich: undefined };
     await runCollection(profile, '2099-03-10');
     assert.equal(ctx.targetDate.toISOString().slice(0, 10), '2099-03-10');
-    // 2099-03-10 は火曜（窓3日）。JST 24時終端（15:00Z）から3日前
-    assert.equal(new Date(ctx.windowStartMs).toISOString(), '2099-03-07T15:00:00.000Z');
+    assert.equal(new Date(ctx.dayStartMs).toISOString(), '2099-03-09T15:00:00.000Z');
   } finally {
     await rm(rawDir, { recursive: true, force: true });
   }

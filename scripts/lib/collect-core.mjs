@@ -80,9 +80,9 @@ export function effectiveMaxAgeDays(profile, targetDate) {
   return weekend && profile.weekendMaxAgeDays ? profile.weekendMaxAgeDays : profile.maxAgeDays;
 }
 
-/** 鮮度の窓の開始時刻（ms）。selectCandidates の cutoff と同じ式（JST 24時終端から maxAgeDays 日前）。 */
-export function windowStartMs(targetDate, maxAgeDays) {
-  return targetDate.getTime() + (24 - JST_OFFSET_HOURS) * 60 * 60 * 1000 - maxAgeDays * DAY_MS;
+/** 対象日（JST）の始まりの時刻（ms）。targetDate は JST 日付を UTC 0時として持つため、9時間戻した時刻が JST 0時。 */
+export function dayStartMs(targetDate) {
+  return targetDate.getTime() - JST_OFFSET_HOURS * 60 * 60 * 1000;
 }
 
 /**
@@ -173,10 +173,10 @@ export async function runCollection(profile, dateArg) {
   let candidates;
   for (;;) {
     const rss = await collectRssFeeds(profile.feeds);
-    // collectExtra には対象日と鮮度の窓を渡す（独立版が、フィードが対象日まで遡れるかを判定するために使う。
+    // collectExtra には対象日と、その始まり（JST 0時）を渡す（独立版が、フィードが対象日まで遡れるかを判定するために使う。
     // 既存の collectExtra は引数を取らないので影響しない）
     const extra = profile.collectExtra
-      ? await profile.collectExtra({ targetDate, windowStartMs: windowStartMs(targetDate, effectiveMaxAgeDays(profile, targetDate)) })
+      ? await profile.collectExtra({ targetDate, dayStartMs: dayStartMs(targetDate) })
       : { items: [], successCount: 0 };
     const all = [...rss.items, ...extra.items];
     successCount = rss.successCount + extra.successCount;
