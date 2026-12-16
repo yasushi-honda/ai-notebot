@@ -1,0 +1,588 @@
+{
+  "date": "2026-12-17",
+  "collectedAt": "2026-12-16T23:01:44.935Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-04T05:22:25.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 941,
+        "oldest": "2020-02-14T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-03T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-10T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-15T21:03:14.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-15T05:29:30.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-10T10:36:09.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-25T12:37:43.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-16T22:02:56.000Z",
+        "coversWindow": false
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-16T04:05:48.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-15T22:10:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-11-29T15:18:24.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-47a3ab6534",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 5050(8GB)のゲーミングノートで Qwen4-35B-A3B を128kコンテキストで動かし、Qwen Code だけで YOLO アプリを丸ごと作らせてみた",
+      "url": "https://qiita.com/rikiza1989/items/a816ea09c035dee13050",
+      "publishedAt": "2026-12-16T22:57:16.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 2 ローカルLLM Advent Calendar 2026 @ rikiza1989 ( Nakata Rikkarudorikizaemon ) Joining Advent Calendar RTX 5050(8GB)のゲーミングノートで Qwen4-35B-A3B を128kコンテキストで動かし、Qwen Code だけで YOLO アプリを丸ごと作らせてみた Qwen LLM llama.cpp YOLO ローカルLLM 0 Posted at 2026-12-16 はじめに 「ローカル LLM で実用的なエージェント開発はできるのか？」を確かめるため、 8GB VRAM のゲーミングノート PC で Qwen4-35B-A3B（UD-Q4_K_XL 量子化） を 128k コンテキスト で動かし、CLI エージェントの Qwen Code から使ってみました。 検証用の題材として、 カメラ撮影 → アノテーション → 学習 → 推論 → ライブ検出 → 検査ステーション → ノード型ワークフロー までそろった YOLO アプリ（以下 YOLO_APP）を作らせました。結果として、 私が書いたコードは 0 行 で、約 1.25 万行（アプリ本体 約 9,000 行＋テスト 約 3,500 行）のアプリが完成し、9 本のテストスイートもすべて通過しています。 この記事では、次の 3 点を実測データと一緒に紹介します。 使用したハードウェアと llama.cpp の設定（そのまま再現できるスクリプト付き） Qwen Code の設定（auto モード、権限まわり、コンテキスト圧縮） YOLO_APP 開発セッションのテレメトリ（速度、トークン数、ツール呼び出し）から分かったこと クラウド API は一切使っていません。モデルの推論はすべてこのノート PC の中（ localhost:8080 ）で完結しています。 結論（先に） 項目 結果 モデル Qwen4-35B-A3B UD-Q4_K_XL（GGUF 2 ファイル、合計 36.2GB ） コンテキスト 128k（131,072 トークン） 。129k トークンのプロンプトに埋めた 6 個の事実を 6/6 回答 速度（短いコンテキスト） prefill 約 566 tok/s 、生成 約 20〜22 tok/s 速度（実開発、コンテキスト 90k 超） 生成 約 15 tok/s VRAM 使用量 約 7.1GB / 8GB 作らせたもの YOLO_APP（7 タブの Web UI、10 ステージ、9 テストスイートすべて PASS） 人が書いたコード 0 行 （Qwen Code の集計で user_added_lines = 0） 所要時間 実働 2 日（モデルの稼働時間は合計 約 12.3 時間） 使用した PC のスペック 項目 内容 機種 ASUS TUF Gaming A16（FA608UH） CP"
+    },
+    {
+      "id": "s-1cbc93e92d",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "llama.cpp v1.2.0 に PTQ1_0 が入ったが、Bonsai を GPU で回すにはまだフォークが要る",
+      "url": "https://qiita.com/nakanokensetsu/items/485512f1551eaa1a4045",
+      "publishedAt": "2026-12-16T22:11:57.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar llama.cpp v1.2.0 に PTQ1_0 が入ったが、Bonsai を GPU で回すにはまだフォークが要る LLM ローカルLLM llama.cpp bonsai PTQ1_0 1 Posted at 2026-12-16 llama.cpp が 12/16 に v1.2.0 を出しました。同梱の ggml が v1.3.0 に上がり、PrismML の3値モデル Ternary Bonsai が使っている PTQ1_0 形式が本家に取り込まれています。 https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0 本番は Ternary-Bonsai-2.5-27B を vLLM 0.35 で 12GB×2 の TP=2 に載せて回していますが、新しい派生モデルの下見や Qwen4 の3値版を試すときは、検証機の llama.cpp を使っています。そのたびに PrismML のフォークをビルドし直してきたので、本家で済むならありがたい話です。ところがリリースノートと PR を読むと、今回入ったのは形式の定義と CPU の参照実装までで、CUDA のカーネルは別の PR でまだ審査中でした。GPU で PTQ1_0 を回している人にとっては、v1.2.0 に上げても今日の手順は変わりません。私はまだ v1.2.0 をビルドしておらず、以下はリリースノート、PR、モデルカードを読んだ範囲の話です。 入ったのは形式と CPU の参照実装 PTQ1_0 を足した PR は #29672「ggml: add PTQ1_0, ternary at group 128」で、PrismML-Eng のリポジトリから bri-prism 氏が出したものです。12/14 にマージされ、ggml v1.3.0 の API 変更欄には GGML_TYPE_PTQ1_0 と GGML_FTYPE_MOSTLY_PTQ1_0 の追加が載っています。 https://github.com/ggml-org/llama.cpp/pull/29672 形式としては、3値の重みを128個ごとに1つの倍率で持ち、1ブロック28バイト、1重みあたり1.75ビットになります。3進数での詰め方は既存の TQ1_0 と同じです。PR 本文に書かれた検証は「Linux x86-64、CPU のみ」で、GPU などのデバイスでは確認していないと明記されていました。CUDA 対応は #29676 に分けられていて、こちらはこの記事を書いている時点でまだ開いたままです。 https://github.com/ggml-org/llama.cpp/pull/29676 マージまでの議論も読みました。メンテナの pwilkin 氏は「新しい量子化型を本家に入れるには相当な裏付けが要る"
+    },
+    {
+      "id": "s-0cdf7eb146",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.23",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc4",
+      "publishedAt": "2026-12-16T22:07:27.000Z",
+      "summary": "What's Changed docs: add 5 additional errors and improve context by @anra8571 in #20368 mlxrunner: stage Qwen4 and 3.8 flash next PLE rows from host files off the MLX thread by @dhiltgen in #20343 docs: add missing fields to ChatStreamEvent in openapi.yaml by @ltianyi992 in #16218 docs: adding Teams documentation by @anra8571 in #20395 docs: adding Audio capability page by @anra8571 in #20369 mlxr"
+    },
+    {
+      "id": "s-5fda02de84",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMと自作MCPサーバーで作る完全オフライン自律開発エージェント",
+      "url": "https://qiita.com/yam_dev/items/dbca9687835aa9fc61fa",
+      "publishedAt": "2026-12-16T22:06:03.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 17 株式会社ダイヤモンドファンタジー Advent Calendar 2026 @ yam_dev ( masashi yamashita ) Joining Advent Calendar in 株式会社ダイヤモンドファンタジー ローカルLLMと自作MCPサーバーで作る完全オフライン自律開発エージェント MCP AIエージェント Python ローカルLLM LLM 0 Last updated at 2026-12-16 Posted at 2026-12-16 はじめに MCP（Model Context Protocol）は、ツールやリソース、プロンプトをLLMクライアントに提供する標準プロトコルです。 通信は JSON-RPC 2.0（stdio または SSE/HTTP）で、仕様はシンプルです。 ローカルLLM（Ollama）をホストにして自作MCPサーバーとstdioで対話させ、外部通信なしのオフライン開発エージェントを作りました。 LangChainや公式の mcp Python SDKは使わず、Python標準ライブラリのみでMCPサーバーとクライアントを実装しています。 Intel Mac（qwen3:1.7b）で、バグ修正とDB集計のタスクを実行しました。 1. Model Context Protocol (MCP) の通信アーキテクチャ MCPの基本通信方式であるstdio（標準入出力）トランスポートは、クライアントがMCPサーバーをサブプロセスとして起動し、パイプ越しに改行区切りのJSON-RPC 2.0メッセージを送受信します。 プロトコルの核心は以下の4点です： initialize: プロトコルバージョン（2024-11-05）とサーバー能力（ capabilities: {\"tools\": {}} ）のネゴシエーション。 notifications/initialized: クライアント側の初期化完了通知（IDのない一方向通知）。 tools/list: サーバーが公開するツール名、説明文、および引数のJSON Schema（inputSchema）の返却。 tools/call: 実際のツール実行要求。結果は content 配列と成功・失敗を表す isError フラグで返却。 2. MCPサーバーのスクラッチ実装 サンドボックスディレクトリ内でのみファイル操作・SQLiteクエリ・Pythonスクリプト実行を許可するMCPサーバーを実装しました。 パストラバーサル（ ../ 等）の遮断、読み取り専用SQLite接続、タイムアウト付きスクリプト実行の安全設計を組み込みました。 また検証用として、SQLエラー時にテーブルスキーマを返す「Agent-Friendly エラーモード（--friendly）」も備えています。 実装の要点（scripts/mcp_server.py）: 標準入力から1行ずつ JSON-RPC 2.0 リク"
+    },
+    {
+      "id": "s-8519c7d396",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Logits Processorを自作して「特定の単語・文字種・フォーマット」を100%制御する",
+      "url": "https://qiita.com/yam_dev/items/c08ca06517e61722fe4e",
+      "publishedAt": "2026-12-16T22:02:56.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 17 DF Yamashita Advent Calendar 2026 @ yam_dev ( masashi yamashita ) Joining Advent Calendar in 株式会社ダイヤモンドファンタジー Logits Processorを自作して「特定の単語・文字種・フォーマット」を100%制御する LogitsProcessor Python ローカルLLM LLM 生成AI 0 Last updated at 2026-12-16 Posted at 2026-12-16 はじめに 「特定の単語を出力させたくない」「日本語だけで回答させたい」といった制御は、プロンプトで指示しても、0.5B〜1.5Bクラスの軽量モデルでは守られないことがあります。 モデルの最終層（LM Head）は、語彙全体のLogits（確率にする前の生スコア）を出力しています。 Softmaxの直前のLogitsに毎ステップ介入する Logits Processor を実装すると、禁止単語の確率を0に固定したり、文字種を絞ったり、統計的な電子透かし（Watermarking）を入れたりできます。 Pythonの transformers の LogitsProcessor で、Logitsへの介入スクリプトを作り、制御の効き方を検証しました。 1. 検証環境と対象モデル マシン: MacBook Pro (13-inch, 2020) CPU: Intel Core i5-1038NG7 (4コア / 8スレッド, AVX2 / AVX-512 VNNI対応) メモリ: 16 GB LPDDR4X OS: macOS 15.0+ (x86_64, Darwin) Python: 3.12.8 主要ライブラリ: torch 2.2.2, transformers 4.49.0 対象モデル: Qwen/Qwen2.5-Coder-0.5B-Instruct（float32 / CPU） Qwen2.5のトークナイザの登録語彙数は 151,665 種類ですが、モデル内部の lm_head テンソルの次元数は SIMD 命令やメモリアライメントの都合からパディングされており、151,936次元になっています。 本検証のテンソル操作もこの 151,936 次元を対象としています。 2. LogitsとSoftmax変換 自己回帰LLMは、入力されたトークン列から次に来る1トークンを予測する処理を繰り返します。 最終層の出力である Logits ベクトル $\\mathbf{z} = [z_1, z_2, \\dots, z_V]$（$V$ は語彙サイズ）は、通常 Softmax 関数によって合計が 1.0 になる確率分布へと変換されます。 $$ P(w_i) = \\text{Softmax}(z_i) = \\frac{\\exp(z_i)}{\\sum_{j=1}^{V} \\exp(z_j)"
+    },
+    {
+      "id": "s-3acf438b9d",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.23-rc3: mlx: add GLM 5.3 and 5.3 Flash support (#20439)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc3",
+      "publishedAt": "2026-12-16T19:56:31.000Z",
+      "summary": "api: preserve nested tool argument order Preserve nested JSON object order when tool arguments are decoded, edited, and replayed in history. Found while testing inkling-2-mini, where ordering affects publisher-compatible prompts. Retain mutable values and existing scalar/error semantics. Add SDK replay, llama-server, parser/renderer, and fuzz coverage. Nested decoding now takes a second traversal;"
+    },
+    {
+      "id": "s-f7211d1348",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "【ローカルLLM】Qwen4-35B-A3Bで推論エンジンを比較する（Arc Pro B70×2枚）",
+      "url": "https://qiita.com/h-nabata/items/906ac25b0dfc8c048ae5",
+      "publishedAt": "2026-12-16T16:12:32.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ h-nabata Joining Advent Calendar 【ローカルLLM】Qwen4-35B-A3Bで推論エンジンを比較する（Arc Pro B70×2枚） ローカルLLM Qwen4-35B-A3B Qwen4 llama.cpp GPU 0 Posted at 2026-12-16 はじめに 前回の記事 ではllama.cppでQwen4-35B-A3Bを動作させ、筆者の用途ではIntel Arc Pro B70は1枚で十分と書いた。n-gramの埋め込み表をCPU側に置いてもデコード速度に大きな影響がなかったためである。とはいえ、折角 B70を2枚搭載したPCを組んでいる ので、llama.cpp以外の推論エンジンの傾向も気になるところである。 もし、1枚での動作が最適なのであれば、2枚のGPUでそれぞれ推論サーバーを立ち上げて別々のAIエージェントを常駐させることもできる。最適な使い方を確かめるという目的でも今回の比較は有用であろう。 ...という訳で、本稿ではllama.cpp以外の推論エンジンも含めて生成速度とモデルの発揮できる性能を調べてみた。使用するモデルはQwen4-35B-A3Bである。 実行環境 項目 構成 OS Ubuntu 26.04.1 LTS（Linux 7.0.0-48-generic） CPU・メモリ Core i7-14700KF・128 GB マザーボード ASRock Z790 Steel Legend WiFi GPU Intel Arc Pro B70 32 GB × 2 B70を接続したPCIeの上流ポートはそれぞれGen 5 x8、Gen 4 x4で、1枚の場合は前者を使用した。ライザーケーブルで接続している映像出力専用のRTX 3060 Ti（3枚目のGPU）は今回の動作確認には参加させていない。 Ubuntu及びllama.cppの導入手順は こちらの記事 を参照されたい。 llama.cppで推論サーバーを2つ立ち上げる まず、2枚のGPUにそれぞれモデルを乗せた時の並列処理能力を測ってみる。 コードの作成・修正4問、JSON出力2問、数値計算等3問、日本語の読解・指示追従3問の計12問を用意した。いずれも独立した問題である。 llama.cpp（Vulkan）でQ4_K_Mを使用し、thinking及び投機的デコードは無効、temperatureは0.7、出力上限は各4,096トークンとした。各条件で1回ずつ、採点が終了するまでの時間を測定した結果が以下の通りである。 B70 処理方法 所要時間 総合的な処理速度 1枚 12問を順次処理 69.75秒 36.4 tok/s 2枚 層分割、12問を順次処理 108.84秒 23.3 tok/s 2枚 各GPUで6問ずつ並行処理 39.58秒 64.1 tok/s モデルを2枚のGPUに分割すると1枚の時よりも約39秒余計にかかった。同じ2枚を使った場合でも、 各"
+    },
+    {
+      "id": "s-6df9a369c2",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ローカル LLM に論文と特許 356 本を読ませたら、別の LLM が私のコードのバグを見つけた",
+      "url": "https://zenn.dev/rdagentlabs/articles/llm-silent-unit-bugs-local",
+      "publishedAt": "2026-12-16T15:03:33.000Z",
+      "summary": "1000 回の熱サイクル試験が、6283 ラジアンになっていました。 室温（25 ℃）で測った値は、25 K、つまり −248 ℃ で登録されていました。 どちらもエラーは出ていません。25 K の方は、登録の前の確認も通っていました。そして、1 つ目の誤りに最初に「おかしい」と言ったのは、私ではなく別の LLM でした。 この記事は、自宅の Mac mini 1 台で、ローカル LLM に論文の数値を集めさせて踏んだ「エラーが出ないまま壊れる」落とし穴 3 つの記録です。 先に結論 LLM に単位の換算をさせない。LLM には数値と単位を「原文の文字のまま」運ばせ、換算と判定はコードが..."
+    },
+    {
+      "id": "s-c8e011bf41",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "自宅サーバ2026",
+      "url": "https://zenn.dev/haoblackj/articles/home-server-2026",
+      "publishedAt": "2026-12-16T15:00:05.000Z",
+      "summary": "この記事は、『みすてむず いず みすきーしすてむず Advent Calendar 2026』の 17 日目の記事です。 訳あって譲っていただいた枠ゆえ、いつもよりも多めに書いております。 2026 年現在の自宅サーバ構成と運用方針についての紹介記事。 今年のモットーは、いかに LLM 任せにするか。 去年の記事はこちら。 故障した ThinkCentre M73 Tiny 1 台を、NEC 製ノート PC(2011 年製)に入れ替えた 旧メインマシンをローカル LLM 専用機にした 監視を Prometheus＋Grafana から Uptime Kuma + DSM Webhook ..."
+    },
+    {
+      "id": "s-be68d48daa",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 4060 Ti 8GBで35B MoEを32→92.7 tok/sへ無劣化チューニングした記録と3つの失敗実験",
+      "url": "https://zenn.dev/latent_craft/articles/729dd5b85b942c",
+      "publishedAt": "2026-12-16T14:38:24.000Z",
+      "summary": "VRAM 8GBのミドルレンジGPU（RTX 4060 Ti 8GB）＋ 32GB DDR5-5600 ＋ Intel Core i5-13400F（6P + 4E）の環境で、35B MoEモデル（Qwen4-35B-A3B / GSQ-RCO-IQ3_XXS）を 100%無劣化（量子化ビット数維持・近似エキスパートスキップ無効） のまま極限までチューニングした低レイヤー計測記録です。 初期状態の 32.2–37.1 tok/s（TTFT 1.88 s） から、最終的に 74.4–92.7 tok/s（TTFT 0.57 s、25K会話キャッシュ命中時ピーク 100.2 tok/s） ま..."
+    },
+    {
+      "id": "s-45e08fdbad",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 3080 Ti(VRAM 12GB)でもきれいな動画は生成できる？ Gemma 4とLTX-2.5を動かしてみた",
+      "url": "https://zenn.dev/amanoese/articles/gemma4-ltx-3080ti-local",
+      "publishedAt": "2026-12-16T14:18:49.000Z",
+      "summary": "手元のRTX 3080 Tiでもきれいな動画が生成できるのか気になったので、LTX-2.5を動かしてみました。 ビーグル犬の写真1枚から60秒分の動画を生成してみたところ、GPUの電気代は約2.05円でした。 安いですね。生成に12分21秒かかりますが。。。 LTX-2.5 22B Distilledに文章と画像を渡すと、下記のように処理されます。 テキストエンコーダー（Text Encoder） にはGemma 4を使います。文章を数値（テキスト条件）に変換する部分です。 VAE（Variational Autoencoder） は画像を数値の配列（潜在表現）に圧縮し、生成した動画の潜..."
+    },
+    {
+      "id": "s-fa3829cafd",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "GPUがあるのに ローカルLLMが遅い エラーも出ない原因は？",
+      "url": "https://zenn.dev/jiraiyablog/articles/ollama-gpu-cpu-fallback",
+      "publishedAt": "2026-12-16T14:15:57.000Z",
+      "summary": "GPUを積んでいるのにAIがCPUで動いていることに気づけなかった私が、見分け方と直し方をまとめた記録です。 一度直したのに別の形で遅くなった経緯も分かります。 はずだった：起動を待たせる仕組みを入れたのでもうCPUだけにはならないと思っていた 実際は：1週間後のログにまたCPUだけの起動が3日続けて残っていた 原因：起動のタイミングを直しても部品が壊れていたら効かなかった。8月11日朝の自動アップデートが部品を書き込む途中で途切れたのが原因とみられる 対処：公式のインストーラーで上書きして部品を入れ直した 次から：直した後も時々AIがGPUで動いているかを見て確かめる 今回のやらかし：..."
+    },
+    {
+      "id": "s-6848060ece",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "GPUがあるのに ローカルLLMが遅い エラーも出ない原因は？",
+      "url": "https://qiita.com/blogjiraiya377/items/8b1da20e92a87645657e",
+      "publishedAt": "2026-12-16T14:15:54.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ blogjiraiya377 ( ジライヤ ハム忍 ) GPUがあるのに ローカルLLMが遅い エラーも出ない原因は？ ollama ローカルLLM 0 Last updated at 2026-12-16 Posted at 2026-12-16 はじめに GPUを積んでいるのにAIがCPUで動いていることに気づけなかった私が、見分け方と直し方をまとめた記録です。 一度直したのに別の形で遅くなった経緯も分かります。 何が起きたか はずだった：起動を待たせる仕組みを入れたのでもうCPUだけにはならないと思っていた 実際は：1週間後のログにまたCPUだけの起動が3日続けて残っていた 原因：起動のタイミングを直しても部品が壊れていたら効かなかった。8月11日朝の自動アップデートが部品を書き込む途中で途切れたのが原因とみられる 対処：公式のインストーラーで上書きして部品を入れ直した 次から：直した後も時々AIがGPUで動いているかを見て確かめる 今回のやらかし：GPUを積んだパソコンが、ログに残るだけでも3日続けてCPUだけで起動していた 前提と確かめ方 対象：Ollama 0.32.15、Windows 11、AIはqwen3-4b-q4（3.3GB） 確かめ方：手元の1台で2026年8月3日から12月15日までの記録とログを確かめ、12月15日に同じAIの速さをGPUまかせとCPUだけで各2回測りました 数字：生成の速さ GPUはCPUだけの約4.6倍。数え方は、速さは1秒に作れるトークン数で、Ollamaの応答に入っている生成数と生成にかかった時間から割り算しました。CPUだけの測定は、常駐のOllamaの設定を変えず、1回の頼みごとだけGPUを使わない指定にしています 自分で測る手順 GPUで動いてる時とCPUだけの時の速さを自分のパソコンで比べる手順です。 使っているAIの名前を ollama list で調べます PowerShellで次を打つとGPUを使わない指定で1回だけ動かして、1秒あたりのトークン数を出します $model = \"ollama listに出たAIの名前\" $body = @{ model = $model ; prompt = \"ローカルLLMとは何かを、初心者向けに300字くらいで説明してください。\" ; stream = $false ; keep_alive = \"1m\" ; options = @{ num_gpu = 0 ; num_predict = 200 } } | ConvertTo-Json $r = Invoke-RestMethod -Uri http://localhost:11434/api/generate -Method Post -Body ([ System.Text.Encoding ]:: UTF8.GetBytes ( $body )) -ContentType \"application/json; c"
+    },
+    {
+      "id": "s-ee9f65071e",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "27B三値量子化モデル「Loyal 6GB」をRTX 2070（8GB）の隔離LXCで実測した話",
+      "url": "https://zenn.dev/usia2525/articles/loyal_6gb_rtx2070_trial",
+      "publishedAt": "2026-12-16T13:51:45.000Z",
+      "summary": "2026年12月、Qwen3.8-27B をベースにした三値量子化（1.69 bpw）モデル Loyal 6GB（LoyalAI/loyal-6gb）が公開されました。26.9B パラメータながら GGUF はわずか 6.16 GB（6,163,839,520 bytes）に収まっています。 これまで 27B 級のローカル LLM は 4 bit 量子化でも 16 GB 以上の VRAM を要し、VRAM 8 GB の旧世代 GPU では実用になりませんでした。三値量子化で 8 GB 単体に全層載り、実用的な速度と品質が出るなら、自宅の常駐デスクトップエージェントの頭脳候補として一気に有..."
+    },
+    {
+      "id": "s-624bc5161e",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "中型クラスのローカルLLM「Inkling 2 Mini」で、コード改修の調査はどこまでいけて、どこで諦めたか",
+      "url": "https://zenn.dev/headwaters/articles/42943fd72a2fd6",
+      "publishedAt": "2026-12-16T13:32:45.000Z",
+      "summary": "仕事ではシステム改修のプロジェクトが多く、規模の大きいソースコードを扱うこともあります。ステップ数が多いと、変更の影響範囲を調べるだけでも、不具合の原因を探すだけでも、かなりの時間がかかります。AIに手伝ってほしい場面です。 ところが、機密情報を扱うプロジェクトでは、クラウドのAIを使えない場合もあり得るのではないかと、仕事の中で思う場面がありました。そこで、クラウドのAIを使わなくても、情報を外に送信することなく仕事を回せるのかを、確かめたいと考えました。 手元のPCで動かすローカルLLMなら、コードが社外に出ることはありません。そこで、中型クラスの「Inkling 2 Mini」を手..."
+    },
+    {
+      "id": "s-0ac15e9f7f",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "「どこで動かすか」の次は「誰が良し悪しを見るか」：ローカルLLMで確かめた「ウルトラの父」構想",
+      "url": "https://zenn.dev/y_shiroma_jbs/articles/aee8556820cad9",
+      "publishedAt": "2026-12-16T13:16:10.000Z",
+      "summary": "この記事の要点 ローカルLLMを使うエージェントに制作をすべて任せると、途中で処理が止まりました。文章の生成をLLMに、組版や検査をプログラムに任せると、PDFまで作れました。 31Bモデルの36層をGPUに載せたときの生成速度は3.81トークン/秒でした。別の試験では、PC 3台をバッテリーで約77分動かし、合計37.8Whを消費しました。 PDFは形式検査に合格しましたが、内容には修正が必要でした。ところが、レビューを担当したAIの判定は、2種類とも「配布してよい」でした。 次に試したいのは、ローカルとクラウドに役割を分けて、AIのレビュー精度を高める仕組みです。新しいモデルが出たら..."
+    },
+    {
+      "id": "s-f3e0dc5c7e",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Inkling 2 Miniチューニング（Hermes Agent×Strata）",
+      "url": "https://zenn.dev/headwaters/articles/44041e8db7886e",
+      "publishedAt": "2026-12-16T12:38:25.000Z",
+      "summary": "Hermes AgentからローカルでInkling 2 Miniを動かして作業させたところ、入力が長くなるほど出力が遅くなりました。32Kトークンの入力では、出力速度が4.07 tok/sまで落ちていました。 推論エンジンStrataとHermesの設定を順に見直した結果、同じPCで34 tok/s前後まで速くなりました。最も効いたのは、KVキャッシュの置き場所の変更でした。 ※ Round 4（チャンクサイズ512→1024）の前後の比較です。 この記事では、Inkling 2 Miniの構造の特徴と、それに合わせて何を調整したかを実施した順に書き、最後に、調整のときにどこを見るとよ..."
+    },
+    {
+      "id": "s-19e31c1d63",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Hugging Face Memo Series",
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "publishedAt": "2026-12-16T12:20:44.000Z",
+      "summary": "Back to Articles a]:hidden\"> Hugging Face Memo Series Team Article Published December 16, 2026 Upvote 12 Ian Reynolds IJ-Reynolds huggingface Irene Solaiman irenesolaiman huggingface Avijit Ghosh evijit huggingface Brigitte Tousignant BrigitteTousi huggingface :last-child]:mb-0\"> Given high interest among policy and decisionmakers, researchers, and community members around popular policy topics, we are launching a memo series that provides concise explanations, open source insights, and policy recommendations. The open source community historically is decentralized, with a plurality of contributors, opinions, and voices. This often means that perspectives from open source angles are not shared with large-scale coordination and are difficult to surface among high level decisionmakers. Based on feedback and our internal expertise, we are sharing an open source perspective on core policy discussion areas. We will be kicking off the series with a memo on open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident. The text of the first memo is printed below. Benefits and Risks Across Open and Closed Models for Security High capability open and closed models carry comparable risks and benefits. For both, performance and accessibility via easy to use and broadly distributed interfaces are key determining vectors. In this context, decisions along development and deployment chains shape downstream beneficial development along with risk mitigatio"
+    },
+    {
+      "id": "s-312de994c0",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "定時で帰るためにAIエージェントにインフラ調査を任せたいが、怖いのでローカルLLMと読み取り専用から始めた話",
+      "url": "https://zenn.dev/snowlan/articles/3f0a7199bd2857",
+      "publishedAt": "2026-12-16T08:23:26.000Z",
+      "summary": "日々の運用や確認作業を少しでも減らして定時で帰りたい。その一心で「最近流行りのAIエージェントにLinuxサーバーの一次調査くらい任せられないかな」と考えるようになった。 ただ、最近のZennのトレンドを見ていると、AIエージェントにコマンド実行や権限を渡した結果「想定外の操作をされた」「非決定論的な動きが噛み合って事故りかけた」みたいな話が結構多い。私もインフラや自動化の現場に長くいるので、よく分からないままシェル権限を渡して変なコマンドを打たれるのだけは絶対に避けたい（それで残業になったら本末転倒である）。 AIの専門家ではないので難しいエージェントフレームワークの中身までは正直よく..."
+    },
+    {
+      "id": "s-3174f6214e",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "工業高校生が作った、AIに採点を任せないローカル家庭教師｜数学答案の『未判定』設計とOllama実機検証",
+      "url": "https://zenn.dev/shuimeiyou5_eng/articles/ef69d7f87d8062",
+      "publishedAt": "2026-12-16T05:14:57.000Z",
+      "summary": "工業高校生です。自分の受験勉強のために作っていたAI家庭教師を、OSSとして公開しました。 名前は local-first-ai-tutor。コンセプトは1行で言うと、「答案は既定では自分のPCの中だけ。AIは下書き担当で、採点の門番にはしない」 です。 受験勉強でAIを使うとき、困ることが2つありました。 1つ目は、答案や学習記録を外部サービスに送り続けることへの抵抗感。間違えた答案ほど、実は一番の個人情報だと思います。どこで間違えたか、何が苦手か、それが全部外に出ていく。 2つ目は、AIの採点が信用できないこと。AIは「合ってるよ」と言いながら間違えることがあります。勉強の土台になる..."
+    },
+    {
+      "id": "s-f691ce383e",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "LLMに回答を採点させると敬語をひいきするのか：テスト問題の誤りを直して、測り直した",
+      "url": "https://zenn.dev/deannnn/articles/llm-judge-keigo-audit",
+      "publishedAt": "2026-12-16T05:13:57.000Z",
+      "summary": "LLM に 2 つの回答を比べさせ、良いほうを選ばせる方法を「LLM as a judge」と呼びます。これを日本語で使うと、丁寧な文章をひいきするのでしょうか。ローカルで動くモデルで調べました。 答えにたどり着くまでに、一度やり直しています。 最初の実験では、内容が同じ丁寧語と常体（だ・である体）を並べると、qwen2.5 の 7B と 14B（パラメータ数が約 70 億と 140 億のモデル）は 98% の判定で丁寧語を選びました。 ところが、テスト問題のほうが間違っていました。場面がすべて顧客や住民に向けた文面で、丁寧語を選ぶのが自然だったのです。 場面を分けた問題を作り、何が出た..."
+    },
+    {
+      "id": "s-b8ccd8eef6",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Apple Silicon ローカル AI で韓国語動画の日本語・二言語字幕を作る「Jimaku Studio」をOSS公開しました",
+      "url": "https://zenn.dev/kkm2377/articles/13a1279a9cb84d",
+      "publishedAt": "2026-12-16T04:52:27.000Z",
+      "summary": "韓国語の動画に、日本語の字幕と「韓国語＋日本語」の二言語字幕を付けるための OSS Jimaku Studio v2.1.0 を公開しました。 音声認識・翻訳・ボーカル分離まで、Apple Silicon の Mac 上でローカルに完結する構成にしています。クラウドの従量課金は必要ありません（有料クラウドは opt-in のみ）。 GitHub: Release（Chrome 拡張の ZIP を含む）: ボーカル分離: htdemucs 音声認識: mlx-whisper（large-v3-turbo） 翻訳・整形: Ollama（translategemma:12b / gemma4:..."
+    },
+    {
+      "id": "s-6fbd7dd15a",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ローカルLLMのNGワード検品で『投資助言ではありません』が誤爆する罠とマスク処理",
+      "url": "https://zenn.dev/ps012025/articles/llm-ng-word-disclaimer-false-positive",
+      "publishedAt": "2026-12-16T03:16:06.000Z",
+      "summary": "ローカル LLM のバッチ出力に禁止ワードチェック（NGワード検査）を入れると、高確率で 「安全な免責文言を書いたせいで、正しい出力までリジェクトされる」 自己矛盾にハマります。 たとえば禁止語リストに \"投資助言\" や \"保証\" を入れておくと、モデルが誠実にリスク注記を書いた瞬間に引っかかります。 単純な if word in text: の部分一致では、「〜ではありません」という否定文脈まで弾いてしまうためです。 正規表現の否定先読みを毎回複雑に書くよりも、許可する免責フレーズ（safe_exemptions）を検査直前に空文字へ置換してマスクする 方が、保守もテストも圧倒的にシン..."
+    },
+    {
+      "id": "s-5fa750f0d2",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "M2 Max 96GBでDeepSeek V4.1を断念し、Qwen4・Qwen3.8・Inklingの3役分担へ落ち着いた実測",
+      "url": "https://zenn.dev/knwg_s05/articles/5312a091279c84",
+      "publishedAt": "2026-12-16T03:13:26.000Z",
+      "summary": "MacBook Pro（Apple M2 Max、38 GPU cores、96GB unified memory、GPU 上限 77.8 GiB、2TB SSD）でローカル LLM の構成を見直しました。 以前の記事では、昼の主力モデル Qwen4-35B-A3B を Ollama から oMLX + DFlash2 へ移し、約 1.5 倍速（約 90 tok/s）にした実測をまとめました。 今回はその続きとして、より大きい DeepSeek V4.1 Flash（763B 級 MoE、IQ2_XXS + Engram 約 249 GB／約 232 GiB） と Qwen3.8-Fla..."
+    },
+    {
+      "id": "s-36a2920213",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "家に住むハイブリッドLLM",
+      "url": "https://zenn.dev/takishitaosuke/articles/a60b1d58e16b4d",
+      "publishedAt": "2026-12-16T01:53:29.000Z",
+      "summary": "この記事は、Zennfes Autumn 2026 日本マイクロソフトテーマ「私の考えるハイブリッドLLM～実践と構想～」の実践部門への応募記事です。 我が家には、声で話しかけるとテレビのスピーカーから返事をする「身代わりMuse」が住んでいる。Gemini for HomeやAlexa+でも似たことはできる。ただ、ウェイクワードを不要にしたり、カメラ映像を与えたり、より多くのコンテキストを与えたパーソナライズされたスマートホーム向けのAIアシスタントが欲しかった。 そこで作ったのが、普段の会話は家の中のローカルLLMで完結させ、難しい調べ物だけクラウドのMuseへ渡す、というハイブリッ..."
+    },
+    {
+      "id": "s-f258e33b5e",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "summary": "Back to Articles a]:hidden\"> tokenizers v1.0.0: Faster. Correct. Everywhere. Published December 16, 2026 Update on GitHub Upvote 38 Simon Brandeis sbrandeis Arthur Zucker ArthurZ Luc Georges mcpotato Lysandre lysandre :last-child]:mb-0\"> bitcannon</code>) &amp; dropping the Unicode dependency\",\"children\":[],\"isValid\":true,\"title\":\"1. SIMD bitstreams (<code>bitcannon</code>) &amp; dropping the Unicode dependency\"},{\"id\":\"2-compact-vocabulary-lookups-perfect-hashing-ptrhash\",\"label\":\"2. Compact vocabulary lookups: perfect hashing (<code>PtrHash</code>)\",\"children\":[],\"isValid\":true,\"title\":\"2. Compact vocabulary lookups: perfect hashing (<code>PtrHash</code>)\"},{\"id\":\"3-fast-added-token-matching-a-simd-first-byte-scan\",\"label\":\"3. Fast added-token matching: a SIMD first-byte scan\",\"children\":[],\"isValid\":true,\"title\":\"3. Fast added-token matching: a SIMD first-byte scan\"},{\"id\":\"4-caching-in-front-of-the-bpe-merge\",\"label\":\"4. Caching in front of the BPE merge\",\"children\":[],\"isValid\":true,\"title\":\"4. Caching in front of the BPE merge\"},{\"id\":\"5-faster-bpe-merges-internal-renumbering-a-512×512-hot-grid-and-hybrid-engines\",\"label\":\"5. Faster BPE merges: internal renumbering, a 512×512 hot grid, and hybrid engines\",\"children\":[],\"isValid\":true,\"title\":\"5. Faster BPE merges: internal renumbering, a 512×512 hot grid, and hybrid engines\"},{\"id\":\"6-zero-memory-allocations-on-the-hot-path-reusable-scratch-buffers\",\"label\":\"6. Zero memory allocations on the hot path (reusable scratch b"
+    },
+    {
+      "id": "s-3981d5143f",
+      "source": "Apple Machine Learning Research",
+      "sourceType": "official",
+      "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
+      "url": "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "summary": "Image layer decomposition converts an image into editable RGBA foreground layers and a background image. However, pretrained diffusion models typically use VAEs that encode only RGB images. Most decomposition methods therefore train a specialized RGBA-VAE or an additional alpha decoder, which adds a separate training stage before adapting the diffusion backbone. We introduce PhotoPeel, which adapt"
+    },
+    {
+      "id": "s-d5e23f86e9",
+      "source": "Android Developers Blog",
+      "sourceType": "official",
+      "title": "Notes from Google Play 2026: Broader reach, smarter tools, lasting growth",
+      "url": "https://developer.android.com/blog/posts/notes-from-google-play-2026",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "summary": "Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store."
+    },
+    {
+      "id": "s-2a4fcc0ba8",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "ローカル LLM を「話し始めた瞬間」に準備する：音声入力の整形待ちを 9 秒から 3 秒へ",
+      "url": "https://zenn.dev/senortoru/articles/8df89ba0c35609",
+      "publishedAt": "2026-12-15T23:33:35.000Z",
+      "summary": "音声入力アプリ「八耳 Hachimi」を Windows と Mac で作っています。キーを押して話し、もう一度キーを押すと、カーソルの位置に文字が入ります。聞き取りは Qwen3-ASR、言い直しを反映して文章に整えるのは Qwen3.5 で、どちらも手元の PC / Mac の中で動きます。12 月 15 日には、窓の杜のダイジェストニュースでもご紹介いただきました。 12 月 11 日に出した 2.4.0 では、話し終えてから貼り付くまでの待ち時間を大きく縮めました。RTX 5060 ノート PC（VRAM 8 GB）で、短い一文を F8（整える）で終えたときに約 9 秒かかってい..."
+    },
+    {
+      "id": "s-010ba1c654",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "画像と8並列の数字が付いた3値 Qwen4-35B-A3B「Potato-Ternary」のカードを読んだ",
+      "url": "https://qiita.com/nakanokensetsu/items/c746604f0786303406c1",
+      "publishedAt": "2026-12-15T22:10:00.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar 画像と8並列の数字が付いた3値 Qwen4-35B-A3B「Potato-Ternary」のカードを読んだ LLM ローカルLLM Qwen4 llama.cpp 3値量子化 1 Posted at 2026-12-15 Qwen4-35B-A3B の専門家重みを3値にした GGUF「Qwen4-35B-A3B-Potato-Ternary」v0.1 を、Slomin 氏が 12/14 に Apache-2.0 で公開しました。専門家の 32.2B を 1.69bpw に落とし、本体 8.5GB と n-gram 表 4.2GB を 1 本に収めた 12.7GB のファイルです。カードの例は RTX 3090 で 8 スロット × 12,288 トークンを取って VRAM 11.3GB。同じ日の夜には画像入力用の mmproj(265MB)も追加されました。 https://huggingface.co/Slomin/Qwen4-35B-A3B-Potato-Ternary 2 日前に TernaryNet の T-Qwen4 を読んだとき、画像が使えない、ホストに 32GB 要る、並列の数字が無い、の 3 つで保留にしました。Potato-Ternary のカードには、その 3 つすべてに答えが書いてあります。ただ、このファイルを読める llama.cpp のビルドは「リリースしたらここにリンクする」とあるきりで、まだ配られていません。vLLM への言及もありません。同じ週の 12/11 には、PrismML の llama.cpp フォークで今日から動く MonkeyPuzzle 版も出ているので、二つを並べて読みました。どちらも私は手元で動かしておらず、以下はカード、コミット履歴、作者の GitLab の文書を読んだ範囲の話です。 n-gram 表の持ち方で、三つはほとんど別物になった Qwen4-35B-A3B には 20B 規模の n-gram 埋め込み表があり、3値化してもここをどう持つかでメモリの勘定が大きく変わります。T-Qwen4 を含めた三つを並べるとこうなりました。T-Qwen4 の数字は 12/14 の記事で引いたカードの値です。 T-Qwen4 MonkeyPuzzle v5 Potato-Ternary v0.1 公開日 12/8 12/11 12/14 本体 9.21GB 9.61GB 8.5GB n-gram 表 21.76GB(Q8_0、別ファイル) 11.52GB(IQ4_NL、2 つ目のシャード) 4.2GB(同じファイル内、ディスクから必要時に読む) 画像 無し 記載無し mmproj(Q4_0、265MB) カードの並列例 -np 1 -np 1 -np 8 計測した GPU RTX PRO 6000 RTX 3060 12GB RTX 3090(280W"
+    },
+    {
+      "id": "s-0eed3d618a",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "publishedAt": "2026-12-15T18:00:53.000Z",
+      "summary": "Back to Articles a]:hidden\"> NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs Enterprise + Article Published December 15, 2026 Upvote 45 Vid Kocijan vkocijan nvidia Abdullah Alchihabi A-Alchihabi nvidia Aaron Zolnai-Lucas azolnailucas nvidia Myunghwan Kim mykim-ml-ai nvidia Matthias Fey rusty1s nvidia Joshua Przybylko jprzybylko nvidia Isabel Hulseman ihulseman0220 nvidia Jure Leskovec profjure nvidia :last-child]:mb-0\"> Highlights (TL;DR) NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to make predictions on tabular data. It accepts a table together with text describing its columns, contents, and prediction task. It combines these descriptions with knowledge learned during LLM pretraining to guide predictions. In our evaluations, providing relevant descriptions reduced the number of example rows needed for accurate predictions. Kumo-Labs TLP was pre-trained on synthetic data only and is available through our open-source library under the OpenMDW-1.1 license for commercial use. Part of the NVIDIA Kumo Structured model collection, this research model is openly available on Hugging Face, with model code available on GitHub. Model Code: https://github.com/NVIDIA/structured-data-models Model Weights: https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor Why tabular data unlocks new capabilities for LLMs Much of t"
+    },
+    {
+      "id": "s-84fe619bdf",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "拡散モデルに小説の外れ値を期待したら、物差しを間違えていた話",
+      "url": "https://zenn.dev/infra_ojisan/articles/diffusion_model_deream7_challenge",
+      "publishedAt": "2026-12-15T16:12:20.000Z",
+      "summary": "AIに小説を書かせる「制作スタジオ」の寄り道の記録です。拡散型の言語モデル（ELYZA の Dream 7B）を、いつもの自己回帰モデルと同じお題で書き比べました。お題は一つ、各モデル5本なので、傾向の目安として読んでください。 AIに小説を書かせていると、どのモデルも最後は同じ所に収束します。左から右へ、前の言葉との関係で次の言葉を紡ぐ仕組みなので、内容はだいたい似てきて、結局「言葉選びと表現が上手いモデル」が小説向きと言われることになります。 欲しいのは、そうではない発想の外れ値です。あれこれ試してきた中で、仕組みの違うモデルも試してみようと思い、テキスト生成の拡散モデル（Diffu..."
+    },
+    {
+      "id": "s-ba2aeecae3",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "publishedAt": "2026-12-15T15:47:52.000Z",
+      "summary": "Back to Articles a]:hidden\"> Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation Team Article Published December 15, 2026 Upvote 18 Antonio Tiene AntonioTN MultiverseComputingCAI Ander Alvarez Sanz ander-alvarez MultiverseComputingCAI Alessandro Genuardi AlexDGenu MultiverseComputingCAI Oliver Wirjadi oliverwirjadi MultiverseComputingCAI Bakbergen Ryskulov bryskulov-mc MultiverseComputingCAI :last-child]:mb-0\"> In our first post we said Ash is built for the edge. Here it is, driving a real arm from a Jetson Orin Nano Super (8 GB), on tasks it learned in simulation. We fine-tuned Ash-Droid for the SO-101, a low-cost open-source robot arm. It picks up a pen and puts it in a mug. It hands a snack bar to a person. We did no teleoperation ourselves: the two tasks come from a custom MuJoCo simulation, a scripted expert and a video model, with no demonstration of either task ever recorded on the real arm. Watch it Two real runs, each controlled end to end by the model. Each clip shows the front camera on the left (a Logitech C920 webcam looking down at the desk) and the wrist camera on the right. Those two images and a text instruction are all the model gets. The model was served on board, on a Jetson Orin Nano Super next to the arm, which also handled the cameras and the motors. No cloud, no GPU server, no one steering. \"Pick up the pen and put it in the mug.\" \"Hand the bar to the user.\" The arm picks up the bar, finds an open hand, places the bar in"
+    },
+    {
+      "id": "s-7b1a45eb0a",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+      "publishedAt": "2026-12-15T15:13:08.000Z",
+      "summary": "Back to Articles a]:hidden\"> Building Robust and Domain-Adapted Tabular Foundation Models Enterprise Article Published December 15, 2026 Upvote 25 Matthew Peroni mhperoni ibm-research Vadim Sheinin vadimsheinin ibm-research Daby Sow dms45 ibm-research Nicholas Fuller nfuller ibm-research :last-child]:mb-0\"> Identifying and addressing systematic model weaknesses through adaptive synthetic data generation Overview Tabular foundation models are transforming predictive machine learning, offering the potential to replace hundreds of individually trained models with a single, general-purpose foundation model. Across domains such as healthcare, finance, and engineering, TFMs offer the promise of both stronger predictive performance and substantially reduced model development and management overhead. This makes powerful predictive capabilities easier to integrate into existing workflows, even for teams without dedicated data scientists or ML engineers. But even the strongest foundation models have weaknesses and blind spots. This led us to ask: what if we could systematically uncover these blind spots, address them through targeted training, and tailor these models to the unique demands of different industries? In our NeurIPS 2026 work, we introduce RAD-TFM , a novel framework that unlocks the full potential of synthetic data by intelligently adapting the training distribution to both the capabilities of the model and the characteristics of real-world applications. We outperform lead"
+    },
+    {
+      "id": "s-dadc77e715",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "日本語強化版 Qwen4 が英字の固有名詞をカナにする問題を logit_bias プロキシで防ぐ",
+      "url": "https://zenn.dev/yellowback/articles/qwen4-ja-clean-name-bias-proxy",
+      "publishedAt": "2026-12-15T14:07:15.000Z",
+      "summary": "Qwen4-35B-A3B の日本語強化版 ja-clean（satost112/Qwen4-35B-A3B-ja-clean-GGUF）を llama.cpp で使ったところ、記事の要約で 英字の固有名詞を勝手にカタカナにして間違える 癖がありました。 この記事では、llama-server の前に小さなプロキシを置き、logit_bias を自動で付けてこれを防いだ方法を紹介します。モデルの評価（中国語の混入、速度、要約の正確さ）や本番投入の経緯は、こちらに書いています。 プロキシのコードは GitHub で公開しています。 実記事 80件の要約で、次のような誤りが出ました。 tep..."
+    },
+    {
+      "id": "s-6820cfb535",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ローカルLLMに全部を任せない ── 個人開発のAIデスクトップアプリ LAIMUI の設計",
+      "url": "https://zenn.dev/daylami777/articles/61304380512e82",
+      "publishedAt": "2026-12-15T12:19:45.000Z",
+      "summary": "ローカルの LLM（Ollama）に文書やコードの作業を Task として頼み、確かめて、受け入れる Windows 用のデスクトップアプリ LAIMUI（ライムイ） を作り、v0.1.2 を MIT ライセンスで公開しました。 配布: 操作ガイド: この記事では機能紹介よりも、ローカルの小さなモデルで「AI に作業を任せる」を安定させるために何をしたかを書きます。結論を先に言うと、こうです。 AI がするのは、中身を作ることと、決まった選択肢から選ぶことだけ。置き場所・パス・状態・完了・回数は、システムが決める。 LAIMUI は一度「ベータ版」として出す直前までいきました。当時は、よ..."
+    },
+    {
+      "id": "s-4c0656685a",
+      "source": "Zenn（LM Studio）",
+      "sourceType": "community",
+      "title": "すべてAI任せにしない仕組みの作り方",
+      "url": "https://zenn.dev/610birth/articles/e5202c02b52f46",
+      "publishedAt": "2026-12-15T11:20:05.000Z",
+      "summary": "「承認済み」なのに、公開されない。 当時の実装メモには、自作の投稿ツールで、承認したのに公開されなかった投稿が5件あったと記録しています。 エラーの表示はなく、「承認済み」という表示だけでは、なぜ公開されないのか分かりませんでした。 毎週、翌週のSNS投稿をゼロから考える手間を減らしたく、私は自作の投稿ツールを使っています。 AIに任せたかったのは下書きづくりで、「これを外に出していいか」まで任せたかったわけではありません。 でも、公開を人の承認に任せるだけでは足りませんでした。 何を承認したのか、なぜまだ公開されていないのかも、人が分かるようにする必要がありました。 私が使っているのは..."
+    },
+    {
+      "id": "s-80b2201dc4",
+      "source": "Zenn（LM Studio）",
+      "sourceType": "community",
+      "title": "ローカルLLMを使っていたら、PCが勝手に落ちるようになった件",
+      "url": "https://zenn.dev/610birth/articles/46883f7aa2a1a4",
+      "publishedAt": "2026-12-15T11:10:05.000Z",
+      "summary": "ローカルLLMは、一度動いたからといって、毎日の開発で使えるとは限りませんでした。 画像生成ツールで使うモデルをあれこれ切り替えていたら、突然Windowsが落ちるようになったんです。 最初は「どのモデルならメモリに載るか」ばかり気にしていました。 でも本当に困ったのは、落ちたあとに「何が原因だったのか」を絞れなかったことでした。 CPUが98℃まで上がった測定でも、PCは落ちませんでした。 グリスを塗り直して掃除したあとのテストでは50.2℃。ところがその夜、重い処理をしていないときに、また電源が切れました。 熱が原因だったのか、関係なかったのか。 正直、どちらとも言えません。50.2..."
+    },
+    {
+      "id": "s-6b6c13a183",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "VRAM 6GB／12GBの半年の実測から考えた、ローカルLLMに任せる仕事とクラウドに回す仕事",
+      "url": "https://zenn.dev/localai_lab/articles/vram-6gb-12gb-local-or-cloud",
+      "publishedAt": "2026-12-15T10:29:29.000Z",
+      "summary": "この記事は、Zennfes Autumn 2026 日本マイクロソフトのテーマ「私の考えるハイブリッドLLM～実践と構想～」の実践部門への応募記事です。 VRAM 6GB と 12GB の2台で、この半年ほどローカルLLMを測ってきました。速度の一覧は以前の記事にまとめています。この記事では速度表から一歩進めて、二つの仕事をローカルに任せて試した結果を書きます。 個人情報を含む書類を想定した下書き：簡易チェック6項目中5項目が合格 書いたコードのレビュー：ローカルの指摘は15件中、当たりが1件 書類は6GB機の Bolt E4B、レビューは12GB機の Qwythos-9B v2 で試し..."
+    },
+    {
+      "id": "s-ea31964b88",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Qwen4の生成は8.6%速くなったのに、なぜ完了まで2.75秒長くかかったのか",
+      "url": "https://zenn.dev/boharness/articles/22fc85358d9730",
+      "publishedAt": "2026-12-15T04:16:36.000Z",
+      "summary": "RTX 5060 Ti 16GBを2枚使い、Qwen4-35B-A3Bに長文の続きを書かせました。MTP（Multi-Token Prediction）を有効にすると、生成速度は毎秒74.3トークンから80.7トークンに上がりました。ところが、リクエストを送ってから回答を受け取り終えるまでの平均は、50.00秒から52.75秒に延びました。 この差を理解するには、入力と出力の長さが手がかりになります。今回は99,974トークンを読み、512トークンだけ書く処理です。 まず、各段階のトークン数を平均速度で割ります。サーバー側の速度から求めた概算です。 入力の処理速度が7.1%下がった影響は..."
+    },
+    {
+      "id": "s-0cf9908222",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "数年前に組んだゲーミングPCで作るローカルAIチャット — ルールとLLM判定のハイブリッドで「生成して」が通るようにするまで",
+      "url": "https://zenn.dev/nui/articles/a88a9bee248159",
+      "publishedAt": "2026-12-15T01:00:33.000Z",
+      "summary": "この記事は Zennfes Autumn 2026、Microsoft テーマ「私の考えるハイブリッドLLM〜実践と構想〜」への応募記事です。 ここで言う「ハイブリッド」は、クラウドとローカルの併用だけではありません。私の環境では、決定的なルールベース判定と、LLM による確率的な判定を、棄権（abstain）を挟んで組み合わせる設計が、実運用でいちばん効きました。ローカルLLMのみの実践として書きます。 自宅のゲーミングPCで、ローカルLLMと画像生成を組み合わせた AI チャットを自作して運用しています。 特別なサーバー機材はありません。数年前に組んだゲーミングPCに、ローカルLLM..."
+    },
+    {
+      "id": "s-120d52ff1b",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Google AI Pro特典のColabでQwen4-35B-A3Bを動かしWSLのOpenCodeと連携してみた",
+      "url": "https://zenn.dev/kotax/articles/colab-llm-opencode-20261213",
+      "publishedAt": "2026-12-15T00:33:24.000Z",
+      "summary": "月額 2,900 円の Google AI Pro を契約している方は、Gemini Pro や 5TB のストレージだけでなく、Google Colab のコンピューティングユニット（毎月 200 CU 付与・有効期限 90 日・最大 600 CU まで繰り越し） が特典として付いてきます。 これまで一度も使ったことがなく、確認したら上限の 600 CU が貯まっていた（＝過去の分はかなり失効していた）ため、この GPU 枠を活用して ローカル PC（VRAM 16GB）では動かせない 27B〜56B クラスのオープンモデルを Colab 上で動かし、ローカル / WSL（Ubuntu..."
+    },
+    {
+      "id": "s-1c1029e3ac",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "summary": "Back to Articles a]:hidden\"> Introducing Diffusers.js: local image, video and music generation in your browser Published December 15, 2026 Update on GitHub Upvote 30 Joshua Xenova :last-child]:mb-0\"> Today we're releasing Diffusers.js , a JavaScript library that runs state-of-the-art diffusion models locally, in your browser at native speeds. You can generate, edit, and upscale images, make short videos and even compose songs, all on your own GPU powered by custom WebGPU kernels. There's no server and no API key, meaning none of your prompts or generations leave your device. TL;DR Eight model families, running locally: images with Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai … Solution & Silver Nail\". Two ' + 'glass test tubes stand to the right of this beaker: the upper test tube is filled with blue ' + 'solution and labeled \"CuSO₄(aq)\", while the lower one contains a pale green liquid. Red and blue ' + 'directional arrows connect these visual elements to explanations: one red arrow points toward ' + 'the nail with the text \"Copper gets deposited\", and one blue arrow points toward the liquid with ' + 'the text \"Solution turns pale green\". On the right side of the experiment section, another ' + 'beaker shows the after state with the iron nail now coated in brown copper deposits. Its ' + 'solution is faded to a pale greenish-blue, and the beaker label reads \"FeSO₄(aq)\" in green. A ' + 'nearby rounded annotation box says \"Final State: Pale Green Solution & Bro"
+    },
+    {
+      "id": "s-a914997cff",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+      "url": "https://huggingface.co/blog/phonon-small",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "summary": "Back to Articles a]:hidden\"> Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB Published December 15, 2026 Update on GitHub Upvote 13 Olesia Krizhevich olesiagradium gradium david blum davencyw gradium Laurent Mazare lmz gradium Eric Bezzam bezzam Eustache Le Bihan eustlb Andres Marafioti andito :last-child]:mb-0\"> On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters is still too much for microcontrollers, wearables, toys, cars, browsers and older phones. Today we open-source three much smaller English models, down to an 11.5 MB download, more than 5x smaller. Phonon 4.5M with 9 built-in voices, embedded in the weights. Phonon 6.8M with any custom cloned and generated voices. Phonon 13M with any custom cloned and generated voices. You can design custom voices from a text description or clone one from a short recording in Gradium Studio , then download it for Phonon. No other model this small lets you choose your own voice with that much flexibility (as far as we know). Smaller, and better: on our hard sentences (numbers, dates, currencies, names), Phonon 13M makes fewer errors than the October Phonon 31M (1.83% vs 2.08% word error rate), and it sounds more natural too: in our blind listening test, listeners preferred it over the 31M model in 89 of 152 head-to-head comparisons (Elo 1563 vs 1512). A much smaller codec. Each model generates speech with it"
+    },
+    {
+      "id": "s-d4b113ce4c",
+      "source": "Android Developers Blog",
+      "sourceType": "official",
+      "title": "Compose Previews, Crashlytics signals, profiling, and 40+ skills — what's new in Android CLI and skills",
+      "url": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "summary": "Android Developers Android Developers' Blog Blog Stay organized with collections Save and categorize content based on your preferences. Today, we're sharing the latest updates to Android CLI , including Compose Preview rendering, production crash and heap dump analysis with Firebase Crashlytics, live device mirroring with Android Device Hub, system tracing and heap dump capture, APK and R8 analysis, and official agent plugins for Google Antigravity, Claude Code, and OpenAI's Codex. We've also expanded our Android skills repository to over 40 skills, and have two spotlights highlighting our new Compose Performance skill and a walkthrough of the Play Policy Insights skill to help you learn more. What's new in Android CLI Android CLI is our agent-first command-line interface built with descriptive commands and structured outputs for agents to understand and use. Instead of guessing commands and wasting agent turns, Android CLI gives direct access to the Android toolchain from any terminal, agent or CI pipeline. You can use Android CLI in combination with any agent of your choice, including Antigravity, Claude Code, Codex, or any other. Here is what's new in the latest releases of Android CLI: Render Compose Previews (android preview) Your agents work best when they can visually check their own work. With the new android preview command, you and your agents can discover ( android preview list ) and render ( android preview render --fqn <name> ) Jetpack Compose Previews directly t"
+    },
+    {
+      "id": "s-1b3f44df55",
+      "source": "Android Developers Blog",
+      "sourceType": "official",
+      "title": "Catching Jetpack Compose performance gotchas with your AI coding agent",
+      "url": "https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "summary": "On a modern 120 Hz Android phone, your app gets roughly 8.3 milliseconds to produce each frame. Meet that metric every time and everything feels smooth. Miss it, and your users feel the stutter right away."
+    },
+    {
+      "id": "s-f12751545a",
+      "source": "Android Developers Blog",
+      "sourceType": "official",
+      "title": "Introducing the Refreshed AndroidX Biometric Libraries: Built for Jetpack Compose and Modern Android",
+      "url": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "summary": "Today, we are thrilled to announce the release of the refreshed AndroidX Biometric (version 1.4.0) and the brand-new AndroidX Biometric Compose (version 1.4.0) libraries, redesigned from the ground up for modern Android app development."
+    }
+  ]
+}
