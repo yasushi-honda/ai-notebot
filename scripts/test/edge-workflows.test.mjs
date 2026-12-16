@@ -69,3 +69,22 @@ test('edge-rebuild.yml: 日付は存在する暦日か検査してから使う�
   assert.match(step(yaml, 'Resolve target date'), /date -u -d "\$TARGET_DATE" \+%F/);
   assert.match(step(yaml, 'Commit archive and article'), /push が拒否されました/);
 });
+
+test('daily.yml: 独立版だけが消費者の日は、認証の失敗で他の版の公開を止めない（continue-on-error の条件）', async () => {
+  const yaml = await read('daily.yml');
+  const auth = step(yaml, 'Authenticate to Google Cloud (WIF)');
+  assert.match(auth, /continue-on-error: \$\{\{ steps\.check_existing\.outputs\.posts_exists == 'true' && steps\.check_existing\.outputs\.care_exists == 'true' && steps\.check_existing\.outputs\.security_exists == 'true' \}\}/);
+});
+
+test('edge-rebuild.yml: 失敗 Issue はデプロイ成功後（deploy ジョブ）に閉じる。generate ジョブでは閉じない', async () => {
+  const yaml = await read('edge-rebuild.yml');
+  const deployIdx = yaml.indexOf('\n  deploy:');
+  assert.ok(deployIdx > 0);
+  const generatePart = yaml.slice(0, deployIdx);
+  const deployPart = yaml.slice(deployIdx);
+  assert.ok(!/gh issue close/.test(generatePart), 'generate ジョブで Issue を閉じない');
+  assert.match(deployPart, /gh issue close/);
+  assert.match(step(deployPart, 'Close edge digest failure issue if resolved'), /continue-on-error: true/);
+  assert.match(deployPart, /issues: write/);
+  assert.ok(deployPart.indexOf('Deploy to GitHub Pages') < deployPart.indexOf('Close edge digest failure issue if resolved'));
+});

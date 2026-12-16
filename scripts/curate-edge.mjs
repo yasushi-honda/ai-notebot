@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { todayJst } from './lib/date.mjs';
+import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
 import { referenceToItem, pickProposalCombo } from './lib/edge-topics.mjs';
@@ -58,7 +59,9 @@ async function buildProposalArticle({ archive, dateArg, history, generate }) {
     mode: 'proposal',
     bodyParts: [body],
     themes: [],
-    description: idea.title.trim(),
+    // AI が考えた題名・概要は、ラベル付きの囲みの外（説明文・一覧・共有時のプレビュー）に出さない。
+    // 説明文には、カタログ（人が書いた固定の文）の場面だけを使う
+    description: `AIからの提案（出典なし・未検証）：${combo.scene}`,
     proposal: {
       comboKey: combo.key,
       tools: facts.labels,
@@ -106,7 +109,10 @@ async function main() {
     if (selection.status === 'news') {
       const selectedItems = selection.ids.map((id) => itemsById.get(id));
       console.log(`ニュースモード: ${selectedItems.length}件を採用しました`);
-      const { sections, themes } = await buildNewsSections({ selectedItems, itemsById });
+      const { sections } = await buildNewsSections({ selectedItems, itemsById });
+      // メタデータは、出典チェックを通ったセクションから作る（Stage A の見出しが無害化後に重複し、片方だけが
+      // 除外されたとき、タイトルで除外すると両方が消えて説明文が空になる）
+      const themes = sections.map((s) => ({ title: s.title, angle: s.angle, sourceIds: s.sourceIds }));
       const bodyParts = [buildOverviewTable(sections, itemsById).replace('## 今日のトピック', `## ${NEWS_HEADING_TABLE}`), ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`)];
       article = { mode: 'news', bodyParts, themes, description: themes.map((t) => t.title).join(' / '), proposal: undefined };
     } else {
@@ -140,8 +146,18 @@ async function main() {
   const markdown =
     renderEdgeFrontmatter(frontmatterData) + article.bodyParts.join('\n\n') + '\n\n' + buildFootnoteDefs(usedIds, footnoteItemsById) + '\n';
 
+  // 公開済みのニュース記事を、提案記事で上書きしない。日が経って（対象日の新着がフィードから落ちて）再実行すると、
+  // 候補が0件になって提案モードに変わる。材料が減っただけで記事の種類が変わるのは、既存の記事を失うことになる
+  const outPath = join(POSTS_DIR, `${dateArg}.md`);
+  if (article.mode === 'proposal') {
+    const existing = await readFile(outPath, 'utf8').catch(() => null);
+    if (existing && parseFrontmatter(existing).frontmatter.mode === 'news') {
+      fail(`${dateArg} には公開済みのニュース記事があります。提案記事で上書きしません（再実行で新着が取得できなくなった可能性があります）。`);
+    }
+  }
+
   await mkdir(POSTS_DIR, { recursive: true });
-  await writeFile(join(POSTS_DIR, `${dateArg}.md`), markdown, 'utf8');
+  await writeFile(outPath, markdown, 'utf8');
   console.log(
     `site/src/content/edge/${dateArg}.md を書き出しました（${article.mode} / 候補${items.length}件・採用${selection.ids.length}件 / 脚注${usedIds.size}件）`,
   );

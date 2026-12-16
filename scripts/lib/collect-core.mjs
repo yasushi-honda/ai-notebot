@@ -80,6 +80,11 @@ export function effectiveMaxAgeDays(profile, targetDate) {
   return weekend && profile.weekendMaxAgeDays ? profile.weekendMaxAgeDays : profile.maxAgeDays;
 }
 
+/** 鮮度の窓の開始時刻（ms）。selectCandidates の cutoff と同じ式（JST 24時終端から maxAgeDays 日前）。 */
+export function windowStartMs(targetDate, maxAgeDays) {
+  return targetDate.getTime() + (24 - JST_OFFSET_HOURS) * 60 * 60 * 1000 - maxAgeDays * DAY_MS;
+}
+
 /**
  * 鮮度フィルタ・既出 URL 除外・当日内の重複除外・1ソース上限をかけ、アーカイブ項目の形に整える。
  *
@@ -168,7 +173,11 @@ export async function runCollection(profile, dateArg) {
   let candidates;
   for (;;) {
     const rss = await collectRssFeeds(profile.feeds);
-    const extra = profile.collectExtra ? await profile.collectExtra() : { items: [], successCount: 0 };
+    // collectExtra には対象日と鮮度の窓を渡す（独立版が、フィードが対象日まで遡れるかを判定するために使う。
+    // 既存の collectExtra は引数を取らないので影響しない）
+    const extra = profile.collectExtra
+      ? await profile.collectExtra({ targetDate, windowStartMs: windowStartMs(targetDate, effectiveMaxAgeDays(profile, targetDate)) })
+      : { items: [], successCount: 0 };
     const all = [...rss.items, ...extra.items];
     successCount = rss.successCount + extra.successCount;
     console.log(`ソース成功数: ${successCount} / 生データ件数: ${all.length}`);

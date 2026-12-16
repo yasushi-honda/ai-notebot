@@ -35,7 +35,7 @@ let lastFeedStatus = null;
  * 全フィードを取得し、フィードごとの状態を記録する。健全性を満たさない日は successCount を0にして
  * runCollection のしきい値（minSuccessSources: 1）で失敗させる（古い・薄いアーカイブを書かない）。
  */
-export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetchFeed) {
+export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetchFeed, { windowStartMs } = {}) {
   const results = await Promise.allSettled(feeds.map((f) => fetch(f)));
   const statuses = [];
   const items = [];
@@ -48,7 +48,14 @@ export async function collectEdgeFeeds(feeds = EDGE_EDITION_FEEDS, fetch = fetch
       statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'empty', count: 0 });
       console.warn(`✗ ${feed.source}: ゼロ件`);
     } else {
-      statuses.push({ source: feed.source, category: feed.category, platform: feed.platform, status: 'ok', count: r.value.length });
+      // フィードの最古の項目が鮮度の窓の開始以前なら、窓の中の新着を全て見渡せている。窓より新しい項目しか無い
+      // フィード（過去日の再生成など）は、対象日の新着が見えないので「見渡せる」に数えない
+      const oldest = Math.min(...r.value.map((it) => it.date.getTime()));
+      const coversWindow = windowStartMs === undefined ? true : oldest <= windowStartMs;
+      statuses.push({
+        source: feed.source, category: feed.category, platform: feed.platform, status: 'ok', count: r.value.length,
+        oldest: new Date(oldest).toISOString(), coversWindow,
+      });
       items.push(...r.value.map((it) => ({ ...it, sourceType: feed.category })));
     }
   });
@@ -75,7 +82,7 @@ export const PROFILE = {
   rawDir: join(ROOT, 'data', 'raw-edge'),
   rawLabel: 'data/raw-edge',
   feeds: [], // フィードは collectExtra で取得する（フィードごとの状態と健全性の判定が必要なため）
-  collectExtra: () => collectEdgeFeeds(),
+  collectExtra: ({ windowStartMs } = {}) => collectEdgeFeeds(EDGE_EDITION_FEEDS, fetchFeed, { windowStartMs }),
   enrich,
   // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
   extraPayload: () => ({ references: buildReferences(), feedStatus: lastFeedStatus }),

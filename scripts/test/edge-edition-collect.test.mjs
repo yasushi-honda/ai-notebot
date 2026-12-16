@@ -11,10 +11,10 @@ import { collectEdgeFeeds, PROFILE } from '../collect-edge.mjs';
 import { runCollection } from '../lib/collect-core.mjs';
 import { EDGE_EDITION_FEEDS } from '../lib/feeds.mjs';
 
-const f = (source, category, platform, status = 'ok', count = 3) => ({ source, category, platform, status, count });
+const f = (source, category, platform, status = 'ok', count = 3, coversWindow = true) => ({ source, category, platform, status, count, coversWindow });
 
-test('assessEdgeHealth: 3本以上・2サービス以上・公式/メディア1本以上を全て満たせば健全', () => {
-  const r = assessEdgeHealth([f('a', 'official', 'github'), f('b', 'community', 'zenn'), f('c', 'community', 'zenn')]);
+test('assessEdgeHealth: 3本以上・2サービス以上・公式/メディア2本以上を全て満たせば健全', () => {
+  const r = assessEdgeHealth([f('a', 'official', 'github'), f('m', 'media', 'ieee'), f('c', 'community', 'zenn')]);
   assert.equal(r.healthy, true);
   assert.equal(r.reason, null);
 });
@@ -30,10 +30,20 @@ test('assessEdgeHealth: 同じサービスのタグだけが3本取れた日は�
   assert.match(r.reason, /偏っています/);
 });
 
-test('assessEdgeHealth: 公式・メディアが1本も取れていなければ不健全', () => {
+test('assessEdgeHealth: 公式・メディアが2本未満なら不健全（実践記事だけ、または Ollama のリリース1本だけで満たさない）', () => {
   const r = assessEdgeHealth([f('a', 'community', 'zenn'), f('b', 'community', 'qiita'), f('c', 'community', 'qiita')]);
   assert.equal(r.healthy, false);
   assert.match(r.reason, /公式・メディア/);
+  // Ollama（official・ほぼ毎日項目を返す）と Zenn だけが取れ、Raspberry Pi・IEEE・Qiita が全滅した日は、ニュース無しと誤認しない
+  const partial = [
+    f('Ollama', 'official', 'github'), f('Zenn1', 'community', 'zenn'), f('Zenn2', 'community', 'zenn'),
+    f('Pi', 'official', 'raspberrypi', 'failed', 0), f('IEEE', 'media', 'ieee', 'failed', 0), f('Qiita', 'community', 'qiita', 'failed', 0),
+  ];
+  const p = assessEdgeHealth(partial);
+  assert.equal(p.healthy, false);
+  assert.equal(p.officialOrMediaFeeds, 1);
+  // 公式・メディアが2本取れていれば（Ollama + IEEE）健全
+  assert.equal(assessEdgeHealth([...partial.slice(0, 3), f('IEEE', 'media', 'ieee')]).healthy, true);
 });
 
 test('assessEdgeHealth: ゼロ件（empty）と失敗（failed）のフィードは数えない', () => {
@@ -149,4 +159,37 @@ test('PROFILE: AI版・セキュリティ版のしきい値は変わらない（
   const { PROFILE: sec } = await import('../collect-security.mjs');
   assert.equal(sec.minTotalItems, 10);
   assert.equal(PROFILE.minTotalItems, 0);
+});
+
+test('assessEdgeHealth: 対象日の窓まで遡れるフィードが2本未満なら不健全（過去日の再生成で、新しい項目しか見えない）', () => {
+  const feeds = (a, b, c) => [f('a', 'official', 'github', 'ok', 3, a), f('m', 'media', 'ieee', 'ok', 3, b), f('c', 'community', 'zenn', 'ok', 3, c)];
+  assert.equal(assessEdgeHealth(feeds(true, true, false)).healthy, true);
+  const r = assessEdgeHealth(feeds(true, false, false));
+  assert.equal(r.healthy, false);
+  assert.match(r.reason, /見渡せる/);
+  assert.equal(r.coveringFeeds, 1);
+  assert.equal(assessEdgeHealth(feeds(false, false, false)).healthy, false);
+});
+
+test('collectEdgeFeeds: 窓の開始より新しい項目しか返さないフィード（過去日の再生成）は見渡せるに数えず、不健全になる', async () => {
+  const windowStartMs = new Date('2099-03-07T15:00:00Z').getTime();
+  const recentOnly = async () => [mk(1, new Date('2099-03-12T00:00:00Z')), mk(2, new Date('2099-03-13T00:00:00Z'))];
+  assert.equal((await collectEdgeFeeds(feeds3, recentOnly, { windowStartMs })).successCount, 0);
+  const deep = async () => [mk(1, new Date('2099-03-10T00:00:00Z')), mk(2, new Date('2099-03-01T00:00:00Z'))];
+  assert.equal((await collectEdgeFeeds(feeds3, deep, { windowStartMs })).successCount, 3);
+  assert.equal((await collectEdgeFeeds(feeds3, recentOnly)).successCount, 3, '窓を渡さなければ従来どおり');
+});
+
+test('runCollection: collectExtra に対象日と鮮度の窓の開始を渡す（既存の引数なしの collectExtra には影響しない）', async () => {
+  const rawDir = await mkdtemp(join(tmpdir(), 'edge-ctx-'));
+  try {
+    let ctx = null;
+    const profile = { ...PROFILE, rawDir, collectExtra: async (c) => ((ctx = c), { items: [], successCount: 1 }), enrich: undefined };
+    await runCollection(profile, '2099-03-10');
+    assert.equal(ctx.targetDate.toISOString().slice(0, 10), '2099-03-10');
+    // 2099-03-10 は火曜（窓3日）。JST 24時終端（15:00Z）から3日前
+    assert.equal(new Date(ctx.windowStartMs).toISOString(), '2099-03-07T15:00:00.000Z');
+  } finally {
+    await rm(rawDir, { recursive: true, force: true });
+  }
 });

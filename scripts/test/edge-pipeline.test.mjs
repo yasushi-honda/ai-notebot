@@ -86,6 +86,10 @@ test('build-edge: 提案記事 — 選定が正常に0件のとき、事実は�
     assert.ok(markdown.includes('## 提案の前提（確認済みの事実）'));
     assert.ok(!body.includes(fm.proposal.summary), 'アイデアの文は記事本文に入れない');
     assert.match(markdown, /— 公式情報（2026-12-16 確認）/);
+    // AI が考えた題名・概要は、ラベル付きの囲みの外（説明文）に出さない。説明文は固定のラベルとカタログの場面だけ
+    assert.match(fm.description, /^AIからの提案（出典なし・未検証）：/);
+    assert.ok(!fm.description.includes(fm.proposal.title));
+    assert.ok(!fm.description.includes(fm.proposal.summary));
     const gate = await run('validate-citations.mjs', [DATE, '--type=edge'], {});
     assert.equal(gate.code, 0, gate.stdout + gate.stderr);
   } finally {
@@ -230,6 +234,25 @@ test('curate-edge: 参照カタログが無いアーカイブでは、提案を�
     const r = await run('curate-edge.mjs', [DATE], { STUB_EDGE: 'none' });
     assert.equal(r.code, 1, r.stdout + r.stderr);
     assert.equal(await exists(postPath), false);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('curate-edge: 公開済みのニュース記事は、提案記事で上書きしない（再実行で新着が取れなくなった日）。提案記事は上書きできる', async () => {
+  try {
+    await putArchive({ feedStatus: { healthy: true, reason: null, feeds: [] } });
+    await mkdir(dirname(postPath), { recursive: true });
+    await writeFile(postPath, '---\ntitle: "既存"\nmode: "news"\n---\n既存のニュース記事', 'utf8');
+    const r = await run('curate-edge.mjs', [DATE], { STUB_EDGE: 'none' });
+    assert.equal(r.code, 1, r.stdout + r.stderr);
+    assert.match(r.stdout + r.stderr, /公開済みのニュース記事があります/);
+    assert.match(await readFile(postPath, 'utf8'), /既存のニュース記事/);
+    // 既存が提案記事なら、再生成で置き換えてよい
+    await writeFile(postPath, '---\ntitle: "既存"\nmode: "proposal"\n---\n既存の提案記事', 'utf8');
+    const again = await run('curate-edge.mjs', [DATE], { STUB_EDGE: 'none' });
+    assert.equal(again.code, 0, again.stdout + again.stderr);
+    assert.ok(!(await readFile(postPath, 'utf8')).includes('既存の提案記事'));
   } finally {
     await cleanup();
   }

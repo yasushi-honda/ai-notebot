@@ -139,8 +139,12 @@ jobs:
 
       - name: Authenticate to Google Cloud (WIF)
         id: auth
-        # 独立版（edge）だけが未生成の日の再試行でも認証が必要（条件に含めないと GEMINI_ACCESS_TOKEN が空になる）
+        # 独立版（edge）だけが未生成の日の再試行でも認証が必要（条件に含めないと GEMINI_ACCESS_TOKEN が空になる）。
+        # ただし他の3版が生成済みで独立版だけが消費者の日は、認証に失敗しても止めない（continue-on-error）。止めると、
+        # 既存の版の公開（コミット・ビルド・デプロイ）まで巻き込まれる。その場合 build-edge.mjs はトークンなしで失敗し、
+        # 復元して exit 0 になる（失敗は Issue で通知される）。
         if: steps.check_existing.outputs.posts_exists != 'true' || steps.check_existing.outputs.care_exists != 'true' || steps.check_existing.outputs.security_exists != 'true' || steps.check_existing.outputs.edge_exists != 'true'
+        continue-on-error: ${{ steps.check_existing.outputs.posts_exists == 'true' && steps.check_existing.outputs.care_exists == 'true' && steps.check_existing.outputs.security_exists == 'true' }}
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/297750025000/locations/global/workloadIdentityPools/github/providers/github-actions

@@ -38,6 +38,8 @@ jobs:
       issues: write # daily.yml が起票した失敗 Issue の自動クローズに必要
     outputs:
       built: ${{ steps.build.outcome == 'success' }}
+      date: ${{ steps.resolve_date.outputs.date }}
+      article_exists: ${{ steps.article.outputs.exists }}
     steps:
       - uses: actions/checkout@v4
 
@@ -90,23 +92,6 @@ jobs:
           GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           GCP_PROJECT: ai-notebot-yh
 
-      - name: Close edge digest failure issue if resolved
-        # daily.yml が起票した「ローカルAI版生成失敗: <日付>」issue を、手動復旧成功時に自動クローズする。
-        # continue-on-error: Issue 操作の失敗でサイトビルド・デプロイまで止めないため。
-        continue-on-error: true
-        run: |
-          TITLE="ローカルAI版生成失敗: ${RESOLVED_DATE}"
-          if [ -f "site/src/content/edge/${RESOLVED_DATE}.md" ]; then
-            EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
-            if [ -n "$EXISTING" ]; then
-              gh issue comment "$EXISTING" --body "手動再生成（edge-rebuild.yml）で記事（${RESOLVED_DATE}）が生成されました。自動クローズします。"
-              gh issue close "$EXISTING"
-            fi
-          fi
-        env:
-          RESOLVED_DATE: ${{ steps.resolve_date.outputs.date }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Install site dependencies
         run: npm ci
         working-directory: site
@@ -134,6 +119,14 @@ jobs:
         env:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
 
+      - name: Check article exists
+        # 記事が存在するか（デプロイ成功後に失敗 Issue を閉じる判断に使う。ここでは閉じない）
+        id: article
+        run: |
+          if [ -f "site/src/content/edge/${TARGET_DATE}.md" ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -145,6 +138,7 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      issues: write # daily.yml が起票した失敗 Issue の自動クローズに必要
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -152,3 +146,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Close edge digest failure issue if resolved
+        # daily.yml が起票した「ローカルAI版生成失敗: <日付>」issue は、記事がサイトに公開された（デプロイが成功した）後に閉じる。
+        # ファイルがあるだけで閉じると、後続のビルド・push・デプロイが失敗したときに、記事が無いのに Issue だけが閉じる。
+        # continue-on-error: Issue 操作の失敗でデプロイの成否を変えないため。
+        if: ${{ needs.generate.outputs.article_exists == 'true' }}
+        continue-on-error: true
+        run: |
+          TITLE="ローカルAI版生成失敗: ${RESOLVED_DATE}"
+          EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "手動再生成（edge-rebuild.yml）で記事（${RESOLVED_DATE}）が公開されました。自動クローズします。"
+            gh issue close "$EXISTING"
+          fi
+        env:
+          RESOLVED_DATE: ${{ needs.generate.outputs.date }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
