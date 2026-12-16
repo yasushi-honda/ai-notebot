@@ -95,6 +95,27 @@ Astro build → /edge/YYYY-MM-DD/（proposal はページのテンプレート�
 `--edition=<key>`（既定 `edge`。未知の版は exit 1）を受け、保存先・フィード・参照カタログ・選定と本文の文言・題名をプロファイルから読む。
 サイトの `/edge/` ページは共有部品（`components/EditionIndex.astro`・`EditionArticle.astro`）から描画する。
 
+### フィジカルAI版「毎日のフィジカルAI」（別枠パイプライン）
+
+```
+build-edge.mjs --edition=physical（オーケストレータ。失敗・時間超過しても他の版は止めず、常に exit 0。復元失敗のみ exit 1）
+  ├─ collect-edge.mjs --edition=physical (公式・メディア9本＋Zenn/Qiita のタグ → 候補の枠 → 要約を補強) → data/raw-physical/YYYY-MM-DD.json
+  │    （参照カタログ references と、フィードごとの取得状態 feedStatus を保存。公式・メディアの取得失敗では欠刊しない）
+  ├─ curate-edge.mjs --edition=physical
+  │    ├─ 構成案を先に生成（90秒。LLM の失敗・不採用・時間超過は、台帳から LLM なしで組み立てる）
+  │    ├─ ニュース: 収集が健全なら選定 → Stage A/B。出せない日は構成案だけの記事（newsStatus: incomplete・理由 newsReason）
+  │    └─ 記事 = ニュース本文 → 「提案の前提（確認済みの事実）」（台帳を脚注つきで機械描画）。アイデアは frontmatter の proposal
+  │    → site/src/content/physical/YYYY-MM-DD.md
+  └─ validate-citations.mjs --type=physical（AI版と共有のゲート。変更していない）
+    ↓
+Astro build → /physical/YYYY-MM-DD/（本文の後に「AIからの提案（出典なし・未検証）」の囲み）
+```
+
+構成案は**毎日**出す（edge は、採用できるニュースが無い日だけ）。台帳は `lib/physical-topics.mjs`（公式ページで確認した事実と、組み合わせの根拠・データの流れ）。
+ニュースの完了状態 `newsStatus`（complete / none / incomplete）で、再試行（`daily.yml` の `physical_exists`）・失敗 Issue・ページの表示を揃える。
+独立版だけを再生成するときは `gh workflow run edge-rebuild.yml -f date=YYYY-MM-DD -f edition=physical`（`incomplete` の記事は、成功として公開しない）。
+詳細: `docs/adr/adr-2026-12-17-physical-edition.md`。
+
 ### 旧「ローカルAI・フィジカルAI」欄（AIトレンド版の日次記事の末尾。2026-12-17 以降は生成を停止）
 
 独立版（`/edge/`）に置き換えたため、`collect.mjs` は補足収集（edge 項目・参照カタログ）を行わず、`curate.mjs` は欄を生成しない。

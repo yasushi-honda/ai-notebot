@@ -255,7 +255,7 @@ const ASSERTIVE = /確実|絶対|間違いなく|自動で|自動的に|検知�
  * @param {{usesCamera: boolean, usesMic: boolean}} combo
  * @param {{recentTitles?: string[]}} [opts]
  */
-export function evaluateProposal(idea, combo, { recentTitles = [] } = {}) {
+export function evaluateProposal(idea, combo, { recentTitles = [], extraForbiddenNames = null, skipRecentTitleCheck = false } = {}) {
   const problems = [];
   const isText = (v) => typeof v === 'string' && v.trim().length > 0;
   for (const key of ['title', 'summary', 'humanCheck', 'privacyNote']) {
@@ -273,7 +273,7 @@ export function evaluateProposal(idea, combo, { recentTitles = [] } = {}) {
   if (/\[\^/.test(text)) problems.push('脚注（[^…]）を含めないでください');
   const chinese = [...findSimplifiedChinese(text), ...findChineseOnlyTerms(text)];
   if (chinese.length > 0) problems.push(`中国語（${chinese.join('、')}）が混入しています`);
-  const names = text.match(FORBIDDEN_NAMES);
+  const names = text.match(FORBIDDEN_NAMES) ?? (extraForbiddenNames ? text.match(extraForbiddenNames) : null);
   if (names) problems.push(`端末・ソフトの名前（${names[0]}）を書かないでください。「この端末」「このソフト」と呼ぶ`);
   const assertive = text.match(ASSERTIVE);
   if (assertive) problems.push(`性能・可否を断定する表現（${assertive[0]}）は使わないでください。「試して確かめる」立場で書く`);
@@ -295,14 +295,40 @@ export function evaluateProposal(idea, combo, { recentTitles = [] } = {}) {
       problems.push('カメラ・マイクを使う案なので、privacyNote に「端末内」で完結させることと、本人・家族の「同意」を必ず書いてください');
     }
   }
-  if (recentTitles.includes(idea.title.trim())) problems.push('直近の提案と同じ題名です。別の切り口にしてください');
+  // フィジカルAI版: 映像・音声・ウェアラブル（生体・位置）を扱う案は、「端末内」と「同意」を必ず書く
+  const kinds = Array.isArray(combo.privacyKinds) ? combo.privacyKinds : [];
+  if (kinds.includes('cloud')) {
+    // クラウドへの送信を許す構成: 端末内で完結しないので、「端末内」ではなく、クラウドに送られることと同意を書かせる
+    if (!/クラウド/.test(idea.privacyNote) || !/同意/.test(idea.privacyNote)) {
+      problems.push('データがクラウドに送られうる案なので、privacyNote に「クラウド」に送られることと、本人の「同意」を必ず書いてください');
+    }
+  } else if (kinds.length > 0 && (!/端末内/.test(idea.privacyNote) || !/同意/.test(idea.privacyNote))) {
+    problems.push(`${kinds.join('・')}を扱う案なので、privacyNote に「端末内」で扱うことと、本人の「同意」を必ず書いてください`);
+  }
+  // データフローが「転送なし」の構成では、外部への送信を意味する語を、全ての項目で不採用にする。
+  // 「外部へ送らない」のような否定は、注意書きとして必要なので許す（否定を除いたあとに残る語を見る）。
+  // 端末内の語（ローカルサーバー、端末上の API）は、送信を意味しないので弾かない
+  if (combo.flow && combo.flow.transfer === 'none') {
+    const stripped = text.replace(
+      /(外部(のサービス)?へ|外部に|クラウドへ|サーバーへ|インターネットへ)?(送らない|送らず|送りません|送信しない|送信せず|送信しません|アップロードしない|アップロードせず|アップロードしません|送信はしない|送信はしません|保存も送信もしない|保存も送信もしません|保存や送信はしない|保存や送信はしません)/g,
+      '',
+    );
+    const sending = stripped.match(/送信|アップロード|外部(の)?サービス|外部(へ|に)(送|出)|クラウド(へ|に|上|サービス)|インターネット(へ|に)(送|出)/);
+    if (sending) problems.push(`データを外部へ送らない構成なのに、外部への送信を意味する語（${sending[0]}）があります。端末の中だけで完結する手順にしてください`);
+  }
+  if (!skipRecentTitleCheck && recentTitles.includes(idea.title.trim())) problems.push('直近の提案と同じ題名です。別の切り口にしてください');
   return problems;
 }
 
 /** 提案の前提となる事実を、カタログの文から脚注つきで機械描画する（LLM は関与しない）。 */
+/** 組み合わせの部品の key。ローカルAI版は deviceKey / runtimeKey、フィジカルAI版は partKeys（複数）。 */
+export function partKeysOf(combo) {
+  return Array.isArray(combo.partKeys) ? combo.partKeys : [combo.deviceKey, combo.runtimeKey].filter(Boolean);
+}
+
 export function renderProposalFacts(combo, references) {
   const byKey = new Map(references.map((r) => [r.key, r]));
-  const refs = [combo.deviceKey, combo.runtimeKey].filter(Boolean).map((k) => byKey.get(k));
+  const refs = partKeysOf(combo).map((k) => byKey.get(k));
   if (refs.some((r) => !r)) return null; // 旧アーカイブ等でカタログが揃っていない
   const lines = refs.map((r) => `- ${r.label}：${r.fact}[^${r.id}]。`);
   return { markdown: lines.join('\n'), usedIds: new Set(refs.map((r) => r.id)), labels: refs.map((r) => r.label) };
@@ -319,6 +345,12 @@ function buildProposalPrompt(combo, factRefs, extra) {
     '- 数字・URL・脚注は書かない。性能・価格・対応可否の断定もしない（それらは別に、確認済みの事実として掲載される）。「〜できる」と言い切らず、試して確かめる立場で書く',
     '- 手順は、実際の利用者の情報を使わず、架空のデータ（ダミー）で試す形にし、手順の中に「架空」または「ダミー」と書く',
     '- AIの出力は下書きであり、人が必ず確認する前提で書く',
+    // データの流れ（フィジカルAI版）。手順は、この範囲の中だけで組み立てる
+    ...(combo.flow
+      ? [
+          `- データの流れ: 入力は「${combo.flow.input}」、処理する場所は「${combo.flow.processing}」、転送先は「${combo.flow.transfer === 'none' ? '無し（外部へ送らない）' : combo.flow.transfer}」。手順は、この範囲の中だけで組み立てる`,
+        ]
+      : []),
     ...(combo.usesCamera || combo.usesMic
       ? ['- 利用者の映像や音声に触れる案なので、privacyNote に「端末内」で完結させること（外部に送らない）と、本人・家族の「同意」を必ず書く']
       : []),
@@ -330,11 +362,11 @@ function buildProposalPrompt(combo, factRefs, extra) {
   ].join('\n');
 }
 
-export async function generateProposal({ combo, references, recentTitles, generate }) {
+export async function generateProposal({ combo, references, recentTitles, generate, extraForbiddenNames = null }) {
   const facts = renderProposalFacts(combo, references);
   if (!facts) return null;
   const byKey = new Map(references.map((r) => [r.key, r]));
-  const factRefs = [combo.deviceKey, combo.runtimeKey].filter(Boolean).map((k) => byKey.get(k));
+  const factRefs = partKeysOf(combo).map((k) => byKey.get(k));
 
   const idea = await generateWithCitationRetry({
     theme: { title: '提案' },
@@ -343,7 +375,7 @@ export async function generateProposal({ combo, references, recentTitles, genera
     generate,
     temperature: 0.7,
     postprocess: (r) => r,
-    evaluate: (r) => evaluateProposal(r, combo, { recentTitles }),
+    evaluate: (r) => evaluateProposal(r, combo, { recentTitles, extraForbiddenNames }),
   });
   return { idea, facts };
 }

@@ -20,6 +20,8 @@ import { dirname, join, resolve } from 'node:path';
 import { todayJst } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
+import { exitSoon } from './lib/timeout.mjs';
+import { buildDailyArticle, loadPublishedSourceIds, poolForNews } from './lib/physical-article.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
 import { editionFromArgv } from './lib/edge-editions.mjs';
@@ -75,6 +77,78 @@ async function buildProposalArticle({ archive, dateArg, history, generate, editi
   };
 }
 
+/**
+ * 毎日構成案を出す版（physical）。ニュースを出せない日も、構成案だけの記事（newsStatus: incomplete）を書く。
+ * 既存の記事が newsStatus complete / none のときに、incomplete の結果で上書きしない（失敗にして build-edge が復元する）。
+ */
+async function runDaily({ archive, edition, dateArg, POSTS_DIR }) {
+  const references = Array.isArray(archive.references) ? archive.references : [];
+  const publishedIds = await loadPublishedSourceIds({ postsDir: POSTS_DIR, dateStr: dateArg });
+  const items = poolForNews(archive.items ?? [], publishedIds, edition);
+  const itemsById = new Map(items.map((i) => [i.id, i]));
+  const footnoteItemsById = new Map([...itemsById, ...references.map((r) => [r.id, referenceToItem(r)])]);
+  const history = await loadRecentEdgeHistory({ postsDir: POSTS_DIR, dateStr: dateArg, proposalKey: 'proposal' });
+
+  let article;
+  try {
+    // テストが実時間で待たないよう、環境変数で時間枠を上書きできる（本番は未設定）
+    const proposalTimeoutMs = Number(process.env.EDGE_PROPOSAL_TIMEOUT_MS) > 0 ? Number(process.env.EDGE_PROPOSAL_TIMEOUT_MS) : undefined;
+    const newsBudgetMs = Number(process.env.EDGE_NEWS_BUDGET_MS) > 0 ? Number(process.env.EDGE_NEWS_BUDGET_MS) : undefined;
+    article = await buildDailyArticle({ archive, dateArg, history, edition, items, generate: generateText, proposalTimeoutMs, newsBudgetMs });
+  } catch (err) {
+    if (!isExpectedEdgeFailure(err)) console.error(`✗ 想定外のエラー（コードの不具合の可能性）:\n${err.stack ?? err}`);
+    fail(`記事の生成に失敗しました（${err.message}）。`);
+  }
+  if (!article) fail('参照カタログが揃っていないため、構成案を作れません。');
+
+  const usedIds = collectUsedIds(article.bodyParts);
+  const feedIssues = (archive.feedStatus?.feeds ?? []).filter((f) => f.status === 'failed' || f.status === 'unparseable').map((f) => f.source);
+  const frontmatterData = {
+    title: edition.articleTitle(dateArg),
+    date: dateArg,
+    description: article.description,
+    tags: slugifyTags(article.themes),
+    themeTitles: article.themes.map((t) => t.title),
+    themes: article.themes.map((t) => ({ title: t.title, sourceCount: t.sourceIds.length })),
+    sourceIds: [...usedIds],
+    mode: article.mode,
+    newsStatus: article.newsStatus,
+    ...(article.newsReason ? { newsReason: article.newsReason } : {}),
+    ...(feedIssues.length > 0 ? { feedIssues } : {}),
+    proposal: article.proposal,
+    stats: { candidates: items.length, selected: article.selectedCount },
+  };
+  const schemaProblems = validateEdgeFrontmatter(frontmatterData, edition);
+  if (schemaProblems.length > 0) fail(`frontmatter がサイトのスキーマに適合しません: ${schemaProblems.join(' / ')}`);
+
+  const markdown =
+    renderEdgeFrontmatter(frontmatterData) + article.bodyParts.join('\n\n') + '\n\n' + buildFootnoteDefs(usedIds, footnoteItemsById) + '\n';
+
+  // 確定したニュース（complete / none）の記事を、ニュースを出せなかった結果（incomplete）で上書きしない。
+  // 失敗にして終了すると、build-edge が、その日のアーカイブと記事を実行前の状態に戻す
+  const outPath = join(POSTS_DIR, `${dateArg}.md`);
+  if (article.newsStatus === 'incomplete') {
+    const existing = await readFile(outPath, 'utf8').catch((e) => {
+      if (e?.code === 'ENOENT') return null;
+      return fail(`既存の記事 ${dateArg}.md を読めません（${e?.message}）。上書きしません。`);
+    });
+    if (existing) {
+      const status = parseFrontmatter(existing).frontmatter.newsStatus;
+      if (status === 'complete' || status === 'none') {
+        fail(`${dateArg} には、ニュースが確定した記事（newsStatus: ${status}）があります。ニュースを出せなかった結果（${article.newsReason}）で上書きしません。`);
+      }
+    }
+  }
+
+  await mkdir(POSTS_DIR, { recursive: true });
+  await writeFile(outPath, markdown, 'utf8');
+  console.log(
+    `site/src/content/${edition.contentDirName}/${dateArg}.md を書き出しました（${article.mode} / newsStatus: ${article.newsStatus}${article.newsReason ? `（${article.newsReason}）` : ''} / 候補${items.length}件・採用${article.selectedCount}件 / 構成案: ${article.proposal.origin} / 脚注${usedIds.size}件）`,
+  );
+  // タイムアウトで打ち切った LLM 呼び出しが残っていても、書き終えた成果物の後で待たずに終了する
+  exitSoon();
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const edition = editionFromArgv(args);
@@ -88,6 +162,11 @@ async function main() {
     archive = JSON.parse(await readFile(rawPath, 'utf8'));
   } catch (err) {
     fail(`アーカイブが読めません: ${rawPath}\n  ${err.message}`);
+  }
+
+  if (edition.proposalPolicy === 'daily') {
+    await runDaily({ archive, edition, dateArg, POSTS_DIR });
+    return;
   }
 
   // 収集が健全でない日は、「ニュースが無い」のか「取得できなかった」のか分からない。提案に流さず失敗にする

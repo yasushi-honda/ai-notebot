@@ -144,6 +144,59 @@ const edge = defineCollection({
 });
 
 /**
+ * 独立版「毎日のフィジカルAI」日次記事コレクション。frontmatter は scripts/curate-edge.mjs（--edition=physical）が機械生成し、
+ * 書き出す前に validateEdgeFrontmatter（scripts/lib/edge-article.mjs。proposalPolicy が daily の版の規則）で同じ条件を検査する。
+ * 両者を同期させること。
+ * - 構成案（proposal）は毎日出すため、news・proposal の両モードで必須。ページが「AIからの提案（出典なし・未検証）」の囲みで描画する
+ * - newsStatus: complete（ニュースを掲載）／none（ニュースの採用ゼロ）／incomplete（ニュースを出せなかった。理由は newsReason）
+ * - feedIssues: 取得に失敗した（または解析できなかった）フィードの名前。ページが「網羅していません」の注意書きに使う
+ */
+const physical = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/physical' }),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      date: isoDate,
+      description: z.string().min(1),
+      tags: z.array(z.string()).default([]),
+      themeTitles: z.array(z.string()).default([]),
+      themes: z.array(z.object({ title: z.string(), sourceCount: z.number() })).default([]),
+      sourceIds,
+      mode: z.enum(['news', 'proposal']),
+      newsStatus: z.enum(['complete', 'none', 'incomplete']),
+      newsReason: z.enum(['feeds-failed', 'not-covering', 'unparseable', 'below-threshold', 'generation-failed', 'timeout']).optional(),
+      feedIssues: z.array(z.string()).default([]),
+      proposal: z.object({
+        comboKey: z.string().min(1),
+        tools: z.array(z.string()).default([]),
+        scene: z.string().min(1).optional(),
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        steps: z.array(z.string().min(1)).min(1),
+        humanCheck: z.string().min(1),
+        privacyNote: z.string().min(1),
+        check: z.string().min(1).optional(),
+        origin: z.enum(['ai', 'machine']).optional(),
+        flow: z.object({ input: z.string().min(1), processing: z.string().min(1), transfer: z.string().min(1) }).optional(),
+        evidence: z.string().min(1).optional(),
+        privacyKinds: z.array(z.string()).default([]),
+      }),
+      stats: z.object({ candidates: z.number().int().min(0), selected: z.number().int().min(0) }).optional(),
+    })
+    .superRefine((data, ctx) => {
+      if (data.mode === 'news' && data.newsStatus !== 'complete') {
+        ctx.addIssue({ code: 'custom', path: ['newsStatus'], message: 'mode が news の記事の newsStatus は complete です' });
+      }
+      if (data.mode === 'proposal' && data.newsStatus === 'complete') {
+        ctx.addIssue({ code: 'custom', path: ['newsStatus'], message: 'mode が proposal の記事の newsStatus は none か incomplete です' });
+      }
+      if (data.newsStatus === 'incomplete' && !data.newsReason) {
+        ctx.addIssue({ code: 'custom', path: ['newsReason'], message: 'newsStatus が incomplete の記事には newsReason が必要です' });
+      }
+    }),
+});
+
+/**
  * 週刊AIトレンドまとめコレクション。frontmatter は scripts/curate-weekly.mjs が機械生成する。
  * ファイル名（拡張子除く）は「週の開始日」（weekStart。通常は前の日曜、cronは日曜のみ発火
  * するため）。公開日ではない（公開日をスラッグにすると手動再実行のたびに同じ週の記事が
@@ -178,4 +231,4 @@ const weekly = defineCollection({
   }),
 });
 
-export const collections = { posts, care, weekly, security, edge };
+export const collections = { posts, care, weekly, security, edge, physical };

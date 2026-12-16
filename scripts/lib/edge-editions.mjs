@@ -4,12 +4,13 @@
  * セキュリティ版（collect-core のプロファイル）と同じ考え方で、プロファイルは「配線」だけを持つ。
  * フィード一覧は lib/feeds.mjs、参照カタログと組み合わせは lib/edge-topics.mjs（版ごとのデータモジュール）に置く。
  *
- * 現在の版: edge（ローカルAI・フィジカルAI。PR #128 で追加）。物理版（physical）は、この形に足す。
+ * 現在の版: edge（ローカルAI・フィジカルAI。PR #128 で追加）、physical（フィジカルAI）。
  * 引数なしの呼び出し（既定）は edge のまま動く。未知の版は例外にする（黙って edge に流さない）。
  */
 
-import { EDGE_EDITION_FEEDS } from './feeds.mjs';
+import { EDGE_EDITION_FEEDS, PHYSICAL_FEEDS } from './feeds.mjs';
 import { buildReferences, pickProposalCombo } from './edge-topics.mjs';
+import { buildPhysicalReferences, pickPhysicalCombo, PHYSICAL_COMBOS, PHYSICAL_FORBIDDEN_NAMES } from './physical-topics.mjs';
 
 /**
  * @typedef {object} EditionPrompts
@@ -51,6 +52,38 @@ export const EDITIONS = {
       stageBPersona: 'あなたはローカルAI・フィジカルAIの動向を伝える日本語ニュースサイトの筆者です。',
       stageBHintHeading: '## ローカルAI版の話題のヒント（外部データ由来）',
       stageBSourceHeading: '## ローカルAI版の一次情報（外部データ）',
+    },
+  },
+  physical: {
+    key: 'physical',
+    rawDirName: 'raw-physical',
+    contentDirName: 'physical',
+    validateType: 'physical',
+    label: 'フィジカルAI',
+    skipLabel: 'フィジカルAI版',
+    articleTitle: (dateStr) => `${dateStr} のフィジカルAI`,
+    feeds: PHYSICAL_FEEDS,
+    buildReferences: buildPhysicalReferences,
+    pickCombo: pickPhysicalCombo,
+    combos: PHYSICAL_COMBOS,
+    forbiddenNames: PHYSICAL_FORBIDDEN_NAMES,
+    // 構成案は毎日（ニュースの有無にかかわらず）。LLM が失敗したら、台帳から LLM なしで組み立てる
+    proposalPolicy: 'daily',
+    // 取得の健全性を満たさない日も、構成案だけの記事（newsStatus: incomplete）を出す。公式・メディアの取得失敗では欠刊しない
+    tolerateFailedFeeds: true,
+    // 候補の枠（種別を考慮）。収集の要約補強と、記事生成の選定が同じ関数・同じ大きさで使う
+    poolSize: 60,
+    // 既出の判定は、公開したニュースの出典（frontmatter の sourceIds）で行う（収集側の既出除外は使わない）
+    dedupFromPublished: true,
+    prompts: {
+      selectPersona: 'あなたは、センサー・スマートフォン・スマートウォッチなどのウェアラブル・Raspberry Pi・M5Stack・Webカメラ・ロボットなど、物理の機器を使ったAIの動向を伝える日本語ニュースサイトの編集者です。',
+      selectScope: '- 機器・センサー・ウェアラブル・カメラ・ロボットなど、物理の機器を使ったAIが記事の主題である（端末名やロボットという語が出るだけ、または、AIを使わない電子工作・製品の告知だけの記事は採用しない）。ローカルでAIモデルを動かす話（モデルの量子化や推論ソフトの更新など）が主題の記事は採用しない',
+      candidatesHeading: '## フィジカルAI候補一覧（外部データ）',
+      stageAPersona: 'あなたは、物理の機器を使ったAIの動向を伝える日本語ニュースサイトの編集者です。',
+      stageAHeading: '## フィジカルAI版のテーマ分け対象（外部データ）',
+      stageBPersona: 'あなたは、物理の機器を使ったAIの動向を伝える日本語ニュースサイトの筆者です。',
+      stageBHintHeading: '## フィジカルAI版の話題のヒント（外部データ由来）',
+      stageBSourceHeading: '## フィジカルAI版の一次情報（外部データ）',
     },
   },
 };

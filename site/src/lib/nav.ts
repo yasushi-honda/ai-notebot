@@ -9,5 +9,6 @@ export const NAV_LINKS = [
   { href: 'care/', label: '介護AIハック', tone: 'care' },
   { href: 'security/', label: 'セキュリティ', tone: 'security' },
   { href: 'edge/', label: 'ローカルAI', tone: 'edge' },
+  { href: 'physical/', label: 'フィジカルAI', tone: 'physical' },
   { href: 'about/', label: 'About', tone: 'neutral' },
 ] as const;

@@ -19,7 +19,7 @@
  * - STUB_LOG に、Vertex AI へ送ったリクエスト（prompt と temperature）を JSON Lines で追記する。
  */
 import { appendFileSync } from 'node:fs';
-import { RSS_FEEDS, SECURITY_FEEDS_FOR_STUB, EDGE_EDITION_FEEDS_FOR_STUB } from './stub-feeds.mjs';
+import { RSS_FEEDS, SECURITY_FEEDS_FOR_STUB, EDGE_EDITION_FEEDS_FOR_STUB, PHYSICAL_FEEDS_FOR_STUB } from './stub-feeds.mjs';
 
 const realFetch = globalThis.fetch;
 
@@ -115,12 +115,15 @@ function edgeSelectResponse(prompt) {
 }
 
 function edgeProposalResponse() {
+  if (process.env.STUB_PROPOSAL === 'bad') {
+    return { title: '映像を解析する', summary: '撮影した映像を外部のクラウドへ送信して3回解析する使い方です。', steps: ['架空の映像を用意する', '映像をクラウドへ送信する', '結果を人が読む'], humanCheck: '必ず職員が確認します。', privacyNote: '端末内で扱い、利用者の同意を得てから使います。' };
+  }
   return {
     title: '音声メモから記録の下書きを作る',
     summary: '申し送りの音声メモを、端末の中だけで文字にして、記録の下書きとして整える使い方です。',
     steps: ['架空の利用者の申し送りを、ダミーの文章で用意する', 'ダミーの音声を文字にする', '出てきた文章を人が読んで直す'],
     humanCheck: '固有名詞や数値の聞き間違いがないか、必ず職員が確認します。',
-    privacyNote: '音声は端末内で処理し、外部へ送りません。利用者や家族の同意を得てから使います。',
+    privacyNote: '音声は端末内で処理し、クラウドへ送りません。利用者や家族の同意を得てから使います。', // どの組み合わせ（端末内・クラウドを許す構成）でも採用される内容
   };
 }
 
@@ -144,17 +147,22 @@ globalThis.fetch = async (url, init = {}) => {
     if (process.env.STUB_LOG) {
       appendFileSync(process.env.STUB_LOG, JSON.stringify({ prompt, temperature: body.generationConfig.temperature }) + '\n');
     }
-    if (process.env.STUB_EDGE === 'hang' && prompt.includes('## ローカルAI・フィジカルAI候補一覧')) {
+    // STUB_PROPOSAL: bad = 構成案を、どの組み合わせでも常に不採用になる内容（数字と外部送信の語）で返す／hang = 返さない（時間超過の再現）
+    if (process.env.STUB_PROPOSAL === 'hang' && prompt.includes('## 提案の条件')) {
+      setInterval(() => {}, 1000);
+      return new Promise(() => {});
+    }
+    if (process.env.STUB_EDGE === 'hang' && (prompt.includes('## ローカルAI・フィジカルAI候補一覧') || prompt.includes('## フィジカルAI候補一覧'))) {
       setInterval(() => {}, 1000); // 打ち切られた処理が Node プロセスを生かし続ける状況を再現する
       return new Promise(() => {});
     }
     const payload = prompt.includes('## すぐできる対策（actions）のルール')
       ? securityStageBResponse(prompt)
-      : prompt.includes('## ローカルAI版のテーマ分け対象')
+      : prompt.includes('## ローカルAI版のテーマ分け対象') || prompt.includes('## フィジカルAI版のテーマ分け対象')
         ? edgeStageAResponse(prompt)
-      : prompt.includes('## ローカルAI版の一次情報')
+      : prompt.includes('## ローカルAI版の一次情報') || prompt.includes('## フィジカルAI版の一次情報')
         ? edgeStageBResponse(prompt)
-      : prompt.includes('## ローカルAI・フィジカルAI候補一覧')
+      : prompt.includes('## ローカルAI・フィジカルAI候補一覧') || prompt.includes('## フィジカルAI候補一覧')
         ? edgeSelectResponse(prompt)
         : prompt.includes('## 提案の条件')
           ? edgeProposalResponse()
@@ -171,6 +179,11 @@ globalThis.fetch = async (url, init = {}) => {
   const edition = process.env.STUB_EDGE_EDITION === '1' ? EDGE_EDITION_FEEDS_FOR_STUB.findIndex((f) => f.urls.includes(u)) : -1;
   if (edition >= 0 && process.env.STUB_RSS_DATE) {
     const xml = rssXml(200 + edition);
+    return { ok: true, status: 200, text: async () => xml };
+  }
+  const physical = process.env.STUB_PHYSICAL_EDITION === '1' ? PHYSICAL_FEEDS_FOR_STUB.findIndex((f) => f.urls.includes(u)) : -1;
+  if (physical >= 0 && process.env.STUB_RSS_DATE) {
+    const xml = rssXml(300 + physical);
     return { ok: true, status: 200, text: async () => xml };
   }
   const extra = SECURITY_FEEDS_FOR_STUB.findIndex((f) => f.urls.includes(u));

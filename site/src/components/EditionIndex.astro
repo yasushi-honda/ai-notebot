@@ -11,7 +11,9 @@ interface Props {
   posts: Array<{ data: { date: string; mode: string; title: string; description: string } }>;
   /** サイトの基準からの相対パス（例: 'edge/'）。記事へのリンクは `${base}${date}/` */
   base: string;
-  tone: 'edge';
+  tone: 'edge' | 'physical';
+  /** 毎日構成案を出す版（physical）。一覧の区分を「ニュース＋組み合わせ案」「組み合わせ案」にする */
+  daily?: boolean;
   /** <title> と description */
   pageTitle: string;
   pageDescription: string;
@@ -19,8 +21,9 @@ interface Props {
   heading: string;
 }
 
-const { posts, base, tone, pageTitle, pageDescription, heading } = Astro.props;
-const TONE_TEXT = { edge: 'text-edge' } as const;
+const { posts, base, tone, pageTitle, pageDescription, heading, daily = false } = Astro.props;
+const TONE_TEXT = { edge: 'text-edge', physical: 'text-physical' } as const;
+const kindOf = (mode: string) => (daily ? (mode === 'proposal' ? '組み合わせ案' : 'ニュース＋組み合わせ案') : mode === 'proposal' ? 'AIからの提案' : 'ニュース');
 const sorted = [...posts].sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 
@@ -36,7 +39,7 @@ const sorted = [...posts].sort((a, b) => b.data.date.localeCompare(a.data.date))
         <a href={url(`${base}${post.data.date}/`)} class="list-link">
           <div class="list-link-meta mb-1">
             <span class="font-mono tabular-nums">{post.data.date}</span>
-            <span class={`ml-2 ${TONE_TEXT[tone]} font-semibold`}>{post.data.mode === 'proposal' ? 'AIからの提案' : 'ニュース'}</span>
+            <span class={`ml-2 ${TONE_TEXT[tone]} font-semibold`}>{kindOf(post.data.mode)}</span>
           </div>
           <div class="list-link-title">{post.data.title}</div>
           <div class="text-sm text-ink-soft mt-1">{post.data.description}</div>

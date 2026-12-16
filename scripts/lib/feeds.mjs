@@ -95,6 +95,56 @@ export const EDGE_EDITION_FEEDS = [
   { source: 'Qiita（ロボット）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ロボット/feed'] },
 ];
 
+/**
+ * フィジカルAI版（collect-edge.mjs --edition=physical）のソース。機器・センサー・ウェアラブル・カメラ・ロボットを使うAIの
+ * ニュースと実践記事。2026-12-16 に fetchFeed 経由で疎通・更新頻度を確認し、通ったものだけを採用した。
+ *
+ * category: 'official'（公式）/ 'media'（メディア）/ 'community'（個人の実践記事）。platform は、同じサービスのフィードが
+ * 複数取れただけで「取得できた」と判定しないための区分（edge-health.mjs）。
+ *
+ * 除外した候補: The Robot Report・Robohub・ロボスタ・Hackster.io 本体・SparkFun・Edge Impulse（ゼロ件）、
+ * arXiv cs.RO（毎日100件超の英語論文で、候補が論文に偏る。初版では入れない）、Adafruit blog（販促の製品紹介が大半）。
+ * スマートフォン・スマートウォッチ・Web カメラの公式・メディアのニュースは少ない（Android Developers Blog が Wear OS を含む）。
+ */
+/** @type {Array<{source: string, category: 'official'|'media'|'community', platform: string, urls: string[]}>} */
+export const PHYSICAL_FEEDS = [
+  // --- official / media ---
+  { source: 'Raspberry Pi News', category: 'official', platform: 'raspberrypi', urls: ['https://www.raspberrypi.com/news/feed/'] },
+  { source: 'Arduino blog', category: 'official', platform: 'arduino', urls: ['https://blog.arduino.cc/feed/'] },
+  { source: 'Seeed Studio blog', category: 'official', platform: 'seeed', urls: ['https://www.seeedstudio.com/blog/feed/'] },
+  { source: 'M5Stack news', category: 'official', platform: 'm5stack', urls: ['https://m5stack.com/blogs/news.atom'] },
+  { source: 'Android Developers Blog', category: 'official', platform: 'android', urls: ['https://android-developers.googleblog.com/feeds/posts/default'] },
+  { source: 'CNX Software', category: 'media', platform: 'cnx', urls: ['https://www.cnx-software.com/feed/'] },
+  { source: 'Hackster news', category: 'media', platform: 'hackster', urls: ['https://www.hackster.io/news.atom'] },
+  { source: 'IEEE Spectrum Robotics', category: 'media', platform: 'ieee', urls: ['https://spectrum.ieee.org/feeds/topic/robotics.rss'] },
+  { source: 'TechCrunch Robotics', category: 'media', platform: 'techcrunch', urls: ['https://techcrunch.com/category/robotics/feed/'] },
+  // --- community: Zenn ---
+  { source: 'Zenn（M5Stack）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/m5stack/feed'] },
+  { source: 'Zenn（ESP32）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/esp32/feed'] },
+  { source: 'Zenn（Arduino）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/arduino/feed'] },
+  { source: 'Zenn（IoT）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/iot/feed'] },
+  { source: 'Zenn（ロボット）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/ロボット/feed'] },
+  { source: 'Zenn（ROS）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/ros/feed'] },
+  { source: 'Zenn（LeRobot）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/lerobot/feed'] },
+  { source: 'Zenn（センサー）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/センサー/feed'] },
+  { source: 'Zenn（Raspberry Pi）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/raspberrypi/feed'] },
+  { source: 'Zenn（Wear OS）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/wearos/feed'] },
+  { source: 'Zenn（スマートウォッチ）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/スマートウォッチ/feed'] },
+  { source: 'Zenn（MediaPipe）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/mediapipe/feed'] },
+  { source: 'Zenn（OpenCV）', category: 'community', platform: 'zenn', urls: ['https://zenn.dev/topics/opencv/feed'] },
+  // --- community: Qiita ---
+  { source: 'Qiita（M5Stack）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/m5stack/feed'] },
+  { source: 'Qiita（ESP32）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/esp32/feed'] },
+  { source: 'Qiita（Arduino）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/arduino/feed'] },
+  { source: 'Qiita（IoT）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/iot/feed'] },
+  { source: 'Qiita（Raspberry Pi）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/raspberrypi/feed'] },
+  { source: 'Qiita（ロボット）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ロボット/feed'] },
+  { source: 'Qiita（ROS2）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ros2/feed'] },
+  { source: 'Qiita（ウェアラブル）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/ウェアラブル/feed'] },
+  { source: 'Qiita（OpenCV）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/opencv/feed'] },
+  { source: 'Qiita（MediaPipe）', category: 'community', platform: 'qiita', urls: ['https://qiita.com/tags/mediapipe/feed'] },
+];
+
 /** arXiv の対象カテゴリ */
 export const ARXIV_CATEGORIES = ['cs.AI', 'cs.CL', 'cs.LG'];
 

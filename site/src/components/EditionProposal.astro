@@ -1,0 +1,85 @@
+---
+/**
+ * 独立版（edge 系）の「AIからの提案」の囲み。アイデア本体は記事本文（Markdown）ではなく frontmatter の proposal にある。
+ * 本文の全ての文に出典の脚注、という出典ゲートの原則を保つため、出典のない文はこの囲みの中だけに現れる。
+ * 値は全てテキストとして描画する。
+ *
+ * daily: 毎日構成案を出す版（フィジカルAI）。データの流れ・組み合わせの根拠・確かめ方と、プライバシーの固定の注意書き
+ *   （LLM の文ではなく、人間が書いた一般的な注意喚起。出典検証の対象にしない）を足し、「確認済みの事実」と「未検証のアイデア」を分けて示す。
+ */
+interface Proposal {
+  comboKey: string;
+  tools: string[];
+  scene?: string;
+  title: string;
+  summary: string;
+  steps: string[];
+  humanCheck: string;
+  privacyNote: string;
+  check?: string;
+  origin?: 'ai' | 'machine';
+  flow?: { input: string; processing: string; transfer: string };
+  evidence?: string;
+  privacyKinds?: string[];
+}
+
+interface Props {
+  proposal: Proposal;
+  daily?: boolean;
+}
+
+const { proposal, daily = false } = Astro.props;
+
+// 固定の注意書き（種類ごと）。事実の主張ではなく、一般的な注意喚起
+const PRIVACY_NOTICES: Record<string, string> = {
+  camera: 'カメラの映像には、利用者・職員・家族が映ることがあります。映像は端末内で処理して保存せず、外部へ送らず、映る人の同意を得てから使ってください。',
+  mic: '音声には、話す人や話に出る人の情報が含まれます。音声は端末内で処理して保存せず、外部へ送らず、本人の同意を得てから使ってください。',
+  wearable: '心拍や歩行の記録は、健康に関わる個人の情報です。端末内で扱い、決めた機器の間だけで受け渡し、本人の同意を得てから使ってください。',
+  cloud: 'この案は、音声などのデータが外部のクラウドサービスに送られることがあります。送られる範囲・保管・個人情報の扱いは、使うサービスの規約と事業所のルールで確認し、本人の同意を得てから使ってください。',
+  location: '位置の情報は、生活の様子が分かる個人の情報です。必要なときだけ、本人の同意を得て、端末内で扱ってください。',
+};
+const privacyNotices = (proposal.privacyKinds ?? []).map((k) => PRIVACY_NOTICES[k]).filter(Boolean);
+---
+
+<aside class="edge-proposal">
+  <p class="edge-proposal-kicker">AIからの提案（出典なし・未検証）</p>
+  <h3>{proposal.title}</h3>
+  <p>{proposal.summary}</p>
+  {(proposal.tools.length > 0 || proposal.scene) && (
+    <p class="edge-proposal-meta">
+      {proposal.tools.length > 0 && <span>使うもの：{proposal.tools.join('、')}</span>}
+      {proposal.tools.length > 0 && proposal.scene && '　'}
+      {proposal.scene && <span>場面：{proposal.scene}</span>}
+    </p>
+  )}
+  {daily && proposal.flow && (
+    <p class="edge-proposal-meta">
+      <span>データの流れ：入力＝{proposal.flow.input}／処理する場所＝{proposal.flow.processing}／転送先＝{proposal.flow.transfer}</span>
+    </p>
+  )}
+  {daily && proposal.evidence && (
+    <p class="edge-proposal-meta"><span>組み合わせの根拠（公式資料）：{proposal.evidence}</span></p>
+  )}
+  <h4>架空のデータで試す手順</h4>
+  <ol>
+    {proposal.steps.map((step) => <li>{step}</li>)}
+  </ol>
+  {daily && proposal.check && <p><strong>確かめ方</strong>：{proposal.check}</p>}
+  <p><strong>人が確認すること</strong>：{proposal.humanCheck}</p>
+  <p><strong>プライバシーと同意</strong>：{proposal.privacyNote}</p>
+  {daily && privacyNotices.map((notice) => <p class="edge-proposal-note">{notice}</p>)}
+  {daily ? (
+    <p class="edge-proposal-note">
+      {proposal.origin === 'machine'
+        ? 'この案は、AIの文章ではなく、公式資料で確認した情報をもとに、固定の文型で組み立てたものです。'
+        : 'この案は、AIが公式資料で確認した情報をもとに考えたアイデアです。'}
+      出典はなく、内容は検証していません。上の「提案の前提」は、部品ごとの公式資料の事実（確認日は各脚注に記載。記事の日付とは別）で、
+      組み合わせ全体が動くことの保証ではありません。実際の利用者の情報を使う前に、事業所のルールを確認し、本人・家族の同意を得てください。
+    </p>
+  ) : (
+    <p class="edge-proposal-note">
+      この提案は、AIが下の確認済みの事実をもとに考えたアイデアで、出典はなく、内容は検証していません。
+      実際の利用者の情報を使う前に、事業所のルールを確認し、本人・家族の同意を得てください。
+    </p>
+  )}
+</aside>
