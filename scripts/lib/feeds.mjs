@@ -84,7 +84,6 @@ export const RSS_FEEDS = [
 export const EDGE_EDITION_FEEDS = [
   // --- official / media: 端末の中でAIモデルを動かす話（機器・センサー・ロボットはフィジカルAI版が扱う）---
   { source: 'Ollama (GitHub Releases)', category: 'official', platform: 'github', urls: ['https://github.com/ollama/ollama/releases.atom'] },
-  { source: 'llama.cpp (GitHub Releases)', category: 'official', platform: 'github', urls: ['https://github.com/ggml-org/llama.cpp/releases.atom'] },
   { source: 'Hugging Face blog', category: 'official', platform: 'huggingface', urls: ['https://huggingface.co/blog/feed.xml'] },
   { source: 'Apple Machine Learning Research', category: 'official', platform: 'apple', urls: ['https://machinelearning.apple.com/rss.xml'] },
   { source: 'Android Developers Blog', category: 'official', platform: 'android', urls: ['https://android-developers.googleblog.com/feeds/posts/default'] },
