@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-18",
+  "collectedAt": "2026-12-17T23:01:42.350Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-cda73f1a3c",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "12月に修正されたPHPの脆弱性についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/18/073854",
+      "publishedAt": "2026-12-17T22:38:54.000Z",
+      "summary": "2026年12月17日、PHPを開発するThe PHP Groupは5系統のセキュリティリリース(PHP 8.6.1、8.5.14、8.4.29、8.3.38、8.2.37)を公開し、複数の脆弱性を修正しました。ここでは関連する情報をまとめます。 どんな脆弱性が修正されたの? The PHP Groupは12月16日、17日14時から14時30分(協定世界時、日本時間23時から23時30分)に定例のセキュリティリリースを行うと予告。サポート中の全版に影響する脆弱性を修正するとし、最高の深刻度の CRITICAL は「既定ではない設定または一般的ではないセットアップ」が条件と説明していた *1 (出典: 1)。 8.2 から 8.6 の利用者には、公開された5版への更新が推奨されている *2 (出典: 2)。8.6 系は11月19日に 8.6.0 が公開されたばかりで、8.6.1 が初の修正"
+    },
+    {
+      "id": "s-922dc12d3f",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "publishedAt": "2026-12-17T20:19:23.000Z",
+      "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. [...]"
+    },
+    {
+      "id": "s-abc6c2fe5d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "publishedAt": "2026-12-17T19:48:21.000Z",
+      "summary": "A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project's security team, went further and ran code on the server. The project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart"
+    },
+    {
+      "id": "s-06bbc34dee",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Spyware maker Candiru developed zero-click exploit targeting WeChat users, researchers say",
+      "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat",
+      "publishedAt": "2026-12-17T19:33:00.000Z",
+      "summary": "The logs showed that the tool had been deployed against a small number of phone numbers in Israel, Finland, China and Yemen, though the researchers believe the server was used for development and testing rather than government surveillance."
+    },
+    {
+      "id": "s-367c77f965",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Redis suffers security breach exposing customer database backups",
+      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "publishedAt": "2026-12-17T19:24:00.000Z",
+      "summary": "Redis suffers security breach exposing customer database backups By Bill Toulas December 17, 2026 02:24 PM 0 Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. As a result, credentials were exposed, and customer database backups were stolen. The initial compromise occurred on December 13. On the following day, a threat actor compromised GitHub tokens to add malicious workflows to public and internal Redis repositories. &ldquo;The workflows ran in internal repositories and exposed a limited number of credentials,&rdquo; Redis explained . &ldquo;We also confirmed that the attacker retrieved 8.4 MB of backup data from a small set of 26 entry-level Redis databases purchased through third-party services in Redis-managed storage.&rdquo; Redis identified malicious workflow files in nine public repositories, including projects associated with Redis Search, RedisJSON, and Redis Time Series. However, the Redis team noted that it has found no signs of tampering with distributed software packages or container images yet. The project also noted that none of the official Redis client libraries were affected. Redis is one of the world's most used in-memory data stores, commonly deployed as a database, cache, message broker, and streaming engine. It is commonly used for caching, real-time applications, task queuing, and session management, offering RAM-based storage that allows for fast read and write"
+    },
+    {
+      "id": "s-dc804eb1f5",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "publishedAt": "2026-12-17T18:55:47.000Z",
+      "summary": "How much work does a hacker actually have to do these days? Less than you might think. Taking over an account can be a matter of seconds. Finding vulnerable servers has become a numbers game. And AI is getting rather good at handling the tedious bits of breaking into things. What's interesting this week is how little some of these attacks depend on new technology. Old bugs are still paying off."
+    },
+    {
+      "id": "s-a2a3d5e8a2",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+      "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
+      "publishedAt": "2026-12-17T18:35:51.000Z",
+      "summary": "The new PHP releases resolve five critical security defects, three high-severity issues, and seven moderate-severity flaws. The post PHP Security Updates Resolve Critical Code Execution Vulnerabilities appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-1fb003b9e7",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Canada’s Alberta province says citizen data stolen during cyberattack",
+      "url": "https://therecord.media/canada-alberta-cyberattack-data",
+      "publishedAt": "2026-12-17T17:45:00.000Z",
+      "summary": "More than five million residents of Canada’s Alberta province were warned on Wednesday evening of a cyberattack on the local government that exposed personal information."
+    },
+    {
+      "id": "s-4bc02c9a07",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Germany sends Android device alerts to Keenadu malware victims",
+      "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
+      "publishedAt": "2026-12-17T17:32:37.000Z",
+      "summary": "Germany's Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]"
+    },
+    {
+      "id": "s-2a684c1ab0",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "publishedAt": "2026-12-17T16:38:25.000Z",
+      "summary": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]"
+    },
+    {
+      "id": "s-a5c92397d9",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
+      "url": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/",
+      "publishedAt": "2026-12-17T15:29:51.000Z",
+      "summary": "The Federal Trade Commission (FTC) is seeking a $1 billion settlement with Google over charges that it violated the Children's Online Privacy Protection Rule (COPPA) and the FTC Act. [...]"
+    },
+    {
+      "id": "s-6ebe0aa933",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "NemesIIS exploitation: From reconnaissance to ransomware",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+      "publishedAt": "2026-12-17T15:01:11.000Z",
+      "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential compromises, verify patches, and limit the impact of exploitation. [...]"
+    },
+    {
+      "id": "s-eb8595599a",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "House votes to extend powerful surveillance law, but faces obstacles in Senate",
+      "url": "https://therecord.media/house-votes-to-extend-powerful-surveillance-law-but-faces-obstacles-senate",
+      "publishedAt": "2026-12-17T14:59:00.000Z",
+      "summary": "The six-month reauthorization of Section 702 of the Foreign Intelligence Surveillance Act (FISA) cleared the chamber in a 333-88 vote, teeing up a major test for the Democrat-controlled Congress next year."
+    },
+    {
+      "id": "s-a82e564db2",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
+      "publishedAt": "2026-12-17T14:55:00.000Z",
+      "summary": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories published today. Where a server's setup allows it, each of the two lets an attacker without an account crash a worker process, and command execution has been"
+    },
+    {
+      "id": "s-d5942b39bf",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "publishedAt": "2026-12-17T14:49:19.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. At the heart of the attack lie AI agent skills,"
+    },
+    {
+      "id": "s-94534cdb73",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Redis Development Systems Hacked, Customer Data Exposed",
+      "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/",
+      "publishedAt": "2026-12-17T14:41:17.000Z",
+      "summary": "A threat actor compromised Redis credentials and used them to push malicious workflows to internal and public repositories. The post Redis Development Systems Hacked, Customer Data Exposed appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-b386514133",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Google agrees to $1 billion fine for requiring AI search for children",
+      "url": "https://therecord.media/google-ai-overview-ftc",
+      "publishedAt": "2026-12-17T14:30:00.000Z",
+      "summary": "Google will pay $1 billion and will no longer require schools to use a version of its search engine featuring artificial intelligence as part of a settlement with the Federal Trade Commission."
+    },
+    {
+      "id": "s-20121af2d2",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Suspected Chinese hackers use Telegram to target organization in Belarus",
+      "url": "https://therecord.media/belarus-silver-fox-china-malware",
+      "publishedAt": "2026-12-17T14:28:00.000Z",
+      "summary": "Pedestrians in Minsk, Belarus. Image: Evgeniy Bezkorovayniy via Unsplash Suspected Chinese hackers use Telegram to target organization in Belarus A suspected Chinese hacking group previously known for its attacks in Asia has targeted an organization in Belarus, suggesting a possible expansion of its operations into Eastern Europe, researchers have found. Russian cybersecurity firm Kaspersky said in a report released this week that it had discovered the operation in October and attributed it with medium confidence to a threat actor known as Silver Fox, which has been linked to both financially motivated cybercrime and espionage. The attack began with a phishing message sent via Telegram containing a malicious archive disguised as an urgent purchase order. Silver Fox has previously used popular messaging platforms, including Telegram, WeChat, QQ and WhatsApp, to approach victims and distribute malware. The hackers infected the victim’s computer with ValleyRAT , a malicious program that allows attackers to remotely control compromised devices, collect system information, take screenshots, execute commands and install additional software. Although ValleyRAT is used by several hacking groups, Kaspersky said the methods used in the Belarus attack were consistent with those observed in previous Silver Fox campaigns. “The choice of victim is notable. Silver Fox mainly targets Asian countries, and we have previously reported on its campaigns against Russia,” researchers said, adding t"
+    },
+    {
+      "id": "s-f692041222",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
+      "publishedAt": "2026-12-17T14:27:54.000Z",
+      "summary": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks By Sergiu Gatlan December 17, 2026 09:27 AM 0 Attackers are now exploiting a maximum-severity SAP NetWeaver vulnerability that lets them bypass authentication and impersonate other users. Tracked as CVE-2026-120017 , this missing-authentication security flaw was found in the SAML 2.0 Service Provider, the built-in authentication module for SAP's NetWeaver AS ABAP and ABAP Platform. Remote attackers without privileges on the targeted systems can exploit it to log on as built-in privileged accounts by taking advantage of the module's failure to properly verify the cryptographic signature of incoming SAML responses. SAP patched the vulnerability last month as part of its November 2026 security updates , together with 34 other security issues. Cybersecurity firm Onapsis found and reported two of them (collectively tracked as ICM2SHELL ) and a third one it dubbed PROXYGATE . On Tuesday, Onapsis reported that attackers have started exploiting the CVE-2026-120017 auth bypass \"about one month after the patch release.\" \"The observed requests were automated and carried purpose-built user agents, which points to tooling written for this vulnerability rather than a generic scanner,\" it said. \"Organizations running SAP NetWeaver AS ABAP with SAML 2.0 single sign-on should apply SAP Security Note #3849308 now, keep SAML endpoints off the Internet where they are not needed, and check exposed systems for signs of compromise.\" The"
+    },
+    {
+      "id": "s-f585c5791c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical",
+      "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html",
+      "publishedAt": "2026-12-17T14:24:20.000Z",
+      "summary": "A new algorithm for breaking elliptic curve cryptography, the signature math that secures Bitcoin, Ethereum, and much else online, went public this week. Its author says it is mostly the work of an AI, and that no human has fully checked it. By his own rough estimate, it also cannot crack a real key faster than existing attacks, which are themselves far out of reach. Ethereum's developers are"
+    },
+    {
+      "id": "s-7df030751b",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests",
+      "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html",
+      "publishedAt": "2026-12-17T13:51:19.000Z",
+      "summary": "A friend request that the recipient never accepted was enough to allow an attacker to run code inside WeChat for Android once the target later opened or switched back to the app. Researchers at the University of Toronto's Citizen Lab reconstructed the attack, linked it to the spyware maker Candiru, and say Tencent fixed the underlying flaws in October. Candiru is an Israeli company that sells"
+    },
+    {
+      "id": "s-851d5975fc",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Oracle、月例更新でのべ305件の修正パッチを提供",
+      "url": "https://www.security-next.com/194378",
+      "publishedAt": "2026-12-17T13:51:14.000Z",
+      "summary": "Oracle、月例更新でのべ305件の修正パッチを提供 Oracleは現地時間2026年12月15日、月例のセキュリティ更新「Critical Security Patch Update（CSPU）」を公開した。のべ305件のセキュリティパッチを提供している。 「CSPU」は、四半期ごとに提供する累積型のセキュリティ更新「Critical Patch Update（CPU）」を補完する目的で公開しており、重複を除くとCVEベースで281件の脆弱性に対応している。 「Oracle Database Server」「Oracle Fusion Middleware」「Oracle E-Business Suite」「Oracle Enterprise Manager」「Oracle PeopleSoft」「Oracle Siebel CRM」「Oracle VM VirtualBox」など幅広い製品が対象となる。 305件のパッチについて製品群ごとに見ると、「Oracle Communications」が110件でもっとも多く、「Oracle Fusion Middleware」が62件、「Oracle E-Business Suite」が27件、「Oracle Siebel CRM」が21件と続く。 共通脆弱性評価システム「CVSSv3.1」のベーススコアが「7.0」以上とされる脆弱性はのべ195件。このうち40件が「9.0」以上と評価されている。 「Oracle Communications Unified Assurance」のコンポーネントに判明した「CVE-2026-78662」が最高値の「10.0」と評価されている。「Oracle Database Server」における「CVE-2026-127506」や、「Oracle Fusion Middleware」の「CVE-2026-127470」「CVE-2026-127430」、「Oracle Hyperion」の「CVE-2026-127583」など4件が「9.9」で続く。また「9.8」とされる脆弱性ものべ20件にのぼる。 同社は、利用者に対してすみやかにセキュリティパッチを適用するよう呼びかけている。次回は現地時間2027年1月19日に四半期ごとの「CPU」を提供する予定。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-994be718a7",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ECサイト「Just MyShop」で個人情報流出の可能性 - ジャストシステム",
+      "url": "https://www.security-next.com/194213",
+      "publishedAt": "2026-12-17T13:31:32.000Z",
+      "summary": "ECサイト「Just MyShop」で個人情報流出の可能性 - ジャストシステム ジャストシステムは、公式通信販売サイト「Just MyShop」において、顧客の個人情報が流出した可能性があることを明らかにした。 同社によれば、外部より第三者によって同サイトがアクセスされ、顧客の個人情報を参照された可能性があることが、2026年12月8日に判明したもの。 対象となるのは、同サイト会員の氏名、住所、電話番号、生年月日、メールアドレス、会員種別、法人名など最大148万5216件の個人情報。 調査はすでに完了しているとし、インターネット上で不特定多数がアクセスできる状態ではなかったと同社は説明。再発防止策を講じたとしている。対象となる顧客には、個別に案内する方針。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-d5ab9c7de9",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "TikTok fined $2 bilion in Europe over addictive design",
+      "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
+      "publishedAt": "2026-12-17T13:24:48.000Z",
+      "summary": "The European Commission has fined TikTok a record €1.91 billion (approximately $2 billion) for breaching the EU's Digital Services Act (DSA) by failing to address how its addictive design affects users' well-being. [...]"
+    },
+    {
+      "id": "s-f0b3597877",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Abuse jsDelivr and Lowe's CDNs to Deploy WebRTC Payment Card Skimmers",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html",
+      "publishedAt": "2026-12-17T12:57:41.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a WebRTC-based skimmer malware on eight sites by abusing the jsDelivr content delivery network (CDN). \"It serves malicious JavaScript from the genuine jsDelivr CDN, disguised as Vue, jQuery and Bootstrap,\" Reflectiz security researcher Or Sahar said. \"The loader opens a WebRTC data channel on UDP port 40000 and runs code it receives with eval."
+    },
+    {
+      "id": "s-09daa46bdf",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027",
+      "url": "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html",
+      "publishedAt": "2026-12-17T12:40:00.000Z",
+      "summary": "AI systems are getting better at finding and exploiting software flaws, changing the cybersecurity world in ways I haven’t seen in thirty years in the industry. While this is a big area of concern, it is also tremendously exciting and presents numerous areas of opportunities.&nbsp; On December 9, CISA added six vulnerabilities to its Known Exploited Vulnerabilities Catalog based on evidence of"
+    },
+    {
+      "id": "s-25010d39e5",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "US Justice Department Reportedly Hacked via NemesIIS Vulnerability",
+      "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/",
+      "publishedAt": "2026-12-17T12:34:51.000Z",
+      "summary": "Hackers reportedly exploited NemesIIS to breach a DOJ crisis communications system and steal backups of eight of its databases. The post US Justice Department Reportedly Hacked via NemesIIS Vulnerability appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-5947cea239",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Inductive Automation Ignition",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway &gt;=8.3.0|&lt;=8.3.10, 8.1 (CVE-2026-146833) CVSS Vendor Equipment v3 6.5 Inductive Automation Ignition Gateway 1 Vulnerability Incorrect Authorization Backgrou"
+    },
+    {
+      "id": "s-f55ad5cd99",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Lantronix Inc. EDS5000",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS5000 Device Server Firmware &lt;2.3.0.1R1 (CVE-2026-147700) CVSS Vendor Equipment v3 7.4 Lantronix Inc. EDS5000 Device Serv"
+    },
+    {
+      "id": "s-ea5b4978a7",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "DPS Telecom NetGuardian832-G5",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 &gt;=v5.0B|&lt;=v5.6I.0093 (CVE-2026-134590, CVE-2026-134906, CVE-2026-134911, CVE-2026-140328, CVE-2026-140438, CVE-2026-140439, CVE-2026-141678, CVE-2026-144494, CVE-2026-144495, CVE-"
+    },
+    {
+      "id": "s-58e0f1a220",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Crebri Technologies ERP",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Crebri Technologies ERP 1 Vulnerability Weak Password Recovery Mechanism for Forgotten Password Background Critical Infrastructure Sectors: Cr"
+    },
+    {
+      "id": "s-1dee270ca7",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Tenda Technology Co. HG15",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Technology Co. HG15 are affected: Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT &lt;=4.0.0-260302 (CVE-2026-134905, CVE-2026-146410) CVSS Vendor Equipment v3 9.8 Tenda Techn"
+    },
+    {
+      "id": "s-608a7b5f5d",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability&nbsp; CVE-2026-151754 Barracuda Email Security Gateway OS Command Injection Vulnerability&nbsp; CVE-2026-154269 Drupal Core Missing Authorization Vulnerability &nbsp; These t"
+    },
+    {
+      "id": "s-bb877131d1",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Router &lt;=V7.0.0.0 (CVE-2026-147761) CVSS Vendor Equipment v3 8.8 Tozed Kangwei ZLT X300 / X300A 5G CPE Router 1 Vulnerability Improper Neutr"
+    },
+    {
+      "id": "s-2953cf3dbc",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code. The following versions of Tycon Systems TPDIN-SC48-20 are affected: TPDIN-SC48-20 V3 (switch board firmware) &gt;=All versions|&lt;3.2.0 () CVSS Vendor Equipme"
+    },
+    {
+      "id": "s-9ca47877db",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "委託先が個人情報を再委託先へ提供 - 協会けんぽ",
+      "url": "https://www.security-next.com/194349",
+      "publishedAt": "2026-12-17T11:55:13.000Z",
+      "summary": "委託先が個人情報を再委託先へ提供 - 協会けんぽ 全国健康保険協会は、委託先が業務委託契約に反して一部業務を外部業者へ再委託していたことを明らかにした。個人情報も提供されていたという。 京都支部の委託先である健診実施機関が、業務委託契約に反して一部業務を外部業者へ再委託し、個人情報を提供していたもの。 対象となる個人情報は、健康保険被扶養者の氏名と住所など1万6689件。再委託において守秘義務契約は結ばれていたとしている。 さらに再委託先において事務処理ミスがあり、個人情報14件が第三者に流出していたことも明らかとなった。 同支部では委託先を通じて、再委託先が取得した個人情報の削除を指示し、削除されたことを確認。対象者に謝罪の書面を送付するとしている。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-cf936bb1c1",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
+      "url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
+      "publishedAt": "2026-12-17T11:53:15.000Z",
+      "summary": "Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-f2212cad88",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Probing for AI Tooling: MCP Scans and AI-Named SSH Logins [Guest Diary], (Thu, Dec 17th)",
+      "url": "https://isc.sans.edu/diary/rss/33596",
+      "publishedAt": "2026-12-17T11:41:08.000Z",
+      "summary": "Diaries Podcasts Jobs Learn about the Internet Storm Center and our volunteer InfoSec handlers"
+    },
+    {
+      "id": "s-2a4d769c13",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Abbott Data Breach Reportedly Impacts 14.5 Million People",
+      "url": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
+      "publishedAt": "2026-12-17T10:54:33.000Z",
+      "summary": "Abbott has started notifying people affected by the cyberattack on its Cancer Diagnostics business, formerly Exact Sciences. The post Abbott Data Breach Reportedly Impacts 14.5 Million People appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-8bf8e0e119",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+      "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
+      "publishedAt": "2026-12-17T10:37:49.000Z",
+      "summary": "CVE-2026-131524 allows remote attackers to execute code with root privileges on ASA and FTD firewall appliances. The post Code Execution Flaw in Cisco Firewalls Exploited in Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-d564dbcbeb",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "PHPに再び「CRITICAL」の脆弱性　12月17日にセキュリティ更新、10月のPHP2Shellに続く警戒",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/17/news078.html",
+      "publishedAt": "2026-12-17T10:28:00.000Z",
+      "summary": "PHPのセキュリティチームは2026年12月16日、セキュリティアップデートを17日に公開すると予告した。サポート対象の全バージョンが対象で、修正する脆弱性の最高深刻度は「CRITICAL」だ。10月にもPHPの重大な脆弱性が相次いで修正されており、PHPを利用する企業には、公開後の速やかなアップデートと、システム全体の利用状況の再点検が求められる。"
+    },
+    {
+      "id": "s-858b9164e4",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "セコムトラスト、電子証明書約14万件が失効対象に - JPRSやNII分も",
+      "url": "https://www.security-next.com/194365",
+      "publishedAt": "2026-12-17T06:52:36.000Z",
+      "summary": "セコムトラスト、電子証明書約14万件が失効対象に - JPRSやNII分も セコムトラストシステムズは、シリアル番号の生成処理に不備があった電子証明書を2026年12月19日までに失効させる。11月5日に発行処理を修正したが、それ以前の発行分は利用者側で差し替える必要がある。 証明書ごとに割り当てるシリアル番号の生成に用いる疑似乱数生成器を、発行システムの起動時刻に基づく値で初期化しており、シリアル番号を第三者に予測されるおそれがある問題が明らかとなったもの。 10月31日にMozillaのルートプログラムを通じて寄せられた外部からの指摘により、起動時刻を推定できれば、同じ番号の並びを再現できる状態であることがわかった。 指摘を受けた同社は11月5日にシステムを修正し、乱数の生成方法を変更。変更前に発行した証明書について、同社は業界基準を満たすと判断し、失効処理を行っていなかった。 これに対しMozillaは、127ビット分の出力を使っていても、予測可能であれば、暗号学的に安全な疑似乱数生成器の出力を64ビット以上使うとの要件を満たさないと指摘。同社は12月11日に指摘を受け入れ、TLSサーバ証明書にくわえ、同様の問題があるS/MIME証明書の失効を決めた。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-5d6efcc635",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: Cisco Secure Firewall ASAおよびSecure FTDにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）に関する注意喚起  (公開)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260040.html",
+      "publishedAt": "2026-12-17T06:50:00.000Z",
+      "summary": "JPCERT-AT-2026-0040 JPCERT/CC 2026-12-17 I. 概要 Ciscoは2026年12月17日（日本時間）、Cisco Secure Firewall Adaptive Security Appliance（ASA）SoftwareおよびSecure Firewall Threat Defense（FTD）SoftwareのVPN Webサーバーにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）のアドバイザリを公表しました。本脆弱性の悪用により、認証されていない遠隔の攻撃者が細工したHTTPリクエストを対象デバイスに送信することで、サービス運用妨害（DoS）を引き起こしたり、root権限で任意のコードを実行したりする可能性があります。Ciscoは、2026年11月に本脆弱性の悪用を確認しているとのことです。 Cisco Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV JPCERT/CCは、本脆弱性の影響を受ける可能性のある当該製品が国内で多数稼働してい … 対策」に記載の情報などを参照の上、速やかな対策の実施および侵害の有無の調査をご検討ください。 II. 対象 本脆弱性の影響を受ける製品およびバージョン系列は次のとおりです。個別のホットフィックスを含む影響バージョンの詳細については、開発者が提供する最新のアドバイザリやCisco Software Checkerをご確認ください。 Cisco Secure Firewall ASA Software - 9.16、9.18、9.19、9.20、9.22、9.23、9.24系の一部のバージョン Cisco Secure FTD Software - 7.0、7.2、7.3、7.4、7.6、7.7、10.0系の一部のバージョン 本脆弱性は、対象となる製品およびバージョンにおいて、IKEv2リモートアクセスVPN（クライアントサービスを使用する構成）またはSSL VPNが有効になっている場合に影響を受けます。 III. 対策 本脆弱性は、2026年9月16日に公開されたセキュリティ強化リリースで修正されています。なお、Ciscoは、12月16日に公表されたSSL VPNに関する他の脆弱性も修正したバージョンへのアップデートを推奨しています。詳細は、開発者が提供する最新の情報を確認してください。 IV. 回避策 Ciscoは、本脆弱性に対する回避策を提供していません。 V. 参考情報 Cisco Cisco Secure Firewall Adaptive Security Appliance, Secure Firewall Threat Defense, and Secure Firewall Management Center Software Hardening Release: September 2026 https://sec.cloudapps.cisco.co"
+    },
+    {
+      "id": "s-b31e7c32f4",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Irregular Bags $200 Million at $1.5 Billion Valuation",
+      "url": "https://www.securityweek.com/irregular-bags-200-million-at-1-5-billion-valuation/",
+      "publishedAt": "2026-12-17T05:31:30.000Z",
+      "summary": "The company will invest in more talent across its research and engineering teams, and in compute and training infrastructure. The post Irregular Bags $200 Million at $1.5 Billion Valuation appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-8b76890230",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Barracuda ESG」に脆弱性、悪用も確認 - 修正や侵害調査を",
+      "url": "https://www.security-next.com/194356",
+      "publishedAt": "2026-12-17T04:29:36.000Z",
+      "summary": "「Barracuda ESG」に脆弱性、悪用も確認 - 修正や侵害調査を メールセキュリティ製品「Barracuda Email Security Gateway（ESG）」に深刻な脆弱性が判明した。すでに脆弱性が悪用されており、root権限の取得やログの削除が確認されている。 Barracuda Networksは現地時間2026年12月16日、セキュリティアドバイザリを公開し、ウェブ管理画面におけるOSコマンドインジェクションの脆弱性「CVE-2026-151754」を明らかにした。 メールのログを処理する機能の一部で認証が必要とされておらず、ログに記録されたデータの処理にも不備が存在した。 細工されたメールのメタデータがログに記録された状態で、ウェブ管理画面より同機能を呼び出して処理させることで、認証なしにウェブサービスの権限で任意のコマンドを実行されるおそれがある。root権限の取得やログの削除といった被害も実際に確認されている。 同社は重要度を「クリティカル（Critical）」とレーティング。同脆弱性のCVE番号を割り当てたMandiantは、共通脆弱性評価システム「CVSS v4.0」のベーススコアを「9.2」と評価した。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-d4f030fe32",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: 三菱電機製GX Works3における認証回避の脆弱性",
+      "url": "https://jvn.jp/vu/JVNVU91053774/",
+      "publishedAt": "2026-12-17T03:30:00.000Z",
+      "summary": "JVNVU#91053774 三菱電機製GX Works3における認証回避の脆弱性 三菱電機株式会社が提供するGX Works3のブロックパスワード設定機能には、認証回避の脆弱性が存在します。 バージョン情報の確認方法等の詳細については、開発者が提供する情報を確認してください。 GX Works3 全バージョン 三菱電機株式会社が提供するGX Works3のブロックパスワード設定機能には、代替パスまたは代替チャネルを使用した認証回避の脆弱性（CWE-288、CVE-2026-128787）が存在します。 ローカルログインが可能な攻撃者が、GX Works3のプロジェクトファイル内に格納されたプログラム情報を直接開くことでブロックパスワードの認証を回避し、保護されたプログラム情報を不正に閲覧したり、改ざん、破壊、削除したりする可能性があります。 ワークアラウンドを実施する 開発者は、本脆弱性の影響を軽減するために、次の軽減策の適用を推奨しています。 詳しくは、開発者が提供する情報を確認してください。 該当製品を使用するPCをLAN内で使用し、信頼できないネットワークやホスト、ユーザからのリモートログインをブロックする 該当製品を使用するPCをインターネットに接続する場合には、ファイアウォールや仮想プライベートネットワーク（VPN）等で不正アクセスを防止したうえで、信頼できるユーザのみにリモートログインを許可する 信頼できない送信元からのメール等に記載されたWebリンクをクリックしない。また、信頼できないメールに添付されているファイルを開かない 該当製品がインストールされたPCならびに同PCと通信可能なPCおよびネットワーク機器への物理的なアクセスを制限する ベンダ リンク 三菱電機株式会社 ICS Advisory | ICSA-26-349-02 Mitsubishi Electric GX Works3 この脆弱性情報は、製品利用者への周知を目的に、開発者がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-e1cb824189",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: ヤマハ製無線LANアクセスポイントにおける複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN33903110/",
+      "publishedAt": "2026-12-17T03:00:15.000Z",
+      "summary": "JVN#33903110 ヤマハ製無線LANアクセスポイントにおける複数の脆弱性 ヤマハ株式会社が提供する無線LANアクセスポイントには、複数の脆弱性が存在します。 CVE-2026-134913 CVE-2026-141259 CVE-2026-142779 CVE-2026-149754 WLX323 Rev.25.01.07およびそれ以前のバージョン WLX322 Rev.25.00.07およびそれ以前のバージョン WLX222 Rev.24.00.12およびそれ以前のバージョン WLX413 Rev.22.00.09およびそれ以前のバージョン WLX212 Rev.21.00.17およびそれ以前のバージョン WLX313 Rev.18.00.13およびそれ以前のバージョン WLX202 Rev.16.00.19およびそれ以前のバージョン（サポート期間終了） ヤマハ株式会社が提供する無線LANアクセスポイントには、次の複数の脆弱性が存在します。 OSコマンドインジェクション（ CWE-78 ） CVSS:4.0/AV:A/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.5 CVSS:3.0/AV:A/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H 基本値 6.8 CVE-2026-134913 スタックベースのバッファオーバーフロー（ CWE-121 ） CVSS:4.0/AV:A/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.5 … ワークアラウンドを実施する 開発者は、ファームウェアの更新が困難なユーザに対して次の回避策の適用を推奨しています。 製品の使用を停止する、後継製品に移行する WLX202はすでにサポートが終了しているため、使用停止および後継製品への移行が推奨されています。 HTTPの利⽤を許可するホストを指定したIPアドレスのみにする ベンダ リンク ヤマハ株式会社 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：株式会社アクティブディフェンス研究所 上床 昌也 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-359a1aeac3",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: GroupSessionにおける複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN10589590/",
+      "publishedAt": "2026-12-17T03:00:00.000Z",
+      "summary": "JVN#10589590 GroupSessionにおける複数の脆弱性 日本トータルシステム株式会社が提供するGroupSessionには、複数の脆弱性が存在します。 GroupSession 無料版 v5.7.5より前のバージョン GroupSession ZION v5.7.5より前のバージョン GroupSession byCloud v5.7.3より前のバージョン（2026年10月22日にパッチ適用済み） 日本トータルシステム株式会社が提供するGroupSessionには、次の複数の脆弱性が存在します。 SQLインジェクション（ CWE-89 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L 基本値 6.3 CVE-2026-137157 安全でないリフレクション（ CWE-470 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H 基本値 8.8 CVE-2026-148246 想定される影響は各脆弱性により異なりますが、当該製品にログインしたユーザによって、次のような影響を受ける可能性があります。 データベース内の情報が取得されたり改ざんされたりする（CVE-2026-137157） 細工したリクエストの送信により、サーバ上で任意のファイルが作成されたり、任意のコマンドが実行されたりする（CVE-2026-148246） アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ 日本トータルシステム株式会社 2026/12/17 CVE-2026-137157 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：GMOサイバーセキュリティ byイエラエ株式会社 上田 将嗣 氏 CVE-2026-148246 この脆弱性情報は、製品利用者への周知を目的に、開発者がJPCERT/CCに報告し、JPCERT/CCが開発者との調整を行いました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-a4ba195124",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "ISC Stormcast For Thursday, December 17th, 2026 https://isc.sans.edu/podcastdetail/10222, (Thu, Dec 17th)",
+      "url": "https://isc.sans.edu/diary/rss/33634",
+      "publishedAt": "2026-12-17T02:55:12.000Z",
+      "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+    },
+    {
+      "id": "s-a12119d153",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「PHP」に深刻な脆弱性 - 12月17日に修正版を公開予定",
+      "url": "https://www.security-next.com/194345",
+      "publishedAt": "2026-12-17T02:32:01.000Z",
+      "summary": "「PHP」に深刻な脆弱性 - 12月17日に修正版を公開予定 プログラミング言語「PHP」のセキュリティチームは、12月17日に深刻な脆弱性を修正するアップデートを公開する予定であることを明らかにした。利用者に注意を呼びかけている。 同チームは現地時間2026年12月16日、脆弱性へ対処するアップデートの公開に先がけて予告を行ったもの。4週間ごとに実施している定例アップデートの一環としている。 今回の更新で重要度が「クリティカル（Critical）」とされる脆弱性を含む複数の脆弱性を修正する計画であると説明。サポート対象である「PHP 8.6」「同8.5」「同8.4」「同8.3」「同8.2」の全ブランチに影響するとしている。 重要度が「クリティカル」とされる脆弱性については、初期設定とは異なる設定や、一般的ではない構成で利用している場合に影響を受けるという。 公開予定時刻は、協定世界時12月17日14時から14時30分（日本時間同日23時から23時30分）で、脆弱性の技術的な詳細などはリリースにあわせて公表する予定。 アップデートの公開後、すみやかに更新できるよう事前の準備を強く呼びかけている。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-423aa19df3",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「ASP.NET」「IIS」に2つの重大な脆弱性　Microsoftが攻撃手法と緩和策を解説",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/17/news030.html",
+      "publishedAt": "2026-12-17T02:00:00.000Z",
+      "summary": "Microsoftは、ASP.NETとIISの重大な脆弱性2件についての調査結果と緩和策を公開した。自律型攻撃基盤ARTEXや自己拡散型ワームによる悪用が確認されており、更新適用や再起動などの対処を解説している。"
+    },
+    {
+      "id": "s-dff59aef3e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Drupal」に脆弱性、悪用も - サポート終了直後の「同10」にも修正版",
+      "url": "https://www.security-next.com/194335",
+      "publishedAt": "2026-12-17T01:59:07.000Z",
+      "summary": "「Drupal」に脆弱性、悪用も - サポート終了直後の「同10」にも修正版 コンテンツ管理システム「Drupal」で、アクセスが制限された情報を認証なしに取得されるおそれがある脆弱性が明らかとなった。すでに攻撃への悪用が確認されている。 開発チームは現地時間2026年12月16日、セキュリティアドバイザリを公開し、コアモジュール「JSON:API」に関する脆弱性「CVE-2026-154269」への注意を呼びかけた。 「Drupal」内のデータにアクセスできる同モジュールにおいて、非公開データに対するアクセス権限のチェックが不十分だった。同モジュールをインストールしていない場合は影響を受けない。 開発チームは、重要度を5段階中、上から2番目にあたる「クリティカル（Critical）」とレーティングしている。 同日、脆弱性を修正した「Drupal 12.0.1」「同11.5.1」「同11.4.15」をリリース。「同11.3」系列の利用者に対しても「同11.4.15」へのアップデートを推奨している。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-4bce76f40a",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Cisco製FWのVPN機能に脆弱性、すでに悪用も - 9月の強化版で対処",
+      "url": "https://www.security-next.com/194330",
+      "publishedAt": "2026-12-17T00:46:36.000Z",
+      "summary": "Cisco製FWのVPN機能に脆弱性、すでに悪用も - 9月の強化版で対処 Cisco Systemsは、ファイアウォール製品のVPN機能に深刻な脆弱性があり、すでに悪用されていることを明らかにした。9月に公開したセキュリティ強化版で対策を講じていたという。 同社は現地時間2026年12月16日、「Cisco Secure Firewall Adaptive Security Appliance（ASA）Software」「Cisco Secure Firewall Threat Defense（FTD）Software」のVPN用ウェブサーバに関する脆弱性「CVE-2026-131524」を公表した。 内部のバッファ処理に問題があり、細工したHTTPリクエストを受信すると、機器がクラッシュしたり、認証を受けていない第三者に「root」権限で任意のコードを実行されたりするおそれがある。 脆弱性が存在するバージョンで「SSL VPN」を有効にしている機器が対象。「IKEv2」を利用するリモートアクセスVPNでクライアントサービスを有効にしている場合も影響を受ける。 同社は、共通脆弱性評価システム「CVSSv3.1」の基本値を最高値の「10.0」、重要度をもっとも高い「クリティカル（Critical）」と評価している。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-d3c9c96497",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: CRYSTALS-KyberおよびCRYSTALS-DilithiumにおけるRowhammer攻撃を利用した秘密鍵漏えいの脆弱性",
+      "url": "https://jvn.jp/vu/JVNVU97767394/",
+      "publishedAt": "2026-12-17T00:30:00.000Z",
+      "summary": "JVNVU#97767394 CRYSTALS-KyberおよびCRYSTALS-DilithiumにおけるRowhammer攻撃を利用した秘密鍵漏えいの脆弱性 CERT/CCから本件に関するアドバイザリが公表されました。 CERT/CCのアドバイザリを参照してください。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-d18a4b8d73",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "5万台超を防御するも「1台」突破で大惨事　トレンドマイクロ、IIS脆弱性で情報漏えい",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/17/news031.html",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "トレンドマイクロは、Microsoft IISの脆弱性「NemesIIS」を悪用した攻撃により、顧客情報の一部が漏えいしたと発表した。IISサーバ1台からパートナーポータルの氏名やログイン用パスワードなど5項目が流出したという。"
+    },
+    {
+      "id": "s-7752a531dc",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "教えて杉浦さん ～ 日本ハッカー協会 杉浦隆幸に聞く 1,000万件級漏えいが止まらない理由",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57087.html",
+      "publishedAt": "2026-12-16T23:15:04.000Z",
+      "summary": "300 views （編集部註：本記事の文字数は全部で 9,702 文字あります） 11月25日、東京両国で、セキュリティ業界の井上陽水と奥田民生とでも言うべき、2 名の専門家による一夜限りのセッションが開催された。登壇したのは、一般社団法人日本コンピュータセキュリティインシデント対応チーム協議会の武田一城（写真左）と一般社団法人日本ハッカー協会代表理事の杉浦隆幸（写真右）。JPNIC が開催するアニュアルイベント 「Internet Week 2026」の BoF セッション で 2 人は対面した。 本セッションの趣旨は、ランサムウェア被害企業へ行ったアンケートの結果報告という、これ自体が実にキレッキレのテーマだったのだが、そのレポート記事は後日に譲ることにして、セッション冒頭の約 30 分を費やして緊急的に割り込ませた武田一城から杉浦隆幸への質問とその回答が、目が覚めるような超絶素晴らしいものだったので、先行してそのパートだけのレポートを今年中にお届けすることにした。 9 月、10 月以降の不正アクセスやサイバー攻撃の大海嘯（だいかいしょう）的な多発は一体なぜ起こっているのかに関する杉浦隆幸の見解は、絶対に聞いておいて損はない。ぜひご一読いただきたい。 ちなみに、武田一城と杉浦隆幸のどっちが井上陽水でどっちが奥田民生なのかなどとは決して聞かないでほしい。理由は、そこまで考えていないからだ。 単に「肩の力が抜けた超ベテランの 2 人」程度で書いているに過ぎない。そもそもこんなたとえを用いた時点で、井上陽水ファンや奥田民生ファンに流れ弾的なものが発射されていると言えなくもない。さらに言えば、武田一城も杉浦隆幸も、その経験や知見だけでなく人柄でも広くリスペクトされる人物であり、もはや武田ファンと杉浦ファンに向けても流れ弾が発射されている可能性すら否定できないのだ。このような込み入った事情であるから、あくまでも原稿冒頭の「つかみ」に過ぎないものとお考えいただき、本誌激推しの以下のレポート記事を読み進めていただきたい。 -- ● Q1 これほど続発するのは、攻撃に AI が使われているからなのか 武田：ここ 2 か月ほど、1,000 万件規模の情報漏えいが毎日のように公表されています。1 億に近い規模となると 1 件だけですが。これだけ立て続けに起きるのは、やはり攻撃側が AI を使っているからでしょうか。AI の悪用というと、当初は攻撃者が AI で最先端の攻撃を仕掛けてくるという話でした。最近はむしろ、AI が 24 時間 365 日ロボットのように働いて、脆弱性を確かめて回るようなレベルになってきたという認識です。実際のところ、攻撃する側では AI の活用はどこまで進んでいるのでしょうか。 杉浦：どこまでを悪用と呼ぶかですが、完全自動でやるというのは実際にあります。個人情報を持っていそうな組織を AI に挙げさせて、「この URL を攻撃しろ」「この組織を攻撃しろ」と指示すると、本当に攻撃してデータを持ってきてくれます。 これまでは、プロのハッカーが何週間もかけて標的を緻密に調べて、ちょっとした隙をついて侵入していました。それで、個人情報たとえばメールアドレスを 100 万件盗んできても、大した金額にはならなかったんです。メールアドレスだけだと売り先も少なくて、 100 万件で数百ドル（数万円）、1,000 ドル（約 15 万円）もいかないくらいでした。買ってくれるところでは、そのくらいの価値しかなかった。 それが、攻撃のやり方が変わって、人間が"
+    },
+    {
+      "id": "s-1819023385",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "ARTEX、早速ASP.NETの脆弱性を悪用　Microsoftが提言する3つの対処法",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/17/news019.html",
+      "publishedAt": "2026-12-16T23:15:00.000Z",
+      "summary": "Microsoftは、AIエージェント型攻撃フレームワーク「ARTEX」による「ASP.NET」や「IIS」の脆弱性悪用を確認し、防衛策を公開した。パッチ適用だけでは不十分な理由と3つの優先対策を解説している。"
+    },
+    {
+      "id": "s-10f68fa71c",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "GSX、アクセンチュアによるTOB成立 1,081億円規模",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57086.html",
+      "publishedAt": "2026-12-16T23:10:13.000Z",
+      "summary": "270 views アクセンチュア株式会社は12月16日、グローバルセキュリティエキスパート株式会社（代表取締役社長 青柳史郎、東京証券取引所グロース市場、以下GSX）に対する公開買付けが成立したと発表した。実質的な取引対価1,081億円でGSXを取得する予定。 買付期間は11月2日(月)から12月15日(火)までで、応募株券等の総数が買付予定数の下限に達し、公開買付けが成立した。アクセンチュアは今後数か月以内に、GSXの株主をアクセンチュアのみとする手続きを進める。GSXは東京証券取引所の上場廃止基準に従って上場廃止となる見込み。今会計年度の第3四半期初頭にアクセンチュアの完全子会社となる予定。 アクセンチュアがセキュリティ分野で実施した買収または過半数株式の取得は、2015年以降で28件となる。 《高橋 潤哉（ Junya Takahashi ）》 一次情報または関連リンク アクセンチュア 関連記事 怒りと無力感…新生 GSX 社長 青柳史郎の原点とは 2019.3.28 Thu 8:20 牧田誠が語る イエラエセキュリティがGMOインターネットのグループ会社になった理由 2022.2.3 Thu 8:15 中国セキュリティ企業がオープンソース AI 攻撃基盤を買収 ほか [Scan PREMIUM Monthly Executive Summary 2026年10月度] 2026.11.12 Thu 8:15 クレジットカード会社がイケてるセキュリティ企業を 3,800 億円で買収する時代 2024.10.1 Tue 8:10 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-d18c76f3be",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ベリサーブ、IoT製品メーカー向け「JC-STAR適合ラベル申請支援サービス」提供開始 実機テストも",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57085.html",
+      "publishedAt": "2026-12-16T23:10:10.000Z",
+      "summary": "36 views 株式会社ベリサーブは12月1日、「JC-STAR適合ラベル申請支援サービス」の提供を開始した。インターネット通信が可能なIoT製品を開発・製造・販売する事業者のうち、JC-STAR★1の適合ラベル取得を目指す事業者が対象。 JC-STARは独立行政法人情報処理推進機構（IPA）が2025年3月に運用を始めた、IoT製品のセキュリティを評価する制度で、★1から★4までの4段階がある。★1は製品に共通する最低限のセキュリティ要件を定めたレベルで、申請者の自己評価結果に基づいてIPAがラベルを付与する。 同サービスは、対象・適用範囲の確認、ドキュメント評価と必要に応じた実機テスト、チェックリストの作成・レビュー、非適合事項への対応支援の4段階で、★1取得に必要な申請準備を一貫して支援する。不足事項と対応方針を申請前に明確にし、申請準備の負担と手戻りを軽減する。組み込み・IoT機器のセキュリティ評価や脆弱性診断、ペネトレーションテストに携わってきたエンジニアが確認にあたる。 同社は2023年から、経済産業省「情報セキュリティサービス基準審査登録制度」の「機器検証サービス」登録事業者として、組み込み機器・IoT機器のセキュリティ評価などを支援してきた。他の適合レベルについても、運用開始時期に応じてサービスを提供する方針。 《高橋 潤哉（ Junya Takahashi ）》 一次情報または関連リンク ベリサーブ 関連記事 サプライチェーン全体の SBOM 管理を可視化し工数を削減「SBOM.JP」 2024.10.4 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-f196c52991",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "品質保証エンジニアの6割超がセキュリティ実務に関与、課題首位は「専門人材不足」ベリサーブ500名調査",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57084.html",
+      "publishedAt": "2026-12-16T23:10:07.000Z",
+      "summary": "96 views 株式会社ベリサーブは11月24日、同社が運営するオウンドメディア「Hello, Quality World!（HQW!）」で実施した「QAエンジニアの業務・キャリア・生成AI活用に関する調査」の結果を発表した。 ソフトウェアやシステムの高度化、生成AIの活用拡大、サイバーリスクの増大により、QA（品質保証）・テストを担うQAエンジニアの役割が上流工程やセキュリティにまで広がる中、今後求められる役割とスキルを示し、QAエンジニアの育成に寄与することを目的に実施した。QA・テストを主業務または一部業務として担当する500名を対象に、10月10日(土)から10月31日(土)にかけてインターネットアンケートで行った。 セキュリティへの関与は、主担当が36.0%、開発・セキュリティ部門との連携が27.2%で、合わせて63.2%だった。具体的な活動（複数回答）はセキュリティ要件レビューが41.8%、脅威分析と脆弱性診断がそれぞれ34.6%、インシデント対応訓練が26.8%。セキュリティ向上の最大の課題には、専門人材不足（26.4%）、要件・基準が不明確（16.2%）、予算・時間不足（14.6%）が挙がった。 今後3年間に必要なスキル（複数回答）は「要件・設計力」が35.0%で最多となり、「生成AI活用力」30.8%、「テスト自動化・プログラミング」29.0%、「セキュリティ知識」28.4%が続いた。 生成AIを日常的に活用している人は32.6%、時々活用している人は26.0%で、合わせて58.6%に達した。利用・試行者359名のうち291名（81.0%）が業務の効率化を実感している。 《高橋 潤哉（ Junya Takahashi ）》 一次情報または関連リンク ベリサーブ 関連記事 サプライチェーン全体の SBOM 管理を可視化し工数を削減「SBOM.JP」 2024.10.4 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-6bcfcf85fe",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "フロンティアAI時代の脆弱性対応へ、ベリサーブが優先順位付けから復旧まで支援",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57083.html",
+      "publishedAt": "2026-12-16T23:10:03.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-6d7cebda93",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ソースネクスト、2,251万件の会員情報流出の最終報告公表 2023年から認証なしのAPIが外部露出",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57082.html",
+      "publishedAt": "2026-12-16T23:05:19.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-c5f891ff5a",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "名鉄観光サービスに不正アクセス、パスポート番号など最大約400万件が漏えいの可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57081.html",
+      "publishedAt": "2026-12-16T23:05:18.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-b4472422ce",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "お名前.comとConoHa WING、サービス再開遅延 一部サーバでデータ閲覧の懸念",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57080.html",
+      "publishedAt": "2026-12-16T23:05:16.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-9da65a25b5",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "【再度周知】IISとASP.NETに関連する脆弱性「NemesIIS」（CVE-2026-142748）に関する対応について",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html",
+      "publishedAt": "2026-12-16T15:00:00.000Z",
+      "summary": ""
+    }
+  ]
+}

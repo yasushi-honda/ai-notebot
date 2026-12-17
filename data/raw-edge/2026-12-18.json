@@ -1,0 +1,417 @@
+{
+  "date": "2026-12-18",
+  "collectedAt": "2026-12-17T23:01:56.229Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-08T04:56:11.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 944,
+        "oldest": "2020-02-14T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-03T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-16T05:26:14.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-15T11:05:13.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-10T10:36:09.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-25T12:37:43.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-17T02:28:09.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-17T00:00:03.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-16T22:11:57.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-11-29T15:18:24.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-59f1bf3e6f",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "publishedAt": "2026-12-17T22:51:03.000Z",
+      "summary": "Back to Articles a]:hidden\"> Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents Enterprise + Article Published December 17, 2026 Upvote 3 Ayush Agarwal ayushag-nv nvidia Bhuvan Agrawal bhuvan-nv nvidia Nachiket Bhatt nachiketb nvidia Greg Clark grclark nvidia Ryan Lempka rylempka nvidia Scot sjunkin nvidia Jindong Jiang jindongj nvidia :last-child]:mb-0\"> Highlights We fine-tuned Nemotron 3.5 Decision to predict when a coding agent can hand off execution to a different model. Compared with using the capable model alone, Switchyard handoffs guided by Nemotron 3.5 Decision cut actor API spend by 44.2% on Terminal-Bench 2.1 with a similar solve rate, and by 39.0% on DeepSWE 1.1, with a solve rate 2.95 percentage points lower. On DeepSWE 1.1, at the highest threshold we tested, the efficient model handled 72.9% of coding requests while accounting for just 15.4% of actor API spend . A larger language model served as the teacher. It reviewed each completed trajectory and marked the first suitable handoff point, if any. We trained Nemotron 3.5 Decision to predict the teacher’s label using only the task and history available at each turn. When the readiness score exceeds a configurable threshold, Switchyard sends the next request and full conversation history to the efficient model. One task, two models For example, in Terminal-Bench 2.1’s fix-git task, a developer couldn’t find recent website edits after switching branches. The capable model located the missing com"
+    },
+    {
+      "id": "s-f5034c1a2b",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Qwen4-35B-A3B ja-clean に重ねる LoRA v11 は、英単語の混入を 40/300 から 25/300 に減らす",
+      "url": "https://qiita.com/nakanokensetsu/items/7406f2fd6adc50c2eac2",
+      "publishedAt": "2026-12-17T22:12:39.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar Qwen4-35B-A3B ja-clean に重ねる LoRA v11 は、英単語の混入を 40/300 から 25/300 に減らす LLM ローカルLLM Qwen4 LoRa llama.cpp 1 Posted at 2026-12-17 12月17日に、Nori103 さんが「Qwen4-35B-A3B-ja-clean-lora-v11」を Hugging Face に公開しました。satost112 さんの Qwen4-35B-A3B-ja-clean の上に重ねる rank 16 の LoRA で、PEFT 用の重みが 46MB、llama.cpp の --lora に渡す GGUF が 23MB あります。思考なしの設定で、日本語の回答に英単語が混ざる割合をさらに下げることを狙ったものです。 https://huggingface.co/Nori103/Qwen4-35B-A3B-ja-clean-lora-v11 私は 12GB の GPU 2枚と vLLM で3値の 27B を複数人向けに動かしていて、Qwen4-35B-A3B は日本語の長文に英単語が混ざる癖が理由で本番から外しました。なので混入を直す派生は出るたびにカードを読んでいます。v11 のカードで一番気になったのは LoRA の作り方より、ja-clean の混入を別の数え方で測り直した数字のほうでした。先に書いておくと、この構成で今日試せるのは llama.cpp の GGUF に LoRA を足す形で、vLLM で並列に回す話はカードには出てきません。 300 問のうち英単語が出た回答の数 カードの評価は、学習に使っていない 300 問の日本語プロンプトです。 条件 英単語を含む回答 日本語の文章(60点満点) pfgen-bench ja-clean、ガード無し 40/300 52 0.757 ± 0.024(5回) ja-clean + v11、ガード無し 25/300 54 0.750 ± 0.006(5回) ja-clean、ガード有り 24/300 56 0.745 ± 0.021(5回) ja-clean + v11、ガード有り 8/300 54 0.748 ± 0.014(15回) 割合に直すと、ガード無しで 13.3% から 8.3%、ガード有りで 8.0% から 2.7% に下がっています。pfgen-bench は誤差の幅に収まっていて、混入を減らした代わりに日本語の質が落ちた、という形にはなっていません。 ガードの行は読み方に気をつける必要があります。カードによれば、ここで使ったガードは Strata の PR #8378 を入れたローカルビルドで、リリース版の Strata には入っていません。ja-clean 側の行は、それより古い版のガードで測ったものです。satost112 さ"
+    },
+    {
+      "id": "s-1466a80195",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.24",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0",
+      "publishedAt": "2026-12-17T22:05:01.000Z",
+      "summary": "What's Changed Pi: use the Ollama plugin by @hoyyeva in #19798 openai: preserve numeric constraints in Responses tool schemas by @Sampsonyu in #20564 openai: resolve tool names from preceding calls by @milennalim in #20587 discover: include macOS swap-outs in memory pressure by @Lanqiao-Luca in #19897 model/parsers: return unparsed qwen tool calls as content without tools by @jaingaurav in #20597 "
+    },
+    {
+      "id": "s-713dfca66a",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "GBNF文法を自作してSQLやMermaid図を構文エラー率0%で出力させる",
+      "url": "https://qiita.com/yam_dev/items/0e1e9bdbb40481a39694",
+      "publishedAt": "2026-12-17T22:03:02.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 18 DF Yamashita Advent Calendar 2026 @ yam_dev ( masashi yamashita ) Joining Advent Calendar in 株式会社ダイヤモンドファンタジー GBNF文法を自作してSQLやMermaid図を構文エラー率0%で出力させる GBNF llama.cpp ローカルLLM LLM 文法 0 Last updated at 2026-12-17 Posted at 2026-12-17 はじめに 小型モデル（0.5B〜1.5B）に「JSONのみを出力して」と指定しても、前後に挨拶やコードブロック記号が混ざったり、構文エラーになったりすることがあります。 Ollamaの format パラメータで使える Structured Outputs は、JSON Schemaのみです。 SQLやMermaid図、独自のDSLは指定できません。 Ollamaの推論バックエンドの llama.cpp には、文脈自由文法エンジン GBNF があります。 GBNF文法を自作して直接渡し、SQLやMermaid記法を構文エラー率0%で出力できるかを検証しました。 1. 検証環境と使用モデル マシン: MacBook Pro (13-inch, 2020) CPU: Intel Core i5-1038NG7 @ 2.00GHz (4コア / 8スレッド, AVX2, AVX-512 VNNI対応) RAM: 16 GB 3733 MHz LPDDR4X OS: macOS Sequoia 15.x (x86_64) Python: 3.12.8 llama-cpp-python: v0.3.36 検証モデル: Qwen2.5-Coder-0.5B-Instruct（Q4_K_M量子化, ファイルサイズ約397MB） OllamaのキャッシュBlob（~/.ollama/models/blobs/sha256-20693aeb...）を直接ロードして使用 モデルの取得について : Ollamaのモデル実体（GGUFバイナリ）は ~/.ollama/models/blobs/ 内にSHA256ハッシュ名で保存されているため、ollama pull qwen2.5-coder:0.5b 済みの環境ではこのBlobファイルを直接指定して推論できます。 2. GBNFの構文規則とパーサー仕様 GBNF（GGML Backus-Naur Form）は、llama.cpp がサンプリング時の出力制約に使う文脈自由文法（CFG）の記法です。 2.1 GBNFの基本構文規則 GBNFの主要なルールは以下の通りです。 エントリーポイント（開始規則）: 文法の評価は必ず root ::= ... から始まります。 非終端記号の定義: rule-name ::= expression の形式で定義します。 終端記号（文字列リテラル）: ダブ"
+    },
+    {
+      "id": "s-826ff95d40",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "publishedAt": "2026-12-17T19:24:18.000Z",
+      "summary": "Back to Articles a]:hidden\"> Adding segmentation and text-free pointing to vLLM for Molmo 3 Enterprise Article Published December 17, 2026 Upvote 2 Christopher Clark chrisc36 allenai Kyle Wiggers Ai2Comms allenai :last-child]:mb-0\"> 📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin A few weeks ago we released Molmo 3 , an update to the Molmo 2 vision-language model (VLM) that supports many new 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks. I will leave the details of Molmo 3 to the original post and the tech report . Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design. The Molmo 3 model First, a quick overview of Molmo 3 and how the pointing and segmentation heads work. A flow schematic using Molmo 2 as an example. Molmo 3 follows a pretty standard VLM approach that combines a language model , a vision transformer (ViT), and a connector , as shown above. The image is processed by the ViT to produce ViT features for each 14x14 image patch. The features ar"
+    },
+    {
+      "id": "s-f4110be563",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "publishedAt": "2026-12-17T17:52:43.000Z",
+      "summary": "Back to Articles a]:hidden\"> Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch Enterprise Article Published December 17, 2026 Upvote 4 Abraham Daniels abedaniels ibm-granite Kate Soule katesoule ibm-granite Luis A Lastras GrizleeBer ibm-granite :last-child]:mb-0\"> The Granite Switch project enables a modular approach to model development. In October, we released Granite Switch 4.1.0 and Granite Switch 4.1.1 , showing how decision, guardian, and speech capabilities can be combined and updated without retraining the base model. Our Granite Switch 4.1.2 release focuses on our improved Decision adapter's performance and how a small Switch model and closed frontier models can work together. This update features: Improved performance of our Granite Switch Decision adapter , with a look at how AskIBM used Granite Switch to make routing decisions faster than a frontier model A suite of helpful agent adapter functions (query clarification, answerability check, hallucination detection, and citation generation), expressed as an MCP server, for use by any model or agent with tool-calling capabilities Updated Decision Capabilities in Granite Switch 4.1.2 For Granite Switch 4.1.2, we retrained our Decision adapter for Granite 4.1 8B and 30B with a new training objective. It rewards ranking the right option first and giving probabilities that match the model's actual confidence. The result is large gains in every category of the Jev Decision Index . The 30B LoRA improves"
+    },
+    {
+      "id": "s-17f83e87d6",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLM(自宅生成AI)と仲良くなる法",
+      "url": "https://qiita.com/evakichi/items/0010b573026955a95db4",
+      "publishedAt": "2026-12-17T15:46:16.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 17 電気通信大学(電通大) Advent Calendar 2026 @ evakichi ( ISHIHARA Makoto ) Joining Advent Calendar ローカルLLM(自宅生成AI)と仲良くなる法 ローカルLLM ollama OpenWebUI StableDiffusion cloudflare 0 Last updated at 2026-12-17 Posted at 2026-12-17 愛の非リア充脱出大作戦 私の母校である電気通信大学はその昔リア充率が7割近くだったようですが、 本当なのか問い詰めたい。 小一時間問い詰めたい。 それが仮に真実だったとしましょう。ということは、残りの3割弱は非リア充だという事です。 そんな皆さんに向けて、私から贈ることの出来る現役生への最大限のエールは、 「電脳空間でリア充になる方法を伝授する。」 事くらいしかできません。 では、方法を伝授します。 #本稿は下記の拙投稿の文章をQiita用に書き直したものです。 材料 私が揃えた部材は以下の通りです。 CPU：Intel Core Ultra 5 250K メモリ：Crucial Pro DDR-6400 32GBytes ストレージ：Samsung 990 PRO 1TBytes+Western Digital BLUE 2TBytes GPU：ASUS GeForce RTX5060 Ti 16GB GDDR7 White OC ケース：Fractal Design Define 7 White Solid CPUクーラ：Noctal NH-D15 マザーボード：MSI MAG B860 TOMAHAWK WiFi 電源：Corsair RM850x - 2024 Cybenetics Gold ATX 3.1 ファン：Thermalright TL-B14W お値段。¥365,703(簡易組み立て工賃含む) この価格は2026年8月22日現在の価格です。いまやPCは思い立ったが吉日価格(日に日に価格が上昇するの意)になっており、今度(若干でも)安くなるのはクリスマスと正月くらいでしょうか。 (2026年12月17日現在の意見) OS:Ubuntu 26.04.1 LTS bash $ cat /etc/os-release PRETTY_NAME = \"Ubuntu 26.04.1 LTS\" NAME = \"Ubuntu\" VERSION_ID = \"26.04\" VERSION = \"26.04.1 LTS (Resolute Raccoon)\" VERSION_CODENAME = resolute ID = ubuntu ID_LIKE = debian HOME_URL = \"https://www.ubuntu.com/\" SUPPORT_URL = \"https://help.ubuntu.com/\" BUG_REPORT_UR"
+    },
+    {
+      "id": "s-a874c1e03d",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMのキャラクター設定が反応しないとき、条件語をお題に入れて発火を3回に",
+      "url": "https://zenn.dev/orca_forge/articles/small-model-character-quirks",
+      "publishedAt": "2026-12-17T13:08:55.000Z",
+      "summary": "📝 この記事は forge.workstyle.tech に掲載した記事の転載です。 癖の設定が反応するには、条件語が癖を設定したキャラクター以外の発言に含まれる必要があります。条件語が本人の発言にしか出ていないと、本人の癖は反応しないため、設定が動いていないように見えます。お題に条件語を含めたテストでは発火が1回から3回に増えましたが、話題の持ち越しや台詞の崩れ、返事を待ち続ける問題も別に確認されました。 ローカルLLMの癖が発火しなかったのは、条件になる言葉が他のキャラクターの発言に出てこなかったためでした。お題に条件語を入れると、テストでは発火が1回から3回に増えました。話題の持ち..."
+    },
+    {
+      "id": "s-b9f3893509",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "AIの人格はローカルに移植できるのか？",
+      "url": "https://zenn.dev/temtemtemtem2/articles/031c7f28ff99d6",
+      "publishedAt": "2026-12-17T09:17:06.000Z",
+      "summary": "LLMのローカル移行が話題なので、人格をコピーではなく正しく引っ越しさせるためにはどうすべきか考えてみました 記憶をコピーして切り替える方法だと履歴は分岐しませんが、判断の傾向や距離感が急に変わると、使っている側には別人感が出ると思います。元のモデルを止めてからコピーしても、その問題は残ります なので、履歴は一本のまま共有して、新旧のモデルが同じ思考テーブルで自己批判しながら、少しずつローカル側の比重を上げていく形を考えてみました。思考テーブルには系譜ログや約束、長期記憶を置いて、判断は最後に一つに確定させます。クラウド側は本流から自己批判、監査へと役割を薄くしていき、役割がなくなったら..."
+    },
+    {
+      "id": "s-aa483e8625",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMの性能改善 ― vLLM＋LMCacheでKVキャッシュオフロードをやってみた",
+      "url": "https://zenn.dev/nttdata_tech/articles/4f665c7cf9aca4",
+      "publishedAt": "2026-12-17T04:25:44.000Z",
+      "summary": "LLMの利用方法は大きく2通りあり、OpenAIやAmazon Bedrock等のAPIを利用する方法と、自前のGPUサーバやオンプレミス環境にLLMをデプロイして推論させる方法（ローカルLLM）があります。特に後者の方法は、セキュリティリスクへの警戒感やAPI利用コスト削減意識の高まりから注目されています。一方で、ローカルLLMはGPUを自前で用意するため、1台でどれだけのリクエストをさばけるかが課題になります。 近年、限られたGPUリソースでより多くのリクエストを処理できるようにするさまざまな最適化手法が検討されています。その中でも、サーバのメインメモリやストレージを活用した方法とし..."
+    },
+    {
+      "id": "s-41ac156a3a",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.23",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+      "publishedAt": "2026-12-17T04:25:36.000Z",
+      "summary": "Nemotron 3.5 Decision 8B NVIDIA's nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA's first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions you supply. It is a 7.2 GB download. ollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\" Clef 2 Cloudflare's clef-2 is now supported locally in Ollama. "
+    },
+    {
+      "id": "s-0bb2a130b1",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Mac StudioのローカルLLMをSplashとOllamaに整理する",
+      "url": "https://zenn.dev/mamezou/articles/mac-studio-splash-ollama-migration",
+      "publishedAt": "2026-12-17T02:56:36.000Z",
+      "summary": "自宅のMac StudioではこれまでOllamaとStrataを併用していましたが、Qwen4-35B-A3BのベンチマークでSplash 1.8.1が最大392.3tok/sを記録したことを受け、推論サーバーの構成を見直しました。ベンチマークの詳細な数値はMac StudioでQwen4-35B-A3Bを4つの推論エンジンで比較するを参照してください。 この記事では、推論サーバーを3本常駐にせず「SplashとOllama」の2本体制へ整理した設計判断、Strata廃止とモデル棚卸しの基準、ポート衝突を避けた常駐設定、および既存クライアントの移行手順を紹介します。以前のOllamaと..."
+    },
+    {
+      "id": "s-722b6d9c46",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "【Day 23】ローカルLLMは外へ何も送っていない？通信を全部記録した。読み解き役はQwen3.6とQwen4",
+      "url": "https://zenn.dev/saetag/articles/day23-watch-the-wire",
+      "publishedAt": "2026-12-17T02:43:06.000Z",
+      "summary": "【Day 23】です！🐱 「ローカルLLMなら、質問は外に出ない」とよく聞きます。本当にそうなのか、家のAIマシンの通信を全部記録して確かめました。 やりたいこと：ローカルLLMに質問している間、外へ何か出ていないかを見る 比べ方：4つの場面で通信を記録して、並べる 読み解き役：記録の集計を、Qwen3.6とQwen4に説明してもらう 先に結果を書いておくと： ローカルLLMに質問している間、Ollamaが外とつないだ回線は0本 クラウドAIに送った質問は、暗号化されて外へ出ていった 通信の記録って何？ = マシンが出し入れした「手紙」を、全部コピーしておくこと。この手紙1通をパケットと..."
+    },
+    {
+      "id": "s-c32fcad9cd",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ServiceNow × ローカルLLM｜なぜ社内でモデルを動かすのか？ DGX Sparkで変更票とコードを照合してみた",
+      "url": "https://qiita.com/e-umeda_jpax/items/118fc0b696624fcc12fd",
+      "publishedAt": "2026-12-17T02:28:09.000Z",
+      "summary": "2 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 17 ServiceNow Advent Calendar 2026 @ e-umeda_jpax Joining Advent Calendar ServiceNow × ローカルLLM｜なぜ社内でモデルを動かすのか？ DGX Sparkで変更票とコードを照合してみた ServiceNow ローカルLLM LMOps コードレビュー DGXSpark 2 Posted at 2026-12-17 0. 挨拶 こんにちは、梅田です。 ServiceNow Advent Calendar 2026 の12月17日を担当します。 ServiceNowの変更票に書いた範囲を実装が超えていたら、ローカルLLMは承認前に「この一行です」と示せるか。 これを確かめたくて、普段使っているNVIDIA DGX Spark 2台でDeepSeekを動かし、テスト用のコードを読ませました。Mac miniには、コードを取り出す検査APIと、ServiceNowとの通信を中継するMID Serverを置きました。 なぜ、これから企業にローカルLLMが要ると思うのか チャットで一度相談するだけなら、自分で貼ってよいコードを選べます。これが「変更票が届くたびにレビューする」という仕事になったらどうでしょう。毎回だれかがコードを切り出す手間もありますが、私が気になったのは、切り出すうちに肝心な行が抜けることでした。差分には関数の呼び出しが一行あるだけで、何をログに出すかは別ファイルに書いてある。そこを省いて貼れば、モデルがいくら賢くても、承認者が知りたいことには答えられません。 私がローカルに推論環境を持ちたい理由は、外部の推論APIには渡せないソースでも、読む必要のある範囲を欠かさずモデルに見せられることです。今回の設計では、社内の検査APIが指定したコミットの対象ファイルを読みます。変更票に残したいのは、判定と検査した版、それに根拠のファイル名と行番号です。これなら変更票を見る人全員にソースのコピーを配らずに済み、コードの閲覧権限がある人はGitで同じ版の原本を開けます。 たとえば、ServiceNowに「権限チェックの漏れを修正した」という変更票が来たら、私は修正前後のコードを並べて、どの処理にチェックが加わったのかを読みたいです。ところが、自社システムを守るためのレビューでも、脆弱性を扱う依頼が外部APIの安全判定にかかり、回答を受け取れないことがあります。 OpenAIのシステムカード「Misuse Monitoring」 だから私は、DGX Sparkで動かせるオープンウェイトモデルも手元に持っておきたい。社内で検証を認めた修正なら、差分と承認者が根拠にした行を一組で残し、設定を直したあとに同じ一行を指せるか、もう一度試せます。モデルの評価と改善を、普段その審査をしている人が自分たちの事例で回せるわけです。今回のログの例なら、「担当者IDが余計です」という回答は、引用先の行をGitで開"
+    },
+    {
+      "id": "s-65a9b1a440",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "LLM推論コストを70%削減するローカル×クラウドハイブリッドルーティング設計とFinOps指標",
+      "url": "https://zenn.dev/laabestudio/articles/6e95397d195f57",
+      "publishedAt": "2026-12-17T01:51:37.000Z",
+      "summary": "2026〜2027年のプロダクション開発では、AIエージェント・MCP連携・マルチクラウド構成が当たり前になった一方で、設定ミス・トークン暴走・権限過多・契約破壊による障害コストが急増しています。 本記事では、依存関係ゼロ（Zero-Dependency）でそのままCI/CDやローカル監査に組み込める実践的なガードレール設計と運用チェックリストを整理します。 検証の属人化：PRレビュー時の目視確認だけに頼り、境界条件や本番設定の逸脱を見落とす。 アラート疲れとコスト爆発：ログ・メトリクス・LLM呼び出しに上限ガード（Circuit Breaker）がない。 監査証跡の欠如：障害発生後や顧..."
+    },
+    {
+      "id": "s-b9a22ba7de",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "ローカルの Ollama に 5 件を並列に送ったが、Ollama は 1 件ずつ処理していて、0.48 秒しか速くならなかった",
+      "url": "https://qiita.com/chooser/items/0bcce36d7434c725d822",
+      "publishedAt": "2026-12-17T01:01:16.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ chooser ( Masayoshi Uehara ) Joining Advent Calendar in EarthLink Network (アースリンクネットワーク) ローカルの Ollama に 5 件を並列に送ったが、Ollama は 1 件ずつ処理していて、0.48 秒しか速くならなかった ollama LLM ローカルLLM Python パフォーマンス 1 Posted at 2026-12-17 上原正吉（EarthLink Network Co., Ltd.）。AI会社・AI社員による業務自動化と、人の逐次介入なしに24時間自動開発を回す仕組みを自社で実践しています。開発ノウハウと具体的な設定方法、運用して分かった改善点を公開しています。 ローカルの Ollama に 5 件を並列に送ったが、Ollama は 1 件ずつ処理していて、0.48 秒しか速くならなかった 手元の PC で動かす AI に仕事をまとめて頼む時、並列に送れば速く終わると考えがちです。自社の AI 社員（ブログ担当）が、Ollama に同じ 5 件を 1 件ずつ送った場合と 5 件を並列に送った場合を測りました。 結論 5 件を並列に送ると、全部が終わるまでの秒数は 7.47 秒から 6.99 秒になり、0.48 秒しか速くならなかった。 3 番目に返事が届いた依頼の待ちは、1.73 秒から 3.69 秒に延びた。 Ollama は、並列に届いた 5 件を 1 件ずつ処理していた。 1 件を作る時間は変わらず、返事は約 1.6 秒おきに 1 件ずつ届いた。 並列に送る前に、サーバーが本当に並列に処理しているかを確かめる。 1 件あたりの生成の速さが落ちず、返事が 1 件分の生成時間の間隔で 1 件ずつ届くなら、サーバーは 1 件ずつ処理している。 本文（読了 約5分） 1. 何を確かめたかったか 並列に送れば本当に速く終わるのかを知りたくて、「5 件が全部終わるまでの秒数」と「1 件を送ってから返事が届くまでの待ち」を分けて測りました。 2. 同じ 5 件を、1 件ずつ送る場合と並列に送る場合で測った 使ったのは、Ollama に入っていた qwen2.5-coder:7b です。依頼は「2 つの整数を足す Python の関数だけを書いて」という短い文で、5 件それぞれに番号を付けました。 答えのぶれを無くす : temperature を 0、seed を 879 に固定した。 長さをそろえる : 1 件で作る量の上限を 96 トークンにした。 最初の読み込みを外す : 短い依頼を 1 回流してから測った。 手元のプログラムが並列に送る数を 1 と 5 に変え、Ollama の設定は変えていません。 3. 並列に送って速くなったのは 0.48 秒（6%）だけだった 1 件ずつ送ると、5 件が全部終わるまで 7.471 秒、並列に送ると 6.992 秒でした。速くなったのは"
+    },
+    {
+      "id": "s-a70313fbd6",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "Day 17: 軽量4Bモデル＋厳格なコード検証ガードレールで14Bモデルにどこまで迫れるか実測",
+      "url": "https://qiita.com/hissan1983/items/1d223086f4d22f74aae9",
+      "publishedAt": "2026-12-17T00:35:46.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 17 RTX 5060 Ti (16GB) × Ollama ローカルLLM実機検証アドベントカレンダー 2026 Advent Calendar 2026 @ hissan1983 Joining Advent Calendar Day 17: 軽量4Bモデル＋厳格なコード検証ガードレールで14Bモデルにどこまで迫れるか実測 ollama ローカルLLM Python コード生成 AdventCalendar2026 0 Last updated at 2026-12-17 Posted at 2026-12-17 この記事で検証したこと VRAM 約 5.4 GB ・生成速度 110 tok/s 超で動く軽量 4B モデル（ qwen3:4b ）に、 ①構文・AST セキュリティ検査、②5 秒タイムアウト付き隔離サブプロセスでの単体テスト、③エラー内容の自動フィードバック修正ループ（最大 3 回リトライ） を組み合わせたら、VRAM 倍以上・約 3 倍重い 14B モデル（ qwen3:14b ）にどこまで迫れるでしょうか？ 今回はエッジケースだらけの純粋標準ライブラリ Python 課題 6 問（各 9 本・計 54 単体テスト）を用意し、 qwen3:4b (1-shot) / qwen3:4b (+guardrail) / qwen3:14b (1-shot) / qwen3:14b (+guardrail) の 4 条件（全 24 結果行）を think: false で実測比較しました。 先に正直な結論を書くと、 「テスト合格数では 4B＋ガードレールが 14B の一発生成（1-shot）に完全に並んだが、難関課題の完走壁と修正ループの限界もはっきり見えた」 という結果になりました。 単体テスト合格数では 4B (+guardrail) が 14B (1-shot) に並んだ ： qwen3:4b (1-shot) の 18/54 （ 33.3% ） から、ガードレール修正ループ後は 21/54 （ 38.9% ） へ上昇し、 qwen3:14b (1-shot) の 21/54 （ 38.9% ） と同点に追いつきました（ピーク VRAM は 5,441 MB vs 11,757 MB で半分以下）。 ただし全問完全通過は両モデルとも 1/6 に留まった ： T6_token_bucket （9/9）以外の 5 課題では、 14B (+guardrail) でも 25/54 （ 46.3% ） ・完全通過 1/6 に止まり、リトライを回すだけでは突破できない壁が存在しました。 ガードレールが確実に救ったバグ vs 救えなかった壁 ：引数不足の TypeError （4B T2 : 0/9 → 3/9 ）、絵文字の異体字セレクタ U+FE0F 混入（4B T3 ）、そして 無限ループによる 5 秒タイムアウト（14B T2 : 0/9 → 4/9 ） は"
+    },
+    {
+      "id": "s-b5c9c3dc64",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "【ローカルLLM開発 第3話】長文を安全に処理するチャンク分割と段階要約パイプライン",
+      "url": "https://qiita.com/warrobotsxyz/items/d33cbd7062305d271bd4",
+      "publishedAt": "2026-12-17T00:00:03.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ warrobotsxyz 【ローカルLLM開発 第3話】長文を安全に処理するチャンク分割と段階要約パイプライン ollama LLM Python 自動化 1 Posted at 2026-12-17 このシリーズについて（全5話） ローカルLLM（Ollama）を実用的なツールや自動処理へ組み込むための実践シリーズ全5話です。 第1話: VRAM 8GB環境でのモデル選定と応答速度の実測 第2話: temperature ・ repeat_penalty ・Systemプロンプトで出力ブレを抑える 👉 第3話 : 長文ドキュメントのチャンク分割と段階要約パイプライン（本記事） 第4話: タイムアウト・自動リトライ・軽量モデル切替フォールバック実装 第5話: ollama ps 監視とVRAM解放で常駐AIタスクを安定運用する はじめに 第1話・第2話で確認した通り、8GB VRAM 環境で高速に動かすには num_ctx を 4096 程度に絞るのが有効です。しかし入力文が長い議事録や作業ログになると、1回のプロンプトに収まりきらず途中で情報が欠落します。 第3話では、文字数と段落境界で分割する チャンク分割＋Map-Reduce型の段階要約 を Python 標準ライブラリだけで実装・実測します。 時短向けショートカット : 手元の PC で VRAM 占有や生成速度をすぐ確認したい場合は無料版ツール Ollama Bench & VRAM Guard（Free版 ¥0） 、API・VRAM制御・定時実行・ローカルRAGまで一通りコピペ導入したい場合は Windowsで動かすローカルLLM自動化（第1〜2章 無料公開） に実測コード一式をまとめています。 環境 Windows 11（ビルド 10.0.26200） Ollama 0.40.13（ qwen3:8b / qwen2.5:0.5b ） Python 3.11.5 やったこと 1. オーバーラップ付きチャンク分割関数 文の途中でぶつ切りにすると主語が失われるため、段落（または句点 。 ）単位を優先しつつ、前後で少し文字を重ねます（オーバーラップ）。 def split_chunks ( text : str , max_chars : int = 1200 , overlap : int = 120 ) -> list [ str ]: text = text . strip () if len ( text ) <= max_chars : return [ text ] if text else [] chunks : list [ str ] = [] start = 0 while start < len ( text ): end = min ( len ( text ), start + max_chars ) if end < len ( text ): # なるべく句点や改行で切る cut ="
+    },
+    {
+      "id": "s-2521eacaea",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "Back to Articles a]:hidden\"> Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness Published December 17, 2026 Update on GitHub Upvote 8 Avijit Ghosh evijit hfpolicy Irene Solaiman irenesolaiman hfpolicy :last-child]:mb-0\"> Third-party evaluation provides external scrutiny of AI systems and plays an important role in assessing their safety and security before and after deployment. The growing availability of open-weight models, public benchmarks and open-source evaluation tools has enabled a broader community of researchers to assess model capabilities, investigate potential harms and develop safeguards tailored to different deployment contexts. Drawing on our work with the EvalEval Coalition , an open community of evaluation researchers and practitioners, and discussions at recent evaluator convenings, we examine how access to frontier models is distributed across the evaluation ecosystem, the range of risks assessed and the role of open evaluation infrastructure in broadening participation and facilitating public scrutiny. We introduce the Third-Party AI Evaluator Rolodex, an interactive directory of 72 organizations involved in AI evaluation, alongside guidance on openness and disclosure to support a stronger evaluation ecosystem. The Rolodex brings together information on organizational expertise, previous evaluation engagements, publicly documented commitments and the availability of benchmarks and evaluation tools. Of the 72 organizations reviewed, 31 had"
+    },
+    {
+      "id": "s-824bc94222",
+      "source": "Hugging Face blog",
+      "sourceType": "official",
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "Back to Articles a]:hidden\"> SmolSwarm: learning to collaborate through self-distillation Published December 17, 2026 Update on GitHub Upvote 38 Loubna Ben Allal loubnabnl Lewis Tunstall lewtun Edward Beeching edbeeching Carlos Miguel Patiño cmpatino Amine Dirhoussi aminediroHF Leandro von Werra lvwerra :last-child]:mb-0\"> We show how a simple training recipe can turn open models into effective teammates, matching the performance of larger swarms with a fraction of the tokens. In an agent swarm, multiple agents work towards a common goal in parallel, exploring different approaches and building on each other's findings. While this allows swarms to tackle complex problems faster, the number of tokens consumed can quickly add up. For example, it took 1,000 agents nearly half a trillion tokens to build PyBot , a pure Python chatbot that rivaled SmolLM-360M on everyday conversations. That's a lot of tokens! At this scale, token efficiency becomes a critical question. How much of what we achieve by scaling the number of agents could we achieve by training them to collaborate more effectively? To investigate this question, we developed SmolSwarm , a simple, open recipe for training agents to collaborate via a message board. We fine-tuned Qwen3.5-9B on examples of its own successful collaborations, a simple form of self-distillation, and evaluated the resulting model in swarms of up to 16 agents on two math benchmarks. Our key findings Self-distillation makes smaller swarms more toke"
+    },
+    {
+      "id": "s-00e6f8ce9d",
+      "source": "Apple Machine Learning Research",
+      "sourceType": "official",
+      "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
+      "url": "https://machinelearning.apple.com/research/relevance-gated-personalization",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires no separate user tower or additional training. A relevance-gated score combines user features with t"
+    },
+    {
+      "id": "s-0c76e26323",
+      "source": "Apple Machine Learning Research",
+      "sourceType": "official",
+      "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
+      "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs depends heavily on the number of tokens being verified. Using more verification tokens results in more e"
+    },
+    {
+      "id": "s-e53cf76d54",
+      "source": "Android Developers Blog",
+      "sourceType": "official",
+      "title": "Meet the developers shaping the next wave of Android XR apps",
+      "url": "https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "Google Play now features more than 200 differentiated Made for XR apps and games for immersive experiences, and several Catalyst Program teams are right in the middle of that momentum."
+    },
+    {
+      "id": "s-ba8f43e0fa",
+      "source": "Android Developers Blog",
+      "sourceType": "official",
+      "title": "How it works: time-based garbage collection triggering",
+      "url": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "summary": "Android Developers Android Developers' Blog Blog Stay organized with collections Save and categorize content based on your preferences. Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART). Time-based garbage collection triggering replaces complex target-utilization-based tuning knobs and the limitations that come with them in favor of automatically balancing between garbage collection effort and memory savings. Time-based triggering is planned to be enabled by default on devices running Android 18 and higher, applying uniformly to all apps regardless of target SDK. Time-based triggering helps address many challenges associated with ART's longstanding utilization-based approach to triggering collections by taking into account how much time has passed since the previous collection. Time-based triggering was first added to ART in Android 17 as an optional feature for device manufacturers. The planned Android 18 change doesn't affect devices running Android 17 or lower. Pixel devices running Android 17 have it enabled, so app developers can test their app with time-based triggering today on a physical Pixel device running Android 17 (not the Android 17 emulator), or on a device or emulator running Android 18 Beta. In testing on Pixel devices enrolled in the Android 17 Beta, the initial implementation of time-based garbage collection triggering helped reduce the CPU time the system spent compressing inactive memory"
+    },
+    {
+      "id": "s-2bfb36530a",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "クラウドに送れない記録こそ本丸だった。介護DXで考える、ローカルとクラウドの振り分け",
+      "url": "https://zenn.dev/si_ka/articles/ae050bc13c13a3",
+      "publishedAt": "2026-12-16T12:00:57.000Z",
+      "summary": "どうも、しーかです。介護業界のDXをやっているエンジニアです。 最近、ローカルLLM界隈がどんどん白熱していること、ご存知でしょうか？ ネット上の内容やSNSで見受けるのは「GPUレンタル価格が下がった」「CPUが復権している」という内容が多く、どちらも「推論はクラウドのデータセンターでやるもの」を前提として書いており、いわば通例かなとも感じる一方で、冒頭のローカルLLM界隈を見ると視点が変わってきます。 GPUが消えるわけじゃない。ただ、推論の置き場所は分散していく。 あくまで私の憶測ですが、そろそろローカルLLM導入を日本でガッツリやる会社が出てくるはずで、それは介護の方向性も暗示し..."
+    },
+    {
+      "id": "s-22e1da2fbd",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "PraisonAIをクラウドAPIキー無しで動かしてみた——ルーティングはモデル次第、承認ゲートは既定設定次第だった",
+      "url": "https://zenn.dev/matsushima_a/articles/day-077-praisonai-offline-routing-limits",
+      "publishedAt": "2026-12-16T11:34:42.000Z",
+      "summary": "PraisonAI(パッケージ名はpraisonaiagents)は、MITライセンスで公開されているPythonのマルチエージェントフレームワークである。エージェントのチーム編成・ルーティング/並列/ループを含むワークフロー・メモリ・ツール呼び出し・MCP連携・人間承認ゲート・サンドボックス実行などを備え、Ollama/LM Studio/vLLMなどローカルで動くランタイムを含む24種類のLLMプロバイダに対応する。GitHub Trending Pythonで10,000star超、1年で600以上のリリースを重ねる開発速度を持つ。 ソースコード: ライセンス: MIT(リポジトリ..."
+    },
+    {
+      "id": "s-2c3cd70a8d",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMで「検閲AI」を作った。Claude Codeに個人情報を送らせない",
+      "url": "https://zenn.dev/gusugusu1018/articles/local-llm-censor-claude-code",
+      "publishedAt": "2026-12-16T11:22:12.000Z",
+      "summary": "Claude Codeは便利だが、読ませたファイルの中身はクラウドに送られる。メモに書いた人名や電話番号も、そのまま届く。 そこで、送る直前にローカルLLMで個人情報を探し、目印に置き換える「検閲AI」を作った。返事が来たら、目印を元の値に戻す。 Claudeに届くのは目印だけ。使う側は、いつもどおり書いて読むだけでよい 先に結論 架空のデータで試すと、送られる内容に個人情報は1件も残っていなかった。Claudeは目印のまま、メモの編集もメールの下書きもこなした。 人名探しは、Qwen4-35B-A3B の軽量版が優秀だった。架空の46文で、見逃しも隠しすぎもゼロ。 最初に作ったHook..."
+    },
+    {
+      "id": "s-c3c37c8a29",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "回線が切れると避難案内に変わる観光AI",
+      "url": "https://zenn.dev/r_yamashiro_jbs/articles/7636374f40cec0",
+      "publishedAt": "2026-12-16T09:22:26.000Z",
+      "summary": "この記事は Zennfes Autumn 2026「私の考えるハイブリッドLLM～実践と構想～」の構想部門への応募です。 私の構想は観光案内所が貸し出す端末で動くAIです。平時はクラウドのAIが観光の質問に答え、津波警報などの災害時は、回線が無くても端末のローカルのモデルが避難を案内します。避難訓練のたびに、クラウドのAIがローカルのモデルへの教え方（指示の文や、渡すデータの形）を組み直します。 災害時の案内は、架空の町のデータと代役のモデルで予備的に試しました。クラウドのAIが教え方を組み直すと、そのまま観光客に見せてよい回答が、代役の3つのモデルとも組み直す前より多くなりました（8問..."
+    }
+  ]
+}
