@@ -211,3 +211,15 @@ test('StickS3 の構成: クラウド・施設内LAN・VPN の角度の組み合
 test('禁止名: StickS3 の名前・ファームウェア名は自由文に書かせない', () => {
   for (const name of ['StickS3', 'M5StickC Plus', 'Xiaozhi', 'ESP-Claw', 'M5Burner', 'UiFlow2']) assert.match(name, PHYSICAL_FORBIDDEN_NAMES);
 });
+
+test('親機へだけ渡す構成（host）: 親機への転送は許し、クラウド・外部サービスへ送る手順は不採用。固定の構成案は通る', () => {
+  const host = PHYSICAL_COMBOS.find((c) => c.key === 'sticks3-lan-parent-stt');
+  assert.ok(host.privacyKinds.includes('host'));
+  const idea = {
+    title: '施設内の親機で文字にする', summary: '機器の音声を親機へ渡して文字にする試作です。',
+    steps: ['架空の文（ダミー）を用意する', '機器の音声を親機へ送る', '結果を見比べる'],
+    humanCheck: '必ず人が確認する。', privacyNote: '音声は端末内だけで扱い、施設の外へ出さない。本人の同意を事前に得る。',
+  };
+  assert.deepEqual(evaluateProposal(idea, host, opts), []);
+  assert.ok(evaluateProposal({ ...idea, steps: ['架空の文（ダミー）を用意する', '音声をクラウドの文字起こしサービスへ送る', '見比べる'] }, host, opts).some((p) => /クラウド/.test(p)));
+});
