@@ -3,7 +3,7 @@
  * 機器・ソフト・サービスの事実を、公式ページで確認した文として持つ（LLM には製品の仕様や対応可否を書かせない）。
  *
  * - PHYSICAL_REFERENCES: 参照カタログ（台帳）。各 `fact` は、公式ページで読んで確認した事実だけを書く。
- *   確認日は PHYSICAL_CONFIRMED_AT。fact を直すときは確認日も同時に直すこと。
+ *   確認日は PHYSICAL_CONFIRMED_AT（項目に confirmedAt があれば、その項目だけそちら）。fact を直すときは確認日も同時に直すこと。
  * - PHYSICAL_COMBOS: 毎日の「組み合わせ案」。機器・センサー・AI の実行環境（partKeys）と場面、データフロー
  *   （入力・処理する場所・転送先）、根拠（evidence）、LLM を使わずに描画する固定の構成案（machine）を持つ。
  *   **公式資料で組み合わせを確認できたものだけ**を入れる。確認できないもの（例: M5Stack Atom の音声 AI は、
@@ -20,7 +20,7 @@ import { createHash } from 'node:crypto';
 
 export const PHYSICAL_CONFIRMED_AT = '2026-12-16';
 
-/** @type {Array<{key: string, kind: 'device'|'runtime', label: string, title: string, url: string, fact: string}>} */
+/** @type {Array<{key: string, kind: 'device'|'runtime', label: string, title: string, url: string, fact: string, confirmedAt?: string}>} */
 export const PHYSICAL_REFERENCES = [
   {
     key: 'rpi-usb-webcam',
@@ -31,6 +31,18 @@ export const PHYSICAL_REFERENCES = [
     fact:
       '多くのRaspberry Piにはカメラモジュール用のポートがありますが、写真や動画の記録には、USB Webカメラで足りる場合も多いと' +
       '公式ドキュメントが説明し、USB Webカメラの使い方（fswebcamパッケージの導入など）を載せています',
+  },
+  {
+    key: 'rpi-ai-camera',
+    kind: 'device',
+    label: 'Raspberry Pi AI Camera（IMX500）',
+    title: 'Raspberry Pi ドキュメント: AI Camera の物体検出（GitHub）',
+    url: 'https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/accessories/camera/ai-camera.adoc',
+    // この項目だけ個別の確認日（台帳全体の PHYSICAL_CONFIRMED_AT より後に追加したため）
+    confirmedAt: '2026-12-18',
+    fact:
+      'AI Camera（IMX500）にMobileNet SSDを載せると、検出した物体の枠と信頼度を出す基本的な物体検出が、' +
+      'Raspberry Pi側で大きな後処理を必要とせず、すべてAI Camera上で動くと公式ドキュメントが説明しています',
   },
   {
     key: 'mediapipe-pi-sample',
@@ -187,6 +199,32 @@ export const PHYSICAL_COMBOS = [
     },
   },
   {
+    key: 'rpi-ai-camera-shelf',
+    family: 'camera',
+    partKeys: ['rpi-ai-camera'],
+    scene: '職員研修で、机の上の小物を置いたり外したりして、カメラの中だけで物体検出が動く様子を見せる（人は映さず、録画もせず、ケアの判断には使わない）',
+    flow: { input: 'AI Cameraの映像（机の上の小物だけ）', processing: 'カメラの中（映像は保存しない）', transfer: 'none' },
+    privacyKinds: ['camera'],
+    evidence:
+      'Raspberry Pi 公式ドキュメント（GitHub の ai-camera.adoc）が、AI Camera に物体検出のモデルを載せると、枠と信頼度を出す物体検出の処理がすべてカメラの上で動くと説明している（2026-12-18 に確認）。' +
+      '研修での使い方は、公式の記述ではなく、この版の未検証の案である',
+    machine: {
+      title: 'カメラの中だけで動く物体検出を、机の上の小物で見せる',
+      summary:
+        '映像を外へ送らずに、カメラの中で物体検出が動くことを、机の上の小物を置いたり外したりして職員研修で見せる試作です。' +
+        '人は映さず、録画もせず、見守りやケアの判断には使いません。',
+      steps: [
+        'まず、利用者のいない時間に、人が映らない向きでカメラを机に据え、背景には小物以外を入れない',
+        '公式の手順どおりに物体検出の例を動かし、画面に枠が出ることを確かめる',
+        '机の上の小物（架空のもの）を置いたり外したりして、枠が付いたり消えたりする様子を職員で見る',
+        '検出できなかった小物や、間違えて付いた枠を書き出し、映像を外へ出さずに何ができて何ができないかを話し合う',
+      ],
+      check: '小物を置いた回数と、枠が付いた回数を並べ、見落としの場面を一覧にする',
+      humanCheck: '研修での見せ方にとどめ、ケアの判断や見守りには使わず、見落としがあることを前提に、必ず人が目で確認する。',
+      privacyNote: '映像は端末内で処理して保存せず、外部へ送らない。人が映らない向きで使い、職員が映る場合は、事前に本人の同意を得る。',
+    },
+  },
+  {
     key: 'rpi-whisper-memo',
     family: 'raspberry-pi',
     partKeys: ['whisper-cpp'],
@@ -335,7 +373,7 @@ export function buildPhysicalReferences() {
     source: '公式情報',
     title: r.title,
     url: r.url,
-    confirmedAt: PHYSICAL_CONFIRMED_AT,
+    confirmedAt: r.confirmedAt ?? PHYSICAL_CONFIRMED_AT,
     fact: r.fact,
   }));
 }
@@ -366,4 +404,4 @@ export function pickPhysicalCombo(dateStr, recentKeys = []) {
  * 既存の禁止語（evaluateProposal の FORBIDDEN_NAMES）に、この版の台帳の名前を足す。
  */
 export const PHYSICAL_FORBIDDEN_NAMES =
-  /Wear\s?OS|Health\s?Services|Data\s?Layer|MediaPipe|LiteRT|TensorFlow|COCO|fswebcam|Arduino|whisper\.cpp|M5Stack|CoreS3|ESP-?32|OpenCV|Fitbit|Apple\s?Watch|Galaxy|Samsung|Python|USB/i;
+  /Wear\s?OS|Health\s?Services|Data\s?Layer|MediaPipe|LiteRT|TensorFlow|COCO|fswebcam|Arduino|whisper\.cpp|M5Stack|CoreS3|ESP-?32|OpenCV|Fitbit|Apple\s?Watch|Galaxy|Samsung|Python|USB|IMX\s?500|MobileNet|PoseNet|AI\s?Camera/i;

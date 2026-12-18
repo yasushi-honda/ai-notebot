@@ -37,7 +37,9 @@ test('台帳の id: 脚注の形式 s-<hex> で、ローカルAI版の台帳 id 
   for (const r of refs) {
     assert.match(r.id, /^s-[0-9a-f]{10}$/);
     assert.equal(r.id, physicalReferenceId(r.key));
-    assert.equal(r.confirmedAt, PHYSICAL_CONFIRMED_AT);
+    const own = PHYSICAL_REFERENCES.find((x) => x.key === r.key).confirmedAt;
+    if (own) assert.match(own, /^\d{4}-\d{2}-\d{2}$/, r.key);
+    assert.equal(r.confirmedAt, own ?? PHYSICAL_CONFIRMED_AT);
   }
   assert.equal(new Set(refs.map((r) => r.id)).size, refs.length);
   assert.notEqual(physicalReferenceId('whisper-cpp'), referenceId('whisper-cpp'));
@@ -163,4 +165,25 @@ test('提案の検査: クラウドへ送る構成（Atom Voice）は、転送�
   // 「端末内」と書いても、クラウドに送られることを書かなければ不採用（端末内で完結するように読ませない）
   assert.ok(evaluateProposal({ ...idea, privacyNote: '端末内で扱う。本人の同意を事前に得る。' }, cloud, opts).some((p) => /クラウド/.test(p) && /同意/.test(p)));
   assert.ok(evaluateProposal({ ...idea, privacyNote: '音声はクラウドに送られる。' }, cloud, opts).length > 0);
+});
+
+test('AI Camera の構成: 台帳の事実（GitHub の公式資料）に基づき、映像を端末の外へ出さない camera 系の組み合わせがある', () => {
+  const ref = PHYSICAL_REFERENCES.find((r) => r.key === 'rpi-ai-camera');
+  assert.ok(ref, '台帳に rpi-ai-camera がある');
+  assert.match(ref.url, /^https:\/\/github\.com\/raspberrypi\/documentation\/blob\/.+ai-camera\.adoc/);
+  const combo = PHYSICAL_COMBOS.find((c) => c.key === 'rpi-ai-camera-shelf');
+  assert.ok(combo, '組み合わせ rpi-ai-camera-shelf がある');
+  assert.equal(combo.family, 'camera');
+  assert.ok(combo.partKeys.includes('rpi-ai-camera'));
+  assert.equal(combo.flow.transfer, 'none');
+  assert.deepEqual(combo.privacyKinds, ['camera']);
+  // 人は映さない・録画しない・ケアの判断に使わない（研修案は公式の事実ではなく、未検証の試作として書く）
+  const text = JSON.stringify(combo.machine);
+  assert.match(combo.machine.privacyNote, /保存せず/);
+  assert.match(combo.machine.humanCheck, /判断/);
+  assert.ok(!/(利用者の映像|録画して)/.test(text.replace(/利用者の映像は使わない/g, '')), '利用者の映像や録画を前提にしない');
+});
+
+test('禁止名: AI Camera の部品名（IMX500・MobileNet・PoseNet）は自由文に書かせない（名前と事実は台帳から出す）', () => {
+  for (const name of ['IMX500', 'MobileNet SSD', 'PoseNet']) assert.match(name, PHYSICAL_FORBIDDEN_NAMES);
 });
