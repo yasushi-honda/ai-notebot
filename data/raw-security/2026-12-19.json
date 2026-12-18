@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-19",
+  "collectedAt": "2026-12-18T22:01:25.655Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-43f92c0cf6",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "publishedAt": "2026-12-18T21:11:31.000Z",
+      "summary": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]"
+    },
+    {
+      "id": "s-afe857d90e",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "publishedAt": "2026-12-18T20:12:09.000Z",
+      "summary": "Polish energy giants hit by cyberattacks disrupting gas station sales By Bill Toulas December 18, 2026 03:12 PM 0 Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. According to a government spokesperson, both incidents are serious and have triggered state-backed crisis management responses. At this time, there is no evidence of a connection between the two attacks. Orlen is Central and Eastern Europe's largest integrated energy group, operating across oil and gas extraction, refining, petrochemicals, electricity generation, and fuel retail. It operates seven refineries and 3,500 fuel stations across seven countries, and has an annual revenue of $71.2 billion. Yesterday, the company announced that its infrastructure had been targeted by &ldquo;a serious cyberattack,&rdquo; and while its refineries and energy facilities continued to operate, card payments at Orlen fuel stations suffered disruptions. Roughly eight hours later, the company announced that it resumed fuel distribution at its depots, while the restoration of all electronic systems is expected to be gradual. Limited impact on Orlen fuel stations and wholesale fuel orders processing and distribution has also been reported in the Czech Republic and Lithuania. Polish Energy Minister Mi&#322;osz Motyka stated that Orlen had pointed to Russia as the likely perpetrator, but no definitive attribution has been made. Polish media also report"
+    },
+    {
+      "id": "s-a7160b5a42",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Side-channel attack could leak 1Password vault data to any site",
+      "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+      "publishedAt": "2026-12-18T19:54:51.000Z",
+      "summary": "A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. [...]"
+    },
+    {
+      "id": "s-842f889b3c",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Italy passes social media bill for young teens, joining wave of countries banning access",
+      "url": "https://therecord.media/italy-social-media-ban-children",
+      "publishedAt": "2026-12-18T18:32:00.000Z",
+      "summary": "Italy's proposed law for social media use by children sets the bar at 13 years or younger. It would join Turkey, Australia, Indonesia and Malaysia in enacting a ban."
+    },
+    {
+      "id": "s-3f7cfb7c7d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "publishedAt": "2026-12-18T17:45:31.000Z",
+      "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps an embedded Rust agent into memory,\" Elastic Security Labs researchers Daniel Stepanic and Jia"
+    },
+    {
+      "id": "s-76687b0fff",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "publishedAt": "2026-12-18T17:44:35.000Z",
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and"
+    },
+    {
+      "id": "s-92642746f4",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "publishedAt": "2026-12-18T15:22:00.000Z",
+      "summary": "The Information Commission, Britain’s data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271 — an “easily exploitable” vulnerability in Oracle’s WebLogic server first disclosed in 2017."
+    },
+    {
+      "id": "s-cd999295a3",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+      "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+      "publishedAt": "2026-12-18T15:21:00.000Z",
+      "summary": "Orlen, which runs thousands of gas stations across Europe, reported a widely disruptive cyberattack. Tauron, a major Polish energy supplier, said it was investigating a data breach."
+    },
+    {
+      "id": "s-9465fc4f3f",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Chatbots Are Your Frontline and Your Biggest Risk",
+      "url": "https://www.bleepingcomputer.com/news/security/chatbots-are-your-frontline-and-your-biggest-risk/",
+      "publishedAt": "2026-12-18T15:00:10.000Z",
+      "summary": "AI chatbots can violate company policies, disclose sensitive information, and create regulatory risks even when interacting with well-intentioned users. Anaconda explains why organizations need automated security testing and continuously updated guardrails to govern chatbot behavior. [...]"
+    },
+    {
+      "id": "s-69d1ad9b56",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "In Other News: Deloitte Breach Affects 390k, Google’s Gemini Titanium, Record Crypto Theft",
+      "url": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
+      "publishedAt": "2026-12-18T14:36:17.000Z",
+      "summary": "Noteworthy stories that might have slipped under the radar: NemesIIS worm, Barnes & Noble cybersecurity incident, critical VMware Kubernetes flaw. The post In Other News: Deloitte Breach Affects 390k, Google’s Gemini Titanium, Record Crypto Theft appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-6fa9fc9d3f",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Fake Job Interview Led to 1Password Data Breach",
+      "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+      "publishedAt": "2026-12-18T14:31:09.000Z",
+      "summary": "A threat actor targeted a 1Password developer, stole their GitHub CLI OAuth token, and used it to download data and push malicious code. The post Fake Job Interview Led to 1Password Data Breach appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-f0c924e34c",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "FBI warns of fake ‘CITA Lab’ company operating as North Korean front for blockchain attacks",
+      "url": "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front",
+      "publishedAt": "2026-12-18T14:20:00.000Z",
+      "summary": "In an alert published on Thursday evening, the FBI said North Korean hacking group TraderTraitor has used CITA Lab to “lure targets into fraudulent employment interviews and ‘code review tests’ that surreptitiously installed malware on victims' computers” since July."
+    },
+    {
+      "id": "s-8d815507bf",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「コナミスタイル」、登録者や配送先が流出した可能性",
+      "url": "https://www.security-next.com/194414",
+      "publishedAt": "2026-12-18T13:58:35.000Z",
+      "summary": "「コナミスタイル」、登録者や配送先が流出した可能性 コナミデジタルエンタテインメントが運営する通信販売サイト「コナミスタイル」が不正アクセスを受け、顧客の個人情報が流出した可能性があることがわかった。 同社によれば、2026年12月16日、同サイトが第三者による侵害を受けたもの。外部からのアクセスを遮断し、サービスを停止した。原因と影響範囲の調査を進めている。 2003年7月24日から2026年12月16日までに同サイトへ登録した顧客の個人情報最大約224万件が流出した可能性がある。氏名、住所、電話番号、生年月日、メールアドレス、購入履歴、ログインIDなどが含まれる。 また登録者情報と重複している可能性があるが、同時期に指定された配送先の氏名や住所、電話番号などのべ最大約600万件も流出のおそれがあるという。 同社では、12月17日に個人情報保護委員会へ報告。対象となる顧客には、メールで案内するとしている。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-2e0206c120",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "米当局、悪用カタログに脆弱性3件を追加 - PingAMやDrupalなど",
+      "url": "https://www.security-next.com/194458",
+      "publishedAt": "2026-12-18T13:55:05.000Z",
+      "summary": "米当局、悪用カタログに脆弱性3件を追加 - PingAMやDrupalなど 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、現地時間2026年12月17日、「悪用が確認された脆弱性カタログ（KEV）」に3件の脆弱性を追加した。 対象となるのは、Ping Identityの「PingAM」、メールセキュリティ製品「Barracuda Email Security Gateway（ESG）」、コンテンツマネジメントシステム「Drupal」の脆弱性。 「PingAM」に関しては、権限昇格の脆弱性「CVE-2026-133146」を追加した。特定の構成で利用者自身がアカウントを登録できる機能を公開している場合に影響があり、予約済みの識別子と重複するユーザー名の登録によって、第三者が一時的に本来認められていない高い権限を取得するおそれがある。 「Barracuda ESG」では、認証なしに任意のOSコマンドを実行されるおそれがある脆弱性「CVE-2026-151754」を登録。悪用によりroot権限を取得されたり、ログを削除されたりする被害も確認されている。 「Drupal」については、「JSON:API」モジュールにおける認可不備の脆弱性「CVE-2026-154269」が対象となった。アクセスが制限された情報を、認証なしに取得されるおそれがある。 CISAでは、米行政機関に対し、同月20日を期限として脆弱性への対策を講じるよう要請。「PingAM」と「Barracuda ESG」については侵害の有無も調査するよう求めている。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-2fa13487bb",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "VMware製品にKubernetes由来のクリティカル脆弱性 - 回避策を案内",
+      "url": "https://www.security-next.com/194446",
+      "publishedAt": "2026-12-18T13:36:01.000Z",
+      "summary": "VMware製品にKubernetes由来のクリティカル脆弱性 - 回避策を案内 Broadcomは、コンテナ管理基盤「Kubernetes」の脆弱性がVMwareの複数製品に影響を及ぼすことを明らかにした。修正パッチの提供に先立ち、回避策を案内している。 同社は現地時間2026年12月17日、セキュリティアドバイザリを公開し、「Kubernetes」におけるサーバサイドリクエストフォージェリ（SSRF）の脆弱性「CVE-2026-126533」について注意を呼びかけた。 「Kubernetes」のコントローラマネージャやクライアントライブラリに関する脆弱性で、不要になったリソースを削除するガベージコレクタの処理に問題が存在。クラスタ内でオブジェクトを作成する権限などを持つユーザーに特権サービスアカウントの認証トークンを窃取されるおそれがある。 クラスタ全体のリソースに対してアクセスされ、機密情報の取得やリソースの変更、削除などを行われる可能性がある。Broadcomによれば、管理下にある別の「Kubernetes」クラスタにも影響が及ぶおそれがあるという。 「VMware Cloud Foundation」「VMware vSphere Foundation」「VMware Telco Cloud Platform」などが影響を受ける。同社は共通脆弱性評価システム「CVSSv3.1」のベーススコアを最大「9.9」とし、重要度を「クリティカル（Critical）」とレーティングしている。 「Kubernetes」の開発チームは同月8日に脆弱性を公表し、修正版をリリース。JFrogの研究チームは同月14日、検証環境において悪用を再現した結果を公開した。 Broadcomでは対象製品の修正パッチを準備しており、製品ごとに回避策を案内している。 「VCF Automation」などの導入にともない、利用者が明示的に導入していない「vSphere Supervisor」が有効になっている場合もあるとして、利用環境を確認するよう求めている。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-14dba36193",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Microsoft Security Scan Triggered Major Azure Outage",
+      "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+      "publishedAt": "2026-12-18T12:53:57.000Z",
+      "summary": "An internal security scan exposed a dormant Host Agent bug, knocking Azure Storage servers offline across multiple regions. The post Microsoft Security Scan Triggered Major Azure Outage appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-d07c42653c",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "サービス申込システムから本人確認書類が流出 - 北陸電力G会社",
+      "url": "https://www.security-next.com/194020",
+      "publishedAt": "2026-12-18T12:53:29.000Z",
+      "summary": "サービス申込システムから本人確認書類が流出 - 北陸電力G会社 北陸電力送配電は、電力メーター情報発信サービス申込システムが侵害され、顧客の本人確認書類が流出したことを明らかにした。 同社によれば、2026年12月3日に不正な申し込みがあったため、翌4日に同システムを停止。関係システムのログを調査したところ、システムより個人情報が流出したことが同月8日に判明した。影響範囲の調査を進めている。 流出したのは、2025年7月1日以降に電力メーター情報発信サービスに申し込んだ顧客339人の運転免許証の写しまたはマイナンバーカードの写しなど。 同社では、対象となる顧客に個別に案内している。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-78dfb8215f",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Palo Alto Networks Confirms Clutch Security Deal Following Reported $500M Talks",
+      "url": "https://www.securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks/",
+      "publishedAt": "2026-12-18T12:20:42.000Z",
+      "summary": "Clutch Security’s AI agent discovery and identity protection capabilities will be integrated into Palo Alto Networks’ Prisma AIRS and Idira platforms. The post Palo Alto Networks Confirms Clutch Security Deal Following Reported $500M Talks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-3ae866dfdd",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "publishedAt": "2026-12-18T12:02:23.000Z",
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. LiteLLM is an open-source AI gateway that sits between a company's applications and its AI model providers, holding the keys for those"
+    },
+    {
+      "id": "s-a9ddf10af1",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-18T12:00:00.000Z",
+      "summary": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-146857 Mitel MiCollab SQL Injection Vulnerability CVE-2026-146859 Mitel MiCollab OS Command Injection Vulnerability CVE-2026-146868 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability CVE-2026-146879 Mitel MiCollab Use "
+    },
+    {
+      "id": "s-f2dc08ff6d",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Critical Ping Identity Vulnerability Exploited in Attacks",
+      "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+      "publishedAt": "2026-12-18T11:41:57.000Z",
+      "summary": "An improper validation vulnerability in default, unhardened self-hosted PingAM installations could allow attackers to gain elevated access. The post Critical Ping Identity Vulnerability Exploited in Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-12db1dfe53",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "publishedAt": "2026-12-18T11:37:38.000Z",
+      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank fellows, former officials, and outside experts. First signs of the activity were recorded in July 2026. \"The July and December infrastructure point to the"
+    },
+    {
+      "id": "s-da5dc26b98",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads",
+      "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
+      "publishedAt": "2026-12-18T11:26:00.000Z",
+      "summary": "At least 22 brands operating in Britain have warned customers of cyber incidents in the past 10 days, with hackers potentially obtaining personal data from home addresses to medical prescriptions, often through breaches at shared technology suppliers."
+    },
+    {
+      "id": "s-8a086d7abc",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "url": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "publishedAt": "2026-12-18T11:25:19.000Z",
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to the same standard yet. Most went into production configured, switched on, and reported as done, without facing a real prompt injection or jailbreak. And"
+    },
+    {
+      "id": "s-2d9de40b59",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "publishedAt": "2026-12-18T11:24:48.000Z",
+      "summary": "New Barracuda ESG vulnerability exploited in zero-day attacks By Sergiu Gatlan December 18, 2026 06:24 AM 0 Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. Tracked as CVE-2026-151754 , the flaw was reported by Mandiant and allows unprivileged threat actors to inject operating-system commands as the ESG web worker in low-complexity attacks targeting a mail log-related web endpoint that lacks authentication. Barracuda fixed the vulnerability in Email Security Gateway version 9.4.0.033 and warned customers that attackers have already used CVE-2026-151754 exploits to target unpatched ESG appliances. \"A component of the ESG web interface does not enforce authentication and handles data from the appliance's own log files without the proper safeguards. An attacker who can reach the web interface can place crafted content into those logs and then trigger the vulnerable component, causing the appliance to execute arbitrary commands,\" it said . \"Barracuda immediately initiated a comprehensive remediation process and released a security patch, BNSF-40690, for affected ESG firmware versions. We have identified exploitation activity affecting a limited number of ESG appliances.\" As the company observed while investigating these ongoing attacks, successful exploitation allows malicious actors to gain root access to vulnerable devices, install persistent malware, and remove log entries to evade det"
+    },
+    {
+      "id": "s-e1dc9bae81",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "publishedAt": "2026-12-18T11:13:35.000Z",
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations. The fixes are in versions 9.2.17 and 10.2.2, released on"
+    },
+    {
+      "id": "s-c484d588a4",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
+      "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
+      "publishedAt": "2026-12-18T11:04:15.000Z",
+      "summary": "CVE-2026-154269 lets unauthenticated attackers read restricted data through Drupal’s JSON:API module and is being exploited. The post Second Anthropic-Found Drupal Flaw Comes Under Attack appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-5df4b0c540",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+      "publishedAt": "2026-12-18T10:20:40.000Z",
+      "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]"
+    },
+    {
+      "id": "s-e169d7d43b",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+      "publishedAt": "2026-12-18T09:16:32.000Z",
+      "summary": "SonicWall warns of critical SMA1000 flaw targeted in attacks By Sergiu Gatlan December 18, 2026 04:16 AM 2 SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. Tracked as CVE-2026-152654 , the flaw was found in the management console REST API of SonicWall SMA 1000 Series appliances (6210, 7210, 8200v). Successful exploitation allows remote attackers without privileges to hijack the underlying operating system if the SSH service and the management interface are reachable. \"SonicWall has been made aware of suspected exploitation attempts targeting this vulnerability. However, exploitation affecting customer systems remains unconfirmed,\" the company warned in a security advisory published yesterday. \"Users running 12.4.3-03670 (platform-hotfix) and 12.4.* older versions immediately upgrade to the mentioned fixed release version to address these vulnerabilities and follow the security recommendations in the SonicWall Knowledge Base article .\" Admins who can't immediately install 12.4.3-04052 (platform-hotfix) and higher firmware versions that address these security issues are advised to restrict access to the management interface and block inbound SSH access. SonicWall also asked customers to check for evidence of compromise if the appliance's management interface was exposed online by checking for suspicious management API requests, SSH logins from unfamiliar addresses (especially as root), unknown en"
+    },
+    {
+      "id": "s-44f45bbc5e",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+      "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+      "publishedAt": "2026-12-18T09:12:30.000Z",
+      "summary": "Attackers exploited CVE-2026-151754 to gain root access to Barracuda ESG appliances, delete logs, and plant persistent files. The post Barracuda Warns of Third Exploited ESG Vulnerability Since November appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-ca18edee90",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
+      "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/",
+      "publishedAt": "2026-12-18T09:06:31.000Z",
+      "summary": "An authentication bypass could allow unauthenticated attackers to read the SMA 1000 appliance’s configuration and take over the operating system. The post SonicWall Fixes SMA 1000 Flaw After Suspected Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-73d77e45cf",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "publishedAt": "2026-12-18T08:56:08.000Z",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The first vulnerability is CVE-2026-133146 (CVSS score: 9.5), an incomplete list of disallowed inputs vulnerability in"
+    },
+    {
+      "id": "s-c8041f7789",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "1Password links November security breach to fake job interview",
+      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+      "publishedAt": "2026-12-18T08:13:51.000Z",
+      "summary": "1Password says that attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware in a fake job interview. [...]"
+    },
+    {
+      "id": "s-5a997d07db",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "お知らせ：CyberNewsFlash「PHPにおける複数の脆弱性（CVE-2026-151113など）について」",
+      "url": "https://www.jpcert.or.jp/newsflash/2026121801.html",
+      "publishedAt": "2026-12-18T06:40:00.000Z",
+      "summary": "CyberNewsFlash一覧 I. 概要 2026年12月17日、The PHP Groupは、PHPにおける複数の脆弱性を修正したバージョンを公開しました[ 1 ]。このうち深刻度が「Critical」と評価された5件は、いずれもデフォルトとは異なる設定や特定の構成で影響を受けます。攻撃が成立する条件は、PHPの実行方式、アプリケーションで使用する機能、文字コードなどによって異なります。 CVE-2026-151113およびCVE-2026-150630は、ApacheのモジュールとしてPHP（mod_php）を使用する環境におけるメモリ破損の脆弱性です。前者はPHPの処理中に特定の内部リダイレクトが発生した場合、後者は呼び出された別のPHPスクリプトの処理が中断された場合に生じます。開発元は、これらの脆弱性について、特定の条件下でのコマンド実行を実証したと報告しています。[ 2 ][ 3 ] このほか、Shift_JIS系など特定の文字コード環境で生じるOSコマンドインジェクション（CVE-2026-128988）、MySQL接続の文字セットにgb18030を使用し、特定の方法でSQL文を組み立てる場合に生じるSQLインジェクション（CVE-2026-151070）、OPcacheのJITコンパイルを有効にした環境で、コンパイル中にプロセスが終了した際に生じるメモリ破損（CVE-2026-150691）が修正されています。[ 4 ][ 5 ][ 6 ] 一部の脆弱性については概念実証コードが公開されていますが、任意のコード実行などの攻撃が成立するかどうかは、PHPの実行 … III. 対策 影響を受けるバージョンのPHPを使用している場合は、開発元の情報を参照の上、速やかに修正済みバージョンへ更新することを検討してください。The PHP Groupは、以下の修正済みバージョンを公開しています。 PHP 8.6.1 PHP 8.5.14 PHP 8.4.29 PHP 8.3.38 PHP 8.2.37 Linuxディストリビューションが提供するPHPや、他の製品に組み込まれているPHPを使用している場合は、各提供元が案内する修正状況および更新手順を確認してください。更新後は、Apache HTTP ServerやPHP-FPMを再起動し、アプリケーションで修正済みのPHPが使用されていることを確認してください。また、修正済みバージョンへの更新が直ちに困難な場合、脆弱性ごとに緩和策が示されています。詳細は、各セキュリティアドバイザリを参照してください。 なお、CVE-2026-151070に関して、PDO_MySQLをMySQLのクライアントライブラリ（libmysqlclient）と組み合わせてビルドしている環境では、PHPの更新だけではライブラリ側の問題が解消されないため、当該ライブラリについても修正済みバージョンへの更新が必要です。 IV. 関連情報 [1] The PHP Group PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released! https://www.php.net/archive/2026.php#2026-12-17-1 [2] The PHP Group PHP Apache module use-after-free during internal redirects https://github.com/php/php-sr"
+    },
+    {
+      "id": "s-ef6f198b40",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起  (公開)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260041.html",
+      "publishedAt": "2026-12-18T06:31:00.000Z",
+      "summary": "JPCERT-AT-2026-0041 JPCERT/CC 2026-12-18 I. 概要 The Node.js Projectは2026年12月18日（日本時間）、Node.jsに同梱されているJavaScriptエンジン「V8」が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）のアドバイザリを公表しました。本脆弱性が悪用された場合、認証されていない遠隔の攻撃者が細工したJSONを含むリクエストを送信し、それをアプリケーションに解析させることでNode.jsプロセスのクラッシュによるサービス運用妨害（DoS）を引き起こしたり、サーバー上で任意のコードを実行したりする可能性があります。The Node.js Projectによると、特定の条件下で本脆弱性の悪用による任意のコード実行が実証されています。 The Node.js Project Node.js 26.15.1 fixes a critical vulnerability in JSON.parse https://nodejs.org/ja/blog/vulnerability/december-2026-json-parse-vulnerability JPCERT/CCは、本脆弱性の影響を受ける可能性のあるNode.jsを利用したサービスが国内で多数稼働していることを確認しています。本脆弱性の影響を受ける製品を使用している場合は、後述の「III. 対策」に記載の情報などを参照の上、速やかな対策の実施をご検討ください。 II. 対象 本脆弱性の影響を受けるバージョンは次のとおりです。 - Node.js 27.0.0-alpha.0.4.0より前の27系バージョン - Node.js 26.15.1より前の26系バージョン Node.js 24系および22系においては影響を受けるコードを含まないため本脆弱性の影響を受けないとしています。また、Node.jsを組み込んだ製品などへの影響については、各製品の開発者が提供する最新の情報をご確認ください。 III. 対策 The Node.js Projectは、影響を受けるバージョンの利用者に対して、修正済みバージョンの適用を推奨しています。十分なテストを実施の上、速やかに修正済みバージョンを適用してください。また、アップデート後にはすべてのNode.jsプロセスを再起動することが推奨されています。詳細は、開発者が提供する最新の情報を確認してください。 IV. 回避策 The Node.js Projectは、本脆弱性に対する回避策を提供していません。 V. 参考情報 The Node.js Project Node.js 27.0.0-alpha.0.4.0 (Alpha) https://nodejs.org/en/blog/release/v27.0.0-alpha.0.4.0 The Node.js Project Node.js 26.15.1 (LTS) https://nodejs.org/en/blog/release/v26.15.1 今回の件につきまして提供いただける情報がございましたら、JPCERT/CCまでご連絡ください。 一般社団法人JPCERTコーディネーションセンター（JPCERT/CC） サイバーセキュリティコーディネーショングループ Email：ew-info@jpcert.or.jp Topへ"
+    },
+    {
+      "id": "s-1cd8a463c6",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "publishedAt": "2026-12-18T06:04:58.000Z",
+      "summary": "An attacker used a stolen developer token to push unreviewed code to one of 1Password's production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday. The company found no evidence that encrypted vaults or the keys that protect them were accessed or downloaded. The company disclosed the theft on"
+    },
+    {
+      "id": "s-eca945815e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か",
+      "url": "https://www.security-next.com/194436",
+      "publishedAt": "2026-12-18T05:29:02.000Z",
+      "summary": "SonicWall「SMA 1000」に認証回避の脆弱性 - すでに悪用か SonicWallのリモートアクセス製品「Secure Mobile Access（SMA）1000」シリーズに深刻な脆弱性が明らかとなった。悪用されている可能性もあり、同社は早急な対策を呼びかけている。 同社は現地時間2026年12月17日、セキュリティアドバイザリを公開し、管理コンソールの「REST API」における認証回避の脆弱性「CVE-2026-152654」を明らかにした。「SMA 6210」「同7210」「同8200v」が影響を受ける。 管理インタフェースにアクセスすることで、認証なしで機器の設定情報を読み取られたり、セキュリティに関する設定を変更されるおそれがある。さらにSSHで機器にアクセスできる場合は、OSを制御される可能性もある。 同社は共通脆弱性評価システム「CVSS」のベーススコアを「9.8」と評価。重要度を「クリティカル（Critical）」とレーティングした。 顧客のシステムにおける実際の悪用被害は確認されていないとする一方、脆弱性を標的とした攻撃が試行されている可能性があるという。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-acf205766f",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "ISC Stormcast For Friday, December 18th, 2026 https://isc.sans.edu/podcastdetail/10224, (Fri, Dec 18th)",
+      "url": "https://isc.sans.edu/diary/rss/33640",
+      "publishedAt": "2026-12-18T03:05:10.000Z",
+      "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+    },
+    {
+      "id": "s-3791d03486",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を",
+      "url": "https://www.security-next.com/194426",
+      "publishedAt": "2026-12-18T02:19:21.000Z",
+      "summary": "「Node.js」に深刻なRCE脆弱性 - 早急に更新を 「JavaScript」の実行環境である「Node.js」に深刻な脆弱性が明らかとなった。開発チームは早急なアップデートを実施するよう呼びかけている。 開発チームは現地時間2026年12月17日、セキュリティアドバイザリを公開し、JSONデータの解析処理に関する脆弱性「CVE-2026-143945」を明らかにした。「同26」ブランチが影響を受ける。 同ソフトウェアが採用しているJavaScriptエンジン「V8」において、「JSON」の処理に解放後のメモリを使用する脆弱性が存在。構文エラーを捕捉する処理を実装していても、細工されたデータによってメモリ破壊を引き起こされるおそれがある。 OpenJS Foundationは共通脆弱性評価システム「CVSSv3.0」のベーススコアを「9.8」と評価。重要度は「クリティカル（Critical）」とレーティングされている。 脆弱性を突かれるとプロセスがクラッシュするだけでなく、特定の条件下でリモートからコードを実行されるおそれがある。開発チームは、報告されたエクスプロイトが機能することを確認した。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-4c442f38df",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「macOS」にアップデート、200件超の脆弱性を修正",
+      "url": "https://www.security-next.com/194391",
+      "publishedAt": "2026-12-18T02:13:34.000Z",
+      "summary": "「macOS」にアップデート、200件超の脆弱性を修正 Appleは現地時間2026年12月14日、「macOS」のセキュリティアップデートを提供した。200件以上の脆弱性に対処している。 「macOS Golden Gate 27.3」では268件の脆弱性を修正。カーネルと「Model I/O」に関する脆弱性がそれぞれ16件含まれる。 Googleが11月に「Chrome」で悪用を確認したライブラリ「libxslt」に関する脆弱性「CVE-2026-125350」にも対処した。「macOS」環境における悪用の有無などについて言及はなかった。 また「OpenSSH」においてパスの処理に問題があり、リモートより任意のコードを実行されるおそれがある「CVE-2026-132473」へ対応している。 同脆弱性に関しては、米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）が共通脆弱性評価システム「CVSSv3.1」によるベーススコアを「9.8」と評価している。 また共通する脆弱性160件を含め、「macOS Tahoe 26.7.4」では205件、「同Sequoia 15.8.4」では211件の脆弱性を解消した。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-93870e38b6",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ブラウザ「Chrome」にセキュリティ更新 - 前回から2日",
+      "url": "https://www.security-next.com/194409",
+      "publishedAt": "2026-12-18T01:46:16.000Z",
+      "summary": "ブラウザ「Chrome」にセキュリティ更新 - 前回から2日 Googleは現地時間2026年12月17日、デスクトップ向けブラウザ「Chrome」のセキュリティアップデートを公開した。前回の公開から2日での更新となり、「クリティカル（Critical）」とされる脆弱性も含まれる。 WindowsおよびmacOS向けに「Chrome 159.0.8154.113」「同159.0.8154.112」、Linux向けに「同159.0.8154.112」をリリースしたもの。同月15日に236件の脆弱性を修正するアップデートを公開したばかりだが、今回さらに16件の脆弱性に対処した。 重要度が4段階中もっとも高い「クリティカル（Critical）」とされる脆弱性は「CVE-2026-155242」の1件。ファイルを取り扱う「FileAPI」において、解放後のメモリを使用する脆弱性で、細工されたHTMLページを処理すると、サンドボックスの外部で任意のコードを実行されるおそれがある。 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は共通脆弱性評価システム「CVSSv3.1」のベーススコアを「9.6」と評価している。 重要度が「高（High）」とされる脆弱性13件にも対応。「XML」や描画処理、ファイルシステムなどにおける解放後のメモリ使用のほか、バッファオーバーフロー、整数オーバーフロー、認可処理の不備などを解消している。 さらに重要度が「中（Medium）」「低（Low）」の脆弱性各1件を修正。今後数日から数週間をかけて順次展開される予定。今回のアップデートで対応した脆弱性は以下のとおり。 CVE-2026-155242（Critical） CVE-2026-155243（High） CVE-2026-155244（High） CVE-2026-155245（High） CVE-2026-155246（High） CVE-2026-155247（High） CVE-2026-155248（High） CVE-2026-155249（High） CVE-2026-155250（High） CVE-2026-155251（High） CVE-2026-155252（High） CVE-2026-155253（High） CVE-2026-155254（High） CVE-2026-155255（High） CVE-2026-155256（Medium） CVE-2026-155257（Low） （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-231abe09eb",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Proactive Leadership Communication as Part of Incident Management, (Fri, Dec 18th)",
+      "url": "https://isc.sans.edu/diary/rss/33636",
+      "publishedAt": "2026-12-18T01:04:20.000Z",
+      "summary": "If you have spent any time on the front lines of incident response or security operations, you already know how this routine plays out. A major vulnerability hits the news, and before you can get your morning coffee, your inbox and/or chat channels (or worse yet, your manager&&#x23;x26;&#x23;39;s) are flooded with variations of the same message from senior leadership: \"Saw this in the news: are we"
+    },
+    {
+      "id": "s-8ab822fe6e",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: SoftBank製Airターミナル6におけるOSコマンドインジェクションの脆弱性",
+      "url": "https://jvn.jp/jp/JVN64740097/",
+      "publishedAt": "2026-12-18T01:00:00.000Z",
+      "summary": "JVN#64740097 SoftBank製Airターミナル6におけるOSコマンドインジェクションの脆弱性 ソフトバンク株式会社が提供するAirターミナル6には、OSコマンドインジェクションの脆弱性が存在します。 Airターミナル6 v1.01.80およびそれ以前 ソフトバンク株式会社が提供するAirターミナル6には、次の脆弱性が存在します。 OSコマンドインジェクション（ CWE-78 ） CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVSS:3.0/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H 基本値 8.8 CVE-2026-101107 当該機器に有線またはWi-Fi接続可能なユーザによって、 root 権限で任意のコマンドが実行される可能性があります。 アップデートする 開発者によると、修正済みのファームウェアが展開済みであり、またインターネット未接続の機器もインターネット接続時に自動的に修正済みのファームウェアが適用されるため、ユーザーの対応は不要とのことです。 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ ソフトバンク株式会社 2026/11/12 この脆弱性情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告し、JPCERT/CCが開発者との調整を行いました。 報告者：大平 剛 氏、socho 氏、京都工芸繊維大学 栗山 樹 氏、豊中市立第十一中学校 小川 智也 氏、カリン研究所 カリン 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia 2026/11/20 ［詳細情報］、［想定される影響］を更新しました 2026/12/18 ［謝辞］を更新しました JVN"
+    },
+    {
+      "id": "s-b336483c5d",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Siemens製品に対するアップデート（2026年12月）",
+      "url": "https://jvn.jp/vu/JVNVU94213869/",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "summary": "JVNVU#94213869 Siemens製品に対するアップデート（2026年12月） Siemensから各製品向けのアドバイザリが公表されました。 Siemensのアドバイザリを参照してください。 新規：19件 更新：19件 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia 2026/12/09 ［詳細情報］を更新しました 2026/12/11 2026/12/16 2026/12/17 2026/12/18 JVN"
+    },
+    {
+      "id": "s-cd168e300d",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: CISA ICS Advisory / ICS Medical Advisory（2026年12月17日）",
+      "url": "https://jvn.jp/vu/JVNVU94611426/",
+      "publishedAt": "2026-12-17T23:45:00.000Z",
+      "summary": "JVNVU#94611426 CISA ICS Advisory / ICS Medical Advisory（2026年12月17日） 米国CISAがCISA ICS Advisory / ICS Medical Advisoryを公表しました。 ICS Advisory / ICS Medical Advisoryを参照してください。 新規：11件 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-d139e1eb90",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「EoLフレームワークの脆弱性を4年放置」　タイムズ679万件情報漏えいの裏側",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news051.html",
+      "publishedAt": "2026-12-17T23:30:00.000Z",
+      "summary": "個人情報保護委員会は、約679万人分の個人データの情報漏えいを引き起こしたパーク24とタイムズモビリティに指導を行った。サポート終了したフレームワークの脆弱性に気付いていながら4年間放置していた実態や、身分証画像を退会後7年間保存していた理由が判明した。"
+    },
+    {
+      "id": "s-981cdddcae",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「侵入気付けず約4週間」　『マルセイバターサンド』の六花亭、クレカ情報全桁4897件流出のいきさつ",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news034.html",
+      "publishedAt": "2026-12-17T23:15:00.000Z",
+      "summary": "六花亭のオンラインショップで、クレジットカード情報4897件が流出した。外部専門機関による調査で明らかになったのは、Webサイトの脆弱性を突かれた事実だけではない。情報を外部に送信する不正プログラムが仕込まれてから発覚するまで、約4週間を要していたという。"
+    },
+    {
+      "id": "s-d786452b66",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "nancoco、飼い主が急病や事故で倒れた際にペットの世話を引き継ぐアプリ「うちの子バトン」公開",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57098.html",
+      "publishedAt": "2026-12-17T23:10:03.000Z",
+      "summary": "81 views 株式会社nancocoは12月8日、飼い主が倒れるなどの異変を代理人に知らせ、ペットの世話を引き継ぐためのスマートフォンアプリ「うちの子バトン」を公開した。iPhone 版は11月21日(土)から先行公開していた。 同アプリは飼い主の安否を毎日確認する。スマートフォンの歩数を読み取るため、持ち歩くだけで確認が完了し、外出しない日はアプリを開くかペットの記録をつける。24・48・72 時間から選んだ時間のあいだ歩数もアプリの記録もない場合、家族や知人など事前に登録した代理人に LINE またはメールで緊急連絡が届き、飼い主の状況とペットの最新情報が共有される。代理人はアプリのインストール不要。 株式会社nancoco「うちの子バトン」 ペットの病歴やワクチン歴、アレルギー、好きなものなど、預け先に伝える情報をまとめる手帳機能や、日々の記録・日記の機能も備える。基本無料で、2 匹目以降の登録や、代理人を 3 人まで登録できる機能などを含むプレミアムプランは月額 500 円または年額 5,000 円（税込）。iPhone と Android 対応。 同社代表の荻野朱加氏は約 10 年前、一人暮らしでウサギと暮らしていた時期に自宅へ不審者が侵入した経験から、残されたペットのことを考えたという。 同社はこれまで、ペットの世話に必要な情報を書き込んでおく紙の「ねこヘルプ手帳」「いぬヘルプ手帳」を手がけてきた。ただ、手帳は誰かが飼い主の異変に気づき、手帳を見つけて初めて役に立つ。そこで、飼い主が倒れても誰にも気づかれないという事態を防ぐため、毎日持ち歩くスマートフォンが長時間動かなければ、代理人に自動で知らせる仕組みを開発した。 同社は、警察庁の統計で2025年に自宅で亡くなった一人暮らしの人は 76,941 人にのぼり、内閣府の推計ではその約 3 割にあたる 22,222 人が、死後 8 日以上たって発見された「孤立死」だったとしている。開発を支援したクラウドファンディングの支援者の一人は、自身の保護猫がかつて、前の飼い主が帰宅できなくなったため、発見されるまでの数日間、食べ物も水もない部屋に取り残されていたと語っている。 （ScanNetSecurity は 永世名誉編集長りく君 に敬意を表して猫ニュースを積極配信しています） 《ScanNetSecurity》 一次情報または関連リンク nancoco 関連記事 りく君 永世名誉編集長就任のお知らせ 2024.10.21 Mon 8:20 スペースデータ、カメラ映像から猫の異変に気づく見守り技術を開発 2026.12.11 Fri 8:15 WTW-NEKO（みてるちゃん猫）にハードコードされた認証情報の使用の脆弱性 2026.12.4 Fri 8:00 「クロネコ代金後払いサービス」に不正アクセス 2026.10.1 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-65c13048fb",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "デロイト トーマツ サイバー完全子会社 ストーンビートセキュリティ解散",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57097.html",
+      "publishedAt": "2026-12-17T23:05:15.000Z",
+      "summary": "1092 views デロイト トーマツ サイバー合同会社は12月1日、完全子会社のストーンビートセキュリティ株式会社の解散を決定したと発表した。 経営管理の効率化とガバナンス強化の一環としている。今後は清算手続きを進め、2027年3月に清算を結了する予定。 ストーンビートセキュリティは2015年5月に設立され、コンサルやペンテスト、フォレンジックサービスなどを提供している。 デロイト トーマツ グループは5月19日、ストーンビート セキュリティ株式会社ほか計2社が官公庁から指名停止措置を受けたと 公表 していた。 《ScanNetSecurity》 一次情報または関連リンク デロイト トーマツ サイバー グループ法人二社への指名停止措置について ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-d4f3c0041e",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "NHK文化センターに不正アクセス、受講者 約121万人の情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57096.html",
+      "publishedAt": "2026-12-17T23:05:13.000Z",
+      "summary": "290 views 株式会社NHK文化センターは12月2日、11月29日に公表した同社サイトへの不正アクセスについて、第2報を発表した。 同社では11月28日午後8時30分頃に、システムの保守業者から同社サイトがサイバー攻撃を受けている旨の連絡があり、同日午後9時前にホームページの公開を停止したうえで、システム保守業者と調査を進めたところ、保管されていた個人情報が外部にダウンロードされ、漏えいしたことを12月2日に確認している。 漏えいしたのは、保管されていた全件にあたる約121万人の受講者に関する情報（会員番号、氏名（漢字・カナ）、住所、電話番号、生年月日、性別、メールアドレス、その他連絡先など）。対象となるのは、過去5年間に窓口や電話で受講を申し込みした人、ホームページ利用で登録した人が含まれる。 同社では対象者に、下記の内容でメールを送信している。 件名：【重要】NHK文化センターのホームページへの不正アクセスによる個人情報漏えいのお詫びとお知らせ 送信元メールアドレス：NHK文化センター＜info.service＠nhkcul.co.jp＞ 送信予定期間：12月2日～3日 同社では安全が確認されるまでの間、ホームページでのサービスを停止しており、現在は外部の専門業者による調査を行っているとのこと。 《ScanNetSecurity》 一次情報または関連リンク NHK文化センターにおける個人情報の漏えいについて(第２報) 関連記事 NHKでメール誤送信、計32,940人のメールアドレスが流出 2026.3.23 Mon 8:05 システム不具合が原因 ～ NHK 放送番組モニターにメール誤送信 2025.4.9 Wed 8:05 日本放送協会の内部監査室職員が内部監査規定に違反し懲戒処分 2024.1.5 Fri 8:05 NHK記者の取材情報流出、派遣スタッフ「大変なことをしてしまい 申し訳ありません」 2023.12.21 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-5da2f65514",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "日本漢字能力検定協会「団体向けWeb書籍注文サイト」委託先に不正アクセス、サービスを一時停止",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57095.html",
+      "publishedAt": "2026-12-17T23:05:09.000Z",
+      "summary": "136 views 公益財団法人日本漢字能力検定協会は12月7日、同協会が運営している「団体向けWeb書籍注文サイト」のサービス提供事業者（委託先）である株式会社フライトソリューションズのサーバへの不正アクセスについて発表した。 これは11月27日未明に、第三者が「団体向けWeb書籍注文サイト」サービス管理用サイトの脆弱性を突いて侵入し、フライトソリューションズのサーバの認証情報を窃取し、同情報を悪用し、委託先との通信回線を経由して同協会のサーバが不正なアクセスを受けたというもの。11月30日に委託先の調査で、侵入の範囲が判明した。 同協会では、サービス管理用サイトのログインに必要な管理ユーザーのパスワード再設定用キーフレーズの管理が不十分であったこと、委託先の「団体向けWeb書籍注文サイト」サービス管理用サイトに脆弱性が残っていたこと、サーバへの接続元の制限が十分でなかったこと等、不正ログインを防止するための対策が十分でなかったことが原因としている。 漏えいしたのは、団体206,740件の会場情報（会場番号、会場名・会場名カナ、郵便番号、所在地、電話番号・FAX番号）。 同協会では対象となる団体に個別に連絡を行っている。 同協会では12月1日から団体向けWeb書籍注文サイトを停止し、委託先との通信を遮断している。 同協会では、委託先による脆弱性の改修・サーバの更新を行い、安全性を確認したうえでサービスを再開予定。 同協会では今後、委託先のセキュリティ管理状況を定期的に点検するとともに、委託先との接続を必要最小限に制限し、不審な通信の監視を強化するとともに、改めて情報セキュリティ管理体制を見直し、再発防止に努めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスに関する調査結果に伴う一部ページの再開のお知らせ（第3報 2026年12月7日13時時点） 不正アクセスに関する調査結果に伴う一部ページの再開のお知らせ（第2報 2026年12月2日19時時点） 不正アクセスに伴う一部ページ停止のお知らせ（第1報 2026年12月1日18時時点） 業務委託先への不正アクセスによる情報漏えいに関するお詫びとお知らせ 不正アクセスに伴う書籍出荷の遅延等について（2026年12月7日15時現在） 関連記事 「フコク生命お客さまマイページ」に不正アクセス、約52万人の顧客情報が漏えいした可能性 2026.12.8 Tue 8:05 文部科学省の政府調達情報システムを構成するサーバに不正アクセス、データベース内の情報が漏えいした可能性 2026.12.8 Tue 8:05 「ロリポップ！レンタルサーバー」への不正アクセス、51万6,564件の顧客情報が漏えい 2026.12.8 Tue 8:05 エーエフシー運営のECサイトに不正アクセス、30万2,580名の顧客情報が漏えいした可能性 2026.12.8 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-45b2537503",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "東京都建設局第六建設事務所で事業に関する問い合わせの回答を誤送信",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57094.html",
+      "publishedAt": "2026-12-17T23:05:05.000Z",
+      "summary": "96 views 東京都は12月6日、建設局第六建設事務所でのメール誤送信について発表した。 これは11月18日に、第六建設事務所が事業に関する問い合わせを行った都民に対し、メールで回答しようとしたところ、本来送るべきであった問い合わせ者ではなく誤って別の問い合わせ者に回答を送信したというもの。送信後にメールを確認した他の職員から誤送信ではないかとの指摘があり、発覚した。 漏えいしたのは、問い合わせ者の氏名1名分と問い合わせ内容（8項目）。 第六建設事務所では11月18日午後5時40分頃に、誤送信先にメールの削除を依頼している。 第六建設事務所では11月19日午前10時40分頃に、個人情報が漏えいした問い合わせ者に報告と謝罪を行っている。 第六建設事務所では、本件と個人情報の取扱いについて周知し、情報管理と再発防止の徹底を図る。また、建設局でも11月27日に「建設局個人情報漏えい事故等対策本部」を設置し、本件周知と再発防止の徹底を指示したとのこと。 《ScanNetSecurity》 一次情報または関連リンク 個人情報の漏えいについて 関連記事 USEN NETWORKSでメール誤送信、顧客情報を含むファイルを添付（リンク送信） 2026.12.3 Thu 8:05 三菱UFJ eスマート証券がメンテナンス作業中に実際の取引と異なる「約定通知」「失効通知」を誤送信 2026.12.2 Wed 8:05 住民記録システム移行作業でテストデータを誤送信しマイナンバーカード失効 2026.11.17 Tue 8:05 京都パープルサンガでメール誤送信、ファンクラブ会員情報1万5,612件が漏えい 2026.9.25 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-491070671f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "コンタクトレンズ注文サービス「ClickMiru」に不正アクセス、一部顧客の情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57093.html",
+      "publishedAt": "2026-12-17T23:05:02.000Z",
+      "summary": "132 views 株式会社メニコンは12月4日、同社が展開するコンタクトレンズ注文サービス「ClickMiru」システムへの不正アクセスについて発表した。 これは「ClickMiru」システムに第三者から不正アクセスがあり、調査した結果、一部顧客の情報が外部に漏えいした可能性が判明したというもの。 同社では12月2日に、同社サーバへの外部からの不正アクセスを検知したため、対象サーバの停止とアクセス経路の遮断を実施し、外部のセキュリティ専門会社と連携して詳細調査を進めている。 漏えいした可能性があるのは、「ClickMiru」の顧客813件のMenicon ID、顧客ID、名前、名前カナ、生年月日、性別、郵便番号、住所、電話番号、メールアドレス、レンズ規格。 同社では漏えいした可能性のある顧客情報の詳細について調査を進めており、詳細が判明次第、対象の顧客に連絡する。 同社では、「ClickMiru」および関連するシステム「Club Menicon」へのアクセスの遮断を行っており、緊急メンテナンスの復旧見込みは現時点で未定とのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社システムへの不正アクセスによるコンタクトレンズ注文サービス「ClickMiru」における個人情報漏えいの可能性について 関連記事 エースコンタクト会員専用サイトへ不正アクセス、約668万円の不正利用被害が発生（メニコン、ダブリュ・アイ・システム） 2018.5.18 Fri 8:20 コンタクトレンズメーカー シードへ不正アクセス、ファミリーセール商品購入者の個人情報 最大 約70,700件漏えい可能性 2023.4.24 Mon 8:05 メガネスーパー運営企業の個人情報、法律上無効の可能性がある契約に基づき譲渡された店舗の POS 端末で検索した形跡 2023.9.27 Wed 8:05 メガネスーパー運営企業の個人情報、不正譲渡された可能性 2023.8.22 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-9bd09bff26",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "HENNGE One、現場データ管理プラットフォーム「Proceedクラウド」と SSO 連携",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57092.html",
+      "publishedAt": "2026-12-17T23:00:19.000Z",
+      "summary": "views HENNGE株式会社は12月14日、「HENNGE One」が株式会社東京ファクトリーの提供する現場データ管理プラットフォーム「Proceedクラウド」へのシングルサインオン連携に対応したと発表した。 「HENNGE One」はSaaS利用時のセキュリティリスクを低減しテクノロジーの活用を後押しする企業向けクラウドセキュリティサービスで、適切なID管理とアクセス制御でクラウド時代の安全な働き方を支える「Identity Edition」、メール誤送信や脱PPAP対策で重要なデータの漏えいを防ぐ「DLP Edition」、ランサムウェアや標的型攻撃から包括的に守る「Cybersecurity Edition」の3つのEditionを提供している。 「Proceedクラウド」は、工程写真をベースに生産情報のデータベースを構築するクラウドサービスで、写真の整理・保存やレポート作成業務を効率化するだけでなく、写真をベースに製造情報を可視化することで、外注先の納期遅延や不良発生リスクの低減を実現する。 「HENNGE One」と「Proceedクラウド」の連携で、「HENNGE One」ユーザーは「Proceedクラウド」へのシングルサインオンが可能となり、煩わしい複数IDやパスワード管理から解放され、IP制限やデバイス証明書などの多要素認証によるアクセス制御機能で不正アクセスのリスクを防ぎながら「Proceedクラウド」​​を利用できる。 《ScanNetSecurity》 一次情報または関連リンク HENNGE 関連記事 大塚商会「たよれーる HENNGE One メールセキュリティ」提供開始、PPAP対策や誤送信対策を備え情報漏えいリスクを低減 2026.12.3 Thu 8:00 HENNGE One、SSO連携検証済みSaaSが500サービス突破 契約社4,000社超 2026.11.19 Thu 8:00 HENNGE One、メールDXプラットフォーム「yaritori」とSSO連携 2026.11.17 Tue 8:00 筑波銀行、2,400のIDをHENNGE Oneで一元管理 2026.11.11 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-5a199fec7b",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「AeyeScan」にビジネスロジックの脆弱性を自動で検出する「DeepAI機能」を有償オプションとして提供",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57091.html",
+      "publishedAt": "2026-12-17T23:00:17.000Z",
+      "summary": "views 株式会社エーアイセキュリティラボは12月15日、クラウド型Webアプリケーション脆弱性診断ツール「AeyeScan」にビジネスロジックの脆弱性を自動で検出する「DeepAI機能」を、有償オプションとして提供すると発表した。 「AeyeScan」は、これまで人手（手動）による実施が必要だったセキュリティ診断を、生成AI等の活用で自動化し、簡単・高精度な診断を実現したクラウド型Webアプリケーション脆弱性診断ツール。 「DeepAI機能」は、従来の自動診断ツールでは検出が難しかった事業リスクに直結するビジネスロジックの脆弱性を自動検出する機能。ビジネスロジックの脆弱性は、アプリケーション固有の業務フローや処理の仕組みに潜む不備のことで、本来アクセスできない他のユーザーの情報を取得できたり、金額や資産に関する処理を不正に操作できたりするなど、情報漏えいや金銭的損失といった重大な事業リスクにつながるおそれがある。 「AeyeScan」ではこれまで、高度なAI技術の活用でWebアプリケーションの深部にある画面まで到達する高い巡回性能を実現してきたが、「DeepAI機能」でも巡回性能を活用し、診断そのものをさらに高度化、あらかじめ定められた検査パターンに基づく診断に加え、AIがアプリケーション固有の業務フローや処理の仕組みを推測し、自律的にテストシナリオを生成・実行することで、従来は専門家による手動診断が必要だった領域まで、自動診断の対象を拡大する。 DeepAI機能の特長は下記の通り。 ・事業リスクに直結するビジネスロジックの脆弱性を自動検出 近年のセキュリティインシデントでも問題となっている認可の不備（IDOR）や必須処理のバイパス、従来の自動診断では検出が難しかった金額・資産の不正操作など、14種類のビジネスロジックの脆弱性に対応。 ・複数のAIを組み合わせ巡回・診断を高度化 セキュリティに特化した自社開発LLMを含む複数のAIを活用し、高度な巡回によって得られた情報をもとに、AIがテストシナリオを生成・実行することで、アプリケーション固有の業務フローを踏まえた診断を実現。 また、「AeyeScan」で従来オプションとして提供していた「生成AI機能」を標準搭載へと変更するとともに、セキュリティに特化した自社開発LLMを新たに搭載する。 《ScanNetSecurity》 一次情報または関連リンク エーアイセキュリティラボ 関連記事 口コミ総得点で 1 位 ～ AeyeScan が BOXIL REVIEW AWARD Autumn 2026 脆弱性診断カテゴリで受賞 2026.11.12 Thu 8:00 AeyeScan blog 第17回 “凡事徹底”とは「スイスチーズ」のことだった 2026.11.12 Thu 8:10 AeyeScan blog 第16回 たった1日でサプライチェーン攻撃対策を作った話。運用が破綻しない、コストほぼゼロの通信監視とは 2026.10.13 Tue 8:15 「AeyeScan」に生成 AI を搭載したモバイルアプリ脆弱性診断機能を追加 2026.10.8 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-e022b7be03",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "Cisco Secure Firewall ASAおよびCisco Secure FTDの脆弱性対策について(CVE-2026-131524)",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261218_2.html",
+      "publishedAt": "2026-12-17T15:00:00.000Z",
+      "summary": "Cisco Secure Firewall ASAおよびCisco Secure FTDの脆弱性対策について(CVE-2026-131524) 公開日：2026年12月18日 注釈：追記すべき情報がある場合には、その都度このページを更新する予定です。 概要 シスコシステムズ合同会社が提供する「Cisco Secure Firewall ASA」および「Cisco Secure FTD」は同社で提供されているファイアウォール製品です。 これらの製品において、ヒープベースのバッファオーバーフローの脆弱性（CVE-2026-131524）が確認されています。 本脆弱性を悪用された場合、認証されていない遠隔の第三者によりroot権限で任意のコードが実行されたり、サービス運用妨害 (DoS) の被害を受ける可能性があります。 製品開発者は、2026年11月にこの脆弱性が悪用されていることを把握したと発表しています。この脆弱性に対する修正バージョンについては、2026年9月時点で提供されていましたので、修正バージョンが適用されているかどうか、確認してください。修正バージョンが未適用の場合、製品開発者が公表している手順に従い、修正プログラムを適用してください。 また、本脆弱性は、2026年12月16日（現地時間）、CISA（ 脚注1 ）のKEVカタログ（Known Exploited Vulnerabilities Catalog、 脚注2 ）に、悪用された脆弱性として掲載されました。 なお、本脆弱性とは別の脆弱性に関する修正情報も公表されています。製品開発者の案内を確認し、利用中の製品やバ … 対策 脆弱性の解消 - 修正プログラムの適用 製品開発者は、この脆弱性については、2026年9月に公開された以下のセキュリティアドバイザリに記載された修正済みリリースで対応されたとしています。 Cisco Secure Firewall Adaptive Security Appliance, Secure Firewall Threat Defense, and Secure Firewall Management Center Software Hardening Release: September 2026 なお、製品開発者は、CVE-2026-131524とは別に、CVE-2026-131525、CVE-2026-131526、CVE-2026-131527、CVE-2026-131529に関する修正を2026年12月に公表しています。そのため、最新バージョンへのアップデートについても対応を検討してください。 Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities 製品開発者より、使用しているソフトウェアおよび、バージョン等から、更新プログラムを特定するツールが提供されています。 詳細につきましては、参考情報のベンダページをご確認ください。 なお、製品開発者は、本脆弱性に対する回避策はないとしています。 CERT-EUは、影響を受けるCisco Secure Firewall ASAおよびCisco Secure FTDについて、特にインターネットに公開され、SSL VPNまたはClient Servicesを有効にしたIKEv2リモートアクセスVPNを使用している機器を優先し、で"
+    },
+    {
+      "id": "s-5cba00e43b",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "PHPの脆弱性対策について（2026年12月）",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261218.html",
+      "publishedAt": "2026-12-17T15:00:00.000Z",
+      "summary": "PHPの脆弱性対策について（2026年12月） 公開日：2026年12月18日 注釈：追記すべき情報がある場合には、その都度このページを更新する予定です。 The PHP Groupから、複数の脆弱性を修正するセキュリティリリースが公開されました。PHPを利用しているウェブサイトの運営者、ウェブアプリケーションの開発者およびシステム管理者の皆様は、利用環境への影響を確認し、修正プログラムの適用などの対策を実施してください。 概要 The PHP Groupが提供するPHPにおいて、Apacheモジュール、PHP-FPM、MySQLnd、OPcache、セッション処理、SOAP、シェルエスケープ処理などに関連する複数の脆弱性が公表されました。2026年12月17日（現地時間）、これらの脆弱性を修正したPHP 8.2.37、8.3.38、8.4.29、8.5.14および8.6.1が公開されました。 今回、Criticalとして公表された脆弱性には、特定の文字コード環境でシェルのエスケープを回避し、コマンドインジェクションにつながるおそれのある脆弱性が含まれています。 またその他にも、悪用された場合に、情報漏えい、データの改ざん、サービス停止、任意コード実行などにつながるおそれのある脆弱性も含まれています。 影響の有無は、利用しているPHPのバージョンだけでなく、設定、使用する機能およびシステム構成によって異なります。 PHPは、ウェブアプリケーションだけでなく、ソフトウェア製品やネットワーク機器などの内部でも利用されている場合があります。製品やサービスに組み込まれたPHPの影響につ … 対策 1.脆弱性の解消 - 修正プログラムの適用 開発者が提供する情報をもとに、利用している系統の最新版へアップデートしてください。開発者は、本脆弱性を修正した次のバージョンをリリースしています。 PHP 8.2.37 PHP 8.3.38 PHP 8.4.29 PHP 8.5.14 PHP 8.6.1 PHP 8.1系以前はPHPの公式セキュリティサポートが終了しており、今回の修正版は公開されていません。これらの系統を利用している場合は、個別の脆弱性情報を確認するとともに、利用しているディストリビューション、製品またはサービスの提供元が案内する修正状況や対策をご確認ください。 なお、PHP 8.2系の公式セキュリティサポートは2026年12月31日に終了する予定です。PHP 8.2系を利用している場合は、今回の修正版を適用するとともに、引き続きサポートを受けられる系統への移行を計画してください。 詳しくは以下のページをご確認ください。 The PHP Group News Archive 2.推奨対応 個別のアドバイザリを確認し、影響条件となる設定や構成が自組織の環境に該当するかを調査してください。 修正対応が難しい場合について 1.利用中のPHPおよび製品のサポート状況を確認する 利用しているPHP、OS、関連製品およびサービスについて、セキュリティ更新が提供されるかを確認してください。 修正プログラムの提供を受けられない場合は、サポート対象のPHPや、保守を受けられる製品・サービスへの更新・移行を検討してください。 2.更新・移行までの暫定対策を検討する 個別のアドバイザリで案内される回避策・緩和策を確認し、利用環境に適用できるかを検討してください。 併せて、必要に応じて外部からのアクセス制限や、影響を受ける機能の利用制限を検討してください。十分な暫定対策を実施"
+    },
+    {
+      "id": "s-b361d26558",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "OFFIS DCMTK",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit &lt;3.6.9, &lt;3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031) CVSS Vendor Equipment v3 7.5 OFFIS DCMTK Toolkit 2 Vulnerabilities Out-of-bounds Read, Allocatio"
+    },
+    {
+      "id": "s-0f2ed5b966",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Netis Systems MW5360",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router &lt;=V1.0.1.7563 (CVE-2026-144285) CVSS Vendor Equipment v3 10 Netis Systems MW5360 Router 1 Vulnerability Hidden Func"
+    },
+    {
+      "id": "s-0b45e1f95c",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "LPD-MAX LPD-503",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:all/* (CVE-2026-123793) CVSS Vendor Equipment v3 9.8 LPD-MAX LPD-503 1 Vulnerability Exposed Dangerous Method or Function Background Critical Infrastructure Sect"
+    },
+    {
+      "id": "s-cbc26c00e4",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Oxford Instruments Imaris Viewer",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer &lt;=11.01 (CVE-2026-155310, CVE-2026-155311) CVSS Vendor Equipment v3 7.8 Oxford Instruments Imaris Viewer 2 Vulnerabilities Access of Uninitialized Pointer, Out-of-bo"
+    },
+    {
+      "id": "s-ef54b160f7",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens SICAM FCM Configurator",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "summary": "View CSAF Summary SICAM FCM Configurator contains a Directory Path Traversal Vulnerability that allows an attacker to overwrite local files, which can lead to arbitrary code execution. Siemens is preparing fixes and recommends mitigations for products where fixes are not or not yet available. The following versions of Siemens SICAM FCM Configurator are affected: SICAM FCM Configurator vers:all/* ("
+    },
+    {
+      "id": "s-409c5507b5",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens SIMATIC S7-1500",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "summary": "View CSAF Summary SIMATIC S7-1500 devices contain two vulnerabilities in PUT/GET and BRCV SFB that could allow an unauthenticated remote attacker to disclose unintended memory contents or cause a denial-of-service condition, potentially compromising the confidentiality and availability of affected devices. Siemens has released new firmware versions for affected products and recommends updating to "
+    },
+    {
+      "id": "s-6094a408a0",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "Siemens Private Mendix Platform",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+      "publishedAt": "2026-12-15T12:00:00.000Z",
+      "summary": "View CSAF Summary On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938). The vulnerability is a heap-based out-of-bounds write that could allow a remote, unauthenticated attacker to cause memory corruption and pot"
+    },
+    {
+      "id": "s-1158ef3412",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起  (更新)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+      "publishedAt": "2026-12-15T04:43:00.000Z",
+      "summary": ""
+    }
+  ]
+}
