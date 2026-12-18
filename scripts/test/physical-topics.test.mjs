@@ -223,3 +223,19 @@ test('親機へだけ渡す構成（host）: 親機への転送は許し、ク�
   assert.deepEqual(evaluateProposal(idea, host, opts), []);
   assert.ok(evaluateProposal({ ...idea, steps: ['架空の文（ダミー）を用意する', '音声をクラウドの文字起こしサービスへ送る', '見比べる'] }, host, opts).some((p) => /クラウド/.test(p)));
 });
+
+test('pickPhysicalCombo: アーカイブの台帳に部品が揃う組み合わせだけを選ぶ（旧アーカイブの再生成）。揃うものが無ければ絞らない', () => {
+  const old = new Set(PHYSICAL_REFERENCES.filter((r) => !r.key.startsWith('m5-sticks3')).map((r) => r.key));
+  for (let d = 0; d < 20; d++) {
+    const date = new Date(Date.UTC(2026, 11, 17 + d)).toISOString().slice(0, 10);
+    const c = pickPhysicalCombo(date, [], old);
+    assert.ok(c.partKeys.every((k) => old.has(k)), `${date}: ${c.key}`);
+  }
+  assert.ok(pickPhysicalCombo('2026-12-18', [], new Set()).key);
+});
+
+test('host 構成: インターネット上のサイトへのアップロード指示も不採用', () => {
+  const host = PHYSICAL_COMBOS.find((c) => c.key === 'sticks3-vpn-parent-memo');
+  const idea = { title: '題', summary: '概要です。', steps: ['架空の文（ダミー）を用意する', '音声をインターネット上の文字起こしサイトにアップロードする', '見比べる'], humanCheck: '必ず人が確認する。', privacyNote: '音声は端末内で扱う。本人の同意を事前に得る。' };
+  assert.ok(evaluateProposal(idea, host, opts).length > 0);
+});

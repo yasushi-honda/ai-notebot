@@ -521,7 +521,7 @@ export function buildPhysicalReferences() {
  * 組み合わせが少なく満たせない日は、後ろの条件から緩める（系統の連続を許し、それも無理なら重複を許す）。
  * recentKeys は古い順（直前の日が最後）。
  */
-export function pickPhysicalCombo(dateStr, recentKeys = []) {
+export function pickPhysicalCombo(dateStr, recentKeys = [], availableRefKeys = null) {
   const days = Math.floor(Date.parse(`${dateStr}T00:00:00Z`) / 86_400_000);
   const n = PHYSICAL_COMBOS.length;
   const start = ((days % n) + n) % n;
@@ -529,6 +529,9 @@ export function pickPhysicalCombo(dateStr, recentKeys = []) {
   const recent = new Set(recentKeys);
   const lastFamily = byKey.get(recentKeys[recentKeys.length - 1])?.family;
   const candidates = Array.from({ length: n }, (_, k) => PHYSICAL_COMBOS[(start + k) % n]);
+  // アーカイブの台帳に部品が揃っている組み合わせだけを選ぶ（過去の日を、保存済みアーカイブから再生成できるようにする）。揃うものが無ければ絞らない
+  const supported = availableRefKeys ? candidates.filter((c) => c.partKeys.every((k) => availableRefKeys.has(k))) : candidates;
+  if (supported.length > 0) candidates.splice(0, candidates.length, ...supported);
   return (
     candidates.find((c) => !recent.has(c.key) && c.family !== lastFamily) ??
     candidates.find((c) => !recent.has(c.key)) ??

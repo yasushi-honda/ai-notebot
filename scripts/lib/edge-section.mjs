@@ -328,7 +328,7 @@ export function evaluateProposal(idea, combo, { recentTitles = [], extraForbidde
   // 決めた親機へだけ渡す構成（host）: 親機への転送の語は許すが、クラウド・外部サービスへ送る指示は不採用にする
   if (kinds.includes('host') && !kinds.includes('cloud')) {
     const hostText = text.replace(/(クラウド|外部(?:の?(?:サービス|サーバー))?)[^。\n]{0,8}(送らない|送らず|送りません|送られない|送られません|送信しない|送信せず|送信しません|アップロードしない|アップロードしません)/g, '');
-    const cloudSend = hostText.match(/クラウド|外部.{0,6}(サーバー|サービス)/);
+    const cloudSend = hostText.match(/クラウド|外部.{0,6}(サーバー|サービス|サイト)|インターネット|アップロード|オンラインの|第三者|文字起こしサイト|Webサイト|ウェブサイト/);
     if (cloudSend) problems.push(`親機へだけ渡す構成なのに、クラウド・外部サービスを指す語（${cloudSend[0]}）があります。親機の中だけで完結する手順にしてください`);
   }
   if (!skipRecentTitleCheck && recentTitles.includes(idea.title.trim())) problems.push('直近の提案と同じ題名です。別の切り口にしてください');
