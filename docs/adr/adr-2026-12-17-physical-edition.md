@@ -23,6 +23,7 @@
    （入力・処理する場所・転送先）、根拠（どの資料のどの記述か）を持つ。初版は4系統・7組み合わせ（カメラ: Raspberry Pi＋USB Webカメラ＋MediaPipe の2場面、
    Raspberry Pi: whisper.cpp、ウェアラブル: Wear OS の時計→スマートフォン＋端末内の生成AI の2場面、マイコン: M5Stack CoreS3＋LiteRT for Microcontrollers と
    M5Stack Atom Voice）。公開条件（4系統・7組み合わせ以上、ウェアラブルと Web カメラを含む）は `physical-topics.test.mjs` が検査する。
+   2026-12-18 に、カメラ系へ Raspberry Pi AI Camera（物体検出がカメラ上で完結すると公式の GitHub 資料で確認）の1場面を追加し、計8組み合わせ（#141）。
    - CoreS3＋LiteRT は、共通点が ESP32 系と Arduino の環境で、CoreS3 そのものは LiteRT の対応ボードの一覧にはない（根拠欄に明記）。
    - **Atom Voice はクラウド送信を許す構成**として入れた（ユーザーさんの判断）。公式ページが音声認識（STT）サービスの統合と、クラウドへの接続を説明している。
      データフローの転送先にクラウドを明記し、提案の検査は「端末内」ではなく「クラウドに送られること」と「同意」を必須にする。
