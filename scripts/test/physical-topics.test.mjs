@@ -187,3 +187,27 @@ test('AI Camera の構成: 台帳の事実（GitHub の公式資料）に基づ�
 test('禁止名: AI Camera の部品名（IMX500・MobileNet・PoseNet）は自由文に書かせない（名前と事実は台帳から出す）', () => {
   for (const name of ['IMX500', 'MobileNet SSD', 'PoseNet']) assert.match(name, PHYSICAL_FORBIDDEN_NAMES);
 });
+
+test('StickS3 の構成: クラウド・施設内LAN・VPN の角度の組み合わせがあり、転送先とプライバシーの種類が角度に合っている', () => {
+  for (const k of ['m5-sticks3', 'm5-sticks3-xiaozhi', 'm5-sticks3-esp-claw']) {
+    const ref = PHYSICAL_REFERENCES.find((r) => r.key === k);
+    assert.ok(ref, `台帳に ${k} がある`);
+    assert.match(ref.url, /^https:\/\/docs\.m5stack\.com\/en\//);
+    assert.equal(ref.confirmedAt, '2026-12-19');
+  }
+  const s3 = PHYSICAL_COMBOS.filter((c) => c.partKeys.includes('m5-sticks3'));
+  assert.ok(s3.length >= 4, `StickS3 の組み合わせは4以上（現在 ${s3.length}）`);
+  const by = (k) => PHYSICAL_COMBOS.find((c) => c.key === k);
+  for (const k of ['sticks3-voice-cloud', 'sticks3-agent-cloud']) {
+    assert.ok(by(k).privacyKinds.includes('cloud'), `${k}: クラウドへ送る構成`);
+  }
+  for (const k of ['sticks3-lan-parent-stt', 'sticks3-vpn-parent-memo']) {
+    assert.ok(!by(k).privacyKinds.includes('cloud'), `${k}: クラウドへは送らない`);
+    assert.notEqual(by(k).flow.transfer, 'none', `${k}: 親機への転送先を明記する`);
+  }
+  assert.match(by('sticks3-vpn-parent-memo').flow.transfer, /VPN/);
+});
+
+test('禁止名: StickS3 の名前・ファームウェア名は自由文に書かせない', () => {
+  for (const name of ['StickS3', 'M5StickC Plus', 'Xiaozhi', 'ESP-Claw', 'M5Burner', 'UiFlow2']) assert.match(name, PHYSICAL_FORBIDDEN_NAMES);
+});
