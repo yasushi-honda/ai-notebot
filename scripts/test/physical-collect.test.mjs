@@ -203,14 +203,14 @@ test('buildDailyProposal: LLM が成功すれば origin: ai。失敗・不採用
   const archive = { references: buildPhysicalReferences() };
   const history = { comboKeys: [], titles: [] };
   const good = async () => JSON.stringify({ title: '題', summary: '概要の文です。', steps: ['架空のデータ（ダミー）を用意する', '動かす', '見比べる'], humanCheck: '必ず人が確認する。', privacyNote: '端末内で扱い、クラウドへ送りません。本人の同意を事前に得る。' });
-  const ai = await buildDailyProposal({ archive, dateArg: '2026-12-17', history, edition: physical, generate: good });
+  const ai = await buildDailyProposal({ archive, dateArg: '2026-12-21', history, edition: physical, generate: good });
   assert.equal(ai.origin, 'ai');
-  const bad = await buildDailyProposal({ archive, dateArg: '2026-12-17', history, edition: physical, generate: async () => { throw new Error('LLM down'); } });
+  const bad = await buildDailyProposal({ archive, dateArg: '2026-12-21', history, edition: physical, generate: async () => { throw new Error('LLM down'); } });
   assert.equal(bad.origin, 'machine');
   assert.deepEqual(bad.idea.steps, PHYSICAL_COMBOS.find((c) => c.key === bad.combo.key).machine.steps);
-  const hung = await buildDailyProposal({ archive, dateArg: '2026-12-17', history, edition: physical, generate: () => new Promise(() => {}), timeoutMs: 30 });
+  const hung = await buildDailyProposal({ archive, dateArg: '2026-12-21', history, edition: physical, generate: () => new Promise(() => {}), timeoutMs: 30 });
   assert.equal(hung.origin, 'machine');
-  assert.equal(await buildDailyProposal({ archive: { references: [] }, dateArg: '2026-12-17', history, edition: physical, generate: good }), null);
+  assert.equal(await buildDailyProposal({ archive: { references: [] }, dateArg: '2026-12-21', history, edition: physical, generate: good }), null);
   assert.ok(machineIdea(PHYSICAL_COMBOS[0]).check);
 });
 

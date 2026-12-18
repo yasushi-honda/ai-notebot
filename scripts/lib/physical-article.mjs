@@ -51,8 +51,8 @@ export function machineIdea(combo) {
  * @returns {Promise<null | {combo: object, idea: object, facts: {markdown: string, usedIds: Set<string>, labels: string[]}, origin: 'ai'|'machine'}>}
  */
 export async function buildDailyProposal({ archive, dateArg, history, edition, generate = generateText, timeoutMs = PROPOSAL_TIMEOUT_MS }) {
-  const combo = edition.pickCombo(dateArg, history.comboKeys);
   const references = archive.references ?? [];
+  const combo = edition.pickCombo(dateArg, history.comboKeys, new Set(references.map((r) => r.key)));
   const facts = renderProposalFacts(combo, references);
   if (!facts) return null; // 台帳が揃っていない（旧アーカイブ等）
 

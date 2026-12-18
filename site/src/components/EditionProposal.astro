@@ -35,12 +35,13 @@ const PRIVACY_NOTICES: Record<string, string> = {
   camera: 'カメラの映像には、利用者・職員・家族が映ることがあります。映像は端末内で処理して保存せず、外部へ送らず、映る人の同意を得てから使ってください。',
   mic: '音声には、話す人や話に出る人の情報が含まれます。音声は端末内で処理して保存せず、外部へ送らず、本人の同意を得てから使ってください。',
   wearable: '心拍や歩行の記録は、健康に関わる個人の情報です。端末内で扱い、決めた機器の間だけで受け渡し、本人の同意を得てから使ってください。',
+  host: '音声は、決めた親機へだけ渡します。親機との通信は暗号化または施設内のネットワークに限り、施設の外のサービスへは送らず、保存せず、本人の同意を得てから使ってください。',
   cloud: 'この案は、音声などのデータが外部のクラウドサービスに送られることがあります。送られる範囲・保管・個人情報の扱いは、使うサービスの規約と事業所のルールで確認し、本人の同意を得てから使ってください。',
   location: '位置の情報は、生活の様子が分かる個人の情報です。必要なときだけ、本人の同意を得て、端末内で扱ってください。',
 };
 // クラウドへ送る構成は、「端末内で処理し外部へ送らない」旨の注意書き（camera/mic/wearable）と矛盾するため、クラウド用の注意書きに置き換える
 const kinds = proposal.privacyKinds ?? [];
-const effectiveKinds = kinds.includes('cloud') ? kinds.filter((k) => !['camera', 'mic', 'wearable'].includes(k)) : kinds;
+const effectiveKinds = kinds.includes('cloud') || kinds.includes('host') ? kinds.filter((k) => !['camera', 'mic', 'wearable'].includes(k)) : kinds;
 const privacyNotices = effectiveKinds.map((k) => PRIVACY_NOTICES[k]).filter(Boolean);
 ---
 
