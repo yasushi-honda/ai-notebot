@@ -275,6 +275,23 @@ test('makeProfile の enrich: 公開済みの出典と、その転載（同じ�
   }
 });
 
+test('makeProfile の enrich: 既出の除外は候補の枠より先に効く（枠が埋まる日も、既出が枠を占めて未掲載の新着が押し出されない）', async () => {
+  const dir = await postsDirWithPublished();
+  try {
+    let received = null;
+    const tiny = { ...physical, poolSize: 1 };
+    const profile = makeProfile(tiny, { dateStr: '2026-12-18', postsDir: dir, enrichFn: async (c) => { received = c; return c; } });
+    // 既出（公開済みの ID）の方が新しい。除外が枠より後だと、枠の1件を既出が取り、新着が押し出される
+    const published = { ...item('s-aaaaaaaaaa', 'community', '2026-12-17', 'https://qiita.com/x/items/1'), title: REPOST_TITLE };
+    const repost = { ...item('s-bbbbbbbbbb', 'community', '2026-12-17', 'https://zenn.dev/y/articles/2'), title: REPOST_TITLE };
+    const fresh = { ...item('s-dddddddddd', 'community', '2026-12-10'), title: '全く別の記事のタイトルです。長さは十分にあります' };
+    await profile.enrich([published, repost, fresh]);
+    assert.deepEqual(received.map((x) => x.id), ['s-dddddddddd']);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('loadPublishedPool: 記事生成側は、公開済みの出典 ID と転載のタイトルの両方で候補を絞る。参照カタログの項目も除く', async () => {
   const dir = await postsDirWithPublished();
   try {
