@@ -130,11 +130,11 @@ const MIN_DEDUP_TITLE_LENGTH = 12;
 
 /**
  * 転載（別サイトへの再投稿。URL も ID も違うが同じタイトル）を同一の記事として照合するための正規化。
- * 全角半角・大文字小文字を揃え（NFKC）、空白と記号を除く。短すぎるタイトルは照合に使わないので空文字を返す。
+ * 全角半角・大文字小文字を揃え（NFKC）、空白と記号を除く（C++ と C のように意味を分ける `+` `#` は残す）。短すぎるタイトルは照合に使わないので空文字を返す。
  */
 export function normalizeTitleForDedup(title) {
   if (typeof title !== 'string') return '';
-  const normalized = title.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu, '');
+  const normalized = title.normalize('NFKC').toLowerCase().replace(/(?![+#])[\s\p{P}\p{S}]/gu, '');
   return normalized.length >= MIN_DEDUP_TITLE_LENGTH ? normalized : '';
 }
 
@@ -163,8 +163,9 @@ export async function loadPublishedTitles({ postsDir, dateStr, days = PUBLISHED_
       const fmIds = new Set(Array.isArray(frontmatter.sourceIds) ? frontmatter.sourceIds : []);
       // ニュース本文（「提案の前提」の節より前）で引用された出典だけを対象にする。台帳（提案の前提）だけで引用した出典は、
       // ニュースとして載せていないので、同じタイトルの新着を除かない
-      const headingAt = text.indexOf(`\n## ${PROPOSAL_HEADING}`);
-      const newsPart = headingAt >= 0 ? text.slice(0, headingAt) : text;
+      // 見出しは行全体で照合する（「## 提案の前提（確認済みの事実）を検証する」のようなニュースの見出しで本文を切らない）
+      const headingAt = text.split('\n').findIndex((l) => l.trimEnd() === `## ${PROPOSAL_HEADING}`);
+      const newsPart = headingAt >= 0 ? text.split('\n').slice(0, headingAt).join('\n') : text;
       const ids = new Set([...newsPart.matchAll(/\[\^(s-[A-Za-z0-9]+)\](?!:)/g)].map((m) => m[1]).filter((id) => fmIds.has(id)));
       for (const line of text.split('\n')) {
         const fm = line.match(/^\[\^(s-[A-Za-z0-9]+)\]:\s*\[(.+)\]\(https?:\/\/[^)\s]*\)/);

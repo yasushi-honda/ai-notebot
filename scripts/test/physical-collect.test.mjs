@@ -183,6 +183,7 @@ const REPOST_TITLE = 'AIグラス作成の道のり — 音声で指示して、
 test('normalizeTitleForDedup: 全角半角・大文字小文字・空白・記号の違いを吸収する。短すぎるタイトルは空文字（誤って別記事を既出にしない）', () => {
   assert.equal(normalizeTitleForDedup(' AIグラス作成の道のり — 音声で指示して！ '), normalizeTitleForDedup('ＡＩグラス作成の道のり―音声で指示して'));
   assert.equal(normalizeTitleForDedup('Pi 5'), '', '12文字未満は照合に使わない');
+  assert.notEqual(normalizeTitleForDedup('ESP32でC++を使ってセンサーを読む'), normalizeTitleForDedup('ESP32でCを使ってセンサーを読む'), '意味を分ける + は残す');
   assert.equal(normalizeTitleForDedup(''), '');
   assert.equal(normalizeTitleForDedup(undefined), '');
   assert.equal(normalizeTitleForDedup('a'.repeat(11)), '', '境界: 11文字は使わない');
@@ -198,8 +199,10 @@ test('loadPublishedTitles / poolForNews: 別サイトへの転載（URL も ID �
       'utf8',
     );
     await writeFile(join(dir, '2026-12-01.md'), `---\ntitle: "old"\nsourceIds: ["s-cccccccccc"]\n---\n[^s-cccccccccc]: [七日より前の記事のタイトルは使わない記事です](https://e.test/old)\n`, 'utf8');
+    await writeFile(join(dir, '2026-12-16.md'), `---\ntitle: "h"\nsourceIds: ["s-hhhhhhhhhh"]\n---\n## 提案の前提（確認済みの事実）を検証する\n\n本文[^s-hhhhhhhhhh]\n\n## ${PROPOSAL_HEADING}\n\n[^s-hhhhhhhhhh]: [見出しが前方一致しても本文を切らない記事のタイトル](https://e.test/h)\n`, 'utf8');
     const titles = await loadPublishedTitles({ postsDir: dir, dateStr: '2026-12-18' });
-    assert.equal(titles.size, 1);
+    assert.equal(titles.size, 2);
+    assert.ok(titles.has(normalizeTitleForDedup('見出しが前方一致しても本文を切らない記事のタイトル')), '前方一致するニュースの見出しで、本文を切らない');
     assert.ok(titles.has(normalizeTitleForDedup(REPOST_TITLE)));
     const repost = { ...item('s-bbbbbbbbbb', 'community', '2026-12-17', 'https://zenn.dev/y/articles/2'), title: REPOST_TITLE };
     const other = { ...item('s-dddddddddd', 'community', '2026-12-17'), title: '全く別の記事のタイトルです。長さは十分にあります' };
