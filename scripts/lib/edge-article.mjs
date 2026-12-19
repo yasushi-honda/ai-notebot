@@ -15,7 +15,7 @@
  */
 
 import { generateText, decide as decideImpl } from './vertex.mjs';
-import { resolveGateMode, startDecisionGate, formatGateReport, emitGateReport } from './decision-gate.mjs';
+import { resolveGateMode, startDecisionGate, formatGateReport, emitGateReport, trackGateReport } from './decision-gate.mjs';
 import {
   CITATION_RULES,
   FAITHFULNESS_RULES,
@@ -95,7 +95,8 @@ const SELECT_SCHEMA = {
  * 前段に Decision 2 の採点ゲート（lib/decision-gate.mjs）を置ける（版のプロファイルの gate。physical は null で何も呼ばない）。
  * モードは decisionGate.mode（既定は環境変数 DECISION_GATE_MODE。未設定・無効値は off）:
  *   off    ゲートを呼ばない（現行と同じ）
- *   shadow 選定と並行して採点し、判定を記録するだけ。候補は絞らない。採点の失敗・遅延は選定に影響しない（全体の期限まで待つだけ）
+ *   shadow 選定と並行して採点し、判定を記録するだけ。候補は絞らず、採点の完了も待たずに選定を返す（採点の失敗・遅延は選定・記事の生成に影響しない。
+ *          記録は採点が終わった時点で出し、curate-edge が書き出し後に flushGateReports で回収する）
  *   on     不合格の候補を選定から外す。採点が失敗・期限超過・合格ゼロなら、絞り込まず全候補を渡す（fail-open）
  * @param {object} [opts.decisionGate] テスト・運用の差し替え: { mode, decide, deadlineMs, report }
  */
@@ -132,19 +133,23 @@ export async function selectEdgeEditionNews({ candidates, generate = generateTex
 
     const selection = await selectFromPool({ pool, generate, edition });
 
-    // 選定が成功した実行だけ、採点の判定と LLM の採用を並べて記録する（shadow は、採点の残りの期限まで待つ）
-    if (gateRun && selection.status !== 'failed') {
-      try {
-        const gateResult = await gateRun.settled;
-        report(formatGateReport({ mode, editionKey: edition.key, result: gateResult, adoptedIds: selection.ids }));
-      } catch (err) {
-        console.warn(`  ⚠ 採点ゲートの記録に失敗しました: ${err?.message ?? err}`);
+    if (gateRun) {
+      if (selection.status === 'failed') {
+        // 選定が失敗した実行は、記録を出さず（別に数える）、実行中の採点の fetch を止める（プロセスの終了を遅らせない）
+        gateRun.abort();
+      } else {
+        // 採点が終わった時点で、判定と LLM の採用を並べて記録する。採点の完了は待たない（shadow が記事の生成を遅らせない）。
+        // 採点は期限（既定45秒）まで続き、記録は curate-edge が書き出し後に flushGateReports で回収する
+        trackGateReport(
+          gateRun.settled.then((gateResult) => report(formatGateReport({ mode, editionKey: edition.key, result: gateResult, adoptedIds: selection.ids }))),
+        );
       }
     }
     return selection;
-  } finally {
-    // 選定の失敗・例外で先に終わった場合も、実行中の採点の fetch を止める（プロセスの終了を遅らせない）
+  } catch (err) {
+    // 選定が例外で終わった場合も、実行中の採点の fetch を止める
     gateRun?.abort();
+    throw err;
   }
 }
 

@@ -296,7 +296,9 @@ export async function decide({ input, questions, signal, model = DECISION_MODEL,
         const data = await res.json();
         return data?.answers ?? {};
       } catch (err) {
+        // 本文の受信の途中で止まった場合も、呼び出し側の中断・呼び出しごとの期限として扱う（接続の失敗と区別する）
         if (signal?.aborted) throw new DecideError('aborted', '中断されました');
+        if (err?.name === 'TimeoutError' || callSignal.reason?.name === 'TimeoutError') throw new DecideError('timeout', `Decisions API の応答の受信が ${Math.round(timeoutMs / 1000)} 秒以内に終わりませんでした`);
         throw new DecideError('network', `Decisions API の応答を読めません: ${err?.message ?? err}`);
       }
     }

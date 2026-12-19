@@ -21,6 +21,7 @@ import { todayJst } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
 import { exitSoon } from './lib/timeout.mjs';
+import { flushGateReports } from './lib/decision-gate.mjs';
 import { buildDailyArticle, loadPublishedPool } from './lib/physical-article.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
@@ -250,6 +251,9 @@ async function main() {
   console.log(
     `site/src/content/${edition.contentDirName}/${dateArg}.md を書き出しました（${article.mode} / 候補${items.length}件・採用${selection.ids.length}件 / 脚注${usedIds.size}件）`,
   );
+  // 採点（Decision 2 ゲート。shadow は採点を待たずに選定を返す）の記録を回収する。記事は書き終えているので、公開を待たせない
+  // （待つのは、実行が採点の期限（45秒）より短く終わったときの残りだけ。長い実行では、採点はとうに終わっている）
+  await flushGateReports();
   // 打ち切った採点（Decision 2 ゲート）の fetch やタイマーが残っていても、書き終えた成果物の後で待たずに終了する
   // （残るとプロセスが終わらず、build-edge の 8 分の予算を食う。physical の経路にある exitSoon と同じ）
   exitSoon();

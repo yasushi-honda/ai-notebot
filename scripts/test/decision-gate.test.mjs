@@ -12,6 +12,8 @@ import {
   validateAnswers,
   formatGateReport,
   emitGateReport,
+  trackGateReport,
+  flushGateReports,
 } from '../lib/decision-gate.mjs';
 import { runDecisionGateCheck } from '../check-decision-gate.mjs';
 
@@ -83,7 +85,22 @@ test('decide: 呼び出し側の signal で中断すると aborted。再試行�
   await assert.rejects(p2, (e) => e.kind === 'aborted');
   assert.ok(Date.now() - t0 < 1000, '再試行の待ち（5秒）を待たない');
 
-  await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hang, timeoutMs: 20 }), (e) => e.kind === 'timeout');
+  // 呼び出しごとのタイムアウト。Node 22 は AbortSignal.timeout のタイマーを参照しないため、スタブが参照されたハンドルを持つ
+  // （持たないと、イベントループが空になって、テストランナーがテストを cancelled にする）
+  const hangHeld = (url, init) => new Promise((_, reject) => {
+    const keep = setInterval(() => {}, 1000);
+    init.signal.addEventListener('abort', () => { clearInterval(keep); reject(init.signal.reason); });
+  });
+  await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hangHeld, timeoutMs: 20 }), (e) => e.kind === 'timeout');
+});
+
+test('decide: 応答の本文の受信の途中で止まった場合も、期限は timeout・中断は aborted として、接続の失敗（network）と区別する', async () => {
+  const stalledBody = (name) => async () => ({ ok: true, status: 200, json: async () => { throw Object.assign(new Error('stalled'), { name }); } });
+  await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: stalledBody('TimeoutError') }), (e) => e.kind === 'timeout');
+  await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: stalledBody('SomeError') }), (e) => e.kind === 'network');
+  const ac = new AbortController();
+  ac.abort(new Error('deadline'));
+  await assert.rejects(decide({ input: 'x', questions: GATE.questions, signal: ac.signal, fetchImpl: async () => ({ ok: true, status: 200, json: async () => { throw new Error('x'); } }) }), (e) => e.kind === 'aborted');
 });
 
 // --- モードの解釈 ---
@@ -218,6 +235,9 @@ test('全体の期限: 期限が来たら、未着手の候補は呼ばず、実
   assert.equal(r.usable, false);
   assert.equal(r.stats.timedOut, true);
   assert.equal(r.stats.notStarted, 2);
+  // 未着手の候補も、候補ごとの記録に not-started として残る（採点が無い候補を監査できる）
+  assert.deepEqual(r.perCandidate.map((x) => [x.id, x.ok, x.reason]), [['a', false, 'deadline'], ['b', false, 'not-started'], ['c', false, 'not-started']]);
+  assert.equal(r.stats.failed, 1, 'failed は採点を試みて失敗した件数');
 });
 
 test('期限: decide が signal を無視して返らなくても、settled は期限で終わる（実行中だった候補は期限超過の失敗として数える）', async () => {
@@ -279,6 +299,12 @@ test('formatGateReport: 候補ごとの id・local・device・採用の有無と
   assert.deepEqual(json.perCandidate.map((x) => [x.id, x.adopted]), [['a', false], ['b', true]]);
   assert.deepEqual(json.disagreements.adoptedButRejected, ['b'], 'LLM は採用したが、ゲートは不合格');
   assert.equal(rep.warning, null);
+  assert.equal(json.filtered, false, 'shadow は絞らない');
+  assert.match(rep.summary, /候補を絞り込んだか: いいえ（shadow は絞らない）/);
+  assert.ok(!/全候補を選定に渡した/.test(rep.summary), 'shadow で「全候補を選定に渡した」と誤って報告しない');
+  const repOn = formatGateReport({ mode: 'on', editionKey: 'edge', result: r, adoptedIds: [] });
+  assert.equal(JSON.parse(repOn.line.replace('[decision-gate] ', '')).filtered, true, 'on で採点が使えれば、絞り込んだ');
+  assert.match(repOn.summary, /候補を絞り込んだか: はい（1\/2件に絞った）/);
 
   const bad = run({ candidates: [cand('a')], decide: async () => { throw new DecideError('http', 'x', 403); } });
   const rb = formatGateReport({ mode: 'shadow', editionKey: 'edge', result: await bad.settled, adoptedIds: [] });
@@ -306,4 +332,28 @@ test('runDecisionGateCheck: 有効な2つのスコアを受け取れたら成功
   await assert.rejects(runDecisionGateCheck({ edition, format, decide: async () => { throw new DecideError('http', 'Decisions API エラー: HTTP 403 PERMISSION_DENIED', 403); }, log: () => {} }), /HTTP 403/);
   await assert.rejects(runDecisionGateCheck({ edition, format, decide: async () => ({}), log: () => {} }), /empty-answers/);
   await assert.rejects(runDecisionGateCheck({ edition: { key: 'physical', gate: null }, format, decide: async () => answersOf(0.9, 0.1), log: () => {} }), /gate/);
+});
+
+test('formatGateReport: 採点値は丸めずに残す（しきい値の境界の監査）。採用されたが未着手だった候補は adoptedButUnscored に出る', async () => {
+  const gate = run({ candidates: ['a', 'b'].map(cand), concurrency: 1, deadlineMs: 40, decide: ({ input, signal }) => (input.includes('id="a"') ? Promise.resolve(answersOf(0.51234567, 0.49971234)) : new Promise((_, rej) => signal.addEventListener('abort', () => rej(new DecideError('aborted', 'x'))))) });
+  const r = await gate.settled;
+  const json = JSON.parse(formatGateReport({ mode: 'shadow', editionKey: 'edge', result: r, adoptedIds: ['a', 'b'] }).line.replace('[decision-gate] ', ''));
+  assert.equal(json.perCandidate[0].device, 0.49971234, '丸めない（0.4997 が 0.5 と表示されて、しきい値の判定と食い違うことがない）');
+  assert.equal(json.perCandidate[0].pass, true);
+});
+
+test('formatGateReport: 未着手（not-started）の採用候補も adoptedButUnscored に出る', async () => {
+  const gate = run({ candidates: ['a', 'b', 'c'].map(cand), concurrency: 1, deadlineMs: 30, decide: ({ signal }) => new Promise((_, rej) => signal.addEventListener('abort', () => rej(new DecideError('aborted', 'x')))) });
+  const r = await gate.settled;
+  const json = JSON.parse(formatGateReport({ mode: 'shadow', editionKey: 'edge', result: r, adoptedIds: ['c'] }).line.replace('[decision-gate] ', ''));
+  assert.deepEqual(json.disagreements.adoptedButUnscored, ['c']);
+});
+
+test('trackGateReport / flushGateReports: 登録した記録が出るまで待てる。記録の失敗は例外にならず、flush は決して reject しない', async () => {
+  const out = [];
+  trackGateReport(new Promise((r) => setTimeout(r, 20)).then(() => out.push('slow')));
+  trackGateReport(Promise.reject(new Error('report failed')));
+  await flushGateReports();
+  assert.deepEqual(out, ['slow']);
+  await flushGateReports(); // 空でも終わる
 });

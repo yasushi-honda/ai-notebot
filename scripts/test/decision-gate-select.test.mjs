@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { selectEdgeEditionNews } from '../lib/edge-article.mjs';
 import { EDITIONS } from '../lib/edge-editions.mjs';
 import { DecideError } from '../lib/vertex.mjs';
+import { flushGateReports } from '../lib/decision-gate.mjs';
 
 const cand = (id) => ({ id, title: `title-${id}`, source: 'S', sourceType: 'community', summary: `summary-${id}` });
 const answersOf = (local, device) => ({ local: { type: 'noul', noul: local }, device: { type: 'noul', noul: device } });
@@ -67,6 +68,7 @@ test('shadow: 候補は絞らず（不合格の r も選定に渡す）、結果
   });
   assert.deepEqual(promptIds(prompts[0], ['a', 'b', 'c', 'r']), ['a', 'b', 'c', 'r'], 'shadow は絞らない');
   assert.deepEqual(res, { status: 'news', ids: ['a', 'r'] }, 'off と同じ結果');
+  await flushGateReports();
   assert.equal(list.length, 1);
   assert.match(list[0].line, /^\[decision-gate\] /);
   assert.deepEqual(JSON.parse(list[0].line.replace('[decision-gate] ', '')).disagreements.adoptedButRejected, ['r']);
@@ -80,25 +82,32 @@ test('shadow: 採点が全件失敗（403）しても、選定の結果は変わ
     decisionGate: { mode: 'shadow', decide: async () => { throw new DecideError('http', 'x', 403); }, report },
   });
   assert.deepEqual(res, { status: 'news', ids: ['a'] });
+  await flushGateReports();
   assert.match(list[0].warning, /有効な採点が0件/);
 });
 
-test('shadow: 採点が遅くても、選定の後は全体の期限までしか待たず、decide は中断される（記事の生成を待たせない）', async () => {
+test('shadow: 採点が遅くても、選定は採点を待たずに返る（記事の生成を待たせない）。記録は期限で出て、decide は中断される', async () => {
   let aborted = false;
+  const { list, report } = reports();
   const t0 = Date.now();
   const res = await selectEdgeEditionNews({
     candidates: CANDS,
     generate: makeGenerate(['a']),
     decisionGate: {
       mode: 'shadow',
-      deadlineMs: 60,
+      deadlineMs: 300,
       decide: ({ signal }) => new Promise((_, reject) => signal.addEventListener('abort', () => { aborted = true; reject(new DecideError('aborted', 'x')); })),
-      report: () => {},
+      report,
     },
   });
   assert.deepEqual(res, { status: 'news', ids: ['a'] });
-  assert.ok(Date.now() - t0 < 1000);
-  assert.equal(aborted, true);
+  assert.ok(Date.now() - t0 < 150, `選定は採点の期限（300ms）を待たずに返る: ${Date.now() - t0}ms`);
+  assert.equal(list.length, 0, 'この時点では記録は出ていない');
+  await flushGateReports();
+  assert.ok(Date.now() - t0 >= 250, '回収は期限まで待つ');
+  assert.equal(aborted, true, '期限で decide は中断される');
+  assert.equal(list.length, 1);
+  assert.match(list[0].warning, /有効な採点が0件/);
 });
 
 test('shadow: 選定が失敗・例外で先に終わっても、採点は中断され、拒否された promise でプロセスが落ちない。選定の結果（failed）は従来どおり', async () => {
@@ -182,6 +191,7 @@ test('on: 合格ゼロの日は、絞り込まず全候補を渡す（除外が�
   });
   assert.deepEqual(promptIds(prompts[0], ['r']), ['r']);
   assert.deepEqual(res, { status: 'news', ids: ['r'] });
+  await flushGateReports();
   const stats = JSON.parse(list[0].line.replace('[decision-gate] ', '')).stats;
   assert.equal(stats.zeroPass, true);
   assert.equal(stats.failed, 0);

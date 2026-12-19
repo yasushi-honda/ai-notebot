@@ -81,7 +81,9 @@ export function startDecisionGate({
     timedOut = true;
     controller.abort(new Error('decision-gate deadline'));
   }, deadlineMs);
-  timer.unref?.(); // 期限の待ちだけでプロセスを生かさない
+  // 期限のタイマーは参照のままにする（unref しない）。採点の promise がイベントループのハンドルを持たないとき（Node 22 では
+  // AbortSignal.timeout のタイマーも参照されない）、プロセスが期限の前に終わってしまい、fail-open が働かないため。
+  // 採点が終わる・中断されると clearTimeout されるので、期限を過ぎてまで残らない。
 
   const records = new Array(candidates.length).fill(null);
   const startedIdx = new Set();
@@ -151,10 +153,11 @@ export function startDecisionGate({
 }
 
 function summarize({ candidates, records, timedOut, elapsedMs }) {
-  const perCandidate = records.filter(Boolean);
+  // 未着手の候補（期限・中断で採点に入れなかった）も、候補ごとの記録に not-started として残す（どの候補に採点が無いかを監査できる）
+  const perCandidate = candidates.map((c, i) => records[i] ?? { id: c.id, ok: false, reason: 'not-started', ms: 0 });
   const valid = perCandidate.filter((r) => r.ok);
-  const failed = perCandidate.filter((r) => !r.ok);
-  const notStarted = candidates.length - perCandidate.length;
+  const failed = perCandidate.filter((r) => !r.ok && r.reason !== 'not-started');
+  const notStarted = perCandidate.filter((r) => r.reason === 'not-started').length;
   const reasons = {};
   for (const r of failed) reasons[r.reason] = (reasons[r.reason] ?? 0) + 1;
   if (notStarted > 0) reasons['not-started'] = notStarted;
@@ -176,7 +179,7 @@ function summarize({ candidates, records, timedOut, elapsedMs }) {
       reasons,
       timedOut,
       zeroPass,
-      fellBack: !usable, // 全候補を選定に渡した（失敗・期限超過・合格ゼロ）
+      wouldFallBack: !usable, // 絞り込みに使えない採点だった（失敗・期限超過・合格ゼロ。on なら全候補を選定に渡す）
       elapsedMs,
     },
   };
@@ -192,19 +195,22 @@ export function formatGateReport({ mode, editionKey, result, adoptedIds = [] }) 
     id: r.id,
     adopted: adopted.has(r.id),
     ok: r.ok,
-    ...(r.ok ? { local: round(r.local), device: round(r.device), pass: r.pass } : { reason: r.reason }),
+    ...(r.ok ? { local: r.local, device: r.device, pass: r.pass } : { reason: r.reason }), // 生の値（しきい値の境界の監査のため、丸めない）
     ms: r.ms,
   }));
   const disagreements = {
     adoptedButRejected: perCandidate.filter((r) => r.adopted && r.ok && !r.pass).map((r) => r.id),
     adoptedButUnscored: perCandidate.filter((r) => r.adopted && !r.ok).map((r) => r.id),
   };
-  const payload = { mode, edition: editionKey, stats: result.stats, disagreements, perCandidate };
+  // 実際に絞り込んだか（shadow は絞らない。on でも、採点が使えなければ全候補を選定に渡す）
+  const filtered = mode === 'on' && result.usable;
+  const payload = { mode, edition: editionKey, filtered, stats: result.stats, disagreements, perCandidate };
   const { stats } = result;
   const summary = [
     `### decision-gate（${editionKey}・${mode}）`,
     `- 対象 ${stats.targets} 件 / 有効な採点 ${stats.valid} 件 / 失敗 ${stats.failed} 件（${JSON.stringify(stats.reasons)}）/ 経過 ${stats.elapsedMs} ms`,
-    `- 全候補を選定に渡した: ${stats.fellBack ? 'はい' : 'いいえ'}（合格ゼロ: ${stats.zeroPass ? 'はい' : 'いいえ'}・期限超過: ${stats.timedOut ? 'はい' : 'いいえ'}）`,
+    `- 候補を絞り込んだか: ${filtered ? `はい（${result.passedIds.size}/${stats.targets}件に絞った）` : `いいえ（${mode === 'shadow' ? 'shadow は絞らない' : '採点が使えず、全候補を選定に渡した'}）`}`,
+    `- 絞り込みに使える採点だったか: ${result.usable ? 'はい' : 'いいえ'}（合格ゼロ: ${stats.zeroPass ? 'はい' : 'いいえ'}・期限超過: ${stats.timedOut ? 'はい' : 'いいえ'}）`,
     `- LLM が採用したのにゲートが不合格: ${disagreements.adoptedButRejected.join(', ') || 'なし'}`,
   ].join('\n');
   const warning =
@@ -214,11 +220,28 @@ export function formatGateReport({ mode, editionKey, result, adoptedIds = [] }) 
   return { line: `[decision-gate] ${JSON.stringify(payload)}`, summary, warning };
 }
 
-const round = (v) => Math.round(v * 1000) / 1000;
-
 function appendToStepSummary(text) {
   const path = process.env.GITHUB_STEP_SUMMARY;
   if (path) appendFileSync(path, text);
+}
+
+// --- 記録の回収（shadow は採点を待たずに選定を返す。記録は、実行の最後に回収する）---
+
+const pendingReports = new Set();
+
+/** 採点が終わったら記録を出す promise を登録する（決して reject しない）。curate-edge が、記事の書き出し後・終了前に flushGateReports で回収する。 */
+export function trackGateReport(promise) {
+  const tracked = promise.catch((err) => console.warn(`  ⚠ 採点ゲートの記録に失敗しました: ${err?.message ?? err}`)).finally(() => pendingReports.delete(tracked));
+  pendingReports.add(tracked);
+  return tracked;
+}
+
+/**
+ * 登録された記録が出るまで待つ（採点の期限が上限）。記事の書き出し後に呼ぶので、記事の生成・公開は採点を待たない。
+ * 待つのは、実行が 45 秒より短く終わったときの残りだけで、長い実行では採点はとうに終わっている（総時間は max(実行, 期限) で、8 分の予算に加算されない）。
+ */
+export async function flushGateReports() {
+  await Promise.all([...pendingReports]);
 }
 
 /** 観測用の出力を書く。書き込みに失敗しても例外にしない（観測が記事の生成を止めない）。 */

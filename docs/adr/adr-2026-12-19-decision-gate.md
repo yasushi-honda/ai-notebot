@@ -34,11 +34,16 @@ HTTP エラー・タイムアウト・応答の形の不正・値が [0,1] の�
 
 ### 8 分の予算を食わない
 `build-edge.mjs` の 8 分は、収集・選定・本文生成・出典検証の合計で、`spawnSync` で子プロセスの終了を待つ。採点が遅い・止まると、最終的に fail-open でも、記事とアーカイブがロールバックされうる。
+- **期限のタイマーは参照のまま（`unref` しない）**。採点の promise がイベントループのハンドルを持たないとき、Node 22 は `AbortSignal.timeout` のタイマーも参照しないため、
+  `unref` するとプロセスが期限の前に終わって fail-open が働かない。**CI は Node 22 なので、テストは Node 22 でも実行する**（ローカルの Node 26 では通っていたテストが、Node 22 では 25 件 cancelled になった）。
 - 全体の期限 **45 秒**を `AbortController` で持つ（`DECISION_GATE_DEADLINE_MS` で上書き可）。期限・呼び出し側の中断で、未着手の候補は呼ばず、実行中の `fetch` と再試行待ちを中断する。
   既存の `withTimeout` は待つのをやめるだけで処理を止めないため使わない。
 - **`settled`（採点の完了）は、期限・中断で必ず終わる**。`decide` が signal に応じず返らない場合も、ワーカーの完了を待たず、実行中だった候補を期限超過の失敗として数える
   （E2E で、signal を無視するスタブの再現により発見）。
-- shadow は、選定と並行して採点し、選定の後は**採点の残りの期限まで**だけ待つ。採点の例外は集計に変換し、選定を `failed` にしない。選定が先に失敗しても、採点を中断する。
+- shadow は、選定と並行して採点するが、**選定は採点の完了を待たずに返す**（記事の生成・公開は採点に依存しない）。記録は採点が終わった時点で出し、curate-edge が**記事の書き出し後・終了前**に
+  `flushGateReports()` で回収する。待つのは、実行が採点の期限（45 秒）より短く終わったときの残りだけで、長い実行では採点はとうに終わっている（総時間は max(実行, 期限) で、8 分の予算に加算されない）。
+  当初は「選定の後、採点の残りの期限まで待つ」設計だったが、Stage A/B の前に最大 45 秒待つことになり、8 分に近い実行を時間超過・ロールバックさせうるため、codex review の指摘で改めた。
+  採点の例外は集計に変換し、選定を `failed` にしない。選定が先に失敗・例外で終わったら、採点を中断する（その実行は記録を出さず、別に数える）。
 - edge のニュース経路は、書き出し後に `exitSoon()` を呼ぶ（physical の経路にはあった）。捨てた採点の `fetch` やタイマーが残っても、プロセスが終わる。
 - 採点の再試行は短い（呼び出しごとのタイムアウト 15 秒、429・503 のみ最大1回・待ち1秒）。`generateContent` の待ち（10→20 秒）は、45 秒の期限に収まらないため流用しない。
 - 並列数は shadow が 4、on が 8。Decisions API と `generateContent` の割り当て枠が共有かは未確認のため、shadow は控えめにした（AC 8 で、shadow のまま実選定まで通して 429 にならないことを確認）。
@@ -49,6 +54,8 @@ HTTP エラー・タイムアウト・応答の形の不正・値が [0,1] の�
 
 ### 観測
 実行ごとに `[decision-gate] {…}`（候補ごとの local・device・採用の有無・採点の成否・所要時間、実行単位の集計、「採用されたのに不合格」のずれ）と Step Summary を出す。
+採点値は**丸めずに生の値**を出す（しきい値の境界の監査のため）。**未着手（not-started）の候補も候補ごとの記録に残す**（採用されたのに採点が無い候補は `adoptedButUnscored`）。
+「候補を絞り込んだか」は `filtered`（on で採点が使えたときだけ true。shadow は絞らない）、「絞り込みに使える採点だったか」は `usable`/`wouldFallBack` で、別々に出す。
 採点対象があるのに有効な採点が 0 件なら `::warning::`（ゲートが静かに無効になることに気づくため）。選定が失敗した実行は記録を出さず、別に数える。
 公開から独立した通知ジョブは、シャドーの実測を見てから検討する。
 
@@ -75,5 +82,5 @@ HTTP エラー・タイムアウト・応答の形の不正・値が [0,1] の�
 - CI の権限は、`decision-gate-check.yml`（公開処理を持たない手動ジョブ）で、マージ直後に確認する。WIF の属性条件は `repository` のみで、新しい workflow も認証できる。
 
 ## 変更したファイル
-`lib/vertex.mjs`（`decide`）・`lib/decision-gate.mjs`（新規）・`lib/edge-editions.mjs`（`gate`）・`lib/edge-article.mjs`（`selectEdgeEditionNews`）・`curate-edge.mjs`（`exitSoon`）・
+`lib/vertex.mjs`（`decide`。本文の受信の期限・中断も timeout・aborted として区別）・`lib/decision-gate.mjs`（新規。`flushGateReports` など記録の回収を含む）・`lib/edge-editions.mjs`（`gate`）・`lib/edge-article.mjs`（`selectEdgeEditionNews`）・`curate-edge.mjs`（`exitSoon`）・
 `check-decision-gate.mjs`（新規）・`.github/workflows/{daily,edge-rebuild,decision-gate-check}.yml`・テスト（`decision-gate.test.mjs`・`decision-gate-select.test.mjs`・`edge-*.test.mjs`・`stub-fetch.mjs`）。
