@@ -120,7 +120,7 @@ const todayThemes = latest
       <ul class="list-cards list-cards-tight" role="list">
         {rest.map((post) => (
           <li>
-            <a href={url(`posts/${post.data.date}/`)} class="list-card list-card-thumb">
+            <a href={url(`posts/${post.data.date}/`)} class="list-card list-card-thumb" aria-labelledby={`past-${post.data.date}`}>
               <img
                 src={url(`images/${post.data.date}/hero.jpg`)}
                 alt=""
@@ -131,7 +131,7 @@ const todayThemes = latest
                 <div class="list-card-meta">
                   <span class="font-mono tabular-nums">{post.data.date}</span>
                 </div>
-                <h3 class="list-card-title">{post.data.title}</h3>
+                <h3 class="list-card-title" id={`past-${post.data.date}`}>{post.data.title}</h3>
                 <div class="list-card-desc list-card-desc-full">{post.data.description}</div>
               </div>
             </a>
