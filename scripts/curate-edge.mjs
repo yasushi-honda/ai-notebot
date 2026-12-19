@@ -21,7 +21,7 @@ import { todayJst } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
 import { exitSoon } from './lib/timeout.mjs';
-import { buildDailyArticle, loadPublishedSourceIds, poolForNews } from './lib/physical-article.mjs';
+import { buildDailyArticle, loadPublishedSourceIds, loadPublishedTitles, poolForNews } from './lib/physical-article.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
 import { editionFromArgv } from './lib/edge-editions.mjs';
@@ -84,7 +84,8 @@ async function buildProposalArticle({ archive, dateArg, history, generate, editi
 async function runDaily({ archive, edition, dateArg, POSTS_DIR }) {
   const references = Array.isArray(archive.references) ? archive.references : [];
   const publishedIds = await loadPublishedSourceIds({ postsDir: POSTS_DIR, dateStr: dateArg });
-  const items = poolForNews(archive.items ?? [], publishedIds, edition);
+  const publishedTitles = await loadPublishedTitles({ postsDir: POSTS_DIR, dateStr: dateArg });
+  const items = poolForNews(archive.items ?? [], publishedIds, edition, publishedTitles);
   const itemsById = new Map(items.map((i) => [i.id, i]));
   const footnoteItemsById = new Map([...itemsById, ...references.map((r) => [r.id, referenceToItem(r)])]);
   const history = await loadRecentEdgeHistory({ postsDir: POSTS_DIR, dateStr: dateArg, proposalKey: 'proposal' });

@@ -12,6 +12,8 @@ import { PHYSICAL_FEEDS } from '../lib/feeds.mjs';
 import {
   newsReasonFromFeedStatus,
   loadPublishedSourceIds,
+  loadPublishedTitles,
+  normalizeTitleForDedup,
   poolForNews,
   buildNews,
   buildDailyProposal,
@@ -171,6 +173,40 @@ test('loadPublishedSourceIds / poolForNews: 公開したニュースの出典だ
     // 掲載しなかった候補（障害日に拾っただけ）は、公開済みの出典に入っていないので、選定の対象のまま
     assert.ok(poolForNews([item('s-gggggggggg', 'community', '2026-12-15')], published, physical).length === 1);
     assert.equal((await loadPublishedSourceIds({ postsDir: join(dir, 'none'), dateStr: '2026-12-16' })).size, 0, 'ディレクトリが無い（初回）');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+const REPOST_TITLE = 'AIグラス作成の道のり — 音声で指示して、人間は配線だけ。一晩でラズパイ実機まで動かした記録';
+
+test('normalizeTitleForDedup: 全角半角・大文字小文字・空白・記号の違いを吸収する。短すぎるタイトルは空文字（誤って別記事を既出にしない）', () => {
+  assert.equal(normalizeTitleForDedup(' AIグラス作成の道のり — 音声で指示して！ '), normalizeTitleForDedup('ＡＩグラス作成の道のり―音声で指示して'));
+  assert.equal(normalizeTitleForDedup('Pi 5'), '', '12文字未満は照合に使わない');
+  assert.equal(normalizeTitleForDedup(''), '');
+  assert.equal(normalizeTitleForDedup(undefined), '');
+  assert.equal(normalizeTitleForDedup('a'.repeat(11)), '', '境界: 11文字は使わない');
+  assert.notEqual(normalizeTitleForDedup('a'.repeat(12)), '', '境界: 12文字は使う');
+});
+
+test('loadPublishedTitles / poolForNews: 別サイトへの転載（URL も ID も違うが同じタイトル）を、公開済みの出典として除く', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'physical-titles-'));
+  try {
+    await writeFile(
+      join(dir, '2026-12-17.md'),
+      `---\ntitle: "t"\nsourceIds: ["s-aaaaaaaaaa"]\n---\nbody[^s-aaaaaaaaaa] [^s-zzzzzzzzzz]\n\n[^s-aaaaaaaaaa]: [${REPOST_TITLE}](https://qiita.com/x/items/1) — Qiita（Raspberry Pi）（2026-12-16）\n[^s-zzzzzzzzzz]: [sourceIds に無い台帳の脚注のタイトルは使わない](https://example.com/ref)\n`,
+      'utf8',
+    );
+    await writeFile(join(dir, '2026-12-01.md'), `---\ntitle: "old"\nsourceIds: ["s-cccccccccc"]\n---\n[^s-cccccccccc]: [七日より前の記事のタイトルは使わない記事です](https://e.test/old)\n`, 'utf8');
+    const titles = await loadPublishedTitles({ postsDir: dir, dateStr: '2026-12-18' });
+    assert.equal(titles.size, 1);
+    assert.ok(titles.has(normalizeTitleForDedup(REPOST_TITLE)));
+    const repost = { ...item('s-bbbbbbbbbb', 'community', '2026-12-17', 'https://zenn.dev/y/articles/2'), title: REPOST_TITLE };
+    const other = { ...item('s-dddddddddd', 'community', '2026-12-17'), title: '全く別の記事のタイトルです。長さは十分にあります' };
+    const published = await loadPublishedSourceIds({ postsDir: dir, dateStr: '2026-12-18' });
+    assert.deepEqual(poolForNews([repost, other], published, physical, titles).map((x) => x.id), ['s-dddddddddd'], '転載は除き、別の記事は残す');
+    assert.equal(poolForNews([repost], published, physical).length, 1, 'タイトルを渡さなければ、従来どおり ID だけで判定する');
+    assert.equal((await loadPublishedTitles({ postsDir: join(dir, 'none'), dateStr: '2026-12-18' })).size, 0, 'ディレクトリが無い（初回）');
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

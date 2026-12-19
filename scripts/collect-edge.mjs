@@ -19,7 +19,7 @@ import { parseFeed } from './lib/rss.mjs';
 import { assessEdgeHealth } from './lib/edge-health.mjs';
 import { EDITIONS, editionFromArgv } from './lib/edge-editions.mjs';
 import { balanceByCategory } from './lib/edge-pool.mjs';
-import { loadPublishedSourceIds } from './lib/physical-article.mjs';
+import { loadPublishedSourceIds, loadPublishedTitles, isRepost } from './lib/physical-article.mjs';
 import { enrichSummaries } from './lib/summary-enrich.mjs';
 import { resolveSource } from './lib/source-resolver.mjs';
 import { extractMainText } from './lib/article-text.mjs';
@@ -134,8 +134,10 @@ export function makeProfile(edition, { dateStr = null } = {}) {
     enrich: async (candidates) => {
       // 公開済みのニュースの出典は、枠を適用する前に除く（既出が枠を占めて、未掲載の新着が押し出されないように）
       if (edition.dedupFromPublished && dateStr) {
-        const published = await loadPublishedSourceIds({ postsDir: join(ROOT, 'site', 'src', 'content', edition.contentDirName), dateStr });
-        candidates = candidates.filter((c) => !published.has(c.id));
+        const postsDir = join(ROOT, 'site', 'src', 'content', edition.contentDirName);
+        const published = await loadPublishedSourceIds({ postsDir, dateStr });
+        const publishedTitles = await loadPublishedTitles({ postsDir, dateStr });
+        candidates = candidates.filter((c) => !published.has(c.id) && !isRepost(c, publishedTitles));
       }
       return enrich(edition.poolSize ? balanceByCategory(candidates, edition.poolSize) : candidates);
     },
