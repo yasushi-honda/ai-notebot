@@ -19,7 +19,7 @@ import {
   buildDailyProposal,
   machineIdea,
 } from '../lib/physical-article.mjs';
-import { validateEdgeFrontmatter } from '../lib/edge-article.mjs';
+import { validateEdgeFrontmatter, PROPOSAL_HEADING } from '../lib/edge-article.mjs';
 import { PHYSICAL_COMBOS, buildPhysicalReferences } from '../lib/physical-topics.mjs';
 
 const f = (source, category, platform, status = 'ok', coversWindow = true) => ({ source, category, platform, status, count: status === 'ok' ? 3 : 0, coversWindow });
@@ -194,7 +194,7 @@ test('loadPublishedTitles / poolForNews: 別サイトへの転載（URL も ID �
   try {
     await writeFile(
       join(dir, '2026-12-17.md'),
-      `---\ntitle: "t"\nsourceIds: ["s-aaaaaaaaaa"]\n---\nbody[^s-aaaaaaaaaa] [^s-zzzzzzzzzz]\n\n[^s-aaaaaaaaaa]: [${REPOST_TITLE}](https://qiita.com/x/items/1) — Qiita（Raspberry Pi）（2026-12-16）\n[^s-zzzzzzzzzz]: [sourceIds に無い台帳の脚注のタイトルは使わない](https://example.com/ref)\n`,
+      `---\ntitle: "t"\nsourceIds: ["s-aaaaaaaaaa"]\n---\nbody[^s-aaaaaaaaaa] [^s-zzzzzzzzzz]\n\n[^s-aaaaaaaaaa]: [${REPOST_TITLE}](https://qiita.com/x/items/1) — Qiita（Raspberry Pi）（2026-12-16）\n[^s-zzzzzzzzzz]: [提案の前提だけで引用した台帳のタイトルは使わない](https://example.com/ref)\n`,
       'utf8',
     );
     await writeFile(join(dir, '2026-12-01.md'), `---\ntitle: "old"\nsourceIds: ["s-cccccccccc"]\n---\n[^s-cccccccccc]: [七日より前の記事のタイトルは使わない記事です](https://e.test/old)\n`, 'utf8');
@@ -205,6 +205,8 @@ test('loadPublishedTitles / poolForNews: 別サイトへの転載（URL も ID �
     const other = { ...item('s-dddddddddd', 'community', '2026-12-17'), title: '全く別の記事のタイトルです。長さは十分にあります' };
     const published = await loadPublishedSourceIds({ postsDir: dir, dateStr: '2026-12-18' });
     assert.deepEqual(poolForNews([repost, other], published, physical, titles).map((x) => x.id), ['s-dddddddddd'], '転載は除き、別の記事は残す');
+    const sameAsLedger = { ...item('s-eeeeeeeeee', 'community', '2026-12-17'), title: '提案の前提だけで引用した台帳のタイトルは使わない' };
+    assert.equal(poolForNews([sameAsLedger], published, physical, titles).length, 1, '台帳（提案の前提）だけで引用した出典と同じタイトルの新着は、ニュースとして載せていないので除かない');
     assert.equal(poolForNews([repost], published, physical).length, 1, 'タイトルを渡さなければ、従来どおり ID だけで判定する');
     assert.equal((await loadPublishedTitles({ postsDir: join(dir, 'none'), dateStr: '2026-12-18' })).size, 0, 'ディレクトリが無い（初回）');
   } finally {

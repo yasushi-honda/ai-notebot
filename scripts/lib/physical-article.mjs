@@ -139,7 +139,7 @@ export function normalizeTitleForDedup(title) {
 }
 
 /**
- * 公開済みのニュースの出典タイトル（直近 days 日の記事の脚注から、frontmatter の sourceIds にある出典のものを集めて正規化したもの）。
+ * 公開済みのニュースの出典タイトル（直近 days 日の記事の脚注から、ニュース本文で引用した出典のものを集めて正規化したもの）。
  * 出典 ID は URL から作るため、同じ記事の転載（Qiita と Zenn など）は別の ID になる。タイトルで照合して重複採用を防ぐ。
  */
 export async function loadPublishedTitles({ postsDir, dateStr, days = PUBLISHED_LOOKBACK_DAYS }) {
@@ -160,7 +160,12 @@ export async function loadPublishedTitles({ postsDir, dateStr, days = PUBLISHED_
     try {
       const text = await readFile(join(postsDir, f), 'utf8');
       const { frontmatter } = parseFrontmatter(text);
-      const ids = new Set(Array.isArray(frontmatter.sourceIds) ? frontmatter.sourceIds : []);
+      const fmIds = new Set(Array.isArray(frontmatter.sourceIds) ? frontmatter.sourceIds : []);
+      // ニュース本文（「提案の前提」の節より前）で引用された出典だけを対象にする。台帳（提案の前提）だけで引用した出典は、
+      // ニュースとして載せていないので、同じタイトルの新着を除かない
+      const headingAt = text.indexOf(`\n## ${PROPOSAL_HEADING}`);
+      const newsPart = headingAt >= 0 ? text.slice(0, headingAt) : text;
+      const ids = new Set([...newsPart.matchAll(/\[\^(s-[A-Za-z0-9]+)\](?!:)/g)].map((m) => m[1]).filter((id) => fmIds.has(id)));
       for (const line of text.split('\n')) {
         const fm = line.match(/^\[\^(s-[A-Za-z0-9]+)\]:\s*\[(.+)\]\(https?:\/\/[^)\s]*\)/);
         if (!fm || !ids.has(fm[1])) continue;
