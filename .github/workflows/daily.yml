@@ -274,6 +274,9 @@ jobs:
         env:
           GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           GCP_PROJECT: ai-notebot-yh
+          # Decision 2 の採点ゲート。shadow は採点して記録するだけで、記事は変わらない（切り替えは on。PR 2）。
+          # daily.yml と edge-rebuild.yml の2か所を揃える（docs/adr/adr-2026-12-19-decision-gate.md）
+          DECISION_GATE_MODE: shadow
 
       - name: Track edge digest generation failure
         # 他の版の失敗通知と同じ。build-edge.mjs は常に exit 0（復元失敗を除く）のためジョブの成否では検知できない。

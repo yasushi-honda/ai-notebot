@@ -21,6 +21,7 @@ import { todayJst } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
 import { exitSoon } from './lib/timeout.mjs';
+import { flushGateReports, discardGateReports } from './lib/decision-gate.mjs';
 import { buildDailyArticle, loadPublishedPool } from './lib/physical-article.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
@@ -47,6 +48,8 @@ const warn = (message) => console.warn(`::warning::[curate-edge] ${message}`);
 function fail(message) {
   warn(message);
   console.error(message);
+  // 選定が成功した後の失敗なら、採点を中断し、記録を出さない旨を出す（shadow の観測の日数が静かに欠けない）
+  discardGateReports('選定は成功したが、記事の生成が失敗した');
   process.exit(1);
 }
 
@@ -250,11 +253,18 @@ async function main() {
   console.log(
     `site/src/content/${edition.contentDirName}/${dateArg}.md を書き出しました（${article.mode} / 候補${items.length}件・採用${selection.ids.length}件 / 脚注${usedIds.size}件）`,
   );
+  // 採点（Decision 2 ゲート。shadow は採点を待たずに選定を返す）の記録を回収する。記事は書き終えているので、公開を待たせない
+  // （待つのは最大5秒。間に合わなければ採点を中断して記録を出す。記録は補助で、8分の予算の残りを食って公開を巻き込まない）
+  await flushGateReports();
+  // 打ち切った採点（Decision 2 ゲート）の fetch やタイマーが残っていても、書き終えた成果物の後で待たずに終了する
+  // （残るとプロセスが終わらず、build-edge の 8 分の予算を食う。physical の経路にある exitSoon と同じ）
+  exitSoon();
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   main().catch((err) => {
     console.error('独立版（edge 系）の記事生成が失敗しました:', err);
+    discardGateReports('選定は成功したが、記事の生成が失敗した');
     process.exit(1);
   });
 }

@@ -108,6 +108,9 @@ jobs:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
           GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           GCP_PROJECT: ai-notebot-yh
+          # Decision 2 の採点ゲート。shadow は採点して記録するだけで、記事は変わらない（切り替えは on。PR 2）。
+          # daily.yml と edge-rebuild.yml の2か所を揃える（docs/adr/adr-2026-12-19-decision-gate.md）
+          DECISION_GATE_MODE: shadow
 
       - name: Require resolved news (physical)
         # 手動の再生成は、ニュース付きの記事（または、正常にニュースの採用がゼロだった記事）を作る目的。

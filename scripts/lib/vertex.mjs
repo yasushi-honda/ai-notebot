@@ -226,3 +226,88 @@ export async function generateImage({ prompt, aspectRatio = '16:9', model }) {
     mimeType: imagePart.inlineData.mimeType || 'image/jpeg',
   };
 }
+
+// --- Decisions API（Gemini Decision 2。採用判定のゲート用） ---
+
+/**
+ * decide の失敗。kind: 'http'（status つき）/ 'timeout'（呼び出しごとのタイムアウト）/ 'aborted'（呼び出し側の signal で中断）/ 'network'。
+ */
+export class DecideError extends Error {
+  constructor(kind, message, status) {
+    super(message);
+    this.name = 'DecideError';
+    this.kind = kind;
+    this.status = status;
+  }
+}
+
+const DECISION_MODEL = 'gemini-decision-2';
+const DECIDE_TIMEOUT_MS = 15000;
+const DECIDE_RETRY_WAIT_MS = 1000;
+
+/** signal で中断できる待ち */
+function abortableSleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new DecideError('aborted', '中断されました'));
+    const timer = setTimeout(() => { signal?.removeEventListener('abort', onAbort); resolve(); }, ms);
+    const onAbort = () => { clearTimeout(timer); reject(new DecideError('aborted', '中断されました')); };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+/**
+ * Decisions API（Preview。Vertex AI の global エンドポイント）に、共有の入力と名前つきの質問を送り、質問ごとの確率を得る。
+ * 認証は generateText と同じ IAM トークン（GEMINI_ACCESS_TOKEN）。出力トークンは0。
+ *
+ * generateContent の再試行（待ち 10→20 秒）は流用しない。採点は全体の期限（数十秒）の中で動くため、
+ * 429・503 だけ、最大1回、短い待ちで再試行する。呼び出しごとのタイムアウトと、呼び出し側の signal
+ * （全体の期限・選定の失敗）の両方で中断でき、再試行の待ちも中断できる。
+ *
+ * @param {object} opts
+ * @param {string} opts.input 共有の入力（text）
+ * @param {Record<string, {type: string, instructions: string, criteria?: object}>} opts.questions
+ * @param {AbortSignal} [opts.signal]
+ * @returns {Promise<Record<string, any>>} answers（質問キー → { noul | choice | score, confidence }）
+ * @throws {DecideError}
+ */
+export async function decide({ input, questions, signal, model = DECISION_MODEL, timeoutMs = DECIDE_TIMEOUT_MS, retryWaitMs = DECIDE_RETRY_WAIT_MS, fetchImpl = fetch }) {
+  const token = requireToken();
+  const project = requireProject();
+  const url = `https://aiplatform.googleapis.com/v1beta1/projects/${project}/locations/global/decisions`;
+  const body = JSON.stringify({ model, input, questions });
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const callSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs);
+    let res;
+    try {
+      res = await fetchImpl(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        signal: callSignal,
+        body,
+      });
+    } catch (err) {
+      if (signal?.aborted) throw new DecideError('aborted', '中断されました');
+      if (err?.name === 'TimeoutError') throw new DecideError('timeout', `Decisions API が ${Math.round(timeoutMs / 1000)} 秒以内に応答しませんでした`);
+      throw new DecideError('network', `Decisions API への接続に失敗しました: ${err?.message ?? err}`);
+    }
+    if (res.ok) {
+      try {
+        const data = await res.json();
+        return data?.answers ?? {};
+      } catch (err) {
+        // 本文の受信の途中で止まった場合も、呼び出し側の中断・呼び出しごとの期限として扱う（接続の失敗と区別する）
+        if (signal?.aborted) throw new DecideError('aborted', '中断されました');
+        if (err?.name === 'TimeoutError' || callSignal.reason?.name === 'TimeoutError') throw new DecideError('timeout', `Decisions API の応答の受信が ${Math.round(timeoutMs / 1000)} 秒以内に終わりませんでした`);
+        throw new DecideError('network', `Decisions API の応答を読めません: ${err?.message ?? err}`);
+      }
+    }
+    const text = await res.text().catch(() => '');
+    if ((res.status === 429 || res.status === 503) && attempt === 1) {
+      await abortableSleep(retryWaitMs, signal);
+      continue;
+    }
+    throw new DecideError('http', `Decisions API エラー: HTTP ${res.status} ${text.slice(0, 200)}`, res.status);
+  }
+  throw new DecideError('network', 'Decisions API の呼び出しに失敗しました'); // 到達しない（型のため）
+}

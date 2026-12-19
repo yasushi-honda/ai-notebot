@@ -162,3 +162,31 @@ test('edge-rebuild.yml: physical の手動再生成は、ニュースを確定�
   assert.ok(yaml.indexOf('Require resolved news (physical)') < yaml.indexOf('- name: Commit archive and article'));
   assert.match(step(yaml, 'Check article exists'), /grep -Eq '\^newsStatus: "\(complete\|none\)"'/);
 });
+
+
+// --- Decision 2 ゲート（採点）---
+
+test('採点ゲート: daily.yml と edge-rebuild.yml の edge ビルドは DECISION_GATE_MODE: shadow を明示し、2か所で揃っている（on にしない。切り替えは PR 2）', async () => {
+  const daily = step(await read('daily.yml'), 'Build edge digest article（失敗しても他の版の生成・公開は止めない）');
+  const rebuild = step(await read('edge-rebuild.yml'), 'Build edge digest article');
+  for (const [name, text] of [['daily.yml', daily], ['edge-rebuild.yml', rebuild]]) {
+    assert.match(text, /DECISION_GATE_MODE:\s*shadow\b/, `${name}: shadow を明示`);
+    assert.ok(!/DECISION_GATE_MODE:\s*(on|"on"|'on')\s*$/m.test(text), `${name}: on にしない`);
+  }
+  // 他の版のビルドステップには付けない（edge 以外にゲートの設定を漏らさない）
+  const care = step(await read('daily.yml'), 'Build care hack article（失敗しても本体の生成・公開は止めない）');
+  assert.ok(!/DECISION_GATE_MODE/.test(care));
+});
+
+test('decision-gate-check.yml: 手動実行（workflow_dispatch）だけで、WIF で認証して check-decision-gate.mjs を実行する。公開・コミット・Issue 操作を持たない', async () => {
+  const yaml = await read('decision-gate-check.yml');
+  assert.match(yaml, /on:\s*\n\s+workflow_dispatch:/);
+  assert.ok(!/schedule:|push:|pull_request/.test(yaml), '手動実行以外で起動しない');
+  assert.match(yaml, /id-token:\s*write/);
+  assert.match(yaml, /contents:\s*read/);
+  assert.match(yaml, /google-github-actions\/auth@v3/);
+  assert.match(yaml, /service_account:\s*ai-notebot-ci@ai-notebot-yh\.iam\.gserviceaccount\.com/);
+  assert.match(yaml, /node scripts\/check-decision-gate\.mjs/);
+  assert.match(yaml, /GEMINI_ACCESS_TOKEN:\s*\$\{\{ steps\.auth\.outputs\.access_token \}\}/);
+  assert.ok(!/git (push|commit|add)|gh (issue|pr|workflow)|pages:\s*write|contents:\s*write|deploy-pages|upload-pages/.test(yaml), '公開処理・書き込みを持たない');
+});

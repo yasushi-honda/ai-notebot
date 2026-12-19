@@ -139,8 +139,28 @@ function stageBResponse(prompt) {
   return { bodyMarkdown: good };
 }
 
+/**
+ * Decisions API（採点ゲート。POST .../decisions）の応答。STUB_DECISIONS で切り替える:
+ *   pass（既定: 全候補が local=0.9・device=0.1 で合格）/ reject（local=0.1・device=0.9 で全件不合格）/
+ *   403（HTTP 403）/ hang（返さず、タイマーでプロセスを生かし続ける＝期限・強制終了の経路）
+ * 呼び出しは STUB_DECISION_LOG に JSON Lines で追記する（generateContent の STUB_LOG とは別）。
+ */
+async function decisionsResponse(init) {
+  const body = JSON.parse(init.body);
+  if (process.env.STUB_DECISION_LOG) appendFileSync(process.env.STUB_DECISION_LOG, JSON.stringify({ model: body.model, questions: Object.keys(body.questions) }) + '\n');
+  const mode = process.env.STUB_DECISIONS ?? 'pass';
+  if (mode === 'hang') {
+    setInterval(() => {}, 1000);
+    return new Promise(() => {});
+  }
+  if (mode === '403') return { ok: false, status: 403, text: async () => 'PERMISSION_DENIED', json: async () => ({}) };
+  const [local, device] = mode === 'reject' ? [0.1, 0.9] : [0.9, 0.1];
+  return jsonResponse({ answers: { local: { type: 'noul', noul: local, confidence: 0.9 }, device: { type: 'noul', noul: device, confidence: 0.9 } }, usage: { total_output_tokens: 0 } });
+}
+
 globalThis.fetch = async (url, init = {}) => {
   const u = String(url);
+  if (u.includes('aiplatform.googleapis.com') && u.endsWith('/decisions')) return decisionsResponse(init);
   if (u.includes('aiplatform.googleapis.com')) {
     const body = JSON.parse(init.body);
     const prompt = body.contents[0].parts[0].text;

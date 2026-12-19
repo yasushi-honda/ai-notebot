@@ -271,3 +271,91 @@ test('build-edge: 概要表と出典数は、Stage A が割り当てた出典で
     await cleanup();
   }
 });
+
+
+// --- Decision 2 ゲート（shadow）の E2E ---
+
+/** run() に、実行時間の上限（ハングの検出）を足したもの */
+async function runWithTimeout(script, args, env, timeout) {
+  const t0 = Date.now();
+  try {
+    const { stdout, stderr } = await execFileAsync('node', [join(ROOT, 'scripts', script), ...args], {
+      timeout,
+      env: { ...process.env, NODE_OPTIONS: `--import=${STUB}`, GEMINI_ACCESS_TOKEN: 'stub', COLLECT_SHORTFALL_RETRY_DELAY_MS: '0', ...env },
+    });
+    return { code: 0, stdout, stderr, ms: Date.now() - t0, killed: false };
+  } catch (err) {
+    return { code: err.code, stdout: err.stdout ?? '', stderr: err.stderr ?? '', ms: Date.now() - t0, killed: err.killed === true };
+  }
+}
+
+test('採点ゲート shadow: off と shadow で、記事（Markdown）が完全に一致する。shadow は判定を記録し、記事は変えない', async () => {
+  try {
+    const off = await run('build-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', DECISION_GATE_MODE: 'off' });
+    assert.equal(off.code, 0, off.stdout + off.stderr);
+    assert.ok(!/\[decision-gate\]/.test(off.stdout), 'off は採点しない');
+    const offMd = await readFile(postPath, 'utf8');
+    await cleanup();
+
+    const log = join(ROOT, 'data', `.decision-stub-${DATE}.log`);
+    await rm(log, { force: true });
+    const shadow = await run('build-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', DECISION_GATE_MODE: 'shadow', STUB_DECISION_LOG: log });
+    assert.equal(shadow.code, 0, shadow.stdout + shadow.stderr);
+    assert.match(shadow.stdout, /\[decision-gate\] \{/);
+    const shadowMd = await readFile(postPath, 'utf8');
+    assert.equal(shadowMd, offMd, 'shadow は記事を変えない');
+    const calls = (await readFile(log, 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
+    assert.ok(calls.length >= 1);
+    assert.deepEqual(calls[0], { model: 'gemini-decision-2', questions: ['local', 'device'] });
+    await rm(log, { force: true });
+  } finally {
+    await cleanup();
+  }
+});
+
+test('採点ゲート shadow: 採点が 403 でも、記事は off と同じで、警告が出る（fail-open）', async () => {
+  try {
+    const off = await run('build-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', DECISION_GATE_MODE: 'off' });
+    assert.equal(off.code, 0, off.stdout + off.stderr);
+    const offMd = await readFile(postPath, 'utf8');
+    await cleanup();
+
+    const r = await run('build-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', DECISION_GATE_MODE: 'shadow', STUB_DECISIONS: '403' });
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /::warning::\[decision-gate\] 有効な採点が0件/);
+    assert.equal(await readFile(postPath, 'utf8'), offMd);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('採点ゲート shadow: 採点が応答しなくても、期限（DECISION_GATE_DEADLINE_MS）で打ち切り、残ったタイマーがあってもプロセスは終わる（8分の予算を食わない）', async () => {
+  try {
+    const collect = await run('collect-edge.mjs', [DATE], FEEDS_ON);
+    assert.equal(collect.code, 0, collect.stdout + collect.stderr);
+    // 採点のスタブは応答せず、タイマーでプロセスを生かし続ける。期限で中断・強制終了しなければ、このプロセスは終わらない
+    const r = await runWithTimeout('curate-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', DECISION_GATE_MODE: 'shadow', STUB_DECISIONS: 'hang', DECISION_GATE_DEADLINE_MS: '1500' }, 60_000);
+    assert.equal(r.killed, false, `期限と強制終了で終わるはず（${r.ms}ms で打ち切り）: ${r.stdout}${r.stderr}`);
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    assert.ok(r.ms < 30_000, `期限（1.5秒）の直後に終わる: ${r.ms}ms`);
+    assert.ok(await exists(postPath), '採点が応答しなくても、記事は書かれる');
+    assert.match(r.stdout, /::warning::\[decision-gate\] 有効な採点が0件/);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('採点ゲート shadow: 選定の後に記事の生成が失敗する実行でも、採点を中断し、「記録を出しません」と出して終わる（観測の日数が静かに欠けない）', async () => {
+  try {
+    const collect = await run('collect-edge.mjs', [DATE], FEEDS_ON);
+    assert.equal(collect.code, 0, collect.stdout + collect.stderr);
+    // 採点は応答せず（期限 20 秒）、本文生成は常に不合格（STUB_EDGE_B=bad）で、選定の後に記事の生成が失敗する
+    const r = await runWithTimeout('curate-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', STUB_EDGE_B: 'bad', DECISION_GATE_MODE: 'shadow', STUB_DECISIONS: 'hang', DECISION_GATE_DEADLINE_MS: '20000' }, 60_000);
+    assert.equal(r.killed, false, `プロセスが終わるはず: ${r.stdout}${r.stderr}`);
+    assert.notEqual(r.code, 0, '記事の生成が失敗する');
+    assert.match(r.stdout, /\[decision-gate\] 選定は成功したが、記事の生成が失敗したため、記録を出しません/);
+    assert.ok(r.ms < 15_000, `期限（20秒）を待たずに終わる: ${r.ms}ms`);
+  } finally {
+    await cleanup();
+  }
+});

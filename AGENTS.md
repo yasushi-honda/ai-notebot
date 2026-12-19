@@ -91,6 +91,11 @@ Astro build → /edge/YYYY-MM-DD/（proposal はページのテンプレート�
 `gh workflow run edge-rebuild.yml -f date=YYYY-MM-DD`（他の版は変更されない）。
 詳細: `docs/adr/adr-2026-12-16-edge-edition.md`。
 
+採用判定の前段に、Decision 2（`gemini-decision-2`、Preview）の採点ゲートを置ける（`lib/decision-gate.mjs`。質問・合格条件は `edge-editions.mjs` の `gate`、edge のみ。physical は `null`）。
+環境変数 `DECISION_GATE_MODE`: `off`（既定。未設定・無効値も off）/ `shadow`（採点して記録するだけ。記事は変えない。CI の edge ビルドはこれを明示）/ `on`（不合格を選定から外す。別 PR で切り替え）。
+失敗・期限超過（45 秒。`DECISION_GATE_DEADLINE_MS`）・合格ゼロでは、絞り込まず全候補を選定に渡す。権限の確認は `gh workflow run decision-gate-check.yml`（公開処理なし）。
+詳細: `docs/adr/adr-2026-12-19-decision-gate.md`。
+
 独立版のコードは「版のプロファイル」（`scripts/lib/edge-editions.mjs`）で共用する。`collect-edge.mjs`・`curate-edge.mjs`・`build-edge.mjs` は
 `--edition=<key>`（既定 `edge`。未知の版は exit 1）を受け、保存先・フィード・参照カタログ・選定と本文の文言・題名をプロファイルから読む。
 サイトの `/edge/` ページは共有部品（`components/EditionIndex.astro`・`EditionArticle.astro`）から描画する。
