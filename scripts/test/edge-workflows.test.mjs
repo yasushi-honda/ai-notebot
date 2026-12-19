@@ -190,3 +190,54 @@ test('decision-gate-check.yml: 手動実行（workflow_dispatch）だけで、WI
   assert.match(yaml, /GEMINI_ACCESS_TOKEN:\s*\$\{\{ steps\.auth\.outputs\.access_token \}\}/);
   assert.ok(!/git (push|commit|add)|gh (issue|pr|workflow)|pages:\s*write|contents:\s*write|deploy-pages|upload-pages/.test(yaml), '公開処理・書き込みを持たない');
 });
+
+/** ステップの `env:` マッピング（子のキー: 値の行）だけを取り出す。`env:` の次の、より浅いインデントの行（run: など）で終わる。 */
+function envMapping(stepText) {
+  const lines = stepText.split('\n');
+  const start = lines.findIndex((l) => /^\s+env:\s*$/.test(l));
+  assert.ok(start >= 0, 'env: がある');
+  const envIndent = lines[start].match(/^ */)[0].length;
+  const out = {};
+  for (const l of lines.slice(start + 1)) {
+    if (l.trim() === '' || l.trim().startsWith('#')) continue;
+    const indent = l.match(/^ */)[0].length;
+    if (indent <= envIndent) break; // env の外（次のキー・次のステップ）
+    const m = l.trim().match(/^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$/);
+    if (m) out[m[1]] = m[2];
+  }
+  return out;
+}
+
+test('envMapping: env: の外（run: の後ろの複数行など）の行は、env のキーに数えない', () => {
+  const text = `      - name: x
+        run: node a.mjs
+        env:
+          A: "1"
+          # コメント
+          B: shadow
+        timeout-minutes: 5
+          DECISION_GATE_MODE: shadow`;
+  assert.deepEqual(envMapping(text), { A: '"1"', B: 'shadow' });
+});
+
+test('採点ゲート: DECISION_GATE_MODE: shadow は、ステップの env マッピングの中にあり（GCP_PROJECT と同じ階層）、DECISION_GATE_DEADLINE_MS を混ぜない', async () => {
+  const daily = step(await read('daily.yml'), 'Build edge digest article（失敗しても他の版の生成・公開は止めない）');
+  const rebuild = step(await read('edge-rebuild.yml'), 'Build edge digest article');
+  for (const [name, text] of [['daily.yml', daily], ['edge-rebuild.yml', rebuild]]) {
+    const env = envMapping(text);
+    assert.equal(env.DECISION_GATE_MODE, 'shadow', `${name}: env の中で shadow`);
+    assert.equal(env.GCP_PROJECT, 'ai-notebot-yh', `${name}: 同じ env マッピング`);
+    assert.ok(!('DECISION_GATE_DEADLINE_MS' in env) && !/DECISION_GATE_DEADLINE_MS/.test(text), `${name}: 本番に期限の上書きを混ぜない`);
+  }
+});
+
+test('decision-gate-check.yml: checkout・setup-node・WIF（token_format: access_token）・GCP_PROJECT（無いと requireProject が失敗する）を持つ', async () => {
+  const yaml = await read('decision-gate-check.yml');
+  assert.match(yaml, /actions\/checkout@v4/);
+  assert.match(yaml, /actions\/setup-node@v4/);
+  assert.match(yaml, /token_format:\s*access_token/);
+  assert.match(yaml, /workload_identity_provider:\s*projects\/297750025000\/locations\/global\/workloadIdentityPools\/github\/providers\/github-actions/);
+  const run = step(yaml, 'Score one fixed candidate with Decision 2');
+  assert.match(run, /GCP_PROJECT:\s*ai-notebot-yh/);
+  assert.match(run, /GEMINI_ACCESS_TOKEN:/);
+});

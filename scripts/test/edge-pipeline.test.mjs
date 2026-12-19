@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -358,4 +358,38 @@ test('採点ゲート shadow: 選定の後に記事の生成が失敗する実�
   } finally {
     await cleanup();
   }
+});
+
+test('採点ゲート shadow: 期限（30秒）が exitSoon（2秒）より長くても、記録の回収が最大5秒で採点を中断し、警告つきの記録が出る（回収を書き出しの後に置いた意味）', async () => {
+  try {
+    const collect = await run('collect-edge.mjs', [DATE], FEEDS_ON);
+    assert.equal(collect.code, 0, collect.stdout + collect.stderr);
+    const r = await runWithTimeout('curate-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', DECISION_GATE_MODE: 'shadow', STUB_DECISIONS: 'hang', DECISION_GATE_DEADLINE_MS: '30000' }, 60_000);
+    assert.equal(r.killed, false, r.stdout + r.stderr);
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    assert.ok(r.ms < 12_000, `回収は最大5秒で打ち切る（期限30秒を待たない）: ${r.ms}ms`);
+    assert.match(r.stdout, /::warning::\[decision-gate\] 有効な採点が0件/, '回収がないと、exitSoon の2秒で記録が出ないまま終わる');
+    assert.ok(await exists(postPath));
+    // 記事の書き出しが、記録の回収（採点の待ち）より先（回収を書き出しの前に置くと、公開が採点を最大5秒待つ）
+    const written = r.stdout.indexOf('を書き出しました');
+    const warned = r.stdout.indexOf('::warning::[decision-gate] 有効な採点が0件');
+    assert.ok(written >= 0 && warned > written, `書き出し(${written}) → 記録(${warned}) の順`);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('check-decision-gate.mjs（decision-gate-check.yml が実行する）: 403 は exit 1 で ::error:: を出し（ワークフローを失敗させる）、成功は exit 0 で OK を出す', () => {
+  const script = join(ROOT, 'scripts', 'check-decision-gate.mjs');
+  const exec = (extra) => spawnSync(process.execPath, ['--import', STUB, script], { encoding: 'utf8', env: { ...process.env, GEMINI_ACCESS_TOKEN: 'stub', GCP_PROJECT: 'ai-notebot-yh', ...extra } });
+  const denied = exec({ STUB_DECISIONS: '403' });
+  assert.equal(denied.status, 1);
+  assert.match(denied.stderr, /::error::decision-gate-check:/);
+  assert.match(denied.stderr, /403/);
+  const ok = exec({ STUB_DECISIONS: 'pass' });
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+  assert.match(ok.stdout, /decision-gate-check: OK local=0\.9 device=0\.1/);
+  const rejected = exec({ STUB_DECISIONS: 'reject' });
+  assert.equal(rejected.status, 1, 'サンプルが合格しない応答は失敗');
+  assert.match(rejected.stderr, /合格しません/);
 });
