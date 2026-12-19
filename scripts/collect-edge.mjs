@@ -124,7 +124,7 @@ async function enrich(candidates) {
 }
 
 /** 版のプロファイルから、収集のプロファイル（collect-core 向け）を作る。 */
-export function makeProfile(edition, { dateStr = null } = {}) {
+export function makeProfile(edition, { dateStr = null, postsDir = join(ROOT, 'site', 'src', 'content', edition.contentDirName), enrichFn = enrich } = {}) {
   return {
     rawDir: join(ROOT, 'data', edition.rawDirName),
     rawLabel: `data/${edition.rawDirName}`,
@@ -134,12 +134,11 @@ export function makeProfile(edition, { dateStr = null } = {}) {
     enrich: async (candidates) => {
       // 公開済みのニュースの出典は、枠を適用する前に除く（既出が枠を占めて、未掲載の新着が押し出されないように）
       if (edition.dedupFromPublished && dateStr) {
-        const postsDir = join(ROOT, 'site', 'src', 'content', edition.contentDirName);
         const published = await loadPublishedSourceIds({ postsDir, dateStr });
         const publishedTitles = await loadPublishedTitles({ postsDir, dateStr });
         candidates = candidates.filter((c) => !published.has(c.id) && !isRepost(c, publishedTitles));
       }
-      return enrich(edition.poolSize ? balanceByCategory(candidates, edition.poolSize) : candidates);
+      return enrichFn(edition.poolSize ? balanceByCategory(candidates, edition.poolSize) : candidates);
     },
     // 参照カタログとフィードごとの取得状態（頻度の運用判断に使う）。書き出し時に評価される
     extraPayload: () => ({ references: edition.buildReferences(), feedStatus: lastFeedStatus }),

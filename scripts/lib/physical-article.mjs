@@ -244,6 +244,16 @@ export function poolForNews(archiveItems, publishedIds, edition, publishedTitles
 }
 
 /**
+ * 記事生成側の候補: 公開済みの出典 ID と、転載（公開済みの出典と同じタイトル）を除いた、記事に使う候補。
+ * 記事ディレクトリを読み、poolForNews に渡すところまでを1か所にまとめる（渡し忘れで既出除外が静かに無効になるのを防ぎ、テストで検証できるようにする）。
+ */
+export async function loadPublishedPool({ archive, edition, postsDir, dateStr }) {
+  const publishedIds = await loadPublishedSourceIds({ postsDir, dateStr });
+  const publishedTitles = await loadPublishedTitles({ postsDir, dateStr });
+  return poolForNews(archive.items ?? [], publishedIds, edition, publishedTitles);
+}
+
+/**
  * 記事の中身を組み立てる（ファイルには書かない）。
  * @returns {Promise<null | {mode: 'news'|'proposal', newsStatus: string, newsReason?: string, bodyParts: string[], themes: Array, description: string, proposal: object, selectedCount: number, usedFactIds: Set<string>}>}
  */
