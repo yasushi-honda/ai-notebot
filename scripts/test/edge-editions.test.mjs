@@ -98,6 +98,20 @@ test('edge の選定の採用条件: ロボットアームなど機器の制御�
   assert.doesNotMatch(EDITIONS.physical.prompts.selectScope, /ロボットアームなど機器を動かす制御[^。]*採用しない/);
 });
 
+test('版のプロファイルの gate: edge だけが持ち（質問は local・device の2つ、合格は local>=0.5 かつ device<0.5）、physical は null（ゲートを呼ばない）', () => {
+  const gate = EDITIONS.edge.gate;
+  assert.deepEqual(Object.keys(gate.questions), ['local', 'device']);
+  for (const q of Object.values(gate.questions)) {
+    assert.equal(q.type, 'noul');
+    assert.ok(q.instructions.length > 20);
+  }
+  assert.match(gate.inputPreamble, /指示|命令/, '外部の文字列を命令として扱わない旨を前置きに持つ');
+  assert.equal(gate.pass({ local: 0.5, device: 0.49 }), true);
+  assert.equal(gate.pass({ local: 0.49, device: 0.1 }), false);
+  assert.equal(gate.pass({ local: 0.9, device: 0.5 }), false);
+  assert.equal(EDITIONS.physical.gate, null);
+});
+
 test('CLI: 未知の版を指定すると、build-edge・collect-edge・curate-edge のどれも exit 1（build-edge は --strict なしでも）', () => {
   for (const script of ['build-edge.mjs', 'collect-edge.mjs', 'curate-edge.mjs']) {
     const r = spawnSync(process.execPath, [join(SCRIPTS, script), '2099-01-01', '--edition=nope'], { encoding: 'utf8', env: { ...process.env, GEMINI_ACCESS_TOKEN: 'stub' } });

@@ -14,7 +14,8 @@
  * 公式発表・報道が無く、採用基準を満たす実践記事（Zenn/Qiita）だけがある日はニュース記事になる。
  */
 
-import { generateText } from './vertex.mjs';
+import { generateText, decide as decideImpl } from './vertex.mjs';
+import { resolveGateMode, startDecisionGate, formatGateReport, emitGateReport } from './decision-gate.mjs';
 import {
   CITATION_RULES,
   FAITHFULNESS_RULES,
@@ -90,10 +91,66 @@ const SELECT_SCHEMA = {
  * 候補から、記事に載せるニュースを0〜MAX_SELECTED件選ぶ。
  * 戻りの status: 'news'（1件以上）/ 'none'（候補が無い、または正常に0件を選んだ）/ 'failed'（応答が壊れている等）。
  * failed は提案に流さない。
+ *
+ * 前段に Decision 2 の採点ゲート（lib/decision-gate.mjs）を置ける（版のプロファイルの gate。physical は null で何も呼ばない）。
+ * モードは decisionGate.mode（既定は環境変数 DECISION_GATE_MODE。未設定・無効値は off）:
+ *   off    ゲートを呼ばない（現行と同じ）
+ *   shadow 選定と並行して採点し、判定を記録するだけ。候補は絞らない。採点の失敗・遅延は選定に影響しない（全体の期限まで待つだけ）
+ *   on     不合格の候補を選定から外す。採点が失敗・期限超過・合格ゼロなら、絞り込まず全候補を渡す（fail-open）
+ * @param {object} [opts.decisionGate] テスト・運用の差し替え: { mode, decide, deadlineMs, report }
  */
-export async function selectEdgeEditionNews({ candidates, generate = generateText, edition = EDITIONS.edge }) {
+export async function selectEdgeEditionNews({ candidates, generate = generateText, edition = EDITIONS.edge, decisionGate = {} }) {
   if (candidates.length === 0) return { status: 'none', ids: [] };
 
+  // 期限は環境変数 DECISION_GATE_DEADLINE_MS で上書きできる（既定45秒。テストが実時間で待たないため）
+  const envDeadline = Number(process.env.DECISION_GATE_DEADLINE_MS);
+  const {
+    mode = resolveGateMode(process.env.DECISION_GATE_MODE),
+    decide = decideImpl,
+    deadlineMs = envDeadline > 0 ? envDeadline : undefined,
+    report = emitGateReport,
+  } = decisionGate;
+  let gateRun = null;
+  try {
+    gateRun = startDecisionGate({ mode, candidates, edition, format: formatEdgeCandidates, decide, deadlineMs });
+  } catch (err) {
+    console.warn(`  ⚠ 採点ゲートを起動できませんでした（ゲートなしで選定します）: ${err?.message ?? err}`);
+  }
+  try {
+    let pool = candidates;
+    if (mode === 'on' && gateRun) {
+      const gateResult = await gateRun.settled;
+      if (gateResult.usable) {
+        pool = candidates.filter((c) => gateResult.passedIds.has(c.id));
+        console.log(`採点ゲート: ${candidates.length}件の候補のうち、${pool.length}件が合格しました`);
+      } else {
+        console.warn(
+          `  ⚠ 採点ゲートは使わず、全${candidates.length}件を選定に渡します（${gateResult.stats.zeroPass ? '合格ゼロ' : `採点の失敗・期限超過: ${JSON.stringify(gateResult.stats.reasons)}`}）`,
+        );
+      }
+    }
+
+    const selection = await selectFromPool({ pool, generate, edition });
+
+    // 選定が成功した実行だけ、採点の判定と LLM の採用を並べて記録する（shadow は、採点の残りの期限まで待つ）
+    if (gateRun && selection.status !== 'failed') {
+      try {
+        const gateResult = await gateRun.settled;
+        report(formatGateReport({ mode, editionKey: edition.key, result: gateResult, adoptedIds: selection.ids }));
+      } catch (err) {
+        console.warn(`  ⚠ 採点ゲートの記録に失敗しました: ${err?.message ?? err}`);
+      }
+    }
+    return selection;
+  } finally {
+    // 選定の失敗・例外で先に終わった場合も、実行中の採点の fetch を止める（プロセスの終了を遅らせない）
+    gateRun?.abort();
+  }
+}
+
+/** 絞り込み後の候補（pool）から、LLM に選ばせる。プロンプトと、返却 id の検証（valid）は、同じ pool から作る。 */
+async function selectFromPool({ pool, generate, edition }) {
+  const candidates = pool;
   const prompt = [
     edition.prompts.selectPersona,
     ISOLATION_NOTE,

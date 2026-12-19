@@ -1,0 +1,38 @@
+name: Decision gate check
+
+# Decision 2 ゲート（Decisions API）の認証と権限の確認用。手動実行のみ。公開・コミット・Issue の操作は持たない。
+# daily.yml と同じ WIF・サービスアカウント（roles/aiplatform.user）で、固定の1件を採点し、有効な2つのスコアを受け取れるかを確認する。
+# 目的: DECISION_GATE_MODE: shadow を本番に入れた直後に、翌日の定時実行を待たずに CI の権限を確認する。
+# 詳細: docs/adr/adr-2026-12-19-decision-gate.md
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation（Vertex AI 呼び出し、API キー不使用）
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Authenticate to Google Cloud (WIF)
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/297750025000/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: ai-notebot-ci@ai-notebot-yh.iam.gserviceaccount.com
+          token_format: access_token
+
+      - name: Score one fixed candidate with Decision 2
+        run: node scripts/check-decision-gate.mjs
+        env:
+          GEMINI_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GCP_PROJECT: ai-notebot-yh

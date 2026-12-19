@@ -250,6 +250,9 @@ async function main() {
   console.log(
     `site/src/content/${edition.contentDirName}/${dateArg}.md を書き出しました（${article.mode} / 候補${items.length}件・採用${selection.ids.length}件 / 脚注${usedIds.size}件）`,
   );
+  // 打ち切った採点（Decision 2 ゲート）の fetch やタイマーが残っていても、書き終えた成果物の後で待たずに終了する
+  // （残るとプロセスが終わらず、build-edge の 8 分の予算を食う。physical の経路にある exitSoon と同じ）
+  exitSoon();
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
