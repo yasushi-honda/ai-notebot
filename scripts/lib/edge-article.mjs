@@ -142,6 +142,7 @@ export async function selectEdgeEditionNews({ candidates, generate = generateTex
         // 採点は期限（既定45秒）まで続き、記録は curate-edge が書き出し後に flushGateReports で回収する
         trackGateReport(
           gateRun.settled.then((gateResult) => report(formatGateReport({ mode, editionKey: edition.key, result: gateResult, adoptedIds: selection.ids }))),
+          gateRun,
         );
       }
     }

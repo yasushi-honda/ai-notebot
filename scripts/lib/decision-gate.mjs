@@ -87,12 +87,26 @@ export function startDecisionGate({
 
   const records = new Array(candidates.length).fill(null);
   const startedIdx = new Set();
+  const startTimes = new Array(candidates.length).fill(null);
   let next = 0;
+
+  // 中断（期限・呼び出し側）の時点で、完了済みの採点を確定する。以降に届く応答（中断の直後・decide が signal に応じず遅れて返る場合）は、
+  // 集計に混ぜない（期限の後の応答を成功として数えると、timedOut なのに valid=targets となり、ゼロ件の警告も出なくなる）。
+  // decide が自分の abort リスナーを登録する前に動くよう、ワーカーの起動より先に登録する。
+  let snapshotAtAbort = null;
+  controller.signal.addEventListener(
+    'abort',
+    () => {
+      snapshotAtAbort = { records: records.slice(), startedIdx: new Set(startedIdx), timedOut };
+    },
+    { once: true },
+  );
 
   const scoreOne = async (index) => {
     startedIdx.add(index);
     const c = candidates[index];
     const t0 = Date.now();
+    startTimes[index] = t0;
     try {
       const input = `${gate.inputPreamble}\n\n${format([c])}`;
       const answers = await decide({ input, questions: gate.questions, signal: controller.signal });
@@ -125,22 +139,22 @@ export function startDecisionGate({
   const settled = (async () => {
     try {
       await Promise.race([workersDone, abortedSignal]);
-      // 中断された呼び出しが reject して記録を書く猶予（マイクロタスク数回分）を与える。返らない呼び出しは待たない
-      if (controller.signal.aborted) await new Promise((r) => setTimeout(r, 0));
     } catch (err) {
       // worker は例外を投げない設計だが、想定外でも settled を reject させない
       console.warn(`  ⚠ decision-gate: 想定外のエラー: ${err?.message ?? err}`);
     } finally {
       clearTimeout(timer);
     }
-    // 以降に届いた遅い応答を、集計に混ぜない
-    const snapshot = records.slice();
-    const reason = timedOut ? 'deadline' : 'aborted';
-    for (const index of startedIdx) {
-      if (!snapshot[index]) snapshot[index] = { id: candidates[index].id, ok: false, reason, ms: Date.now() - startedAt };
+    // 中断された場合は、中断の時点の集計を使う。実行中だった候補は、期限超過（または中断）の失敗として数える。
+    // 所要時間は、その候補自身の開始から数える（後の組で始まった候補が、実行全体の経過時間にならない）
+    const snap = snapshotAtAbort ?? { records: records.slice(), startedIdx: new Set(startedIdx), timedOut };
+    const snapshot = snap.records.slice();
+    const reason = snap.timedOut ? 'deadline' : 'aborted';
+    for (const index of snap.startedIdx) {
+      if (!snapshot[index]) snapshot[index] = { id: candidates[index].id, ok: false, reason, ms: Date.now() - startTimes[index] };
     }
     workersDone.catch(() => {}); // 返らない・遅れて失敗する呼び出しの拒否を、未処理にしない
-    return summarize({ candidates, records: snapshot, timedOut, elapsedMs: Date.now() - startedAt });
+    return summarize({ candidates, records: snapshot, timedOut: snap.timedOut, elapsedMs: Date.now() - startedAt });
   })();
 
   return {
@@ -203,13 +217,18 @@ export function formatGateReport({ mode, editionKey, result, adoptedIds = [] }) 
     adoptedButUnscored: perCandidate.filter((r) => r.adopted && !r.ok).map((r) => r.id),
   };
   // 実際に絞り込んだか（shadow は絞らない。on でも、採点が使えなければ全候補を選定に渡す）
-  const filtered = mode === 'on' && result.usable;
+  const allPassed = result.usable && result.passedIds.size === result.stats.targets;
+  const filtered = mode === 'on' && result.usable && !allPassed;
   const payload = { mode, edition: editionKey, filtered, stats: result.stats, disagreements, perCandidate };
   const { stats } = result;
   const summary = [
     `### decision-gate（${editionKey}・${mode}）`,
     `- 対象 ${stats.targets} 件 / 有効な採点 ${stats.valid} 件 / 失敗 ${stats.failed} 件（${JSON.stringify(stats.reasons)}）/ 経過 ${stats.elapsedMs} ms`,
-    `- 候補を絞り込んだか: ${filtered ? `はい（${result.passedIds.size}/${stats.targets}件に絞った）` : `いいえ（${mode === 'shadow' ? 'shadow は絞らない' : '採点が使えず、全候補を選定に渡した'}）`}`,
+    `- 候補を絞り込んだか: ${
+      filtered
+        ? `はい（${result.passedIds.size}/${stats.targets}件に絞った）`
+        : `いいえ（${mode === 'shadow' ? 'shadow は絞らない' : allPassed ? '全件が合格したため、絞り込みなし' : '採点が使えず、全候補を選定に渡した'}）`
+    }`,
     `- 絞り込みに使える採点だったか: ${result.usable ? 'はい' : 'いいえ'}（合格ゼロ: ${stats.zeroPass ? 'はい' : 'いいえ'}・期限超過: ${stats.timedOut ? 'はい' : 'いいえ'}）`,
     `- LLM が採用したのにゲートが不合格: ${disagreements.adoptedButRejected.join(', ') || 'なし'}`,
   ].join('\n');
@@ -227,21 +246,37 @@ function appendToStepSummary(text) {
 
 // --- 記録の回収（shadow は採点を待たずに選定を返す。記録は、実行の最後に回収する）---
 
-const pendingReports = new Set();
+const pendingReports = new Map(); // 登録した promise → その採点（中断用）
 
-/** 採点が終わったら記録を出す promise を登録する（決して reject しない）。curate-edge が、記事の書き出し後・終了前に flushGateReports で回収する。 */
-export function trackGateReport(promise) {
+/**
+ * 採点が終わったら記録を出す promise を登録する（決して reject しない）。curate-edge が、記事の書き出し後・終了前に flushGateReports で回収する。
+ * @param {Promise<unknown>} promise
+ * @param {{abort: () => void}} [gateRun] 回収が間に合わないときに中断する採点
+ */
+export function trackGateReport(promise, gateRun) {
   const tracked = promise.catch((err) => console.warn(`  ⚠ 採点ゲートの記録に失敗しました: ${err?.message ?? err}`)).finally(() => pendingReports.delete(tracked));
-  pendingReports.add(tracked);
+  pendingReports.set(tracked, gateRun ?? null);
   return tracked;
 }
 
 /**
- * 登録された記録が出るまで待つ（採点の期限が上限）。記事の書き出し後に呼ぶので、記事の生成・公開は採点を待たない。
- * 待つのは、実行が 45 秒より短く終わったときの残りだけで、長い実行では採点はとうに終わっている（総時間は max(実行, 期限) で、8 分の予算に加算されない）。
+ * 登録された記録が出るまで、**最大 maxWaitMs** だけ待つ。間に合わなければ採点を中断し（中断した採点の記録が出る）、それも待つ（中断は即座に反映される）。
+ * 記事の書き出し後に呼ぶ。記録は観測のための補助なので、パイプライン全体の時間予算（8分）の残りを食って、公開を巻き込まないよう、待ちを短く切る
+ * （通常は、実行が採点の期限（45秒）より長いので、採点はとうに終わっていて、待たない）。
  */
-export async function flushGateReports() {
-  await Promise.all([...pendingReports]);
+export async function flushGateReports({ maxWaitMs = 5000 } = {}) {
+  const entries = [...pendingReports.entries()];
+  if (entries.length === 0) return;
+  let timer;
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(() => resolve('timeout'), maxWaitMs);
+  });
+  const outcome = await Promise.race([Promise.all(entries.map(([tracked]) => tracked)), timeout]);
+  clearTimeout(timer);
+  if (outcome === 'timeout') {
+    for (const [, gateRun] of entries) gateRun?.abort();
+    await Promise.all(entries.map(([tracked]) => tracked));
+  }
 }
 
 /** 観測用の出力を書く。書き込みに失敗しても例外にしない（観測が記事の生成を止めない）。 */

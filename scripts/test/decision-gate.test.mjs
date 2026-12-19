@@ -357,3 +357,57 @@ test('trackGateReport / flushGateReports: 登録した記録が出るまで待�
   assert.deepEqual(out, ['slow']);
   await flushGateReports(); // 空でも終わる
 });
+
+// --- codex review（2回目）の指摘 ---
+
+test('期限の後に届いた応答は成功として数えない（中断の時点で集計を確定し、実行中だった候補は期限超過の失敗にする）', async () => {
+  // 中断（期限）のイベントの中で resolve する decide: 応答は期限の後に届く
+  const gate = run({
+    deadlineMs: 30,
+    decide: ({ signal }) => new Promise((resolve) => signal.addEventListener('abort', () => resolve(answersOf(0.9, 0.1)))),
+  });
+  const r = await gate.settled;
+  assert.equal(r.stats.timedOut, true);
+  assert.equal(r.stats.valid, 0, '期限の後の応答を、有効な採点に数えない');
+  assert.deepEqual(r.stats.reasons, { deadline: 1 });
+  assert.equal(r.usable, false);
+  const rep = formatGateReport({ mode: 'shadow', editionKey: 'edge', result: r, adoptedIds: [] });
+  assert.match(rep.warning, /有効な採点が0件/, 'ゲートが機能していないことに気づける');
+});
+
+test('候補ごとの所要時間は、その候補の開始から数える（後の組で始まった候補が、実行全体の経過時間にならない）', async () => {
+  const gate = run({
+    candidates: ['a', 'b'].map(cand),
+    concurrency: 1,
+    deadlineMs: 120,
+    decide: ({ input, signal }) => (input.includes('id="a"')
+      ? new Promise((r) => setTimeout(() => r(answersOf(0.9, 0.1)), 60))
+      : new Promise(() => {})), // 返らない（中断に応じない）呼び出し。期限で、開始からの時間を数える
+  });
+  const r = await gate.settled;
+  const a = r.perCandidate.find((x) => x.id === 'a');
+  const b = r.perCandidate.find((x) => x.id === 'b');
+  assert.ok(a.ms >= 50, `a: ${a.ms}`);
+  assert.ok(b.ms < 100, `b は自分の開始（約60ms）から期限（120ms）までの約60ms: ${b.ms}（実行全体の120msではない）`);
+});
+
+test('formatGateReport: on で全件が合格したときは、絞り込んでいない（filtered は false）。実際に減らしたときだけ true', async () => {
+  const all = await run({ mode: 'on', candidates: ['a', 'b'].map(cand), decide: async () => answersOf(0.9, 0.1) }).settled;
+  const repAll = formatGateReport({ mode: 'on', editionKey: 'edge', result: all, adoptedIds: [] });
+  assert.equal(JSON.parse(repAll.line.replace('[decision-gate] ', '')).filtered, false);
+  assert.match(repAll.summary, /全件が合格したため、絞り込みなし/);
+
+  const some = await run({ mode: 'on', candidates: ['a', 'b'].map(cand), decide: async ({ input }) => (input.includes('id="a"') ? answersOf(0.9, 0.1) : answersOf(0.1, 0.9)) }).settled;
+  assert.equal(JSON.parse(formatGateReport({ mode: 'on', editionKey: 'edge', result: some, adoptedIds: [] }).line.replace('[decision-gate] ', '')).filtered, true);
+});
+
+test('flushGateReports: 採点がまだ終わらないときは、最大 maxWaitMs だけ待ち、採点を中断して記録を出す（公開・予算を巻き込まない）', async () => {
+  const logs = [];
+  const gate = run({ deadlineMs: 5000, decide: ({ signal }) => new Promise((_, rej) => signal.addEventListener('abort', () => rej(new DecideError('aborted', 'x')))) });
+  trackGateReport(gate.settled.then((r) => logs.push(formatGateReport({ mode: 'shadow', editionKey: 'edge', result: r, adoptedIds: [] }))), gate);
+  const t0 = Date.now();
+  await flushGateReports({ maxWaitMs: 60 });
+  assert.ok(Date.now() - t0 < 1000, `期限（5秒）まで待たない: ${Date.now() - t0}ms`);
+  assert.equal(logs.length, 1, '中断した採点の記録は出る');
+  assert.match(logs[0].warning, /有効な採点が0件/);
+});
