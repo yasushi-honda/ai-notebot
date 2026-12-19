@@ -5,6 +5,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { decide, DecideError } from '../lib/vertex.mjs';
 import {
   resolveGateMode,
@@ -15,6 +19,7 @@ import {
   trackGateReport,
   flushGateReports,
   discardGateReports,
+  DEFAULT_DEADLINE_MS,
 } from '../lib/decision-gate.mjs';
 import { runDecisionGateCheck } from '../check-decision-gate.mjs';
 
@@ -474,4 +479,71 @@ test('discardGateReports: 選定の後に記事の生成が失敗する実行で
 test('runDecisionGateCheck: サンプル（ローカルAIが主題）が合格しない応答（0・0 など）は失敗にする。形式が正しいだけでは成功にしない', async () => {
   await assert.rejects(runDecisionGateCheck({ edition, format, decide: async () => answersOf(0, 0), log: () => {} }), /合格しません/);
   await assert.rejects(runDecisionGateCheck({ edition, format, decide: async () => answersOf(0.9, 0.9), log: () => {} }), /合格しません/);
+});
+
+// --- pr-test-analyzer の指摘（壊しても全テストが通る変異への対応）---
+
+test('既定の期限は 45 秒。deadlineMs を渡さなくても、150ms 遅れて返る採点は期限超過にならない（期限 0・1 などの取り違えを検出）', async () => {
+  assert.equal(DEFAULT_DEADLINE_MS, 45_000);
+  const gate = run({ decide: () => new Promise((r) => setTimeout(() => r(answersOf(0.9, 0.1)), 150)) });
+  assert.equal(gate.info.deadlineMs, 45_000);
+  const r = await gate.settled;
+  assert.equal(r.stats.timedOut, false);
+  assert.equal(r.usable, true);
+});
+
+test('並列数の既定: shadow は 4、on は 8（同時に実行される decide の最大数）', async () => {
+  for (const [mode, expected] of [['shadow', 4], ['on', 8]]) {
+    let running = 0;
+    let max = 0;
+    const gate = startDecisionGate({
+      mode, edition, format,
+      candidates: Array.from({ length: 20 }, (_, i) => cand(`c${i}`)),
+      decide: async () => { running++; max = Math.max(max, running); await new Promise((r) => setTimeout(r, 5)); running--; return answersOf(0.9, 0.1); },
+    });
+    await gate.settled;
+    assert.equal(max, expected, mode);
+  }
+});
+
+test('decide: signal を渡したときも、呼び出しごとのタイムアウト（timeoutMs）が効く（signal だけに置き換えない）', async () => {
+  const ac = new AbortController();
+  const hangHeld = (url, init) => new Promise((_, reject) => {
+    const keep = setInterval(() => {}, 1000);
+    init.signal.addEventListener('abort', () => { clearInterval(keep); reject(init.signal.reason); });
+  });
+  const t0 = Date.now();
+  // 安全装置: 個別タイムアウトが効かない回帰でも、テストが固まらないよう、2秒で呼び出し側から中断する（その場合は aborted になり、失敗として検出される）
+  const safety = setTimeout(() => ac.abort(new Error('safety')), 2000);
+  try {
+    await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hangHeld, signal: ac.signal, timeoutMs: 30 }), (e) => e.kind === 'timeout');
+  } finally {
+    clearTimeout(safety);
+  }
+  assert.ok(Date.now() - t0 < 1000);
+});
+
+test('decide: 429・503 以外（400・403・500）は再試行しない（各1回だけ呼ぶ）', async () => {
+  for (const status of [400, 403, 500]) {
+    let calls = 0;
+    await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: async () => { calls++; return errResponse(status); }, retryWaitMs: 1 }), (e) => e.kind === 'http' && e.status === status);
+    assert.equal(calls, 1, `HTTP ${status}`);
+  }
+});
+
+test('emitGateReport の既定の書き込み先: GITHUB_STEP_SUMMARY のファイルに追記する。未設定なら何もしない（例外にしない）', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gate-summary-'));
+  const saved = process.env.GITHUB_STEP_SUMMARY;
+  try {
+    const file = join(dir, 'summary.md');
+    process.env.GITHUB_STEP_SUMMARY = file;
+    emitGateReport({ line: '[decision-gate] {}', summary: '### 概要A', warning: null }, { log: () => {} });
+    emitGateReport({ line: '[decision-gate] {}', summary: '### 概要B', warning: null }, { log: () => {} });
+    assert.equal(await readFile(file, 'utf8'), '### 概要A\n### 概要B\n', '追記する');
+    delete process.env.GITHUB_STEP_SUMMARY;
+    assert.doesNotThrow(() => emitGateReport({ line: '[decision-gate] {}', summary: '### x', warning: null }, { log: () => {} }));
+  } finally {
+    if (saved === undefined) delete process.env.GITHUB_STEP_SUMMARY; else process.env.GITHUB_STEP_SUMMARY = saved;
+    await rm(dir, { recursive: true, force: true });
+  }
 });

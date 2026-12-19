@@ -190,3 +190,27 @@ test('decision-gate-check.yml: 手動実行（workflow_dispatch）だけで、WI
   assert.match(yaml, /GEMINI_ACCESS_TOKEN:\s*\$\{\{ steps\.auth\.outputs\.access_token \}\}/);
   assert.ok(!/git (push|commit|add)|gh (issue|pr|workflow)|pages:\s*write|contents:\s*write|deploy-pages|upload-pages/.test(yaml), '公開処理・書き込みを持たない');
 });
+
+test('採点ゲート: DECISION_GATE_MODE は env ブロックの中（GCP_PROJECT と同じ階層）にあり、DECISION_GATE_DEADLINE_MS を混ぜない', async () => {
+  const daily = step(await read('daily.yml'), 'Build edge digest article（失敗しても他の版の生成・公開は止めない）');
+  const rebuild = step(await read('edge-rebuild.yml'), 'Build edge digest article');
+  for (const [name, text] of [['daily.yml', daily], ['edge-rebuild.yml', rebuild]]) {
+    const lines = text.split('\n');
+    const indentOf = (re) => { const l = lines.find((x) => re.test(x)); assert.ok(l, `${name}: ${re}`); return l.match(/^ */)[0].length; };
+    const gcp = indentOf(/^\s+GCP_PROJECT: ai-notebot-yh/);
+    assert.equal(indentOf(/^\s+DECISION_GATE_MODE: shadow/), gcp, `${name}: env の中（効かない階層に置かない）`);
+    assert.ok(lines.findIndex((x) => /^\s+env:\s*$/.test(x)) < lines.findIndex((x) => /DECISION_GATE_MODE/.test(x)), `${name}: env: の後ろ`);
+    assert.ok(!/DECISION_GATE_DEADLINE_MS/.test(text), `${name}: 本番に期限の上書きを混ぜない`);
+  }
+});
+
+test('decision-gate-check.yml: checkout・setup-node・WIF（token_format: access_token）・GCP_PROJECT（無いと requireProject が失敗する）を持つ', async () => {
+  const yaml = await read('decision-gate-check.yml');
+  assert.match(yaml, /actions\/checkout@v4/);
+  assert.match(yaml, /actions\/setup-node@v4/);
+  assert.match(yaml, /token_format:\s*access_token/);
+  assert.match(yaml, /workload_identity_provider:\s*projects\/297750025000\/locations\/global\/workloadIdentityPools\/github\/providers\/github-actions/);
+  const run = step(yaml, 'Score one fixed candidate with Decision 2');
+  assert.match(run, /GCP_PROJECT:\s*ai-notebot-yh/);
+  assert.match(run, /GEMINI_ACCESS_TOKEN:/);
+});

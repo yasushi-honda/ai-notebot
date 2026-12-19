@@ -261,3 +261,40 @@ test('起動の観測: 候補が0件の日は「採点しない」と1行出す�
   assert.equal(res.status, 'failed');
   assert.ok(lines.some((l) => /^\[decision-gate\] 選定が失敗したため、記録を出しません/.test(l)));
 });
+
+// --- pr-test-analyzer の指摘 ---
+
+test('shadow: 選定が none（採用ゼロ）の日も、採点は中断されず、記録が出る（採用されなかった理由をゲートで説明できるかを見るため）', async () => {
+  const { list, report } = reports();
+  const res = await selectEdgeEditionNews({ candidates: CANDS, generate: makeGenerate([]), decisionGate: { mode: 'shadow', decide: gateDecide, report } });
+  assert.deepEqual(res, { status: 'none', ids: [] });
+  await flushGateReports();
+  assert.equal(list.length, 1);
+  const json = JSON.parse(list[0].line.replace('[decision-gate] ', ''));
+  assert.equal(json.stats.valid, 4, '採点は最後まで完了している');
+  assert.ok(json.perCandidate.every((c) => c.adopted === false));
+});
+
+test('DECISION_GATE_DEADLINE_MS: 環境変数の期限が、選定経由でも効く（ミリ秒。秒ではない）。0・abc・空は既定（45000）に戻る', async () => {
+  await withEnv({ DECISION_GATE_DEADLINE_MS: '60', DECISION_GATE_MODE: undefined }, async () => {
+    const { list, report } = reports();
+    const t0 = Date.now();
+    await selectEdgeEditionNews({
+      candidates: CANDS,
+      generate: makeGenerate(['a']),
+      decisionGate: { mode: 'shadow', report, log: () => {}, decide: ({ signal }) => new Promise((_, rej) => signal.addEventListener('abort', () => rej(new DecideError('aborted', 'x')))) },
+    });
+    await flushGateReports();
+    const elapsed = Date.now() - t0;
+    assert.equal(JSON.parse(list[0].line.replace('[decision-gate] ', '')).stats.timedOut, true);
+    assert.ok(elapsed >= 50 && elapsed < 2000, `期限 60ms で打ち切る: ${elapsed}ms`);
+  });
+  for (const bad of ['0', 'abc', '', '-5']) {
+    const lines = [];
+    await withEnv({ DECISION_GATE_DEADLINE_MS: bad, DECISION_GATE_MODE: undefined }, async () => {
+      await selectEdgeEditionNews({ candidates: CANDS, generate: makeGenerate(['a']), decisionGate: { mode: 'shadow', decide: gateDecide, report: () => {}, log: (m) => lines.push(m) } });
+      await flushGateReports();
+    });
+    assert.ok(lines.some((l) => /起動: mode=shadow 対象4件 期限45000ms/.test(l)), `値 "${bad}" は既定の期限: ${lines.join('|')}`);
+  }
+});

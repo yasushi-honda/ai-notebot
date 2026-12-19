@@ -112,6 +112,17 @@ test('版のプロファイルの gate: edge だけが持ち（質問は local�
   assert.equal(EDITIONS.physical.gate, null);
 });
 
+test('gate の質問文の意味: local は「手元の端末で動かす」、device は「物理の機器を動かす制御」を、肯定形で問う（反転・否定形にしない）', () => {
+  const { local, device } = EDITIONS.edge.gate.questions;
+  assert.match(local.instructions, /手元の端末/);
+  assert.match(local.instructions, /主題は.*ですか？$/);
+  assert.match(device.instructions, /物理の機器を動かす制御/);
+  assert.match(device.instructions, /主題は.*ですか？/);
+  for (const q of [local, device]) {
+    assert.ok(!/ではない(です)?か|でないか|ませんか/.test(q.instructions), `否定形で問わない（noul は肯定形で問う）: ${q.instructions}`);
+  }
+});
+
 test('CLI: 未知の版を指定すると、build-edge・collect-edge・curate-edge のどれも exit 1（build-edge は --strict なしでも）', () => {
   for (const script of ['build-edge.mjs', 'collect-edge.mjs', 'curate-edge.mjs']) {
     const r = spawnSync(process.execPath, [join(SCRIPTS, script), '2099-01-01', '--edition=nope'], { encoding: 'utf8', env: { ...process.env, GEMINI_ACCESS_TOKEN: 'stub' } });
