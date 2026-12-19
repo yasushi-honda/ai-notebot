@@ -13,6 +13,7 @@ import {
   newsReasonFromFeedStatus,
   loadPublishedSourceIds,
   loadPublishedTitles,
+  loadPublishedPool,
   normalizeTitleForDedup,
   poolForNews,
   buildNews,
@@ -230,6 +231,75 @@ test('loadPublishedTitles / poolForNews: 別サイトへの転載（URL も ID �
     assert.equal(poolForNews([sameAsLedger], published, physical, titles).length, 1, '台帳（提案の前提）だけで引用した出典と同じタイトルの新着は、ニュースとして載せていないので除かない');
     assert.equal(poolForNews([repost], published, physical).length, 1, 'タイトルを渡さなければ、従来どおり ID だけで判定する');
     assert.equal((await loadPublishedTitles({ postsDir: join(dir, 'none'), dateStr: '2026-12-18' })).size, 0, 'ディレクトリが無い（初回）');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+// --- 受け渡し（収集側 enrich と、記事生成側の候補の絞り込み）---
+
+/** 公開済みの記事（12-17）を1本置いた、一時の記事ディレクトリを作る。 */
+async function postsDirWithPublished() {
+  const dir = await mkdtemp(join(tmpdir(), 'physical-wiring-'));
+  await writeFile(
+    join(dir, '2026-12-17.md'),
+    `---\ntitle: "t"\nsourceIds: ["s-aaaaaaaaaa"]\n---\n本文[^s-aaaaaaaaaa]\n\n[^s-aaaaaaaaaa]: [${REPOST_TITLE}](https://qiita.com/x/items/1)\n`,
+    'utf8',
+  );
+  return dir;
+}
+const wiringItems = () => [
+  { ...item('s-aaaaaaaaaa', 'community', '2026-12-17', 'https://qiita.com/x/items/1'), title: REPOST_TITLE }, // 公開済みそのもの（ID もタイトルも一致）
+  { ...item('s-bbbbbbbbbb', 'community', '2026-12-17', 'https://zenn.dev/y/articles/2'), title: REPOST_TITLE }, // 転載（別 ID・同じタイトル）
+  { ...item('s-aaaaaaaaaa', 'community', '2026-12-17', 'https://qiita.com/x/items/1'), title: 'タイトルが後から変わった公開済みの記事（ID だけ一致）です' }, // 公開済みの ID だけ一致
+  { ...item('s-dddddddddd', 'community', '2026-12-17'), title: '全く別の記事のタイトルです。長さは十分にあります' },
+];
+
+test('makeProfile の enrich: 公開済みの出典と、その転載（同じタイトル）を、候補の枠と要約の補強より前に除く', async () => {
+  const dir = await postsDirWithPublished();
+  try {
+    let received = null;
+    const profile = makeProfile(physical, { dateStr: '2026-12-18', postsDir: dir, enrichFn: async (c) => { received = c; return c; } });
+    await profile.enrich(wiringItems());
+    assert.deepEqual(received.map((x) => x.id), ['s-dddddddddd'], 'ID 一致も転載も除き、別の記事だけを補強に渡す');
+    // 日付が無い（日付なしで収集を実行した）ときは、既出除外を行わない（既存の挙動）
+    received = null;
+    await makeProfile(physical, { dateStr: null, postsDir: dir, enrichFn: async (c) => { received = c; return c; } }).enrich(wiringItems());
+    assert.equal(received.length, 3, '除外しない（ID が同じ2件は、候補の枠の段階で1件にまとまる）');
+    // 既出除外を使わない版（edge）は除かない
+    received = null;
+    await makeProfile(EDITIONS.edge, { dateStr: '2026-12-18', postsDir: dir, enrichFn: async (c) => { received = c; return c; } }).enrich(wiringItems());
+    assert.equal(received.length, 4, '除外しない（edge は候補の枠を使わないので、4件のまま）');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('makeProfile の enrich: 既出の除外は候補の枠より先に効く（枠が埋まる日も、既出が枠を占めて未掲載の新着が押し出されない）', async () => {
+  const dir = await postsDirWithPublished();
+  try {
+    let received = null;
+    const tiny = { ...physical, poolSize: 1 };
+    const profile = makeProfile(tiny, { dateStr: '2026-12-18', postsDir: dir, enrichFn: async (c) => { received = c; return c; } });
+    // 既出（公開済みの ID）の方が新しい。除外が枠より後だと、枠の1件を既出が取り、新着が押し出される
+    // ID だけ一致（タイトルは後から変わった）と、タイトルだけ一致（転載）を別の項目にして、両方の規則を枠より先に効かせる
+    const published = { ...item('s-aaaaaaaaaa', 'community', '2026-12-17', 'https://qiita.com/x/items/1'), title: 'タイトルが後から変わった公開済みの記事（ID だけ一致）です' };
+    const repost = { ...item('s-bbbbbbbbbb', 'community', '2026-12-17', 'https://zenn.dev/y/articles/2'), title: REPOST_TITLE };
+    const fresh = { ...item('s-dddddddddd', 'community', '2026-12-10'), title: '全く別の記事のタイトルです。長さは十分にあります' };
+    await profile.enrich([published, repost, fresh]);
+    assert.deepEqual(received.map((x) => x.id), ['s-dddddddddd']);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('loadPublishedPool: 記事生成側は、公開済みの出典 ID と転載のタイトルの両方で候補を絞る。参照カタログの項目も除く', async () => {
+  const dir = await postsDirWithPublished();
+  try {
+    const archive = { items: [...wiringItems(), item('s-ffffffffff', 'reference', '2026-12-17')] };
+    const pool = await loadPublishedPool({ archive, edition: physical, postsDir: dir, dateStr: '2026-12-18' });
+    assert.deepEqual(pool.map((x) => x.id), ['s-dddddddddd']);
+    assert.deepEqual((await loadPublishedPool({ archive: {}, edition: physical, postsDir: dir, dateStr: '2026-12-18' })), [], 'items が無いアーカイブ');
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
