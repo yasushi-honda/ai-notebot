@@ -282,7 +282,8 @@ test('makeProfile の enrich: 既出の除外は候補の枠より先に効く�
     const tiny = { ...physical, poolSize: 1 };
     const profile = makeProfile(tiny, { dateStr: '2026-12-18', postsDir: dir, enrichFn: async (c) => { received = c; return c; } });
     // 既出（公開済みの ID）の方が新しい。除外が枠より後だと、枠の1件を既出が取り、新着が押し出される
-    const published = { ...item('s-aaaaaaaaaa', 'community', '2026-12-17', 'https://qiita.com/x/items/1'), title: REPOST_TITLE };
+    // ID だけ一致（タイトルは後から変わった）と、タイトルだけ一致（転載）を別の項目にして、両方の規則を枠より先に効かせる
+    const published = { ...item('s-aaaaaaaaaa', 'community', '2026-12-17', 'https://qiita.com/x/items/1'), title: 'タイトルが後から変わった公開済みの記事（ID だけ一致）です' };
     const repost = { ...item('s-bbbbbbbbbb', 'community', '2026-12-17', 'https://zenn.dev/y/articles/2'), title: REPOST_TITLE };
     const fresh = { ...item('s-dddddddddd', 'community', '2026-12-10'), title: '全く別の記事のタイトルです。長さは十分にあります' };
     await profile.enrich([published, repost, fresh]);
