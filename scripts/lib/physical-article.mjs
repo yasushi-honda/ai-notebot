@@ -125,6 +125,61 @@ export async function loadPublishedSourceIds({ postsDir, dateStr, days = PUBLISH
   return ids;
 }
 
+/** 転載の照合に使うタイトルの最短の長さ。これより短いと、別の記事のタイトルと偶然一致しうるため使わない。 */
+const MIN_DEDUP_TITLE_LENGTH = 12;
+
+/**
+ * 転載（別サイトへの再投稿。URL も ID も違うが同じタイトル）を同一の記事として照合するための正規化。
+ * 全角半角・大文字小文字を揃え（NFKC）、空白と記号を除く（C++ と C のように意味を分ける `+` `#` は残す）。短すぎるタイトルは照合に使わないので空文字を返す。
+ */
+export function normalizeTitleForDedup(title) {
+  if (typeof title !== 'string') return '';
+  const normalized = title.normalize('NFKC').toLowerCase().replace(/(?![+#])[\s\p{P}\p{S}]/gu, '');
+  return normalized.length >= MIN_DEDUP_TITLE_LENGTH ? normalized : '';
+}
+
+/**
+ * 公開済みのニュースの出典タイトル（直近 days 日の記事の脚注から、ニュース本文で引用した出典のものを集めて正規化したもの）。
+ * 出典 ID は URL から作るため、同じ記事の転載（Qiita と Zenn など）は別の ID になる。タイトルで照合して重複採用を防ぐ。
+ */
+export async function loadPublishedTitles({ postsDir, dateStr, days = PUBLISHED_LOOKBACK_DAYS }) {
+  const titles = new Set();
+  let files;
+  try {
+    files = await readdir(postsDir);
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.warn(`  ⚠ 公開済みの出典を読めません（転載の除外が効きません）: ${err.message}`);
+    return titles;
+  }
+  const target = Date.parse(`${dateStr}T00:00:00Z`);
+  for (const f of files) {
+    const m = f.match(/^(\d{4}-\d{2}-\d{2})\.md$/);
+    if (!m) continue;
+    const t = Date.parse(`${m[1]}T00:00:00Z`);
+    if (!(t < target && t >= target - days * 86_400_000)) continue;
+    try {
+      const text = await readFile(join(postsDir, f), 'utf8');
+      const { frontmatter } = parseFrontmatter(text);
+      const fmIds = new Set(Array.isArray(frontmatter.sourceIds) ? frontmatter.sourceIds : []);
+      // ニュース本文（「提案の前提」の節より前）で引用された出典だけを対象にする。台帳（提案の前提）だけで引用した出典は、
+      // ニュースとして載せていないので、同じタイトルの新着を除かない
+      // 見出しは行全体で照合する（「## 提案の前提（確認済みの事実）を検証する」のようなニュースの見出しで本文を切らない）
+      const headingAt = text.split('\n').findIndex((l) => l.trimEnd() === `## ${PROPOSAL_HEADING}`);
+      const newsPart = headingAt >= 0 ? text.split('\n').slice(0, headingAt).join('\n') : text;
+      const ids = new Set([...newsPart.matchAll(/\[\^(s-[A-Za-z0-9]+)\](?!:)/g)].map((m) => m[1]).filter((id) => fmIds.has(id)));
+      for (const line of text.split('\n')) {
+        const fm = line.match(/^\[\^(s-[A-Za-z0-9]+)\]:\s*\[(.+)\]\(https?:\/\/[^)\s]*\)/);
+        if (!fm || !ids.has(fm[1])) continue;
+        const key = normalizeTitleForDedup(fm[2]);
+        if (key) titles.add(key);
+      }
+    } catch (err) {
+      console.warn(`  ⚠ ${f} を読めません（転載の除外に使いません）: ${err.message}`);
+    }
+  }
+  return titles;
+}
+
 /** 収集が不健全だった日の、記事側の理由コード（newsReason）。フィード単位の状態と、収集の判定コードから決める。 */
 export function newsReasonFromFeedStatus(feedStatus) {
   const feeds = feedStatus?.feeds ?? [];
@@ -176,9 +231,15 @@ export async function buildNews({ archive, items, edition, generate = generateTe
   }
 }
 
+/** 公開済みの出典の転載（タイトルが一致）か。 */
+export function isRepost(item, publishedTitles) {
+  const key = normalizeTitleForDedup(item.title);
+  return key !== '' && publishedTitles.has(key);
+}
+
 /** 記事に使う候補: 公開済みの出典を除き、種別を考慮した枠で絞る（収集の要約補強と同じ関数）。 */
-export function poolForNews(archiveItems, publishedIds, edition) {
-  const fresh = archiveItems.filter((i) => i.sourceType !== 'reference' && !publishedIds.has(i.id));
+export function poolForNews(archiveItems, publishedIds, edition, publishedTitles = new Set()) {
+  const fresh = archiveItems.filter((i) => i.sourceType !== 'reference' && !publishedIds.has(i.id) && !isRepost(i, publishedTitles));
   return balanceByCategory(fresh, edition.poolSize ?? 40);
 }
 
