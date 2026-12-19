@@ -156,34 +156,6 @@ li:last-child > .list-link {
 .ledger-heading {
   @apply text-xs font-semibold tracking-wide text-ink-soft mb-1;
 }
-.entry {
-  @apply grid gap-5 py-5 border-b border-rule;
-  grid-template-columns: 86px 1fr;
-}
-.entry:first-child {
-  @apply border-t border-rule;
-}
-.entry-date {
-  @apply font-mono text-[13px] text-ink-soft tabular-nums pt-0.5;
-}
-.entry-thumb {
-  @apply w-full aspect-square object-cover rounded-md border border-rule mt-2;
-}
-.entry-body h3 {
-  font-family: var(--font-display);
-  @apply text-lg font-medium mb-1.5 leading-relaxed;
-}
-.entry-body h3 a {
-  @apply text-ink underline decoration-rule-strong decoration-1 underline-offset-[3px]
-    transition-colors hover:decoration-current;
-}
-.entry-body h3 a:hover {
-  @apply text-verify;
-}
-.entry-body p {
-  @apply text-[13.5px] text-ink-soft leading-relaxed m-0;
-}
-
 /* ホームの「介護AIハック」「週刊まとめ」等のコールアウト共通スタイル。
  * アクセント色は border-left-color の上書きで系統ごとに差し替える（.callout-care / .callout-weekly）。 */
 .callout {
@@ -1351,6 +1323,21 @@ span.ml-1.font-normal.text-ink-soft {
   display: block;
   -webkit-line-clamp: unset;
   overflow: visible;
+}
+
+/* ホームの「過去の記録」: カードの左にサムネイルを置く。ヒーロー画像が無いときは画像を消し、本文だけにする */
+.list-cards-tight {
+  @apply mt-3;
+}
+.list-card-thumb {
+  @apply grid items-start gap-3;
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+.list-card-thumb:has(.list-card-img[style*='none']) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.list-card-img {
+  @apply w-full aspect-square object-cover rounded-md border border-rule;
 }
 
 /* アーカイブ: 月の見出しは帯にし、各日は「日付 ｜ タイトル」の行にする */
