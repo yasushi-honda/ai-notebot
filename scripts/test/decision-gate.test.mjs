@@ -14,6 +14,7 @@ import {
   emitGateReport,
   trackGateReport,
   flushGateReports,
+  discardGateReports,
 } from '../lib/decision-gate.mjs';
 import { runDecisionGateCheck } from '../check-decision-gate.mjs';
 
@@ -410,4 +411,67 @@ test('flushGateReports: 採点がまだ終わらないときは、最大 maxWait
   assert.ok(Date.now() - t0 < 1000, `期限（5秒）まで待たない: ${Date.now() - t0}ms`);
   assert.equal(logs.length, 1, '中断した採点の記録は出る');
   assert.match(logs[0].warning, /有効な採点が0件/);
+});
+
+// --- サイレント失敗レビュー（観測の抜け）---
+
+test('失敗した候補の記録に、原因のメッセージ（最大200文字）が残る（400 と 403 の区別・設定ミスの原因が分かる）', async () => {
+  const long = 'x'.repeat(500);
+  const cases = [
+    [new DecideError('http', 'Decisions API エラー: HTTP 400 INVALID_ARGUMENT', 400), /HTTP 400/],
+    [new Error('GEMINI_ACCESS_TOKEN が未設定です'), /GEMINI_ACCESS_TOKEN/],
+    [new Error(long), /^x{200}$/],
+  ];
+  for (const [err, re] of cases) {
+    const r = await run({ decide: async () => { throw err; } }).settled;
+    assert.match(r.perCandidate[0].message, re);
+    assert.ok(r.perCandidate[0].message.length <= 200);
+    const json = JSON.parse(formatGateReport({ mode: 'shadow', editionKey: 'edge', result: r, adoptedIds: [] }).line.replace('[decision-gate] ', ''));
+    assert.equal(json.perCandidate[0].message, r.perCandidate[0].message, '記録の JSON にも出る');
+  }
+  // 応答の形が不正なときは、受け取った応答の一部を残す
+  const bad = await run({ decide: async () => ({ local: { noul: 2 }, device: { noul: 0.1 } }) }).settled;
+  assert.match(bad.perCandidate[0].message, /noul/);
+});
+
+test('warning: 有効ゼロだけでなく、一部の採点失敗・期限超過・未着手でも警告する（on では毎回ゲートが無効になるため）。合格ゼロ・全件有効は警告しない', async () => {
+  const w = (result) => formatGateReport({ mode: 'shadow', editionKey: 'edge', result, adoptedIds: [] }).warning;
+  // 一部失敗（valid>=1）
+  const partial = await run({ candidates: ['a', 'b'].map(cand), decide: async ({ input }) => { if (input.includes('id="b"')) throw new DecideError('http', 'x', 503); return answersOf(0.9, 0.1); } }).settled;
+  assert.match(w(partial), /^::warning::\[decision-gate\] 一部の採点が失敗/);
+  assert.match(w(partial), /http-503/);
+  // 期限超過（valid>=1）・未着手
+  const slow = await run({ candidates: ['a', 'b', 'c'].map(cand), concurrency: 1, deadlineMs: 40, decide: ({ input, signal }) => (input.includes('id="a"') ? Promise.resolve(answersOf(0.9, 0.1)) : new Promise((_, rej) => signal.addEventListener('abort', () => rej(new DecideError('aborted', 'x'))))) }).settled;
+  assert.ok(slow.stats.valid >= 1 && slow.stats.timedOut);
+  assert.match(w(slow), /一部の採点が失敗|期限/);
+  // 合格ゼロ・全件有効は警告しない
+  assert.equal(w(await run({ decide: async () => answersOf(0.1, 0.9) }).settled), null);
+  assert.equal(w(await run({ decide: async () => answersOf(0.9, 0.1) }).settled), null);
+  // 有効ゼロの警告には、失敗の例が入る
+  const none = await run({ decide: async () => { throw new DecideError('http', 'Decisions API エラー: HTTP 403 PERMISSION_DENIED', 403); } }).settled;
+  assert.match(w(none), /有効な採点が0件/);
+  assert.match(w(none), /PERMISSION_DENIED/);
+});
+
+test('discardGateReports: 選定の後に記事の生成が失敗する実行では、採点を中断し、記録を出さない旨を1行出す（観測の日数が静かに欠けない）', async () => {
+  const lines = [];
+  const orig = console.log;
+  console.log = (m) => lines.push(m);
+  let aborted = false;
+  try {
+    const gate = run({ deadlineMs: 5000, decide: ({ signal }) => new Promise((_, rej) => signal.addEventListener('abort', () => { aborted = true; rej(new DecideError('aborted', 'x')); })) });
+    trackGateReport(gate.settled.then(() => lines.push('REPORT')), gate);
+    assert.equal(discardGateReports('選定は成功したが、記事の生成が失敗した'), 1);
+    assert.equal(aborted, true);
+    assert.ok(lines.some((l) => /\[decision-gate\] 選定は成功したが、記事の生成が失敗したため、記録を出しません/.test(l)));
+    assert.equal(discardGateReports('x'), 0, '登録が無ければ何もしない（ログも出さない）');
+    assert.equal(lines.filter((l) => /記録を出しません/.test(l)).length, 1);
+  } finally {
+    console.log = orig;
+  }
+});
+
+test('runDecisionGateCheck: サンプル（ローカルAIが主題）が合格しない応答（0・0 など）は失敗にする。形式が正しいだけでは成功にしない', async () => {
+  await assert.rejects(runDecisionGateCheck({ edition, format, decide: async () => answersOf(0, 0), log: () => {} }), /合格しません/);
+  await assert.rejects(runDecisionGateCheck({ edition, format, decide: async () => answersOf(0.9, 0.9), log: () => {} }), /合格しません/);
 });

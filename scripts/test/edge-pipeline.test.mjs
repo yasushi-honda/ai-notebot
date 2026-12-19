@@ -344,3 +344,18 @@ test('採点ゲート shadow: 採点が応答しなくても、期限（DECISION
     await cleanup();
   }
 });
+
+test('採点ゲート shadow: 選定の後に記事の生成が失敗する実行でも、採点を中断し、「記録を出しません」と出して終わる（観測の日数が静かに欠けない）', async () => {
+  try {
+    const collect = await run('collect-edge.mjs', [DATE], FEEDS_ON);
+    assert.equal(collect.code, 0, collect.stdout + collect.stderr);
+    // 採点は応答せず（期限 20 秒）、本文生成は常に不合格（STUB_EDGE_B=bad）で、選定の後に記事の生成が失敗する
+    const r = await runWithTimeout('curate-edge.mjs', [DATE], { ...FEEDS_ON, STUB_EDGE: 'news', STUB_EDGE_B: 'bad', DECISION_GATE_MODE: 'shadow', STUB_DECISIONS: 'hang', DECISION_GATE_DEADLINE_MS: '20000' }, 60_000);
+    assert.equal(r.killed, false, `プロセスが終わるはず: ${r.stdout}${r.stderr}`);
+    assert.notEqual(r.code, 0, '記事の生成が失敗する');
+    assert.match(r.stdout, /\[decision-gate\] 選定は成功したが、記事の生成が失敗したため、記録を出しません/);
+    assert.ok(r.ms < 15_000, `期限（20秒）を待たずに終わる: ${r.ms}ms`);
+  } finally {
+    await cleanup();
+  }
+});

@@ -29,6 +29,10 @@ export async function runDecisionGateCheck({ edition = EDITIONS.edge, format = f
   const answers = await decideFn({ input, questions: gate.questions });
   const checked = validateAnswers(answers, gate);
   if (!checked.ok) throw new Error(`Decisions API の応答が無効です（${checked.reason}）: ${JSON.stringify(answers).slice(0, 300)}`);
+  // 形式が正しいだけでは成功にしない。サンプルはローカルAIが主題の記事なので、合格するはず（API の挙動が変わって 0・0 を返す、などを検出）
+  if (!gate.pass(checked.values)) {
+    throw new Error(`サンプル（ローカルAIが主題）が合格しません: local=${checked.values.local} device=${checked.values.device}`);
+  }
   log(`decision-gate-check: OK local=${checked.values.local} device=${checked.values.device}`);
   return checked.values;
 }

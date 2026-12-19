@@ -15,7 +15,7 @@
  */
 
 import { generateText, decide as decideImpl } from './vertex.mjs';
-import { resolveGateMode, startDecisionGate, formatGateReport, emitGateReport, trackGateReport } from './decision-gate.mjs';
+import { resolveGateMode, startDecisionGate, formatGateReport, emitGateReport, trackGateReport, DEFAULT_DEADLINE_MS } from './decision-gate.mjs';
 import {
   CITATION_RULES,
   FAITHFULNESS_RULES,
@@ -98,25 +98,39 @@ const SELECT_SCHEMA = {
  *   shadow 選定と並行して採点し、判定を記録するだけ。候補は絞らず、採点の完了も待たずに選定を返す（採点の失敗・遅延は選定・記事の生成に影響しない。
  *          記録は採点が終わった時点で出し、curate-edge が書き出し後に flushGateReports で回収する）
  *   on     不合格の候補を選定から外す。採点が失敗・期限超過・合格ゼロなら、絞り込まず全候補を渡す（fail-open）
- * @param {object} [opts.decisionGate] テスト・運用の差し替え: { mode, decide, deadlineMs, report }
+ * @param {object} [opts.decisionGate] テスト・運用の差し替え: { mode, decide, deadlineMs, report, log }
  */
 export async function selectEdgeEditionNews({ candidates, generate = generateText, edition = EDITIONS.edge, decisionGate = {} }) {
-  if (candidates.length === 0) return { status: 'none', ids: [] };
-
-  // 期限は環境変数 DECISION_GATE_DEADLINE_MS で上書きできる（既定45秒。テストが実時間で待たないため）
-  const envDeadline = Number(process.env.DECISION_GATE_DEADLINE_MS);
+  // 設定の解釈。環境変数の typo で、ゲートが静かに off（または既定の期限）になることに気づけるよう、無効な値は警告する
+  const rawMode = process.env.DECISION_GATE_MODE;
+  const rawDeadline = process.env.DECISION_GATE_DEADLINE_MS;
+  const envDeadline = Number(rawDeadline);
   const {
-    mode = resolveGateMode(process.env.DECISION_GATE_MODE),
+    mode = resolveGateMode(rawMode),
     decide = decideImpl,
     deadlineMs = envDeadline > 0 ? envDeadline : undefined,
     report = emitGateReport,
+    log = console.log,
   } = decisionGate;
+  if (decisionGate.mode === undefined && rawMode !== undefined && rawMode !== '' && rawMode !== 'off' && mode === 'off') {
+    log(`::warning::[decision-gate] DECISION_GATE_MODE="${rawMode}" は無効な値です（off として扱います。有効な値: off / shadow / on）`);
+  }
+  if (decisionGate.deadlineMs === undefined && rawDeadline !== undefined && rawDeadline !== '' && !(envDeadline > 0)) {
+    log(`::warning::[decision-gate] DECISION_GATE_DEADLINE_MS="${rawDeadline}" は無効な値です（既定の${DEFAULT_DEADLINE_MS}msを使います）`);
+  }
+
+  if (candidates.length === 0) {
+    if (mode !== 'off') log('[decision-gate] 候補が0件のため、採点しません');
+    return { status: 'none', ids: [] };
+  }
+
   let gateRun = null;
   try {
     gateRun = startDecisionGate({ mode, candidates, edition, format: formatEdgeCandidates, decide, deadlineMs });
   } catch (err) {
-    console.warn(`  ⚠ 採点ゲートを起動できませんでした（ゲートなしで選定します）: ${err?.message ?? err}`);
+    log(`::warning::[decision-gate] 採点ゲートを起動できませんでした（ゲートなしで選定します）: ${err?.message ?? err}`);
   }
+  if (gateRun) log(`[decision-gate] 起動: mode=${mode} 対象${candidates.length}件 期限${gateRun.info.deadlineMs}ms 並列${gateRun.info.concurrency}`);
   try {
     let pool = candidates;
     if (mode === 'on' && gateRun) {
@@ -135,7 +149,8 @@ export async function selectEdgeEditionNews({ candidates, generate = generateTex
 
     if (gateRun) {
       if (selection.status === 'failed') {
-        // 選定が失敗した実行は、記録を出さず（別に数える）、実行中の採点の fetch を止める（プロセスの終了を遅らせない）
+        // 選定が失敗した実行は、記録を出さず（この1行で別に数える）、実行中の採点の fetch を止める（プロセスの終了を遅らせない）
+        log('[decision-gate] 選定が失敗したため、記録を出しません（採点は中断）');
         gateRun.abort();
       } else {
         // 採点が終わった時点で、判定と LLM の採用を並べて記録する。採点の完了は待たない（shadow が記事の生成を遅らせない）。

@@ -18,6 +18,14 @@
 import { appendFileSync } from 'node:fs';
 
 export const DEFAULT_DEADLINE_MS = 45_000;
+const MAX_MESSAGE = 200; // 失敗の記録に残す原因のメッセージの最大長
+const safeJson = (v) => {
+  try {
+    return JSON.stringify(v) ?? String(v);
+  } catch {
+    return String(v);
+  }
+};
 const CONCURRENCY = { shadow: 4, on: 8 };
 
 /** モードの解釈。shadow / on 以外（未設定・大文字・"true"・空白つきを含む）は off。 */
@@ -112,12 +120,14 @@ export function startDecisionGate({
       const answers = await decide({ input, questions: gate.questions, signal: controller.signal });
       const checked = validateAnswers(answers, gate);
       if (!checked.ok) {
-        records[index] = { id: c.id, ok: false, reason: checked.reason, ms: Date.now() - t0 };
+        // 受け取った応答の一部を残す（原因の調査用）
+        records[index] = { id: c.id, ok: false, reason: checked.reason, message: `応答: ${safeJson(answers)}`.slice(0, MAX_MESSAGE), ms: Date.now() - t0 };
         return;
       }
       records[index] = { id: c.id, ok: true, local: checked.values.local, device: checked.values.device, pass: gate.pass(checked.values) === true, ms: Date.now() - t0 };
     } catch (err) {
-      records[index] = { id: c.id, ok: false, reason: failureReason(err, { timedOut }), ms: Date.now() - t0 };
+      // 原因のメッセージを残す（HTTP の 400 と 403 の区別、トークン未設定などの設定ミスの原因が、reason だけでは分からないため）
+      records[index] = { id: c.id, ok: false, reason: failureReason(err, { timedOut }), message: String(err?.message ?? err).slice(0, MAX_MESSAGE), ms: Date.now() - t0 };
     }
   };
 
@@ -159,6 +169,7 @@ export function startDecisionGate({
 
   return {
     settled,
+    info: { deadlineMs, concurrency },
     abort: () => {
       clearTimeout(timer);
       controller.abort(new Error('decision-gate aborted by caller'));
@@ -209,7 +220,7 @@ export function formatGateReport({ mode, editionKey, result, adoptedIds = [] }) 
     id: r.id,
     adopted: adopted.has(r.id),
     ok: r.ok,
-    ...(r.ok ? { local: r.local, device: r.device, pass: r.pass } : { reason: r.reason }), // 生の値（しきい値の境界の監査のため、丸めない）
+    ...(r.ok ? { local: r.local, device: r.device, pass: r.pass } : { reason: r.reason, ...(r.message ? { message: r.message } : {}) }), // 生の値（しきい値の境界の監査のため、丸めない）
     ms: r.ms,
   }));
   const disagreements = {
@@ -232,10 +243,16 @@ export function formatGateReport({ mode, editionKey, result, adoptedIds = [] }) 
     `- 絞り込みに使える採点だったか: ${result.usable ? 'はい' : 'いいえ'}（合格ゼロ: ${stats.zeroPass ? 'はい' : 'いいえ'}・期限超過: ${stats.timedOut ? 'はい' : 'いいえ'}）`,
     `- LLM が採用したのにゲートが不合格: ${disagreements.adoptedButRejected.join(', ') || 'なし'}`,
   ].join('\n');
-  const warning =
-    stats.targets > 0 && stats.valid === 0
-      ? `::warning::[decision-gate] 有効な採点が0件でした（対象${stats.targets}件、理由: ${JSON.stringify(stats.reasons)}）。ゲートが機能していない可能性があります`
-      : null;
+  // 警告: 有効な採点が0件（ゲートが機能していない）／一部の採点が失敗・期限超過・未着手（on にすると、毎回全候補を選定に渡す＝ゲートが効かない）。
+  // 合格ゼロ・全件有効は、正常な結果なので警告しない。失敗の例（原因のメッセージ）を添える
+  const firstFailure = result.perCandidate.find((r) => !r.ok && r.reason !== 'not-started');
+  const sample = firstFailure ? `（例: ${firstFailure.reason}${firstFailure.message ? ` ${firstFailure.message}` : ''}）` : '';
+  let warning = null;
+  if (stats.targets > 0 && stats.valid === 0) {
+    warning = `::warning::[decision-gate] 有効な採点が0件でした（対象${stats.targets}件、理由: ${JSON.stringify(stats.reasons)}）${sample}。ゲートが機能していない可能性があります`;
+  } else if (stats.failed > 0 || stats.notStarted > 0 || stats.timedOut) {
+    warning = `::warning::[decision-gate] 一部の採点が失敗または未着手でした（有効${stats.valid}/${stats.targets}件、理由: ${JSON.stringify(stats.reasons)}）${sample}。on にすると、この実行は全候補を選定に渡します（ゲートが効きません）`;
+  }
   return { line: `[decision-gate] ${JSON.stringify(payload)}`, summary, warning };
 }
 
@@ -277,6 +294,19 @@ export async function flushGateReports({ maxWaitMs = 5000 } = {}) {
     for (const [, gateRun] of entries) gateRun?.abort();
     await Promise.all(entries.map(([tracked]) => tracked));
   }
+}
+
+/**
+ * 選定は成功したが、その後の記事の生成・書き出しが失敗して実行が終わる場合に、採点を中断し、記録を出さない旨を1行出す
+ * （shadow の観測の日数が、失敗日の分だけ静かに欠けないように）。登録が無ければ何もしない。返り値は、中断した採点の数。
+ */
+export function discardGateReports(reason) {
+  const entries = [...pendingReports.entries()];
+  if (entries.length === 0) return 0;
+  for (const [, gateRun] of entries) gateRun?.abort();
+  pendingReports.clear();
+  console.log(`[decision-gate] ${reason}ため、記録を出しません（採点は中断）。`);
+  return entries.length;
 }
 
 /** 観測用の出力を書く。書き込みに失敗しても例外にしない（観測が記事の生成を止めない）。 */

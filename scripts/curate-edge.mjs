@@ -21,7 +21,7 @@ import { todayJst } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
 import { generateText } from './lib/vertex.mjs';
 import { exitSoon } from './lib/timeout.mjs';
-import { flushGateReports } from './lib/decision-gate.mjs';
+import { flushGateReports, discardGateReports } from './lib/decision-gate.mjs';
 import { buildDailyArticle, loadPublishedPool } from './lib/physical-article.mjs';
 import { buildOverviewTable, buildFootnoteDefs, slugifyTags } from './lib/digest-curation.mjs';
 import { referenceToItem } from './lib/edge-topics.mjs';
@@ -48,6 +48,8 @@ const warn = (message) => console.warn(`::warning::[curate-edge] ${message}`);
 function fail(message) {
   warn(message);
   console.error(message);
+  // 選定が成功した後の失敗なら、採点を中断し、記録を出さない旨を出す（shadow の観測の日数が静かに欠けない）
+  discardGateReports('選定は成功したが、記事の生成が失敗した');
   process.exit(1);
 }
 
@@ -262,6 +264,7 @@ async function main() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   main().catch((err) => {
     console.error('独立版（edge 系）の記事生成が失敗しました:', err);
+    discardGateReports('選定は成功したが、記事の生成が失敗した');
     process.exit(1);
   });
 }

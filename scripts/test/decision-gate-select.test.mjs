@@ -215,3 +215,49 @@ test('候補が0件なら、どのモードでも採点を始めない（decide 
   }
   assert.equal(calls, 0);
 });
+
+// --- 起動の観測（無効な設定・0件・選定の失敗）---
+
+const withEnv = async (vars, fn) => {
+  const saved = {};
+  for (const k of Object.keys(vars)) { saved[k] = process.env[k]; if (vars[k] === undefined) delete process.env[k]; else process.env[k] = vars[k]; }
+  try { return await fn(); } finally { for (const k of Object.keys(vars)) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; } }
+};
+
+test('起動の観測: 無効な DECISION_GATE_MODE・DECISION_GATE_DEADLINE_MS は警告する（typo で静かに off にならない）。有効なら起動行（モード・件数・期限・並列）を出す', async () => {
+  const lines = [];
+  const log = (m) => lines.push(m);
+  await withEnv({ DECISION_GATE_MODE: 'Shadow', DECISION_GATE_DEADLINE_MS: undefined }, () => selectEdgeEditionNews({ candidates: CANDS, generate: makeGenerate(['a']), decisionGate: { log } }));
+  assert.ok(lines.some((l) => /^::warning::\[decision-gate\] DECISION_GATE_MODE="Shadow" は無効な値です/.test(l)), lines.join('|'));
+
+  lines.length = 0;
+  await withEnv({ DECISION_GATE_MODE: 'shadow', DECISION_GATE_DEADLINE_MS: 'abc' }, async () => {
+    await selectEdgeEditionNews({ candidates: CANDS, generate: makeGenerate(['a']), decisionGate: { log, decide: gateDecide, report: () => {} } });
+    await flushGateReports();
+  });
+  assert.ok(lines.some((l) => /DECISION_GATE_DEADLINE_MS="abc" は無効な値です/.test(l)));
+  assert.ok(lines.some((l) => /^\[decision-gate\] 起動: mode=shadow 対象4件 期限45000ms 並列4/.test(l)), lines.join('|'));
+
+  lines.length = 0; // 未設定・off では何も言わない
+  await withEnv({ DECISION_GATE_MODE: undefined }, () => selectEdgeEditionNews({ candidates: CANDS, generate: makeGenerate(['a']), decisionGate: { log } }));
+  assert.deepEqual(lines, []);
+});
+
+test('起動の観測: 候補が0件の日は「採点しない」と1行出す（モードが off でなければ）。選定が失敗した実行は「記録を出しません」と出す', async () => {
+  const lines = [];
+  const log = (m) => lines.push(m);
+  await selectEdgeEditionNews({ candidates: [], generate: makeGenerate([]), decisionGate: { mode: 'shadow', log } });
+  assert.ok(lines.some((l) => /^\[decision-gate\] 候補が0件のため、採点しません/.test(l)));
+  lines.length = 0;
+  await selectEdgeEditionNews({ candidates: [], generate: makeGenerate([]), decisionGate: { mode: 'off', log } });
+  assert.deepEqual(lines, []);
+
+  lines.length = 0;
+  const res = await selectEdgeEditionNews({
+    candidates: CANDS,
+    generate: async () => { throw new Error('LLM down'); },
+    decisionGate: { mode: 'shadow', decide: gateDecide, log, report: () => {} },
+  });
+  assert.equal(res.status, 'failed');
+  assert.ok(lines.some((l) => /^\[decision-gate\] 選定が失敗したため、記録を出しません/.test(l)));
+});
