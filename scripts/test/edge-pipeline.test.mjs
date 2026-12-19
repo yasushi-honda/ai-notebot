@@ -370,6 +370,10 @@ test('採点ゲート shadow: 期限（30秒）が exitSoon（2秒）より長�
     assert.ok(r.ms < 12_000, `回収は最大5秒で打ち切る（期限30秒を待たない）: ${r.ms}ms`);
     assert.match(r.stdout, /::warning::\[decision-gate\] 有効な採点が0件/, '回収がないと、exitSoon の2秒で記録が出ないまま終わる');
     assert.ok(await exists(postPath));
+    // 記事の書き出しが、記録の回収（採点の待ち）より先（回収を書き出しの前に置くと、公開が採点を最大5秒待つ）
+    const written = r.stdout.indexOf('を書き出しました');
+    const warned = r.stdout.indexOf('::warning::[decision-gate] 有効な採点が0件');
+    assert.ok(written >= 0 && warned > written, `書き出し(${written}) → 記録(${warned}) の順`);
   } finally {
     await cleanup();
   }

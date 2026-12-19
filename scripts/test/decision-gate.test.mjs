@@ -39,6 +39,21 @@ const format = (items) => items.map((i) => `<source id="${i.id}">`).join('\n');
 const answersOf = (local, device) => ({ local: { type: 'noul', noul: local, confidence: 0.9 }, device: { type: 'noul', noul: device, confidence: 0.9 } });
 const run = (over = {}) => startDecisionGate({ mode: 'shadow', candidates: [cand('a')], edition, format, decide: async () => answersOf(0.9, 0.1), ...over });
 
+
+/**
+ * 呼び出しが返らない fetch のスタブ。Node 22 は AbortSignal.timeout のタイマーを参照しないため、参照されたハンドル（setInterval）を持つ。
+ * ハンドルは、中断・init.signal が無いなどの異常でも必ず解放する（回帰でテストが固まって CI をハングさせない）。
+ */
+const hangUntilAborted = (url, init) => new Promise((_, reject) => {
+  const keep = setInterval(() => {}, 1000);
+  try {
+    init.signal.addEventListener('abort', () => { clearInterval(keep); reject(init.signal.reason); });
+  } catch (err) {
+    clearInterval(keep);
+    reject(err);
+  }
+});
+
 // --- decide（Decisions API の呼び出し）---
 
 const okResponse = (body) => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
@@ -93,11 +108,7 @@ test('decide: 呼び出し側の signal で中断すると aborted。再試行�
 
   // 呼び出しごとのタイムアウト。Node 22 は AbortSignal.timeout のタイマーを参照しないため、スタブが参照されたハンドルを持つ
   // （持たないと、イベントループが空になって、テストランナーがテストを cancelled にする）
-  const hangHeld = (url, init) => new Promise((_, reject) => {
-    const keep = setInterval(() => {}, 1000);
-    init.signal.addEventListener('abort', () => { clearInterval(keep); reject(init.signal.reason); });
-  });
-  await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hangHeld, timeoutMs: 20 }), (e) => e.kind === 'timeout');
+  await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hangUntilAborted, timeoutMs: 20 }), (e) => e.kind === 'timeout');
 });
 
 test('decide: 応答の本文の受信の途中で止まった場合も、期限は timeout・中断は aborted として、接続の失敗（network）と区別する', async () => {
@@ -508,15 +519,11 @@ test('並列数の既定: shadow は 4、on は 8（同時に実行される dec
 
 test('decide: signal を渡したときも、呼び出しごとのタイムアウト（timeoutMs）が効く（signal だけに置き換えない）', async () => {
   const ac = new AbortController();
-  const hangHeld = (url, init) => new Promise((_, reject) => {
-    const keep = setInterval(() => {}, 1000);
-    init.signal.addEventListener('abort', () => { clearInterval(keep); reject(init.signal.reason); });
-  });
   const t0 = Date.now();
   // 安全装置: 個別タイムアウトが効かない回帰でも、テストが固まらないよう、2秒で呼び出し側から中断する（その場合は aborted になり、失敗として検出される）
   const safety = setTimeout(() => ac.abort(new Error('safety')), 2000);
   try {
-    await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hangHeld, signal: ac.signal, timeoutMs: 30 }), (e) => e.kind === 'timeout');
+    await assert.rejects(decide({ input: 'x', questions: GATE.questions, fetchImpl: hangUntilAborted, signal: ac.signal, timeoutMs: 30 }), (e) => e.kind === 'timeout');
   } finally {
     clearTimeout(safety);
   }
