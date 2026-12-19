@@ -85,6 +85,18 @@ test('選定・本文のプロンプト: 既定は edge の文言のまま。版
   assert.match(stageB, /WRITER-X/);
 });
 
+test('edge の選定の採用条件: ロボットアームなど機器の制御が主題の記事は、モデルが端末内（Jetson など）で動いていても採用しないと明記し、フィジカルAI版は機器の制御を対象に残す', async () => {
+  const prompts = [];
+  const item = { id: 's-aaaaaaaaaa', title: 'T', source: 'S', publishedAt: '2026-12-17', summary: 'x', url: 'https://e.test/a' };
+  const generate = async ({ prompt }) => { prompts.push(prompt); return JSON.stringify({ selected: [] }); };
+  await selectEdgeEditionNews({ candidates: [item], generate });
+  assert.match(prompts[0], /ロボットアームなど機器の制御[^。]*端末内[^。]*動いていても採用しない/);
+  assert.match(prompts[0], /モデルの動かし方・性能・設定が主題/);
+  // フィジカルAI版は、同じ話題を採用する側として残す（edge から外した記事の行き場がなくならない）
+  assert.match(EDITIONS.physical.prompts.selectScope, /ロボット/);
+  assert.doesNotMatch(EDITIONS.physical.prompts.selectScope, /ロボットアームなど機器の制御[^。]*採用しない/);
+});
+
 test('CLI: 未知の版を指定すると、build-edge・collect-edge・curate-edge のどれも exit 1（build-edge は --strict なしでも）', () => {
   for (const script of ['build-edge.mjs', 'collect-edge.mjs', 'curate-edge.mjs']) {
     const r = spawnSync(process.execPath, [join(SCRIPTS, script), '2099-01-01', '--edition=nope'], { encoding: 'utf8', env: { ...process.env, GEMINI_ACCESS_TOKEN: 'stub' } });
