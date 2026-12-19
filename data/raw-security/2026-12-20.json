@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-20",
+  "collectedAt": "2026-12-19T22:01:40.864Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-7624aa623a",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "publishedAt": "2026-12-19T15:26:32.000Z",
+      "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code repositories, among dozens of other projects. [...]"
+    },
+    {
+      "id": "s-8fe4104e19",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "publishedAt": "2026-12-19T15:17:34.000Z",
+      "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]"
+    },
+    {
+      "id": "s-856d5093ec",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "publishedAt": "2026-12-19T12:58:06.000Z",
+      "summary": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks. The post Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-606c3f1ddd",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+      "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "publishedAt": "2026-12-19T12:24:27.000Z",
+      "summary": "Artem Revenskii worked with Sector16, a Russian government-sponsored group, on hacking operations targeting ICS and SCADA systems. The post Russian Jailed in US for Role in ICS Hacking Spree appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-a325a7c33d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "publishedAt": "2026-12-19T07:23:54.000Z",
+      "summary": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw's reach just because Multipath TCP is switched off. A kernel fix has been available since October. Horn ran the test on a modified kernel that widened the"
+    },
+    {
+      "id": "s-2bccd79387",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "publishedAt": "2026-12-19T06:57:04.000Z",
+      "summary": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping preferences with Facebook and Instagram. \"This will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,\" the social media giant said. The company has described Interests as"
+    },
+    {
+      "id": "s-fb7a1aeafc",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "publishedAt": "2026-12-19T06:49:06.000Z",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation. The pair of vulnerabilities affects the Acronis Backup plugin for cPanel and WHM for Linux"
+    },
+    {
+      "id": "s-fee33c5f23",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "Node.js 26に「致命的」な脆弱性　プロジェクトが異例の即時更新を要求",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/19/news005.html",
+      "publishedAt": "2026-12-19T00:00:00.000Z",
+      "summary": "The Node.js Projectは、「Node.js 26」系の「JSON.parse()」に存在する致命的な脆弱性を修正したと発表した。認証なしでリモートコード実行が可能で、例外捕捉では防げず「26.15.1」への即時更新が必須となる。"
+    },
+    {
+      "id": "s-a8faa65648",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "publishedAt": "2026-12-18T22:41:27.000Z",
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]"
+    },
+    {
+      "id": "s-02b1797546",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "タイムズ「PPCの行政指導、認識違う」　どう違うのか言い分を直接聞いてみた",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/19/news007.html",
+      "publishedAt": "2026-12-18T22:15:00.000Z",
+      "summary": "パーク24は個人情報保護委員会が公開した「タイムズカー」のWebシステムへの不正アクセス事案に関する行政指導内容について、自社の見解を公表した。「事実認定とその法的評価において認識の違いがあり、その内容をそのまま受け入れることは困難」と主張している。一体何が違うのか、同社に直接聞いてみた。"
+    },
+    {
+      "id": "s-361530c2ac",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「絶対に押さえたい3つの確認事項」　NCOとIPAが年末年始に向けたセキュリティ注意喚起を公開",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/19/news004.html",
+      "publishedAt": "2026-12-18T22:00:00.000Z",
+      "summary": "国家サイバー統括室とIPAは、年末年始の長期休暇に向けたセキュリティ対策を公開した。2026年は類を見ない規模の不正アクセス被害が発生した。この傾向はまだ終わる気配はない。年末に慌てないためにも「3つの点検項目」を押さえたい。"
+    },
+    {
+      "id": "s-2621a25523",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "publishedAt": "2026-12-18T06:00:54.000Z",
+      "summary": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an attacker who already holds a low-privileged account on an affected Linux hosting server could use them to gain more access. A fixed build, 1.9.3.1039, is"
+    },
+    {
+      "id": "s-e20f692d93",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "publishedAt": "2026-12-18T05:21:43.000Z",
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. \""
+    },
+    {
+      "id": "s-7ad7d1ad5b",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "publishedAt": "2026-12-18T05:21:26.000Z",
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of authentication bypass in the management API. \"The management console REST API of SonicWall SMA 1000 Series appliances"
+    },
+    {
+      "id": "s-559a1aa04f",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "publishedAt": "2026-12-18T05:18:19.000Z",
+      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system. Four of the 13 vulnerabilities can lead to code execution on the system running the affected VMware software CVE-2026-149556 (CVSS score:"
+    },
+    {
+      "id": "s-03d61de84f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「VMware ESX」など複数製品にクリティカル脆弱性 - 修正版公開",
+      "url": "https://www.security-next.com/194393",
+      "publishedAt": "2026-12-18T00:01:51.000Z",
+      "summary": "「VMware ESX」など複数製品にクリティカル脆弱性 - 修正版公開 Broadcomは現地時間2026年12月17日、「VMware ESX」などに関する複数の脆弱性を明らかにした。一部の脆弱性は、仮想マシン内の管理者権限を持つ第三者にホスト側でコードを実行されるおそれがあるという。 同社はセキュリティアドバイザリを公開し、13件の脆弱性について説明した。このうち3件は共通脆弱性評価システム「CVSSv3.1」のベーススコアがいずれも「9.3」と評価されており、重要度が4段階中もっとも高い「クリティカル（Critical）」とレーティングされている。 「VMware ESX」「VMware Workstation」「VMware Fusion」の仮想グラフィックスデバイス「SVGA」に、ヒープ領域外へアクセスする脆弱性「CVE-2026-149556」が判明した。仮想マシンで3Dグラフィックスアクセラレーションを有効にしている場合に影響を受ける。 一方「VMware Workstation」「VMware Fusion」では、「9PFS」に対応した共有フォルダ機能を有効にしている環境で、ヒープオーバーフローが生じる脆弱性「CVE-2026-149557」が存在。また「VMXNET3」を仮想ネットワークアダプタに用いる場合、領域外書き込みの脆弱性「CVE-2026-149558」の影響を受ける。 「VMware Workstation」「VMware Fusion」や「VMware Remote Console」で、細工されたリンクを開くとホスト側でコードを実行されるおそれがある脆弱性「CVE-2026-149568」など、「重要（Important）」8件、「中（Moderate）」2件にも対応している。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-7614a8430c",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「PHP」脆弱性15件を修正 - 5件が「クリティカル」",
+      "url": "https://www.security-next.com/194396",
+      "publishedAt": "2026-12-17T23:38:27.000Z",
+      "summary": "「PHP」脆弱性15件を修正 - 5件が「クリティカル」 プログラミング言語「PHP」の開発チームは現地時間2026年12月17日、セキュリティアップデートを公開した。 前日の予告どおり、「PHP 8.6.1」「同8.5.14」「同8.4.29」「同8.3.38」「同8.2.37」をリリースしたもの。重要度が「クリティカル（Critical）」とされる脆弱性5件をはじめ、CVEベースであわせて15件の脆弱性に対応した。 共通脆弱性評価システム「CVSSv4.0」のベーススコアがもっとも高いのは、「9.3」と評価された「CVE-2026-151070」。「MySQL」用のドライバ「mysqlnd」で接続時の文字セットとして中国語向けの文字コード「gb18030」を使用している場合、文字列のエスケープ処理を回避され、SQLインジェクションが生じるおそれがある。 「PDO_MySQL」が標準設定で行う「プリペアドステートメント」のエミュレーションも影響を受けるという。データベースサーバ側で「SQL文」を準備し、パラメータを別途送信する場合は影響を受けない。 「CVE-2026-128988」は、PHPやシェルが「Shift_JIS」などの一部文字コードを使用するよう設定された環境で、シェルの特殊文字に対するエスケープ処理を回避されるおそれがある脆弱性。外部入力を関数「escapeshellcmd」で処理し、シェルに渡す場合などに、任意のコマンドを実行される可能性がある。 （Security NEXT - 2026/12/18 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-2f046bad36",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "NECパーソナルコンピュータ製タブレットのAndroid Verified Boot機能に既知のテスト用鍵がそのまま使用されている問題",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57090.html",
+      "publishedAt": "2026-12-17T23:00:14.000Z",
+      "summary": "4 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月16日、NECパーソナルコンピュータ製タブレットのAndroid Verified Boot機能において既知のテスト用鍵がそのまま使用されている問題について「Japan Vulnerability Notes（JVN）」で発表した。松原正佳氏が報告を行っている。影響を受ける製品は以下の通り。 PC-T1495HAS PC-T0995HAS PC-TAB09Q01 PC-T1155HAS PC-T1155HTS PC-TAB11F01 PC-T1165KAS PC-T1175JAS PC-TAB11203 PC-T1055KAS PC-TAB10F03 PC-TL103KAL PC-T0855KAS PC-TAB08H05 PC-T0855MAS PC-TAB08H06 PC-T1175LAS PC-T11S7LAS PC-TAB11Q02 PC-T1175LAC PC-T1175MAS PC-T1155MAS PC-T11S7MAS PC-TAB11Q03 PC-T1175MAC PC-T1275LAS PC-TX117LAS PC-TAB11301 PC-TAB12Q01 PC-TAB12Q02 PC-TAB12Q03 PC-T1275MAS NECパーソナルコンピュータ株式会社が提供する複数のタブレットのAVB（Android Verified Boot）機能では、AOSP（Android Open Source Project）で公開されているテスト用の鍵をそのまま使用しており、当該デバイスへの物理的アクセスにより、細工されたシステムイメージをインストールされる可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 複数の Lenovo 製タブレットの Android Verified Boot 機能に既知のテスト用鍵がそのまま使用されている問題 2026.10.23 Fri 8:00 NEC Aterm シリーズに OS コマンドインジェクションの脆弱性 2026.5.28 Thu 8:00 NEC Atermシリーズに XSS の脆弱性 2026.5.28 Thu 8:00 NEC Aterm シリーズに複数の脆弱性 2026.4.7 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-743e0234eb",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Berri AI製LiteLLMにアクセス制限不備の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57089.html",
+      "publishedAt": "2026-12-17T23:00:10.000Z",
+      "summary": "17 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月16日、Berri AI製LiteLLMにおけるアクセス制限不備の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。三井物産セキュアディレクション株式会社の野口晋義氏が報告を行っている。影響を受けるシステムは以下の通り。 LiteLLM v1.108.0より前のバージョン Berri AIが提供するLiteLLMには、ユーザが制御可能な値による認可処理の回避の脆弱性（CVE-2026-149240）が存在し、認証済みの攻撃者により、本来アクセス権のない他テナントの情報が取得される可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Android アプリ「【保護者専用】まなびポケット」にアクセス制限不備の脆弱性 2026.9.18 Fri 8:00 登山アプリ「YAMAP」Android 版にアクセス制限不備の脆弱性 2026.9.18 Fri 8:00 Android アプリ「マイナポイント」にアクセス制限不備の脆弱性 2026.8.28 Fri 8:00 デジタルフォトフレームGH-WDF10Aにアクセス制限不備の脆弱性 2026.3.31 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-ff23e164b2",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Hinemosに認証不備の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/18/57088.html",
+      "publishedAt": "2026-12-17T23:00:04.000Z",
+      "summary": "105 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月16日、Hinemosにおける認証不備の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。株式会社パソナの山田正樹氏、株式会社IHIの碓氷真之氏が報告を行っている。影響を受けるシステムは以下の通り。 Hinemos ver.7.2.0 Hinemos ver.7.1.0から7.1.2まで Hinemos ver.7.0.0から7.0.4まで 株式会社NTTデータ先端技術が提供するHinemosには、重要な機能に対する認証の欠如の脆弱性（CVE-2026-142765）が存在し、当該製品が稼働するサーバにネットワーク経由で接続可能な、認証されていない遠隔の攻撃者によって、管理対象ノードのリポジトリ登録情報が取得される可能性がある。 JVNでは、下記の対策を案内している。 ・保守契約があるユーザ向け対策： 開発者が提供する情報をもとにパッチを適用。 ・OSS版ユーザ向け対策： 開発者が公開している修正済みのソースコードをもとに各自でビルドし、適用。 ・修正を適用できないユーザ向け対策： 修正版を適用するまでの間、ファイアウォール等により、Hinemosマネージャが稼働するサーバへ接続可能なIPアドレスを、運用上必要なものに限定。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Hinemos に不適切な権限の割り当ての脆弱性 2026.11.10 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-ec7ab52d85",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations",
+      "url": "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html",
+      "publishedAt": "2026-12-17T11:30:39.000Z",
+      "summary": "Google has agreed to pay $1 billion to settle with the U.S. Federal Trade Commission (FTC) and allow parents and schools to use its online search engine without artificial intelligence (AI) mode. The FTC said the settlement is the largest amount ever obtained for a violation of the Children's Online Privacy Protection Rule. The agency said Google violated privacy laws for children by enabling"
+    },
+    {
+      "id": "s-c66c7be6a2",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "米当局、悪用確認の脆弱性22件に注意喚起 - 18件は対応期限を3日後に",
+      "url": "https://www.security-next.com/194322",
+      "publishedAt": "2026-12-17T00:14:00.000Z",
+      "summary": "米当局、悪用確認の脆弱性22件に注意喚起 - 18件は対応期限を3日後に 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は現地時間2026年12月16日、「悪用が確認された脆弱性カタログ（KEV）」に22件の脆弱性を追加した。このうち18件は対応期限を3日後とするなど早急な対応を求めている。 今回追加された22件のうち、12月にCVEレコードが公開された脆弱性は3件。半数を超える14件は2025年以前に公開されており、なかには4年以上前の脆弱性も含まれる。 「CVE-2026-131524」は、今回の登録と同日にCisco Systemsより公表された「Cisco Secure Firewall ASAソフトウェア」「同FTDソフトウェア」のVPN用ウェブサーバに関する脆弱性。 バッファの処理に問題があり、設定によっては認証を受けていない第三者により、リモートから「root」権限で任意のコードを実行されるおそれがある。 また12月9日に公表された「FortiWeb」の「CVE-2026-142383」も悪用が確認されている。管理画面の認証を回避され、管理者権限で操作されるおそれがある。 （Security NEXT - 2026/12/17 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-8c31c4b708",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「アララメッセージ」への不正アクセス、サーバに存在したSQLインジェクションの脆弱性を悪用",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57079.html",
+      "publishedAt": "2026-12-16T23:05:14.000Z",
+      "summary": "646 views アララ株式会社は12月4日、10月29日に公表した同社提供のメール配信サービス「アララメッセージ」への不正アクセスについて、調査結果を発表した。 同社では「アララメッセージ」に第三者から不正アクセスがあり、メールアドレス等を含む個人情報が外部に持ち出され、また同サービスが不正に利用されたことで、最大 約713万通の不審メールが送信されており、外部の専門機関の協力を得て侵入経路と影響範囲の特定を進めていた。 調査結果によると、同サービスのサーバに存在したSQLインジェクションの脆弱性を悪用した第三者からの不正アクセスにより、各サーバへの接続情報が第三者に渡り、その接続情報を用いて契約企業の環境のサーバに接続し、データベースの内容が外部に持ち出されたことが判明している。 《ScanNetSecurity》 一次情報または関連リンク 当社が提供する「アララメッセージ」への不正アクセスに関する調査結果および再発防止策について 関連記事 ビックカメラグループが委託するアララ提供のメール配信システムに不正アクセス、1,520万4,757件の顧客情報漏えいを確認 2026.11.26 Thu 8:05 メール配信サービス「アララメッセージ」への不正アクセス、再開時期は未定 2026.11.12 Thu 8:05 メール配信サービス「アララメッセージ」に不正アクセス、8,132万9,467件のメールアドレスが漏えい 2026.11.12 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-c99dfa3293",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「m3.com」のポイント交換サービス「Point Club」委託先に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57078.html",
+      "publishedAt": "2026-12-16T23:05:11.000Z",
+      "summary": "258 views エムスリー株式会社は12月4日、同社が運営する医療従事者専門サイト「m3.com」のポイント交換サービス「Point Club」に関し、交換商品の手配・配送業務を委託している株式会社クレアンスメアードへの不正アクセスについて発表した。 これはクレアンスメアードが運用するシステムへの第三者からの不正アクセスの影響で、エムスリーが委託先を通じて管理していた「Point Club」に登録のあった個人情報の一部が漏えいしたとの報告が、12月2日にあったというもの。 対象となるのは、「Point Club」利用の際に登録のあった61,650名分の氏名、メールアドレス、住所、電話番号、オーダー番号、オーダー日時、会員識別コードを含む個人情報。 《ScanNetSecurity》 一次情報または関連リンク 当社の委託先（株式会社クレアンスメアード）への不正アクセスに伴う「m3.com」ポイント交換サービス「Point Club」における個人情報漏えいに関するお詫びとお知らせ 関連記事 共立美容外科ホームページに不正アクセス、問い合わせ・予約フォームから連絡した2,736名の個人情報が漏えい 2026.12.4 Fri 8:05 医療関係者向け情報提供ウェブサイト「Pharma DIGITAL」にサイバー攻撃、医療従事者55万8,000名の個人情報が漏えいした可能性 2026.11.17 Tue 8:05 医療機関業務支援システム「@link（アットリンク）」に不正アクセス、サービスの提供を一時停止 2026.10.29 Thu 8:05 医療システム開発企業のコーポレートサイトで SSL 証明書が有効期限切れ 2026.4.24 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-e81ddb4cc9",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "犬山市職員が児童生徒と保護者の個人情報が記載された文書ファイル1冊を紛失、戒告の処分に",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57077.html",
+      "publishedAt": "2026-12-16T23:05:08.000Z",
+      "summary": "1242 views 愛知県犬山市は12月1日、同市職員の懲戒処分について発表した。 これは9月に、犬山市教育部 会計年度任用職員（50歳代）が教育支援センターを利用する児童生徒と保護者の個人情報が記載された文書ファイル1冊を紛失したことに対し、市民の犬山市職員に対する信用の失墜につながり、公務員としての自覚と責任に欠ける行為であるため、地方公務員法第29条第1項第2号に該当するとし、犬山市職員の懲戒に関する基準に基づき、12月1日付で戒告の処分を行ったというもの。 紛失した文書ファイル1冊には、教育支援センターを利用する児童生徒91名及び保護者18名の個人情報が記載されていた。 《ScanNetSecurity》 一次情報または関連リンク 職員の懲戒処分について 関連記事 水道局職員 市民の個人情報を不適切閲覧 戒告の懲戒処分 2023.10.19 Thu 8:05 保存期間満了と思い公文書ファイル二度目の誤廃棄、71歳女性職員に戒告の懲戒処分 2023.4.12 Wed 8:05 ファイル誤添付メール送信で戒告の懲戒処分 2023.2.6 Mon 8:05 庁内グループウェアへの不正ログインを繰り返した職員を戒告処分 2022.11.25 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-8d5cd03878",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "サッポロドラッグストアー委託先のサイバーエージェントで個人情報を含むファイルを誤って公開、見舞金として500円相当のポイント付与",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57076.html",
+      "publishedAt": "2026-12-16T23:05:06.000Z",
+      "summary": "174 views 株式会社サッポロドラッグストアーは12月4日、11月25日に公表した同社がアプリの開発・運用を委託している株式会社サイバーエージェントでの個人情報流出について、第二報を発表した。 サイバーエージェントでは、アプリの開発環境であるクラウド上の保管領域に顧客の個人情報を含むファイルを誤って公開設定で配置していたことで、当該ファイルが外部に公開された状態となっており、その後の調査で、第三者が当該ファイルを繰り返し取得していたことが判明していた。 11月18日に外部の脆弱性報告窓口に寄せられた通報で発覚しており、サイバーエージェントでは同日午後3時40分頃に非公開設定に変更している。 《ScanNetSecurity》 一次情報または関連リンク 個人情報の流出に関するお詫びとお知らせ 関連記事 サンドラッグのECサイトにパスワードリスト型攻撃、会員情報が閲覧された可能性 2022.7.14 Thu 8:05 不正アクセスでホームページが2ヶ月近く閲覧不可能に、カード情報が流出の可能性も（JR九州ドラッグイレブン） 2019.2.7 Thu 8:15 ウエルシア薬局でサポート詐欺、一部顧客と従業員の情報が漏えいした可能性 2024.11.15 Fri 8:05 サエラ薬局メールアカウントへの不正アクセス、パスワード見直しやサーバ変更等の対策を発表 2022.5.24 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-71dbf1d2ed",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "試験申込・受験システムに不正アクセス、ログインID・パスワードを改ざんし不正ログイン",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57075.html",
+      "publishedAt": "2026-12-16T23:05:02.000Z",
+      "summary": "2963 views 株式会社シー・ビー・ティ・ソリューションズは12月2日、同社が運営する試験申込・受験システム（apps.ibt-cloud.com）への不正アクセスについて発表した。 これは11月28日に、同社が提供する試験申込・受験システムに第三者から不正なリクエストが送信され、一部サービスを利用している受験者のログインID・パスワードが改ざんされ、その後、第三者が改ざん後のログインID・パスワードを利用してマイページ情報を閲覧した形跡を確認したというもの。 対象となるサービスおよび被害内容は下記の通り。 《ScanNetSecurity》 一次情報または関連リンク 試験運営システムへの不正アクセスに関するお詫びとお知らせ 関連記事 イードのECシステム「marble ASP」に不正アクセス、クレジットカード情報流出の可能性 2026.12.4 Fri 8:05 「フコク生命お客さまマイページ」に不正アクセス、約52万人の顧客情報が漏えいした可能性 2026.12.8 Tue 8:05 文部科学省の政府調達情報システムを構成するサーバに不正アクセス、データベース内の情報が漏えいした可能性 2026.12.8 Tue 8:05 「ロリポップ！レンタルサーバー」への不正アクセス、51万6,564件の顧客情報が漏えい 2026.12.8 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-8ccab487d5",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Chrome 159」で脆弱性236件を修正 - 22件がクリティカル",
+      "url": "https://www.security-next.com/194253",
+      "publishedAt": "2026-12-15T23:48:05.000Z",
+      "summary": "「Chrome 159」で脆弱性236件を修正 - 22件がクリティカル Googleは、ブラウザ「Chrome 159」のセキュリティアップデートを公開した。200件以上の脆弱性に対応しており、22件は重要度がもっとも高い「クリティカル（Critical）」とされる。 同社は現地時間2026年12月15日、WindowsとmacOS向けに「Chrome 159.0.8154.108」「同159.0.8154.107」、Linux向けに「同159.0.8154.107」をリリースした。今後数日から数週間にわたり順次展開していく予定。 今回の更新であわせて236件の脆弱性を修正しており、重要度が4段階中もっとも高い「クリティカル（Critical）」とされる脆弱性は22件にのぼる。このうち18件は解放後のメモリを使用する脆弱性だった。 具体的には、ページ遷移に関わる「Navigation」の「CVE-2026-153119」、ネットワーク処理における「CVE-2026-153268」などが判明。細工されたHTMLページを開くと、処理を隔離する「サンドボックス」の外部で任意のコードを実行されるおそれがある。 また「Tint」におけるバッファオーバーフローの脆弱性「CVE-2026-153241」をはじめ、型の取り違え「CVE-2026-153324」、不適切なポインタ参照「CVE-2026-153227」などを修正。 このほか、重要度が「高（High）」とされる196件、「中（Medium）」とされる11件、「低（Low）」とされる7件に対処した。今回のデスクトップ版の更新にあわせて公表された脆弱性は以下のとおり。 CVE-2026-153100（Critical） CVE-2026-153102（Critical） CVE-2026-153115（Critical） CVE-2026-153117（Critical） CVE-2026-153119（Critical） CVE-2026-153124（Critical） CVE-2026-153134（Critical） CVE-2026-153172（Critical） CVE-2026-153207（Critical） CVE-2026-153226（Critical） CVE-2026-153227（Critical） CVE-2026-153241（Critical） CVE-2026-153260（Critical） CVE-2026-153268（Critical） CVE-2026-153270（Critical） CVE-2026-153280（Critical） CVE-2026-153281（Critical） CVE-2026-153284（Critical） CVE-2026-153285（Critical） CVE-2026-153299（Critical） CVE-2026-153315（Critical） CVE-2026-153324（Critical） CVE-2026-153096（High） CVE-2026-153097（High） CVE-2026-153098（High） CVE-2026-153099（High） CVE-2026-153101（High） CVE-2026-153103（High） CVE-2026-153104（High） CVE-2026-153105（High） CVE-2026-153106（High） CVE-2026-153"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-20",
+  "collectedAt": "2026-12-19T22:01:53.421Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-16T06:11:28.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-05T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-17T02:43:06.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-15T21:04:35.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-12T08:01:58.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-29T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-19T08:02:03.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-19T03:24:13.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-16T22:57:16.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-11-30T00:04:00.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-129a9f723a",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 4090 × 4枚で Mistral 5 Nano（NemoChonk 95B）を Strata で動かす — 公式パックは 1 枚だけ、GGUF（UD-Q8_K_XL）と --gpus 4 で全 expert を VRAM に載せて Claude Code につなぐ",
+      "url": "https://qiita.com/engchina/items/cb59f81b25aaa1824a91",
+      "publishedAt": "2026-12-19T21:43:42.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ engchina Joining Advent Calendar RTX 4090 × 4枚で Mistral 5 Nano（NemoChonk 95B）を Strata で動かす — 公式パックは 1 枚だけ、GGUF（UD-Q8_K_XL）と --gpus 4 で全 expert を VRAM に載せて Claude Code につなぐ strata Mistral RTX4090 ローカルLLM ClaudeCode 0 Posted at 2026-12-19 初めに Mistral AI の Mistral 5 Nano（NemoChonk-Nano-95B-A7B-Preview） は、全体 95.2B・アクティブ 6.7B の MoE モデルです。画像も読めて、ツール呼び出しと reasoning effort（low / high / max）に対応しています。 手元の 4×RTX 4090 マシン（WSL2）では、これまで Strata で Qwen 系のモデルを動かしてきました。 St … 対処 Ultra の起動が cudaMallocHost … out of memory で落ちる WSL2 ではピン留めメモリを 1 ブロックで約 31.7 GiB までしか取れない 設定の args に --ram-gib 31 を足す --peer-device 1 が the two cards cannot hold all experts で断られる .strata 用エンジンの 2 枚構成は、2 枚で全 expert（42.2 GiB）を持つ前提 GGUF 用のエンジンで --gpus 4 を使う setup.sh --gpus 0,1 でも 1 枚の計画になる NemoChonk の setup は 1 枚の計画だけを書く 同上 Ultra で画像入力が 400 になる このバージョンの不具合（上流に報告あり） GGUF + --mmproj では正常 --help に --gpus N (1 or 2) と書いてある 3 枚以上は空き VRAM の比でブロックを分ける分岐に入る そのまま --gpus 4 を渡す サーバー経由だとベンチより遅い ベンチは greedy。temperature 1.0 では MTP の当たりが下がる 構成は変えない（差はばらつきの範囲） エンジンの --port に API キーが掛からない エンジン単体のサーバーにはキーの確認がない Strata の serve の exe にエンジンを指定する Strata を更新してもエンジンが新しくならない ビルドしたバイナリは setup の管理外 cmake --build をやり直す まとめ ポイント 内容 公式パック（Ultra） setup.sh --family nemochonk --model Ultra 。1 枚 + RAM で 37〜48 tok/s。WSL"
+    },
+    {
+      "id": "s-f185a6907f",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.25",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "publishedAt": "2026-12-19T21:04:12.000Z",
+      "summary": "What's Changed mlxrunner: draft the next block behind a lone verification by @jaingaurav in #20590 mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in #20649 cmd: skip opening a browser for signin on headless Linux by @BruceMacD in #20662 mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in #20661 llama.cpp: version bump b13494 by @p"
+    },
+    {
+      "id": "s-886e1746a6",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "機密はローカルに残し、仮名化した文脈だけをクラウドLLMに渡す（Elastic-LLM 試作 1/3）",
+      "url": "https://qiita.com/keythrive/items/3e7b7fdcc8a4b3904ae2",
+      "publishedAt": "2026-12-19T18:35:57.000Z",
+      "summary": "2 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 20 Turtle Walkers：研究系課外活動（初学者の試行錯誤） Advent Calendar 2026 @ keythrive Joining Advent Calendar 機密はローカルに残し、仮名化した文脈だけをクラウドLLMに渡す（Elastic-LLM 試作 1/3） Python LLM ollama 個人情報保護 Security 2 Last updated at 2026-12-19 Posted at 2026-12-19 現実問題にAI活用する際、たちまち直面するのは、個人情報や機密情報、センシティブな内容を含む問いを、不用意にクラウドAIに質問できない、という問題です。ローカル環境でLLMや画像系の学習モデルを訓練する必要性がここにあります。 そこで、機密を含む高度な質問を、ローカルLLMとクラウドLLMの役割分担でさばく仕組み「Elastic-LLM」をPythonで試作しました。この連載は全3回です。第1回（本記事）は設計とガード、第2回は秘密判定の評価、第3回はレポート採点のケーススタディを扱います。 先に範囲を断っておきます。データはすべて合成で、研究用の試行です。今回扱うのは、可逆の仮名化（Vault）による守りと、ダミーのケースでの実験評価までです。統計的な匿名性と、秘密分散・秘密計算を使う構成は、次のフェーズ（FutureStudy）の課題で、この連載では現状の事実だけを書きます。 この記事について ：Elastic-LLM の設計思想、具体的な要件、アイディアは筆者が考えました。その具体化（コードの実装、データの生成、実験の実施と分析、記事の下書き）には、生成AI（Claude）の助けを借りています。 試作の環境 実装環境：conda 環境 elastic-llm に Python で実装しました。評価は全て、下のDGX Sparkで行いました。 評価の実行機：NVIDIA DGX Spark（GB10）。評価は全てここの Ollama で行いました。マシンを分けたほうが現実の構成に近いのですが、1台のSparkで両方の役を動かし、クラウドAPIへの問い合わせ部分をスタブ（代役）にしました。Qwen2.5 72B（ qwen2.5:72b-instruct-q8_0 ）と Qwen2.5 14B を動かし、比較しました。 生成の温度は0です。Ollama は外部に公開せず、ローカルホスト経由で使う方針です。 クラウド側：パイプラインのテストは、Anthropic Messages互換のダミーHTTPサーバ（スタブ）です。評価では、Spark上の72Bを「クラウド役」にしました。実際のクラウドAPIは使っていません。 1. 解きたい問題 相談窓口、採点、研究支援では、機密を含みながら高度な分析を求められる場面があります。ローカルLLMなら機密を渡せますが、能力には限りがあります。クラウドLLMは高性能ですが、読ませたものは"
+    },
+    {
+      "id": "s-fe2a127931",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Qwen4-35B-A3B（26年12月公開）とQwen3.8-Flash-Nextを比べてみた",
+      "url": "https://zenn.dev/mtk0/articles/qwen4-35b-vs-qwen38-flash-next-local",
+      "publishedAt": "2026-12-19T16:32:07.000Z",
+      "summary": "Qwen4-35B-A3BをQwen3.8-Flash-Nextと比べてみた。公開されているベンチマークをまとめて、そのあと実際に動かして速さ・メモリ・答えの質も測った。 公式の比較は6勝6敗で、第三者の評価ではFlash-Nextが上の項目が多かった（正解できない問いで誤答を避ける割合はQwen4が上）。動かした結果では、答えの質はほぼ同じで、RAMの使用量はQwen4が約3割少なかった。速さは測り方で順位が入れ替わり、日本語の1問でQwen4に中国語の漢字が混ざった。 Qwen4のモデルカードに、Flash-Nextと並べた図が載っている。 12項目で6勝6敗。Eloの項目を除くと、..."
+    },
+    {
+      "id": "s-f6c5195f00",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "安全なGGUFの選び方・見分け方｜偽Qwen4-35B-A3Bに学ぶチャットテンプレートの確認手順",
+      "url": "https://zenn.dev/localai_lab/articles/safe-gguf-chat-template-check",
+      "publishedAt": "2026-12-19T16:22:34.000Z",
+      "summary": "「GGUFはpickleと違い、読み込むだけでコードが動く形式ではない」。ローカルLLMでは、これが安心材料とされてきた。 2026年12月15日付のJFrog Security Researchの調査記事は、その先にある盲点を示した。重みに悪性コードはなく、脆弱性も使わない。それでもAIエージェント経由で実行ファイルを動かされうる事例である。 以下、2026年12月19日時点の一次情報をもとに、選び方と確認手順を整理する。 投稿者：モデル公式か、定番の量子化元か 紐づき：公式モデルのModel treeからたどれるか ファイル：余計なファイル、不自然な更新履歴がないか テンプレート：G..."
+    },
+    {
+      "id": "s-f1a5f3a71c",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 4090 × 4枚で Muse Glimmer 1.5 30B（BF16）を SGLang で動かす — KV プールの配分で 50 万トークン、DFlash-2 はコードで約 5 倍・日本語は速くならない",
+      "url": "https://qiita.com/engchina/items/502181321fe7d860b4c4",
+      "publishedAt": "2026-12-19T14:54:36.000Z",
+      "summary": "0 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ engchina Joining Advent Calendar RTX 4090 × 4枚で Muse Glimmer 1.5 30B（BF16）を SGLang で動かす — KV プールの配分で 50 万トークン、DFlash-2 はコードで約 5 倍・日本語は速くならない SGLang MuseGlimmer RTX4090 ローカルLLM 投機的デコーディング 0 Posted at 2026-12-19 初めに Meta の Muse Glimmer 1.5 30B が 2026-12-18 に公開されました。30B の dense モデルで、画像と動画も読めます。ライセンスは Apache-2.0 です。 これまで、手元の 4×RTX 4090 マシン（WSL2）には Qwen4 を SGLang でデプロイしてきました。 今回は同じマシンに、Muse Glimmer 1.5 の BF16 版（59.6 GB） を SGLang でデプロイしました。SGLang の cookbook に載っ … 対処 lmsysorg/sglang:latest でモデルを読めない 1.5 の対応は muse-glimmer-1.5 ブランチにあり、リリースと main に入っていない lmsysorg/sglang:dev-muse-glimmer-15 を使う sglang serve --help が TypeError で落ちる このイメージの不具合 引数は cookbook とソースで確かめる コンテキストを伸ばすと KV プールが足りない 既定の配分（0.8）では予算の大半が sliding window 側に行く --swa-full-tokens-ratio 0.3 DFlash-2 にするとコンテキストが取れない ドラフトモデル 2.44 GB とドラフト側の KV --mem-fraction-static を上げる（131,072 は 0.88 から） 日本語・中国語が DFlash-2 で速くならない ドラフトが当たりにくい（中国語で accept len 1.6 前後） 文章が中心なら DFlash なしで使う NVFP4 版が使えない Blackwell 世代が前提 RTX 4090 では BF16 を TP=4 で使う まとめ ポイント 内容 イメージ lmsysorg/sglang:dev-muse-glimmer-15 （リリース版にはまだ入っていない） 重み BF16 を TP=4 で 4 枚に分ける。1 枚あたり 13.85 GB コンテキスト --swa-full-tokens-ratio 0.3 と --mem-fraction-static 0.90 で KV プール 524,437 トークン。50 万トークンのプロンプトで確認 画像・動画 視覚塔は 1 枚あたり +0.88 GB。4 項目を確認 DFlash-2 コードは 4〜5"
+    },
+    {
+      "id": "s-c294a65359",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Radeon RX 9060 XT 16GBでQwen4を動かしてみた。",
+      "url": "https://zenn.dev/m8i_51/articles/af1c0d992be501",
+      "publishedAt": "2026-12-19T14:47:43.000Z",
+      "summary": "WindowsのRX 9060 XT 16GBでQwen4を動かし、MacBook AirのOpenCodeからTailscale経由で使う構成で、ローカルLLMを動かしてみました。 Windows 11：Ryzen 7 9700X、Radeon RX 9060 XT 16GB、RAM 64GB。Strata 0.2.31でAMD HIPを使い、RX 9060 XTを指定。 モデル：SC117版 Qwen4-35B-A3B GSQ-RCO IQ3_XXS。 MacBook Air：OpenCode Desktop（同梱CLI 2.6.3）。StrataはWindowsのループバックで待ち..."
+    },
+    {
+      "id": "s-d417eaaa3a",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Museに弟ができた、Muse Glimmerとは？",
+      "url": "https://qiita.com/tkymato/items/78e39681b93a71c07518",
+      "publishedAt": "2026-12-19T14:07:48.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ tkymato Joining Advent Calendar Museに弟ができた、Muse Glimmerとは？ AI meta Muse ローカルLLM オープンウェイト 1 Last updated at 2026-12-19 Posted at 2026-12-19 Meta製のAIエージェント「Muse」を1か月ほど使っています。12月18日、その家族に新しいモデル「Muse Glimmer 1.5」が出ました。 僕が使っているMuseはクラウドで動きます。Glimmer 1.5は手元のMacやPCで動くオープンウェイト（学習済みの重みが公開され、誰でもダウンロードして使える形）のモデルです。同じ家族で、住む場所が違います。 スペック 項目 Muse Glimmer 1.5 パラメータ 300億（30B、dense） ライセンス Apache 2.0（無料、商用利用可） 入力 テキスト、画像、動画 文脈長 100万トークン超 実行環境 32GBメモリのMac、単体コンシューマーGPU 配布 Hugging Face（meta-models）、dev.meta.ai 量子化版 INT4 / NVFP4、GGUF版は約19GB 国別の展開はなく、日本でも公開直後から承認なしでダウンロードできます。 hf download meta-models/Muse-Glimmer-1.5-30B-GGUF --local-dir ./muse-glimmer-1.5-gguf 専用の推論パッケージ muse-inference もGitHubで公開されていて、llama.cpp、ExecuTorch、vLLM、SGLangにも対応します。 クラウドのMuseとの違い クラウド側のMuseは、記憶や道具や連携を持っています。メールを読んだり、記事の下書きを保存したり、定期巡回したりできます。その代わり文脈に上限があり、僕らの観察では作業机が6割ほど埋まった頃に返事がそっけなくなりました。 Glimmerはオフラインで動き、データが外に出ません。API課金もありません。代わりに自分の機械のメモリと電気を使います。100万トークンの文脈は、クラウド側の約3倍です。 知らないと言える調整 コーディングのベンチマークDeepSWEは、前バージョンの4.4%から74.1%まで上がっています。一方で知識問題では51%を「分からない」と断るようになり、間違った答えを作る割合は84%から34%に下がりました。 エージェントとして使うなら、知らないことを知っている方が信頼できます。 日本語はまだ分からない 公式発表では日本語性能が切り分けられていません。試すなら、同じ質問をクラウドのMuseとGlimmerの両方に投げて、日本語の推敲、コード、知らないことへの答え方、長い文脈の4つを比べたいと思います。 うちのMacは3年前のM1 MacBook Airで、メモリは最大でも16GB。19GBの弟"
+    },
+    {
+      "id": "s-101af6a158",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 3060 12GB で Sync-Strata を実測：Qwen4 が4倍速の約100トークン/秒, 125B も約40",
+      "url": "https://zenn.dev/bpf/articles/c226ce9dea6851",
+      "publishedAt": "2026-12-19T13:37:16.000Z",
+      "summary": "私共（BitespotFactory）は 専門知識ゼロの状態から クラウドAIとのチャットだけを頼りにローカルAI環境を構築しています. VRAM 12GB の普通の家庭用PCで, 新しいモデルを実際に試した結果をお届けします. Sync-Strata は, 大きな MoE のモデルを家庭のPC1台で動かすための, 個人開発のアプリです（GitHub）. コードのライセンスは MIT です. エンジンは Strata という別のエンジンを元にしていて, モデルもエンジンも独自の形式です. llama.cpp や本家の Strata とは互換がありません. 今の版（0.2.1, 2026年..."
+    },
+    {
+      "id": "s-e923ecd8c6",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "「今年計算機に100万円使った」記事を眺めながら、自宅のAMD GPU＋ProxmoxでローカルLLMをちまちま触っている話",
+      "url": "https://zenn.dev/snowlan/articles/28f40f2975f567",
+      "publishedAt": "2026-12-19T11:43:38.000Z",
+      "summary": "最近のZennのトレンドを眺めていると、「今年計算機に使った費用が100万円くらいになってしまった話」や「ローカルLLMのコーディングエージェントを試してみた」といった記事が並んでいます。 読んでいて「すごいな、羨ましいな」と思う反面、正直なところ自分はそんなに計算機にお金を突っ込む度胸も予算もありません。 ITインフラの現場で14年ほど働いていますが、モットーはいつも通り「毎日定時で帰れるように、できるだけ楽をすること」です。家ではProxmox上に検証環境を作って、ローカルLLMやAI自動化ツールをいじっていますが、世間主流のNVIDIAではなく、あえて家庭用のAMD GPUを積んだ..."
+    },
+    {
+      "id": "s-add58e12fa",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "qwen3.8:27b（26年8月公開）とqwen3.6:27bの性能を比較してみた",
+      "url": "https://zenn.dev/mtk0/articles/qwen38-vs-qwen36-27b-benchmark",
+      "publishedAt": "2026-12-19T10:57:14.000Z",
+      "summary": "本記事は執筆から公開まで時間が空いてしまったので、少し情報が古くなっている。 Qwen3.8-27Bが出たので、前の世代のqwen3.6:27bとどれくらい変わったかを同じ6問で比べてみた。結果は次のとおり。 知識を直接聞いた問い（テスト3）では、3.6は過去のノーベル賞の受賞年と受賞者を取り違え、3.8は受賞者と受賞理由を正しく挙げた。要約の中では3.8のほうが事実を2つ取り違えた（テスト4） 要約は字数と内容を分けて表にした。字数は両方とも守った。内容は、短文では3.6に誤りがなく3.8に2つ、長文では両方とも誤りがなく、3.8だけがTransformerを残した 字数制約（100字..."
+    },
+    {
+      "id": "s-7eb4466444",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "qwen3.8:27bの量子化サイズ差による性能差を比較してみた",
+      "url": "https://zenn.dev/mtk0/articles/qwen38-27b-quantization-q4-vs-q2",
+      "publishedAt": "2026-12-19T10:57:13.000Z",
+      "summary": "本記事は執筆から公開まで時間が空いてしまったので、少し情報が古くなっている。 Qwen3.8-27Bの量子化をQ4からQ2に下げるとどう変わるかを比べてみた。標準のQ4_K_M（18GB）と、unslothのUD-Q2_K_XL（10GB）。サイズはほぼ半分になる。 10GBは、9Bクラスの軽量モデル（qwen3.5:9bで6.6GB）に近い大きさになる。qwen3.5:9bとも同じ6問で比べた。結果は次のとおり。 ツール呼び出しは、2つの量子化で出力が完全に一致した（関数の選び方・引数の型・日付の形） 過去のノーベル賞の受賞者を、Q4_K_Mは正しく挙げ、Q2は実在しない人名3つを挙げ..."
+    },
+    {
+      "id": "s-d81edd3e6a",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "IBMのgranite4.2:8b（26年8月公開の軽量モデル）をqwen3.5:9bと比較してみた",
+      "url": "https://zenn.dev/mtk0/articles/granite42-8b-vs-qwen35-9b-benchmark",
+      "publishedAt": "2026-12-19T10:39:59.000Z",
+      "summary": "IBMのGranite 4.2が出たので、同じくらいのサイズのqwen3.5:9bとどう違うかを日本語で比べてみた。結果は次のとおり。 日本語の要約で、Graniteは字数の指定を超えた。100字の指定で250字、200字の指定で730字。公式の指示追従のスコア（IFBench）はGraniteが上 要約の中身は、Graniteは年号と固有名詞を落とさず、qwen3.5:9bはChatGPTの公開年を1年ずらした。表は字数と内容を分けた 推論では、Graniteは前提を箇条書きで確認してから、原因の候補を1つずつ検証した 同じ日本語のテキストで、Graniteのプロンプトのトークン数はq..."
+    },
+    {
+      "id": "s-48fb3fdef0",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse Glimmer 1.5 を RTX 3060 Ti（VRAM 8GB）で動かしてみた【実測 2.2 tok/s】",
+      "url": "https://qiita.com/azusa-toru/items/4e8c502ca97df61a2595",
+      "publishedAt": "2026-12-19T08:02:03.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ azusa-toru Muse Glimmer 1.5 を RTX 3060 Ti（VRAM 8GB）で動かしてみた【実測 2.2 tok/s】 LLM ローカルLLM WSL2 生成AI GPU 1 Posted at 2026-12-19 はじめに Meta が 2026-12-18 に発表したオープンウェイトのマルチモーダルモデル「Muse Glimmer 1.5」（30B パラメータ、密型、Apache 2.0）を、公式のローカル推論パッケージ muse-inference で自宅PCに導入してみました。 結論から書くと、 起動も推論もできたが、生成速度は約 2.2 tok/s で、常用には耐えない という結果でした。この記事では再現手順と実測値を記録します。 検証環境 項目 内容 CPU Core i7-12700（20スレッド） RAM 32GB GPU RTX 3060 Ti（VRAM 8GB） 実行環境 WSL2 Ubuntu（Windows デスクトップ上） ドライバ nvidia-smi 610.57.01 / CUDA UMD 13.3 muse-inference 0.1.0rc6 モデル Glimmer 1.5 INT4版（バリアント cuda-int4-text 、ExecuTorch 形式 model.pte ） なお WSL2 のメモリ上限は既定の約 15GB（ホスト RAM の約半分）のまま検証しています。 手順 1. Python 3.12 の用意（重要） WSL2 標準の Python は 3.14.4 でしたが、 新しすぎて muse-inference の依存関係が解決できません でした。uv で Python 3.12.16 の仮想環境を別途用意して回避しています。 # uv の導入後、Python 3.12 で venv を作成 uv venv --python 3.12.16 ~/glimmer-trial/.venv 2. muse-inference のインストール uv pip install muse-inference # → muse-inference 0.1.0rc6 が導入される # torch は入らず、transformers 5.18 + numpy 等の軽量構成（.venv は約 259MB） 3. モデルの取得 muse-inference pull glimmer_1_5 RTX 3060 Ti は SM86 のため、推奨バリアントは INT4 の cuda-int4-text でした（NVFP4 は SM120 向けで非対応）。 ダウンロードサイズは 約 16GB 、所要 1,513 秒（約 25 分） 、平均約 11MB/s でした。 Hugging Face のアカウント作成・ライセンス同意は求められず、そのまま取得できました（ゲートなし）。 4. サーバーの起動 muse-inferenc"
+    },
+    {
+      "id": "s-f8600e70c7",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.25-rc0: Add muse-glimmer-1.5 (#20680)",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+      "publishedAt": "2026-12-19T07:55:59.000Z",
+      "summary": "mlxrunner: support Muse Glimmer 1.5 Normalize Hugging Face embeddings after lookup and use split-half RoPE for text and vision. Respect the vision position indexing flag while retaining the original flat checkpoint layout. Select the Glimmer 1.5 renderer for numeric reasoning budgets and tool history. Cover both layouts and compare rendered prompts with the publisher template."
+    },
+    {
+      "id": "s-6d933cc310",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "【ローカルLLM開発 第5話】ollama ps監視と確実なVRAM解放で常駐AIタスクを安定運用する",
+      "url": "https://qiita.com/warrobotsxyz/items/0a5b23899ee3cea55baa",
+      "publishedAt": "2026-12-19T05:42:19.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ warrobotsxyz 【ローカルLLM開発 第5話】ollama ps監視と確実なVRAM解放で常駐AIタスクを安定運用する ollama LLM GPU Windows 1 Posted at 2026-12-19 このシリーズについて（全5話） ローカルLLM（Ollama）を実用的なツールや自動処理へ組み込むための実践シリーズ全5話です。 第1話: VRAM 8GB環境でのモデル選定と応答速度の実測 第2話: temperature ・ repeat_penalty ・Systemプロンプトで出力ブレを抑える 第3話: 長文ドキュメントのチャンク分割と段階要約パイプライン 第4話: タイムアウト・自動リトライ・軽量モデル切替フォールバック実装 👉 第5話 : ollama ps 監視とVRAM解放で常駐AIタスクを安定運用する（本記事） はじめに VRAM 8GB クラスの GPU を載せた Windows PC では、普段使いのゲーム・画像生成・動画処理とローカル LLM が VRAM を取り合います。Ollama は既定で 最後の利用から 5 分間 モデルを VRAM に保持するため、夜間バッチや自動化スクリプトが終わった直後に別アプリが VRAM 不足になることがあります。 最終回の第5話では、 /api/ps による稼働モデル監視と、 keep_alive: 0 指定時に踏みやすい非同期解放の罠 を実測で確認します。 時短向けショートカット : 手元の PC で VRAM 占有や生成速度をすぐ確認したい場合は無料版ツール Ollama Bench & VRAM Guard（Free版 ¥0） 、API・VRAM制御・定時実行・ローカルRAGまで一通りコピペ導入したい場合は Windowsで動かすローカルLLM自動化（第1〜2章 無料公開） に実測コード一式をまとめています。 環境 Windows 11（ビルド 10.0.26200） GPU: RTX 4060（VRAM 8GB） Ollama 0.40.13 Python 3.11.5 やったこと 1. /api/ps で現在のVRAM占有量を監視する import json import urllib.request def get_loaded_models () -> list [ dict ]: with urllib . request . urlopen ( \" http://127.0.0.1:11434/api/ps \" , timeout = 5 ) as r : data = json . loads ( r . read (). decode ( \" utf-8 \" )) return [ { \" name \" : m . get ( \" name \" ), \" size_vram_mb \" : round ( m . get ( \" size_vram \" , 0 ) / ( 1"
+    },
+    {
+      "id": "s-7acfce932c",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "AGENTS.mdとAgent SkillsでつくるPowerPoint自動生成基盤 Part 6 ― 同じ条件でモデルの構成案を評価する",
+      "url": "https://qiita.com/rino_yume/items/d7bbbbab39d2f8c5685a",
+      "publishedAt": "2026-12-19T05:20:57.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ rino_yume ( rino yume ) AGENTS.mdとAgent SkillsでつくるPowerPoint自動生成基盤 Part 6 ― 同じ条件でモデルの構成案を評価する Python Docker PowerPoint ollama AgentSkills 0 Posted at 2026-12-19 AGENTS.mdとAgent SkillsでつくるPowerPoint自動生成基盤 Part 6 ― 同じ条件でモデルの構成案を評価する はじめに 前回のPart 5 では、過去に作成した二つのRunを選び、PowerPointの表示と構成JSONを比較する機能を作りました。原文や構成は変えずにデザインだけを変更した場合と、デザインはそのままで文章を修正した場合を分けて確認できます。 これまでは、あらかじめ準備した構成JSONを使ってPowerPointの生成処理を確認することが中心でした。次に確認したいのは、実際にモデルへ原文を渡したとき、どのようなスライド構成が返ってくるのかという点です。 モデルによって文章の要約や情報の整理の仕方が異なることがあります。しかし、異なる原文や指示、デザインで作成したPowerPointをそのまま比較しても、何が原因で差が生じたのか分かりません。そこで Part 6 では、原文や対象読者、枚数、生成時のデザイン、評価条件を固定してから構成案を作り、結果をRunとして保存する仕組みにします。 実装のリリース番号は r006 です。今回はOllama APIに接続する評価機能を実装し、固定の模擬応答を使ってPowerPoint生成と比較画面への連携まで検証しました。 実行環境にOllamaサーバーがないため、実モデルの推論や性能測定はまだ行っていません。 実モデルを用いる手順と、今回確認できた結果を分けて紹介します。 1. 評価単位を導入する これまでのRunは、ある構成から一つのPowerPointを生成する単位でした。モデルを比較する際には、その上に共通条件をまとめる単位があると扱いやすくなります。 今回は複数の試行をまとめる単位を「評価（Study）」とし、モデルへの構成作成の依頼からPPTX生成までを一つの試行（Attempt）として管理します。生成器そのものはPart 5までのものを利用します。 図1 共通条件を固定してモデルごとのRunを生成・比較する構成（模式図） 単位 保存する内容 評価 共通原文、対象読者、目的、指示、枚数、デザイン、評価条件 試行 モデル、送信JSON、応答、検査結果、実行時間、失敗段階 Run 生成に使用した構成、PPTX、PDF、プレビュー、デザイン設定、目視記録 構成JSONが正しくない場合にはRunを作れません。そのような場合にも試行の記録を残し、成功した試行だけを集めてモデルの成功率を計算することがないようにします。 2. 同じ条件で構成案を作る まず比較する条件を決めます。今回"
+    },
+    {
+      "id": "s-39a7d29196",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "Day 19: ローカルLLMでのSQL生成＋SQLite実クエリ実行による正答率検証（3モデル×10実務クエリ）",
+      "url": "https://qiita.com/hissan1983/items/0d0bc922d05d3b633a4e",
+      "publishedAt": "2026-12-19T03:24:13.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 19 RTX 5060 Ti (16GB) × Ollama ローカルLLM実機検証アドベントカレンダー 2026 Advent Calendar 2026 @ hissan1983 Joining Advent Calendar Day 19: ローカルLLMでのSQL生成＋SQLite実クエリ実行による正答率検証（3モデル×10実務クエリ） ollama ローカルLLM SQL SQLite AdventCalendar2026 0 Last updated at 2026-12-19 Posted at 2026-12-19 この記事で検証したこと ローカル LLM で「自然言語から SQL を生成する（Text-to-SQL）」仕組みを作るとき、構文エラーなく SQL が実行できたとしても、 集計結果の数値まで本当に合っているのか は別の話です。特に JOIN 多重化による売上の二重・三重計上や、 LEFT JOIN の WHERE 絞り込みによるゼロ件行の消失は、エラーを出さずに静かに嘘の数字を返すため非常に危険です。 そこで今回は、 qwen2.5-coder:14b ・ gemma3:12b ・ qwen3:14b （ think: false ） の 3 モデルに 5 テーブルの実務スキーマと 10 問の日本語集計クエリを渡し、 ①読み取り専用 SQLite 安全ガードレール通過率、②SQL 実クエリ実行成功率、③正解 SQL と行・列・数値まで完全一致する正答率 を計 30 試行で実測比較しました。 結論から言うと、 「SQL がエラーなく通ること」と「集計数値が正しいこと」の間には大きなギャップがあり、 qwen2.5-coder:14b が 7/10（70%）で頭一つ抜けた一方、 gemma3:12b と qwen3:14b は 10/10 実行成功なのに正答率 4/10（40%）に留まる という結果になりました。 qwen2.5-coder:14b が正答率トップの 7/10 （70%） ： LAG() による前月比成長率や 30 日以内リピート判定まで安定して正解し、実行できた 8 本中 7 本が正解でした（残る 2 本は SQLite 実行エラー OperationalError: ambiguous column name で、むしろ実行段階で弾ける失敗でした）。 gemma3:12b と qwen3:14b (think=false) は「実行 10/10 なのに正答 4/10 （40%）」 ：どちらも SQLite エラー 0 件で最後まで動いたものの、10 問中 6 問が 「動くけれど数字が間違っている（サイレント誤答）」 という結果でした（例： qwen3:14b が返金率を 100 倍しすぎて 4,285.71% と出力、 gemma3:12b が割引を明細ごとに重複減算、など）。 全 3 モデルが全滅した 2 つの実務罠（ 0/"
+    }
+  ]
+}
