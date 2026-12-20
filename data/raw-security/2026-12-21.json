@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-21",
+  "collectedAt": "2026-12-20T22:01:40.367Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-7cf3a53f46",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「自社で動かせば安全」は大間違い？　オープンウエートAIに潜む5つの落とし穴",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/21/news006.html",
+      "publishedAt": "2026-12-20T20:00:00.000Z",
+      "summary": "学習済みの重みが公開されたAIモデルをダウンロードし、自社環境で動かせば、機密データを外部に送らずに済みます。ただ、それだけで安全になるわけではありません。人気モデルでもファイル自体にリスクが潜み、追加学習や設定変更で安全機構が弱まることもあります。最新ガイダンスから、企業が見落としがちな5つの誤解と対策を解説します。"
+    },
+    {
+      "id": "s-e31a255f46",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Senate approves FISA renewal, sending it to Trump",
+      "url": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump",
+      "publishedAt": "2026-12-20T16:43:00.000Z",
+      "summary": "Lawmakers voted 73-25 to reauthorize Section 702 of the Foreign Intelligence Surveillance Act in a final flurry of legislating before Democrats retake control of Congress next month."
+    },
+    {
+      "id": "s-9b26e0db57",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Cyber czar nominee in jeopardy as lawmakers adjourn for the year",
+      "url": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns",
+      "publishedAt": "2026-12-20T16:22:00.000Z",
+      "summary": "Kirsten Davies, the nominee to be the new National Cyber Director, wasn’t taken up by Congress — and it’s unclear whether she will be before Democrats retake the majority in January."
+    },
+    {
+      "id": "s-4821c12477",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "publishedAt": "2026-12-20T15:26:44.000Z",
+      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]"
+    },
+    {
+      "id": "s-260c4238e7",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
+      "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+      "publishedAt": "2026-12-20T11:00:00.000Z",
+      "summary": "CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days. The post Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-7852360d63",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
+      "url": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
+      "publishedAt": "2026-12-17T08:47:35.000Z",
+      "summary": "The maintainer of the PHP programming language issued an advisory on Wednesday announcing an upcoming critical security release. The security release, per the PHP Foundation, is scheduled for December 17, 2026, between 2:00 and 2:30 p.m. UTC. UPDATE: PHP patches 15 security flaws, including 5 critical RCEs — two of which have gone unfixed for over 20 years. \"These releases are part of PHP's"
+    },
+    {
+      "id": "s-7829509fb2",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+      "publishedAt": "2026-12-17T08:36:28.000Z",
+      "summary": "Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an organization's email. The company has released a patch and said it has \"identified exploitation activity affecting a limited number of ESG appliances.\" The flaw, tracked"
+    },
+    {
+      "id": "s-f999c1ba40",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing",
+      "url": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html",
+      "publishedAt": "2026-12-17T08:30:11.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of an espionage-motivated threat cluster called TA393 that mainly singles out government, investment, and energy organizations in the United Arab Emirates and Saudi Arabia, as well as consultancies, law firms, and advisory institutions that work with them. The activity, observed by Proofpoint between November 2025 and September 2026, revolves"
+    },
+    {
+      "id": "s-13cb8a387c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "publishedAt": "2026-12-17T08:01:26.000Z",
+      "summary": "Hackers broke into a U.S. Justice Department system used to send emergency alerts to federal personnel, according to security researchers and people familiar with the incident. Files copied from the system's databases are believed to include employees' phone numbers and text communications. The department has taken the system offline and says it was already being retired. \"The incident that"
+    },
+    {
+      "id": "s-d8320cc8fc",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "publishedAt": "2026-12-17T07:14:15.000Z",
+      "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached"
+    },
+    {
+      "id": "s-bd106659f9",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "publishedAt": "2026-12-17T05:16:22.000Z",
+      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator. Patches for the vulnerability"
+    },
+    {
+      "id": "s-3c16120c2a",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "買い物AIエージェント、日本人の65％が決済情報の提供を拒否 ～ Okta調査",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57074.html",
+      "publishedAt": "2026-12-16T23:00:09.000Z",
+      "summary": "74 views Okta Japanは12月16日、年末商戦における「AIエージェント商取引（エージェンティックコマース）」に関する消費者調査の結果を発表しました。日本を含む9か国の18歳以上の1万68人（日本は1007人）を対象に、11月19日～25日にオンラインで実施したものです。Oktaは企業向けにログインや認証の管理サービスを提供しており、11月に買い物エージェントの取引を保護する製品を発表しています。 調査が示したのは、商品検索と決済の間にある信頼の差です。全体では、大型商戦時に最安値や最適な取引を見つける点でAIエージェントを信頼すると答えた人が78％に達しました。一方、自分の確認なしにAIエージェントが決済を完了することを信頼する人は36％でした。 背景には個人情報への懸念があります。年末の買い物代行のためにAIエージェントへ決済情報を提供することを拒否すると答えた人は57％で、そのうち55％は閲覧履歴や衣服のサイズ、予算などのデータを第三者の広告主に共有されることを懸念しています。72％はAIエージェントを使うと自分のアイデンティティを盗まれる可能性が高まると考え、69％は本物の小売業者のAIエージェントと、ブランドになりすました偽エージェントを見分ける自信がないと回答しました。48％は、小売アカウントへのアクセスを許可すると端末内のメールやカレンダーなどにもアクセスが及び得ることを認識していませんでした。 日本の回答者では、商品検索での信頼が80％と全体を上回る一方、確認なしの決済を信頼する人は34％でした。自分の確認後に購入を完了する形であれば、71％が信頼すると答えています。AIエージェントの利用に何らかの懸念を持つ人は85％、決済情報を一切提供したくない人は65％で、全体の57％より高い結果です。具体的な不安は、予算を超えた購入（33％）、第三者への個人データの共有（32％）、誤った商品の注文（31％）、金融口座での不正な取引（28％）の順でした。 小売り側への影響も聞いています。小売業者が未検証のAIエージェントによる購入を消費者のアカウントで許可した場合、今後は競合他社に乗り換えると答えた人は全体で67％、日本で59％でした。 買い物エージェントへの対応を検討する小売り・EC事業者にとっては、決済の直前に人の承認を挟む設計と、エージェントの検証が導入の前提になることを示す数字です。 買い物AIエージェント、商品探しは78％が信頼も「確認なしの決済」は36％ 日本は65％が決済情報の提供を拒否、Okta調査 《ビジネスニュースピックアップ》 関連記事 OpenAIが「ChatGPT Wallet」発表 AIエージェントがカード番号を見ずに買い物、生体認証で承認 米Amazon、MetaのAIエージェント「Muse」による買い物代行をブロック。プライバシーとセキュリティを懸念 「AIのコストは事前に予想できない」が76％、freeeが1006人のAI活用コスト調査 一次情報または関連リンク Oktaが年末商戦のAIエージェント商取引に関する消費者調査を実施 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-2d95ebce19",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AeyeScan、富士キメラ総研調査のWebアプリケーション脆弱性検査ツールのクラウド市場でベンダーシェア1位",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57073.html",
+      "publishedAt": "2026-12-16T23:00:07.000Z",
+      "summary": "76 views 株式会社エーアイセキュリティラボは12月8日(火)、株式会社富士キメラ総研が調査した2025年度国内セキュリティ検査ツールのうち、クラウド型Webアプリケーション脆弱性検査ツールのクラウド市場で、ベンダーシェア1位を獲得したと発表した。 同社が提供する「AeyeScan」は、これまで人手による実施が必要だったセキュリティ診断を、生成AI等の技術の活用で自動化したクラウド型Webアプリケーション脆弱性診断ツールである。セキュリティ専門家を必要としない点から、IT事業者だけでなくエンドユーザー企業での利用も進み、有償契約500社以上の導入実績がある。 AeyeScanは、アイティクラウド株式会社が運営するレビュープラットフォーム「ITreview」のアワード「ITreview Grid Award 2026 Fall」の「脆弱性診断ツール/サービス」部門で、顧客満足度と認知度の双方が優れた製品として表彰されている。 同社は今年10月、Androidアプリ診断機能と「A2B攻撃 特化型セキュリティ診断ツール」をリリースし、診断対象をWebアプリケーション領域からモバイルやバックエンドへと拡大している。 《ScanNetSecurity》 一次情報または関連リンク エーアイセキュリティラボ 関連記事 開発用ビルドなど公開前IPAファイルでA2B攻撃耐性を検証、エーアイセキュリティラボ「iOS A2B診断」 2026.11.26 Thu 8:10 AeyeScan、ITreview の脆弱性診断部門で「1年間で最も評価された製品」に選出 ～ 品質と再現性等が評価 2026.6.10 Wed 8:00 「ITトレンド 年間ランキング2025 総合 セキュリティ診断部門」で AeyeScan が 1 位を獲得 2026.1.5 Mon 8:00 口コミ総得点で 1 位 ～ AeyeScan が BOXIL REVIEW AWARD Autumn 2026 脆弱性診断カテゴリで受賞 2026.11.12 Thu 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-a5d087844a",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "決算や開示のBCP ～ MBSDが「サイバー決算継続支援サービス」提供開始",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/17/57072.html",
+      "publishedAt": "2026-12-16T23:00:03.000Z",
+      "summary": "105 views 三井物産セキュアディレクション株式会社は12月8日、サイバー攻撃を受けた際の決算・開示業務の継続を支援する「サイバー決算継続支援サービス」の提供を開始した。 同社によると、サイバー攻撃の被害から事業を復旧できても、会計システムやデータの確認、決算数値の確定、監査法人への説明に時間がかかり、決算対応が遅れたり困難になったりするケースがある。子会社で発生したインシデントが連結決算に影響することもありうる。 同サービスでは、導入時にリスク評価を行い、平時には環境や制度の変化に応じた見直しを含めて継続的に助言・改善支援を行う。有事には、技術的事実の確認や影響範囲の特定、証跡の確認・保全、復旧見込みの整理を同社が担い、会計関連システムや財務データへの影響、決算・開示スケジュール、監査法人への説明に必要な情報を整理する。法務面では TMI総合法律事務所の寺門峻佑弁護士と連携し、法令や当局への対応、通知・広報、取引先対応、契約分析、損害賠償リスクの分析について検討・助言を行う。 親会社・持株会社に加え、連結決算や開示への影響が大きい主要子会社も支援の対象候補とする。同社は今後、決算・財務報告・開示を支える支援内容の拡充を検討するとしている。 《ScanNetSecurity》 一次情報または関連リンク 三井物産セキュアディレクション ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
