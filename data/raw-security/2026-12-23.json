@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-23",
+  "collectedAt": "2026-12-22T22:01:29.254Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-029c39817a",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "publishedAt": "2026-12-22T21:25:12.000Z",
+      "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. [...]"
+    },
+    {
+      "id": "s-e26107d7ad",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "脆弱性は10万件超、パッチを当てたくても当てられない　SIer任せのIT運用が招く危機",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/23/news020.html",
+      "publishedAt": "2026-12-22T20:00:00.000Z",
+      "summary": "AIによって脆弱性の発見が加速し、2026年のCVE登録件数は10万件を突破した。全てに対応するのは現実的ではないが、危険なものを放置するわけにもいかない。さらに日本企業には、脆弱性を把握しても修正できないという別の問題がある。SIerに任せ切りのIT運用は、もはや通用しないのか。"
+    },
+    {
+      "id": "s-b1c7307b75",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "そのAIエージェント本番投入ちょっと待った　管理ツール導入率はわずか2％、そのままでいいの？",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/23/news019.html",
+      "publishedAt": "2026-12-22T20:00:00.000Z",
+      "summary": "AIエージェントに仕事を任せる企業が増えている。しかし、そのAIがどんな権限を持ち、どのシステムにアクセスできるのか、正確に把握できているだろうか。調査では、本番運用する企業が79％に達する一方、管理専用ツールの導入率はわずか2％。人間のID管理だけでは守れない時代が迫っている。"
+    },
+    {
+      "id": "s-8f586e4934",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+      "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+      "publishedAt": "2026-12-22T18:51:00.000Z",
+      "summary": "The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of the payment cards appeared to have already expired, according to notifications."
+    },
+    {
+      "id": "s-de2c4e1d5a",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "German police investigate teen behind AI-built Prime Market drug platform",
+      "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+      "publishedAt": "2026-12-22T18:50:58.000Z",
+      "summary": "German authorities have identified a teenager suspected of operating the Prime Market darkweb platform for selling drugs that was developed using AI agents. [...]"
+    },
+    {
+      "id": "s-a93e102c77",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "FTC sues Roblox, alleging it failed to protect children from predators",
+      "url": "https://therecord.media/ftc-sues-roblox-arguing-it-failed-to-protect-children",
+      "publishedAt": "2026-12-22T18:14:00.000Z",
+      "summary": "Image: Oberon Copeland via Unsplash FTC sues Roblox, alleging it failed to protect children from predators The Federal Trade Commission and the states of Pennsylvania and Utah sued the gaming company Roblox and its CEO for alleged failures to protect the minors who make up a significant chunk of the platform’s user base. The partially sealed 122-page complaint , filed in Utah district court, is the latest legal battle for the company over allegations that sexual predators use Roblox to access potential victims. According to the FTC, the gaming platform’s claims of prioritizing children’s safety have not matched the reality. Roblox does not require parental involvement to set up an account and allegedly makes it difficult for parents to delete accounts or otherwise enact controls. At the heart of the complaint are the chat features central to Roblox’s gameplay, which allow users to interact with other players. Until November 2024, the FTC alleges players of any age could chat with any other player — a feature that was not disclosed within a guide for parents about the app’s safety measures. The ability for adults to communicate with minors has led to a raft of cases involving child predators who allegedly groomed victims through Roblox’s chatrooms, as well as lawsuits against the company. In June 2025, a California man was arrested for abusing and kidnapping a 10-year-old he met on the platform, and in June 2026 a man in Pennsylvania was sentenced for using Roblox to exploit y"
+    },
+    {
+      "id": "s-b0131a4859",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "publishedAt": "2026-12-22T17:42:41.000Z",
+      "summary": "The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or"
+    },
+    {
+      "id": "s-3e9c6ee4d1",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "UK Labour Party confirms member data ‘accessed’ in cyber incident",
+      "url": "https://therecord.media/uk-labor-party-data-breach",
+      "publishedAt": "2026-12-22T17:39:00.000Z",
+      "summary": "In an email to members seen by Recorded Future News, the party said some personal data belonging to Labour Party members and to supporters was compromised."
+    },
+    {
+      "id": "s-4e3d83064b",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "publishedAt": "2026-12-22T17:31:20.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a previously unreported adversary-in-the-middle (AitM) phishing kit called Demon Cookies that's used to steal access to Microsoft 365 accounts even with multi-factor authentication (MFA) enabled. The discovery, reported by ZeroBEC, comes after it identified a phishing campaign on December 11, 2026, disguised as an Adobe Sign request lure"
+    },
+    {
+      "id": "s-39300b36cb",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
+      "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
+      "publishedAt": "2026-12-22T16:33:51.000Z",
+      "summary": "Hackers breached the company’s internal systems and accessed names, email addresses, and nutrition and fitness profile information. The post Hackers Accessed Data of 26.5 Million Yazio Users appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-980943415e",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "publishedAt": "2026-12-22T16:32:08.000Z",
+      "summary": "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware that steals browser data, cryptocurrency wallets, and Steam and Roblox sessions. [...]"
+    },
+    {
+      "id": "s-dfc21351ab",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "UK PM tells ministers to move faster on cyber defense as AI risk accelerates",
+      "url": "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development",
+      "publishedAt": "2026-12-22T16:20:00.000Z",
+      "summary": "Prime Minister Andy Burnham told the new Cabinet Committee on Artificial Intelligence that the government must work faster to respond to developments in cyberthreats from AI."
+    },
+    {
+      "id": "s-a0983da677",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+      "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+      "publishedAt": "2026-12-22T15:36:47.000Z",
+      "summary": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency. [...]"
+    },
+    {
+      "id": "s-e492fc310c",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
+      "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+      "publishedAt": "2026-12-22T15:30:00.000Z",
+      "summary": "Image: Jason Hawke via Unsplash USPS says it contained cyberattack after finding suspicious activity on servers The United States Postal Service (USPS) said it recently investigated and contained a cyberattack after hackers posted allegedly stolen data online. A spokesperson said they identified suspicious activity but did not respond to questions about when the breach occurred. After discovering the hackers in USPS systems, they “took appropriate steps to investigate, contain, and remediate the activity.” “The incident has been contained, and remediation measures have been implemented. Based on our investigation to date, we have no indication of a widespread attack against the Postal Service enterprise,” the spokesperson said. “The Postal Service systems remain available and operational and ready to serve the American public throughout the holiday season.” The alleged hackers behind the incident, a group that calls itself the Cabal, posted a small sample of the stolen data on the dark web. USPS did not respond to questions about the hackers’ post. The USPS has more than 525,000 career employees and delivered 6.8 billion packages in 2025. The Cabal is a new extortion group that has claimed credit for several other recent attacks, including high-profile breaches of DoorDash and Nestlé . Both of those attacks involved troves of stolen information and breach notification service Have I Been Pwned (HIBP) claimed the DoorDash incident leaked 274 million unique email addresses . US"
+    },
+    {
+      "id": "s-7633dadf49",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "publishedAt": "2026-12-22T14:53:38.000Z",
+      "summary": "Cybersecurity researchers have disclosed a software supply chain attack targeting PyMilvus, the official Python SDK for Zilliz's open-source Milvus vector database.&nbsp; According to reports from Aikido, Endor Labs, JFrog, SafeDep, Socket, and StepSecurity, version 3.0.6 of the PyPI package has been found to ship with a buggy credential stealer through the project's own release pipeline. The"
+    },
+    {
+      "id": "s-b4db1bc3cb",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "確定拠出年金の案内システムで個人情報流出か - 三井住友信託銀",
+      "url": "https://www.security-next.com/194537",
+      "publishedAt": "2026-12-22T14:38:28.000Z",
+      "summary": "確定拠出年金の案内システムで個人情報流出か - 三井住友信託銀 三井住友信託銀行は、顧客向けに提供している「三井住友信託ライフガイド」および関連システムが侵害され、顧客の個人情報が流出した可能性があることを明らかにした。 同行によれば、顧客に確定拠出年金の資産残高や運用商品情報などの案内、積立貯蓄などの申し込みのために提供している「三井住友信託ライフガイド」および関連システムが侵害されたもの。 2026年12月18日に侵害を検知し、調査を行ったところ、同システムで管理する情報の一部が流出した可能性があることが判明した。 流出の可能性があるのは、確定拠出年金の加入者などの氏名、生年月日、基礎年金番号などの個人情報約360万件。そのうち約21万件は、給付金額と振込先口座番号も含まれる。 またライフガイドを通じて積立貯蓄を申し込んだ顧客の氏名、生年月日、積立額など約17万件。このうち850件についてはキャッシュカードの暗証番号も流出の可能性がある。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-b66634da1f",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Game Over: Continue?",
+      "url": "https://www.securityweek.com/game-over-continue/",
+      "publishedAt": "2026-12-22T14:30:00.000Z",
+      "summary": "Vulnerability discovery got cheap. Figuring out which bugs matter is pricier than ever. The post Game Over: Continue? appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-b3e672204d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「全国書店ネットワークe-hon」、会員情報流出の可能性",
+      "url": "https://www.security-next.com/194548",
+      "publishedAt": "2026-12-22T14:07:45.000Z",
+      "summary": "「全国書店ネットワークe-hon」、会員情報流出の可能性 出版物取次会社のトーハンが運営する通信販売サイト「全国書店ネットワークe-hon」が侵害され、会員の個人情報が流出した可能性があることがわかった。 同社によれば、第三者にアクセスされ、会員情報が書き出された痕跡を確認したもの。 流出した可能性があるのは、同サイトの会員約300万人の個人情報。氏名、住所、電話番号、生年月日、性別、メールアドレス、ログインパスワードなどが含まれる。 同社では、個人情報保護委員会へ報告し、対象となる会員には順次メールで案内している。 また、侵害された原因や影響範囲について引き続き調査を進めるとともに、システム設定の見直しなどを行っている。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-bbf1d06064",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "NHK ONEへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/230245",
+      "publishedAt": "2026-12-22T14:02:45.000Z",
+      "summary": "2026年12月22日、NHKは配信サービス「NHK ONE」のアカウントを管理するシステムが不正アクセスを受け、個人情報が漏えいしたと公表しました。ここでは関連する情報をまとめます。 本人の操作なしでパスワード再設定 NHK ONEアカウントはサービスの利用に使うもので、世帯で1つ登録し家族で共有する(出典: 4)。不正アクセスの流れは次のとおり。 12月21日午後11時すぎから、アカウントを管理するシステムに対して特定の複数のIPアドレスからのアクセスが急増した。いずれも海外からのアクセスとみられる(出典: 1, 5, 7)。 本人が操作していないのに、1,937件のアカウントでパスワードが不正に再設定された(出典: 1)。 アカウントが第三者に不正に利用され、個人情報が漏えいした。NHKがこれまでに漏えいを確認したのは1,937件のうち1,871件(出典: 1, 7)。 NHKの公表"
+    },
+    {
+      "id": "s-c8ac91a2e5",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "マンション管理向け振込承認サービスで情報流出か - りそな銀",
+      "url": "https://www.security-next.com/194336",
+      "publishedAt": "2026-12-22T13:59:46.000Z",
+      "summary": "マンション管理向け振込承認サービスで情報流出か - りそな銀 りそな銀行は、マンション管理会社および管理組合向けに提供している「りそな振込承認サービス」がサイバー攻撃を受けたことを明らかにした。 同行によれば、同サービスは、マンション管理組合が行う支払について、管理会社が作成した支払データを管理組合がインターネット上で確認、承認するためのサービス。 2026年12月10日に第三者によるアクセスが行われたという。翌11日にサービスを停止し、不正アクセスの原因やシステムへの影響について調査を進めている。 流出の可能性があるのは、マンション管理会社10社の会社名、ユーザーID、担当者の氏名やメールアドレス、電話番号。 さらにマンション管理組合4077組合の組合名、ユーザーID、担当者の氏名やメールアドレス、電話番号、登録口座情報。またマンション管理組合の支払先金融機関名や支店名、口座番号、口座名義、支払金額など約3万件の情報が第三者によって参照されたおそれがある。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-187700413f",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+      "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+      "publishedAt": "2026-12-22T13:47:29.000Z",
+      "summary": "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches. The post OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-6eeb0aba24",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks",
+      "url": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
+      "publishedAt": "2026-12-22T13:33:46.000Z",
+      "summary": "The wave of cyberattacks most notably wrought havoc at Australia’s biggest supermarket chain, Woolworths, which suspended online shopping and grocery deliveries. The post Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-5fd962610a",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "マイナポータル関連システムへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/215554",
+      "publishedAt": "2026-12-22T12:55:54.000Z",
+      "summary": "2026年12月22日、デジタル庁はマイナポータルから手続きできる電子申請関連のシステムへの不正アクセスを検知し、対象のシステムを停止したと公表しました。ここでは関連する情報をまとめます。 電子申請に使う2システムを停止 デジタル庁は12月19日、マイナポータルから手続きできる「自治体への電子申請システム」と「法人設立等ワンストップサービス」への不正アクセスを検知した。同日中に両システムを停止し、外部との通信を遮断した(出典: 1, 2, 8)。 12月22日の会見でデジタル大臣は「外部との通信を遮断することにより、以後の不正アクセスを防止する措置を講じました」と説明した。現在も「予防的な対応」として停止を続けている(出典: 2, 8)。 不正アクセスの原因、影響範囲、個人情報の流出の有無は調査中。復旧の見込みは分かり次第知らせるとしている(出典: 1, 2, 7, 8)。 *1 引越しや"
+    },
+    {
+      "id": "s-4ea1acc5cf",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "「Movable Type」の脆弱性CVE-2026-144980などについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/215112",
+      "publishedAt": "2026-12-22T12:51:12.000Z",
+      "summary": "2026年12月22日、Movable Typeを開発するシックス・アパートは4件の脆弱性を修正したバージョンの提供を開始し、このうちCVE-2026-144980を悪用した攻撃を観測していると公表しました。ここでは関連する情報をまとめます。 どんな脆弱性が確認されたの? Movable TypeのリスティングフレームワークとData APIで4件の脆弱性が確認された。悪用が観測されているのはData APIの情報漏えいの脆弱性CVE-2026-144980。(出典: 1, 2) CVE 種別と該当機能 悪用時の影響 CVSS(基本値) 悪用状況 CVE-2026-144980 ・Data APIの一覧系エンドポイント ・セキュリティ関連の処理に対するレスポンスの違いに起因する情報漏えい(CWE-203) 非表示の情報を取得される *1 ・v4.0: 8.7 ・v3.0: 7.5(重要) "
+    },
+    {
+      "id": "s-1b88488fbf",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "1 Million Email Addresses Exposed in Nestle Data Breach",
+      "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+      "publishedAt": "2026-12-22T12:26:58.000Z",
+      "summary": "A leaked copy of Nestle’s Entra ID directory contains employee and guest information, including email addresses and names. The post 1 Million Email Addresses Exposed in Nestle Data Breach appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-01ed924035",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners",
+      "url": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/",
+      "publishedAt": "2026-12-22T12:18:55.000Z",
+      "summary": "AdvancedMD took its cloud platform offline after detecting unauthorized activity, leaving medical practices without key tools. The post Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-1b3e8ffd87",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Archetyp dark web marketplace admin gets nine years in prison",
+      "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
+      "publishedAt": "2026-12-22T12:17:34.000Z",
+      "summary": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday. [...]"
+    },
+    {
+      "id": "s-421b5554d4",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「iOS」などのゼロデイ脆弱性を修正 - Apple",
+      "url": "https://www.security-next.com/194562",
+      "publishedAt": "2026-12-22T12:05:58.000Z",
+      "summary": "「iOS」などのゼロデイ脆弱性を修正 - Apple Appleは、「iPhone」や「iPad」向けにセキュリティアップデートをリリースした。一部脆弱性については、サイバー攻撃で悪用された可能性があるという。 同社は現地時間2026年12月21日、「iOS 27.3.1」「iPadOS 27.3.1」をリリースしたもの。同月14日にもセキュリティアップデートを公開したばかりだが、異なる脆弱性へ対処している。 今回3件の脆弱性に対応したが、なかでもバックアップ機能「MobileBackup」における脆弱性「CVE-2026-145459」については悪用されていると見られる。 細工された「SQLite」のデータベースを処理すると、任意のコードを実行されるおそれがあり、「iOS 27.3」より前のバージョンを標的とした高度な攻撃で悪用された可能性があるという。 暗号化通信ライブラリ「BoringSSL」では、証明書の検証に関する脆弱性「CVE-2026-114015」を修正。「プライベートリレー」を有効にしていても、アクセス先のウェブサイトに利用者のIPアドレスを把握される可能性がある「WebKit」の脆弱性「CVE-2026-145443」にも対応した。 同社は旧機種向けにも「iOS 18.7.13」「iPadOS 26.7.5」「同18.7.13」「同17.7.12」を用意。「CVE-2026-114015」に対応した。同社スマートデバイスや「macOS」向けにも同日アップデートを提供している。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-8823f98bd3",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "publishedAt": "2026-12-22T12:01:04.000Z",
+      "summary": "Anthropic and OpenAI unveiled new artificial intelligence (AI) models with strong cybersecurity capabilities, days after Google released Gemini Titanium, its new frontier cybersecurity model. Anthropic, which unveiled Claude Opus 5.6 and Sonnet 5.6, said both models are major improvements over their predecessors, Claude Opus 5.5 and Sonnet 5.5. \"Like previous models, Opus 5.6 and Sonnet 5.6"
+    },
+    {
+      "id": "s-cf9436cdbd",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal"
+    },
+    {
+      "id": "s-1d74cd3276",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+      "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "summary": "Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing, and automated binary and web vulnerability validation."
+    },
+    {
+      "id": "s-c003471e96",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "US Charges Two Suspected ShinyHunters Hackers Held in France",
+      "url": "https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/",
+      "publishedAt": "2026-12-22T11:52:33.000Z",
+      "summary": "Adel Zohair El Mainy and Rafael Lenoir allegedly participated in ShinyHunters operations starting in 2020 and established BreachForums v2 in 2023. The post US Charges Two Suspected ShinyHunters Hackers Held in France appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-bb8eb1266c",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "防犯グッズの通販サイトに不正アクセス - 顧客情報流出の可能性",
+      "url": "https://www.security-next.com/194418",
+      "publishedAt": "2026-12-22T11:47:22.000Z",
+      "summary": "防犯グッズの通販サイトに不正アクセス - 顧客情報流出の可能性 防犯グッズの通信販売サイト「防犯グッズの販売店ボディーガード」が不正アクセスを受け、顧客のクレジットカード情報が流出した可能性があることがわかった。 同サイトを運営するエスエスボディーガードによれば、システムの脆弱性を突く不正アクセスを受けたもの。決済アプリケーションの改ざんなどが行われた。 2026年8月7日、警察からクレジットカード情報が流出した可能性があると連絡を受け、同日サイトでのクレジットカード決済を停止。8月12日に個人情報保護委員会へ報告した。 10月22日に調査を終え、顧客のクレジットカード情報が流出し、一部が不正利用された可能性があることが判明した。 流出の可能性があるのは、2026年6月12日から8月7日までに、同サイトでカード決済を利用した顧客634人のクレジットカード情報。名義、番号、有効期限、セキュリティコードが含まれる。 対象となる顧客には、メールで連絡するとしている。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-6ac419e911",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+      "publishedAt": "2026-12-22T11:11:31.000Z",
+      "summary": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region. [...]"
+    },
+    {
+      "id": "s-0ea7dca70f",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Microsoft CEO Satya Nadella Takes Aim at AI Labs’ Pricing for Cyber Defense",
+      "url": "https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/",
+      "publishedAt": "2026-12-22T10:50:26.000Z",
+      "summary": "Nadella echoed concerns other industry leaders have voiced about the increasingly low barrier to sophisticated cyberattacks. The post Microsoft CEO Satya Nadella Takes Aim at AI Labs’ Pricing for Cyber Defense appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-71f7a71048",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "publishedAt": "2026-12-22T10:05:05.000Z",
+      "summary": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]"
+    },
+    {
+      "id": "s-aaa12f6ee5",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "iPhoneを狙う攻撃ツール「Coruna」「DarkSword」についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/182340",
+      "publishedAt": "2026-12-22T09:23:40.000Z",
+      "summary": "2026年12月21日、セキュリティ企業は悪用の報告が相次ぐiPhone向けの攻撃ツール「Coruna」「DarkSword」による新たな攻撃を確認したと公表しました。ここでは関連する情報をまとめます。 CorunaとDarkSwordとは何か CorunaとDarkSwordはiOSの複数の脆弱性を組み合わせ、Webページの読み込みをきっかけにiPhoneへ侵入する攻撃ツール(エクスプロイトキット)。当初は監視ソフト業者の顧客や諜報目的とみられる攻撃者の利用が確認され、その後は金銭目的の攻撃にも使われている(出典: 8, 9)。 攻撃ツール 公表 公表時点の対象 構成 Coruna 3月3日、GoogleのGTIG(出典: 8) iOS 13.0から17.2.1 5つの攻撃の組み合わせ(エクスプロイトチェーン)に計23のエクスプロイト DarkSword 3月18日、GTIG、Looko"
+    },
+    {
+      "id": "s-88bf2e7119",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
+      "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+      "publishedAt": "2026-12-22T09:01:11.000Z",
+      "summary": "The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group and for operating the BreachForums cybercrime forum. [...]"
+    },
+    {
+      "id": "s-09bcbf0fe4",
+      "source": "JVN",
+      "sourceType": "official",
+      "title": "Movable Typeにおける複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN87281170/",
+      "publishedAt": "2026-12-22T09:00:00.000Z",
+      "summary": "JVN#87281170 Movable Typeにおける複数の脆弱性 緊急 シックス・アパート株式会社が提供するMovable Typeには、複数の脆弱性が存在します。 なお、Movable Type クラウド版と、すでにサポートが終了しているMovable Type 5.1以降のすべてのバージョンも本脆弱性の影響を受けます。 Movable Type 9.3.2およびそれ以前（9.3.x系、Advancedを含む） 9.0.12およびそれ以前（9.0.x系、Advancedを含む） 8.8.8およびそれ以前（8.8.x系、Advancedを含む） Movable Type Premium 9.3.2およびそれ以前（9.3.x系、Advanced Editionを含む） 9.0.12およびそれ以前（9.0.x系、Advanced Editionを含む） 2.20およびそれ以前（MT8系、Advanced Editionを含む） シックス・アパート株式会社が提供するMovable Typeには、次の複数の脆弱性が存在します。 開発者によると、CVE-2026-144980を悪用した攻撃が既に確認されているとのことです。 コードインジェクション（ CWE-94 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 9.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H 基本値 9.8 CVE-2026-139968 セキュリティ関連の処理に対するレスポンスの違いに起因する情報漏えい（ CWE-203 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N 基本値 8.7 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N 基本値 7.5 CVE-2026-144980 出力に対する不適切なエンコード処理もしくはエスケープ処理（ CWE-116 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N 基本値 6.9 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N 基本値 5.3 CVE-2026-150519 SQLインジェクション（ CWE-89 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 6.9 CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L 基本値 7.3 CVE-2026-154040 想定される影響は各脆弱性により異なりますが、認証されていない遠隔の攻撃者によって、次のような影響を受ける可能性があります。 認証無しで任意のPerlコードが実行される（CVE-2026-139968） 機微な情報が取得される（CVE-2026-144980） パスワード再設定メールの内容が改ざんされる（CVE-2026-150519） 認証無しで任意のSQLが実行される（CVE-2026-154040） アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 本脆弱性を修正した次のバージョンがリリースされています。 Movable Type 9"
+    },
+    {
+      "id": "s-6897a54dd1",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+      "publishedAt": "2026-12-22T08:51:20.000Z",
+      "summary": "OpenWrt released version 25.12.7 this week to fix a critical flaw that lets anyone able to reach a router's web interface run commands as root without logging in, the project said. The flaw is in uhttpd, the web server enabled by default alongside LuCI, the browser interface for managing OpenWrt routers. The default firewall blocks access to the web server from the internet, so with standard"
+    },
+    {
+      "id": "s-caa94f2c2d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Movable Type」に悪用確認済みの脆弱性 - 今月2度目",
+      "url": "https://www.security-next.com/194555",
+      "publishedAt": "2026-12-22T08:49:04.000Z",
+      "summary": "「Movable Type」に悪用確認済みの脆弱性 - 今月2度目 シックス・アパートが提供するコンテンツマネジメントシステム「Movable Type」に複数の深刻な脆弱性が明らかとなった。すでに一部脆弱性で悪用が確認されている。 同社は2026年12月22日、セキュリティアップデートを公開し、4件の脆弱性に対処した。「Movable Type Premium」も影響を受ける。同月1日にも悪用が確認された脆弱性へ対応したばかりだが、あらためて更新が必要となる。 外部のプログラムなどがデータを取得する際に利用する「Data API」において、情報漏洩が生じる脆弱性「CVE-2026-144980」は、悪用が確認されており注意が必要。一覧情報の取得処理に不備があり、認証なしに機微な情報を取得されるおそれがあるという。 コンテンツなどを一覧表示する処理にコードインジェクションの脆弱性「CVE-2026-139968」が存在。認証なしにリモートから任意の「Perlコード」を実行されるおそれがある。 脆弱性情報のポータルサイトである「JVN」では、共通脆弱性評価システム「CVSSv4.0」のベーススコアについて、前者を「8.7」、後者を「9.3」と評価。「同v3.0」ではそれぞれ「7.5」「9.8」としている。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-cd6595756a",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "マルウェアに「核兵器の作り方を教えて」　AIによるコード解析を止めさせる新手口「GuardBreaker」",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news060.html",
+      "publishedAt": "2026-12-22T08:30:00.000Z",
+      "summary": "ESETは、マルウェアのコメントにLLMの安全機構を作動させる文言を仕込み、AIによる解析を止めさせる手口を報告した。ウクライナを狙った攻撃で使われていたという。"
+    },
+    {
+      "id": "s-bc872b7ed5",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies",
+      "url": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html",
+      "publishedAt": "2026-12-22T07:33:08.000Z",
+      "summary": "The U.S. Department of Justice (DoJ) on Monday unsealed an indictment revealing the identities of two members of the notorious ShinyHunters hacking and extortion group. The indictment, originally returned in December 2025, has charged Adel Zohair El Mainy (aka Yuro and YuroSH), 23, of Bolbec, France, and Rafael Lenoir (aka Hollow, Clown Piece, and Trihash), 27, of Valdalliere, France, with two"
+    },
+    {
+      "id": "s-f542c57506",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "注意喚起: Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起  (公開)",
+      "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+      "publishedAt": "2026-12-22T06:58:00.000Z",
+      "summary": "JPCERT-AT-2026-0042 JPCERT/CC 2026-12-22 I. 概要 シックス・アパート株式会社は2026年12月22日、Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する情報を公表しました。これらの脆弱性が悪用された場合、任意のPerlコードが実行されたり、機微な情報が取得される可能性があります。 シックス・アパート株式会社 [重要] Movable Type 9.3.3 / 9.0.13 / 8.8.9、Movable Type Premium 9.3.3 / 9.0.13 / 2.21 の提供を開始（セキュリティアップデート） https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html シックス・アパート株式会社によると、CVE-2026-144980を悪用した攻撃を観測しているとのことです。影響を受けるMovable Typeを使用している場合、シックス・アパート株式会社が公開している情報を確認し、速やかに対策を適用することを推奨します。 II. 対象 本脆弱性の対象となる製品およびバージョンは次のとおりです。詳細は、開発者が提供する最新の情報を確認してください。 Movable Type ソフトウェア版 - Movable Type 9.3.2およびそれ以前（9.3.x系、Advancedを含む） - Movable Type 9.0.12およびそれ以 … III. 対策 シックス・アパート株式会社は本脆弱性を修正したバージョンへのアップデートを推奨しています。詳細は、シックス・アパート株式会社が提供する最新の情報を確認してください。 IV. 緩和策 本脆弱性への早期対策実施が難しい場合、脆弱性を悪用する攻撃の影響を軽減するため、次の緩和策が公開されています。詳細は、シックス・アパート株式会社が提供する情報を確認してください。 - Data APIを無効化する - mt.cgi、mt-data-api.cgiのアクセス制限 なお、Data APIを管理画面の設定から無効化した場合でも認証されたシステム管理者はData APIにアクセスできるため、速やかに修正済みバージョンにアップデートすることを推奨します。 シックス・アパート株式会社 Movable Type セキュリティ対策ガイド - 9. Data API の設定 https://www.movabletype.jp/guide/movable-type-security-guide.html#data-api V. 侵害調査 シックス・アパート株式会社は本脆弱性の侵害調査方法を公開しています。詳細は、シックス・アパート株式会社が提供する情報を確認してください。 VI. 参考情報 Japan Vulnerability Notes JVN#87281170 Movable Typeにおける複数の脆弱性 https://jvn.jp/jp/JVN87281170/ 今回の件につきまして提供いただける情報がございましたら、JPCERT/CCまでご連絡ください。 一般社団法人JPCERTコーディネーションセンター（JPCERT/CC） サイバーセキュリティコーディネーショングループ Email：ew-info@jpcert.or.jp Topへ"
+    },
+    {
+      "id": "s-95d00e6606",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "1.1.1.1 Leaves Belgium: What About Your IoT Devices?, (Tue, Dec 22nd)",
+      "url": "https://isc.sans.edu/diary/rss/33648",
+      "publishedAt": "2026-12-22T06:48:16.000Z",
+      "summary": "Being based in Belgium, I&&#x23;x26;&#x23;39;m directly affected by the latest \"belgian joke\": Merely blocking a critical internet resource. From January 9, 2027, Cloudflare&#x27s public resolver (1.1.1.1) will stop giving valid answers to Belgian IP addresses[ 1 ]. The cutoff was first announced for January 2, then postponed by one week to give users (and sysadmins) more time to prepare, due to t"
+    },
+    {
+      "id": "s-56f90beb23",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "skills .sh の人気上位を偽スキルが占めた LeaderboardCoup についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/152809",
+      "publishedAt": "2026-12-22T06:28:09.000Z",
+      "summary": "2026年12月21日、Vercelは同社が運営するAIエージェント用スキルのディレクトリ skills.sh で、人気スキルと同名の悪意あるスキルがランキングの上位に載っていたと公表しました。偽スキルは Windows 向けの情報窃取型マルウェアを配るためのもので、ここでは関連する情報をまとめます。 LeaderboardCoupとは何か LeaderboardCoupはJFrogによる名称で、skills.sh のランキング上位に偽のスキルを並べ、Windows向けの情報窃取型マルウェアを配る攻撃活動を指す。スキルはエージェントに作業の手順を与える SKILL.md と同梱スクリプトなどで構成され、skills CLI で導入する。skills.sh の順位はこの CLI が集める匿名のテレメトリのインストール数に基づき、Hot は直近1時間と前日同時刻の比較で並ぶ(出典: 4, 5)"
+    },
+    {
+      "id": "s-8f97c37acd",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "【速報】マイナポータルに不正アクセス、外部通信遮断も影響範囲は調査中",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news082.html",
+      "publishedAt": "2026-12-22T04:32:00.000Z",
+      "summary": "デジタル庁は12月22日の会見で、マイナポータル関連の電子申請システムに対する不正アクセスを19日に検知し、外部通信を遮断したと発表した。現在も予防的措置としてシステムを停止しているが、情報漏えいの有無や復旧時期は調査中で見通しが立っていない。"
+    },
+    {
+      "id": "s-88e49be047",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: WordPress用プラグインYoast SEO Freeにおける権限チェック欠如の脆弱性",
+      "url": "https://jvn.jp/jp/JVN76673568/",
+      "publishedAt": "2026-12-22T03:00:00.000Z",
+      "summary": "JVN#76673568 WordPress用プラグインYoast SEO Freeにおける権限チェック欠如の脆弱性 Yoast BVが提供するWordPress用プラグインYoast SEO Freeには、権限チェック欠如の脆弱性が存在します。 Yoast SEO Free 28.9より前のバージョン Yoast BVが提供するWordPress用プラグインYoast SEO Freeには、次の脆弱性が存在します。 権限チェックの欠如（ CWE-862 ） CVE-2026-120413 プライベートポストや、ページ、カスタムポストタイプアイテムのURLを知っているまたは推測できる、遠隔の認証されていないユーザによって、タイトルや著者、公表日、コンテンツの抜粋を読み取られる可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 ベンダ リンク Yoast BV この情報は、情報セキュリティ早期警戒パートナーシップに基づき下記の方がIPAに報告しました。 報告者：野口 由伎 氏 本製品の開発者は、上記の方から報告を受けるより前に他の方から報告を受け、対応を進めました。 JPCERT/CCは開発者との調整を行い、JVN公表に至りました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-faf1780da4",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "publishedAt": "2026-12-22T02:39:40.000Z",
+      "summary": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting"
+    },
+    {
+      "id": "s-79762556ce",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "システム管理ツール「Webmin」に認証回避の脆弱性",
+      "url": "https://www.security-next.com/194534",
+      "publishedAt": "2026-12-22T02:13:21.000Z",
+      "summary": "システム管理ツール「Webmin」に認証回避の脆弱性 ウェブベースのシステム管理ツール「Webmin」に深刻な脆弱性が明らかとなった。一定条件のもと、認証なしにリモートからroot権限を取得されるおそれがあるという。 CVE番号を割り当てたVulnCheckは、2026年12月21日に脆弱性「CVE-2026-156569」の詳細を公開したもの。「同2.680」および以前のバージョンが影響を受ける。 内蔵ウェブサーバ「MiniServ」において、認証機能を提供する「PAM（Pluggable Authentication Modules）」を用いた対話型認証処理に不備があった。 特定の認証設定が有効になっている場合、細工したリクエストを通じて認証に失敗しても成功として処理させることが可能。認証情報を必要とすることなく、root権限でOSのコマンドを実行できる。 共通脆弱性評価システム「CVSSv3.1」においてベーススコアは「9.8」、「CVSSv4.0」では「9.3」と評価されている。重要度は4段階中もっとも高い「クリティカル（Critical）」。 開発チームは、ソースコード上で脆弱性への対処を進めている。「同2.690」において修正が盛り込まれる見込み。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-220c86c7d8",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "ヤマハ製の無線LANアクセスポイント7モデルに脆弱性",
+      "url": "https://www.security-next.com/194515",
+      "publishedAt": "2026-12-22T02:07:28.000Z",
+      "summary": "ヤマハ製の無線LANアクセスポイント7モデルに脆弱性 ヤマハ製の無線LANアクセスポイントに複数の脆弱性が判明した。管理画面において不正な操作が行われたり、任意のコードを実行されるおそれがある。 同社は2026年12月17日、隣接ネットワークから攻撃が可能となる4件の脆弱性について明らかにしたもの。脆弱性によって影響を受ける製品は異なるが、サポートが終了している製品も含め、7製品が影響を受ける。 OSコマンドインジェクションの「CVE-2026-134913」は、事前のログインを必要とする脆弱性で、いずれの製品も影響を受ける。 また「WLX413」「WLX212」「WLX313」「WLX202」の4製品には、ウェブ管理画面の認証を回避できる脆弱性「CVE-2026-142779」が判明した。管理画面へアクセスできる場合に設定を変更したり、サービス拒否を引き起こすことが可能。あわせてスタックベースのバッファオーバーフローの脆弱性「CVE-2026-141259」が明らかとなっている。 さらにサポートが終了している「WLX202」では、管理画面にログインした利用者が非公開のデバッグ機能を有効化できる脆弱性「CVE-2026-149754」も判明。任意のOSコマンドを実行されたり、設定を変更される可能性がある。 （Security NEXT - 2026/12/22 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-b680176d99",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "三井住友信託銀行の「三井住友信託ライフガイド」への不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/110631",
+      "publishedAt": "2026-12-22T02:06:31.000Z",
+      "summary": "2026年12月21日、三井住友信託銀行は確定拠出年金(DC)と積立貯蓄等の顧客向けに提供している「三井住友信託ライフガイド」が第三者による不正アクセスを受け、顧客情報の一部が外部に漏えいした可能性があると公表しました。ここでは関連する情報をまとめます。 ライフガイドへの不正アクセス 三井住友信託ライフガイドはDCの資産残高や運用商品情報等の案内、積立貯蓄等の申込みのためにインターネットで提供されているサービス(出典: 1, 3, 4)。同行は12月21日、ライフガイドと関連システムの一部が第三者による不正アクセスを受けたと公表(出典: 1, 2)。公表時点で原因は調査中 *1 。 現時点で不正アクセスによるDC等資産への被害や情報の不正利用等は確認されていない(出典: 1)。経緯は次のとおり。 12月18日、ライフガイドへの第三者による不正アクセスを検知。ライフガイドを外部ネットワークと"
+    },
+    {
+      "id": "s-012d6d54eb",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
+      "url": "https://isc.sans.edu/diary/rss/33646",
+      "publishedAt": "2026-12-22T02:00:02.000Z",
+      "summary": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License."
+    },
+    {
+      "id": "s-6be1fe2d71",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「説明できないAIは使えない」　クラウドストライク、2027年のサイバーセキュリティ業界予測を発表",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news045.html",
+      "publishedAt": "2026-12-22T02:00:00.000Z",
+      "summary": "クラウドストライクは、2027年のサイバーセキュリティ業界予測を発表した。特にAIの領域で、説明可能性や投資効果、サイバー脅威が本格化する見込みだ。従来の防御や監査の考え方を揺さぶられる時代に企業はAIにどこまで任せ、何を管理すべきなのか。"
+    },
+    {
+      "id": "s-c84bde9d5b",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "隠して守る（security through obscurity）時代の終焉 すべてのソフトウェアはオープンソースであるべき",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57127.html",
+      "publishedAt": "2026-12-21T23:15:02.000Z",
+      "summary": "143 views 人は変化を好まない。人の集まりである組織は、その二乗で変化を嫌う。使用期限をとうに過ぎたものでも、昔からそうしてきたからという理由で使い続け、ついには壊滅的に破綻する。 2026 年の今、我々が置かれているのは、まさにそういう状況のようだ。Mythos が誰の手にも負えないほど多くのソフトウェアの欠陥を見つけ、Artex がそれを狙うことを簡単にしてしまった。 我々は防御の規模を広げようとしてきたが、うまくいっていない。今まで以上にうまくやり、さらに努力しても、到達できる範囲には限りがある。その限界の先で求められるのは、個々の防御策の改善ではもはやなく、セキュリティの根本的見直しだ。 まず手始めに、一番の弱点であるクローズドソースのソフトウェアを見てみよう。無数にあるエクスプロイトの組み合わせをベンダーは残らず先回りして潰してくれる。そんなうまい話があるはずはなく、案の定我々は痛い目を見ることになった。ベンダーがパッチを出すころには、すでに悪用されている。ソースコードを持つのはベンダーだけなので、パッチを当てられるのもベンダーだけだ。 正気を疑われそうだが、クローズドソースのソフトウェアをすっかりやめたらどうだろうか。 だからといって、Microsoft や Oracle が突然倒産するわけではない。大企業はどこも、トラブルのときに電話一本で呼べるサポート先と、いざというときに法的責任を問える相手を手放せないからだ。その対価は今と同じ料金で払い続けるが、買うものは変わる。これまでは、潜在的なセキュリティ上の脅威ごと封をされた箱を買っていた。これからは、ソースコードを公開したうえで、安定稼働とセキュリティを一緒に守るパートナーシップを買うことになる。 《The Register誌特約記事》 関連記事 教えて杉浦さん ～ 日本ハッカー協会 杉浦隆幸に聞く 1,000万件級漏えいが止まらない理由 2026.12.17 Thu 8:15 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-fc69c59599",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "53時間にわたりカード情報が外部送信された恐れ　SHIRO、スマホ利用者に注意喚起",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news042.html",
+      "publishedAt": "2026-12-21T23:15:00.000Z",
+      "summary": "オンラインストアで買い物を完了していなければ、入力したカード情報は安全だと思っていないだろうか。化粧品ブランド「SHIRO」のオンラインストアで、外部サービスのプログラムが改ざんされ、カード番号全桁やセキュリティコードが外部送信された恐れがある。購入未完了の利用者も対象になり得る今回の事案。どの操作が情報流出につながったのか。"
+    },
+    {
+      "id": "s-f710042d0f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "日本企業の「VPNの呪縛」とは？ HENNGE Mesh Network、PM 安齋 早央里に聞く",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57126.html",
+      "publishedAt": "2026-12-21T23:10:03.000Z",
+      "summary": "292 views 今回の取材に先立って HENNGE株式会社から取材進行の要点をまとめた資料を受け取った。 「呪縛」 企業取材のやりとりで記者が生まれて初めて目にする文字がそこに書かれていた。 え？ 新サービス「 HENNGE Mesh Network 」の開発経緯を説明するくだりに記された「日本の企業を VPN の “呪縛” から救い出す」という文言に記者の目は釘付けになる。 それに先立つこと約半年前。2026 年 4 月 16 日に開かれた HENNGE の年次大型イベント「 HENNGE Unveiled 2026 」を取材した際、今回の取材対象である 安齋氏は、「ネットワークはもっと自由になれる」というメッセージをこめた講演を行い、その際に「ネットワークの不自由の元凶」こそが VPN なのだとソフトな口調で語っていた 。「元凶」の次に来たのが、この「呪縛」である。 確かにサイバー攻撃の経路という文脈で、VPN に関しては近年いろいろ言われてはいる。しかしそれらはいずれも、パスワードを初期設定のままで利用したり、パッチ未適用などのいわば運用面の問題の指摘が多い。セキュリティ企業が既存のセキュリティ技術を名指しして、このように（言葉を選ばずに言えば）糾弾するのは非常に珍しい。 それ以来、一度、この安齋氏に話を聞いてみたいと思うようになった。 その取材が今秋ようやく実現した。10 月 1 日から提供を開始した HENNGE Mesh Network について、HENNGE株式会社 Product Planning & Research Division, Product Management 1 Section の安齋 早央里（あんざい さおり、写真）氏に話を聞いた。メッセージは強いが実際に会うと実にはんなりとした、やわらかな佇まいの人物だったことをここに記しておく。 HENNGE株式会社 Product Planning & Research Division, Product Management 1 Section 安齋 早央里 氏 （撮影：宮川舞子） ● SIer 時代に見た情報システム部門の疲弊 安齋氏が所属する Product Planning & Research Division は、市場や既存顧客が求める製品を探し出し、日本企業に合う形に仕上げて届け、提供後の製品のアップデートを行う部署である。市場のニーズを探すディスカバリー（顧客の課題を探り当てる活動を指すプロダクトマネジメントの用語）の第一歩は、ユーザーインタビューを手がける会社を通じたヒアリングやアンケートだ。 安齋氏は新型コロナウイルス禍の 2020 年に HENNGE に入社。それまでは国内の SIer でインフラエンジニアとして約 7 年働き、主にオンプレミスからクラウドへの移行案件の要件定義から本番展開まで担当してきた。 SIer 時代、安齋氏は日本企業の情報システム部門が抱える構造的な課題を目にしてきた。システムの安定稼働を支える日々の業務がある一方で、モダン化や DX も求められる。限られた人員と時間の中で、構築や運用を社外の SIer に委ねることは合理的な選択だが、その結果、自社のシステムの全容を把握することが難しくなる。「自分たちの管理するシステムなのに、手から離れていく感覚があったと思います（安齋氏）」 この経験は HENNGE Mesh Network にも生きている。特にネットワークは外部企業に構築を依頼するケースが多いうえ、従来のネットワーク"
+    },
+    {
+      "id": "s-93edb41844",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「NemesIIS」を悪用した攻撃、トレンドマイクロ 法人向けパートナーポータル登録者情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57125.html",
+      "publishedAt": "2026-12-21T23:05:21.000Z",
+      "summary": "321 views トレンドマイクロ株式会社は12月15日、法人向けパートナーポータル登録者情報の漏えいについて発表した。 これは同社に対しMicrosoft IISの脆弱性「NemesIIS」を悪用した攻撃があり、法人向けパートナーポータル登録者情報の一部が漏えいしたというもの。 同脆弱性は12月8日に公表された直後から世界規模で攻撃が始まったが、同社では、公表された攻撃手法の影響を受ける可能性のある5万台を超える資産をグループ全体で特定し、防御策を講じるとともに、攻撃の試みを早い段階で検知し封じ込めを行っていたが、影響を受けたIISサーバのうち1台から情報が漏えいし、パートナーポータルへ登録のあった一部パートナーに影響が及んだという。 漏えいしたのは、同社パートナーポータルに登録のあった氏名（姓・名）、会社名、メールアドレス、ユーザー名、パートナーポータルのログイン用パスワードを含む情報。 同社では対象者に個別に連絡を行っている。 同社では、影響を受けたパスワードをすべてリセットしており、現時点で漏えいした情報を使った不正ログインは確認されていないとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【重要】法人向けパートナーポータル登録者情報の漏洩に関するお知らせ 関連記事 .NET Framework脆弱性「NemesIIS」の国内被害確認、MSはIISの別件にも定例外パッチを公開 2026.12.14 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-8253a5fb52",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "東建コーポレーションにランサムウェア攻撃、決算発表を延期",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57124.html",
+      "publishedAt": "2026-12-21T23:05:19.000Z",
+      "summary": "948 views 東証プライム上場企業の東建コーポレーション株式会社は12月10日、同社へのサイバー攻撃による決算発表の延期について発表した。 同社では10月27日未明に、社内ネットワークと基幹システムに外部の第三者から不正アクセス（ランサムウェア攻撃）があり、社内PC端末、アカウント管理インフラ、仮想化環境、基幹データベース等が暗号化され、稼働停止に至るとともに、会計・営業・契約・請求等の主要業務システム全般が一時停止していた。なお、バックアップデータについても、一部破壊等の被害を受けている。 同社では、顧客および関係者の個人情報の一部（氏名、住所、電話番号、生年月日）が外部流出した形跡を確認している。 同社では本件被害により、決算数値の集計、検証の基礎となる基幹・会計システムが直接的な障害を受けたことで、データの復元作業および手作業等による代替手続での数値集計・検証に多大な時間を要しており、決算作業および会計監査人による期中レビュー手続を当初の予定期間内に完了させることが困難となり、第51期（2027 年4月期）第2四半期の決算発表を延期せざるを得ない状況となったとのこと。 同社によると、当事業年度で調査会社に対する調査費用、業務システム改修費用等の損失が発生する見込みだが、現時点では被害の全容と復旧費用等を精査中で、その影響額を合理的に算定することが困難な状況という。 同社では現在、外部専門機関（フォレンジック調査会社等）と会計監査人の協力を得て、システムの安全な復旧と代替手続による決算確定作業を進めており、半期報告書の提出期限の延長申請についても準備を進めているとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社に対するサイバー攻撃による決算発表の延期に関するお知らせ 当社システムへのサイバー攻撃に関するお知らせ 当社システムへのサイバー攻撃に関するお知らせ 関連記事 東建コーポレーショングループへの不正アクセスで最大657,096件、約20年分の個人情報が流出 2020.11.19 Thu 8:00 VPN脆弱性とフィッシング等で取得された認証情報悪用 ～ 武蔵野大学へのランサムウェア攻撃 2026.12.15 Tue 8:05 リモートディテーリング事業等を行うエンタッチにランサムウェア攻撃 2026.10.30 Fri 8:05 日刊スポーツ新聞制作システムに障害 ランサムウェア被害の疑い 2026.12.10 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-50e11aa4bb",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "JETRO「お客様情報の登録・確認・変更ページ」不正アクセス、16,215人分の個人情報を不正閲覧した形跡",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57123.html",
+      "publishedAt": "2026-12-21T23:05:17.000Z",
+      "summary": "223 views 独立行政法人日本貿易振興機構（JETRO）は12月10日、「お客様情報の登録・確認・変更ページ」への不正アクセスについて発表した。 これは11月15日に、「お客様情報の登録・確認・変更ページ」に第三者から不正アクセスがあり、個人情報が不正に閲覧された形跡を確認したというもの。 不正に閲覧されたのは、16,215人分の氏名、メールアドレス、会社名、会社住所、支店名、所属・役職、会社電話番号、携帯電話番号を含む個人情報。 JETROでは対象者に、個別にメール等で連絡を行う。 JETROでは不審なアクセスを検知して以降、同ページの利用を停止しており、セキュリティ専門家と連携して原因の調査と再発防止策の実施および再開に向けた安全性の確認を進めている。 JETROでは安全性が確認されるまでサービスの停止を継続し、必要な再発防止策を講じた上でサービスの再開を判断するとのこと。 《ScanNetSecurity》 一次情報または関連リンク お客様情報の登録・確認・変更ページへの不正アクセスによる個人情報漏えいについて 関連記事 JETROが利用する国際ビジネスマッチングサイトに不正アクセス 2026.11.6 Fri 8:05 ゴルフダイジェスト・オンラインにリスト型攻撃、1,001件のアカウント情報閲覧 2026.12.7 Mon 8:05 保険代理店に提供システム「FWD navi」に不正アクセス、最大9,000件の契約情報が閲覧可能な状態に 2026.11.24 Tue 8:05 高速道路情報サイト「ドラとら」に不正アクセス、登録情報が閲覧された可能性 2026.11.4 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-8e8ca67766",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "カカクコムの開発・検証環境に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57122.html",
+      "publishedAt": "2026-12-21T23:05:13.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-f78f7781ee",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "アフィリエイトサービス「afb」に不正アクセス、トラッキングや成果計測等の主要機能への影響は確認されず",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57121.html",
+      "publishedAt": "2026-12-21T23:05:08.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-9270f27c9b",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "新潟県運営の婚活マッチングシステム「ハートマッチにいがた」に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57120.html",
+      "publishedAt": "2026-12-21T23:05:05.000Z",
+      "summary": ""
+    },
+    {
+      "id": "s-1d79b4c441",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "ジョブ失敗を「30秒」で修正　1Password、サイバー攻撃被害の詳細な技術分析を公開",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news039.html",
+      "publishedAt": "2026-12-21T22:45:00.000Z",
+      "summary": "パスワード管理サービスの1Passwordは、2026年11月に発生したセキュリティ侵害について、詳細な技術分析を公開した。偽の採用面接を起点にGitHub経由で本番環境へ不正コードが展開され一部情報が流出したが、保管庫データや暗号鍵は瀬戸際で防いだとされている。秒単位で進行する攻撃の流れを追う。"
+    },
+    {
+      "id": "s-8f5385494b",
+      "source": "IPA 重要なセキュリティ情報",
+      "sourceType": "official",
+      "title": "「Movable Type」における複数の脆弱性について（JVN#87281170）",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
+      "publishedAt": "2026-12-21T15:00:00.000Z",
+      "summary": ""
+    }
+  ]
+}

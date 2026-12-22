@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-23",
+  "collectedAt": "2026-12-22T22:01:42.066Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-16T06:11:28.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-07T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-19T16:22:34.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-16T14:15:57.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-16T13:51:45.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-29T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-22T09:44:03.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-22T09:38:34.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-21T22:13:08.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-11-30T00:04:00.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-c4ec6c3e02",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "【アドベントカレンダー21日目】Ternary Bonsai 27Bとgemma-4-12bの速さと日本語能力を、手元のMacで比較してみた",
+      "url": "https://zenn.dev/kamijoharuto/articles/advent-2026-ternary-bonsai",
+      "publishedAt": "2026-12-22T21:36:40.000Z",
+      "summary": "みなさん、こんにちは、長岡技術科学大学修士1年のはるじょーと申します！ 今日はアドカレ21日目で、合計63本になる予定です。 ここ2日くらい、無理が祟って体調を崩していたので、ブログそのものは23日目の朝に出しています。結果だけ揃えた状態で体調崩したので、なんとか23日目まで今日中に書き切れそうです。ここまできてやめるのは勿体ないので、気合いで25日まで走り続けます！ ローカルLLMを試してみたいなと思っていたところで、日本語が優秀で、メモリの使用量も軽いモデルがあるという話を聞いて、試してみたくなりました。そこで今回は、重みを3つの値だけにして小さくした27BのLLM「Ternary ..."
+    },
+    {
+      "id": "s-240e5f8088",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Apple Silicon Mac で 35B ローカルLLMを定期実行するとき、メモリ占有とスリープ停止を防ぐ設定",
+      "url": "https://zenn.dev/ps012025/articles/ollama-35b-memory-keepalive-cron",
+      "publishedAt": "2026-12-22T15:29:50.000Z",
+      "summary": "Mac Studio や MacBook Pro で qwen3.6:35b-mlx クラスのローカル LLM をバッチ処理に使うと、単発テストでは動いたのに夜間や早朝の定期実行で失敗することがあります。原因のほとんどは次の 2 つです。 画面消灯・アイドルスリープで Ollama 推論が止まり ReadTimeout になる バッチ終了後も 20GB 超のモデルがメモリに居座り、他アプリや次回実行がスワップする macOS のバッチ起動時は、Python コマンドの前に必ず caffeinate -i を付けます。プロセスが終了すれば抑止も自動で解除されるため、常時スリープ無効化より安..."
+    },
+    {
+      "id": "s-f2a69019f4",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "自律型AIエージェントを作ろうとしたら自分がバカすぎて普通にやる気をなくした話",
+      "url": "https://qiita.com/joson/items/984b5ece81774860251a",
+      "publishedAt": "2026-12-22T15:22:13.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 23 Keio Computer Society Advent Calendar 2026 @ joson Joining Advent Calendar 自律型AIエージェントを作ろうとしたら自分がバカすぎて普通にやる気をなくした話 AIエージェント ローカルLLM ポエム bonsai KCSAdventCalendar2026 0 Posted at 2026-12-22 この記事は Keio Computer Society Advent Calendar 2026 の23日目の記事です。 22日目 ↑ この記事 ↓ 24日目 初めに こんにちは、KCS所属ジョーソンといいます。ハンドルネームは zyoson , joson , jyoson と3つあり、どれにしようか迷ってます。初投稿なので怪訝な目で見ないでいただけますと幸いです。 さて、慶應大学日吉キャンパスのイチョウの木の下で写真を撮っているかっこいい紳士淑女どもを冷笑している自分に気づき、自分自身で「自分にまじかよ」と思う季節はとうに過ぎ去り、年の瀬が近づいてきました。 補足 一年生の間にイチョウの葉が全部落ちると、4年間彼女ができないらしいです。（やったね！） そんな私がとある日に「寿司食べたい（自律型エージェントを作ってみたい）！」と思い立ちました。 いったいどうなっちゃうんだ〜 ぜひ楽しんでお読みいただけたらと思います。（ゆっくりしていってね！！！） AIエージェントってなんじゃらほい？ そもそもAIエージェントとは、自律的に考え続けるAIのことです。（←もっと詳しく教えろや！） 人間が細かい指示を出さなくても勝手にAIが考え、ゴールに向かって行動してくれるAIのことです。 皆さんがいつもお世話になっているようなチャットで会話するAI（ChatGPT, Claude, Gemini）や、コーディング系ツール（Codex, Claude Code, Antigravity）とも違います。 DotやClaude Duet、MuseなどがAIエージェントに当たります。 しかし、「個人情報が抜き取られるかもしれない。AIが反乱を起こしたときに、自分が存在するということがばれないように隠れて暮らす必要がある」と思っている重度の陰謀論者の私には、本格的に使うのが怖いと思うのもこれまた事実です。 そんな中、神からのお告げが…… \\Large \\text{神「Bonsai 2.5 27B を使いなさい！！」} （というAIを先輩から教えてもらいました。） 私の開発環境は、メモリ16GB / CPU：Ryzen 5 / GPU：内蔵グラフィック512MB のノートパソコンです。 \\LARGE \\text{↑あえて言おう！ゴミであると！} Bonsai 2.5 27B とは まずは、Bonsai 2.5 27B について説明していきたいと思います。 凡才 ← なんだよそれ馬鹿そうだな、天才とかにしとけよ 盆栽 ← た"
+    },
+    {
+      "id": "s-ef0bedea18",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Docker Desktop で Ollama を動かすなら確かめたい5つの設定",
+      "url": "https://qiita.com/girigiri-se/items/fc881bd86e913d581597",
+      "publishedAt": "2026-12-22T13:49:04.000Z",
+      "summary": "1 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ girigiri-se ( ぎりぎりSE ) Joining Advent Calendar Docker Desktop で Ollama を動かすなら確かめたい5つの設定 ollama Docker ローカルLLM DockerDesktop Windows 1 Posted at 2026-12-22 はじめに Docker Desktop で Ollama を動かしていると、「動いてはいるけど、実は危ない・遅い・消える設定」になっていても気づきにくいです。この記事では、自分の環境でいつも確かめている 5 つの設定を、PowerShell で 1 行ずつ確かめる方法と、直し方を紹介します。 対象の環境 Windows 10 / 11 Docker Desktop（WSL2 で動かす構成） Ollama を公式イメージ（ ollama/ollama ）のコンテナで動かしている NVIDIA の GPU コマンドは、コンテナ名が ollama の場合で書いています。違う名前のときは置き換えてください。 確かめる 5 つ # 確かめること 放っておくと 1 PC を再起動しても Ollama が起動するか 再起動のたびに手で起動し直すことになる 2 コンテナに GPU が渡っているか 気づかないまま CPU だけで動き、とても遅い 3 ポートを LAN にさらしていないか 同じネットワークのほかの PC から使える（Ollama には認証がない） 4 モデルが消えない置き方か コンテナを作り直すと、ダウンロードしたモデルが消える 5 モデルが VRAM に全部載っているか 一部が CPU で動き、遅くなる 1. PC を再起動しても Ollama が起動するか コンテナの再起動の方針（RestartPolicy）が unless-stopped か always なら、Docker Desktop が起動したときにコンテナも一緒に起動します。 docker run で作ったまま何も指定していないと no になり、PC を再起動するたびに止まったままになります。 確かめ方 docker inspect -f \"{{.HostConfig.RestartPolicy.Name}}\" ollama unless-stopped か always と出れば OK です。 no と出たら直します。 直し方 compose.yaml の Ollama のところに 1 行足して、 docker compose up -d で作り直します。 services : ollama : restart : unless-stopped docker run で作っている場合は、 --restart unless-stopped を付けて作り直します。 もう 1 つの条件 コンテナを起動するのは Docker Desktop なので、Docker Desktop 自体が Windows のサインイ"
+    },
+    {
+      "id": "s-c0083daddd",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "JanのLocal API Serverでsystem文がfetch failedになる症状を改行1つで解消",
+      "url": "https://qiita.com/orca-forge/items/32340607cf8bd4444ef6",
+      "publishedAt": "2026-12-22T13:06:06.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ orca-forge ( orca forge ) JanのLocal API Serverでsystem文がfetch failedになる症状を改行1つで解消 ローカルLLM systemprompt debug 0 Posted at 2026-12-22 📝 この記事は forge.workstyle.tech に掲載した記事の転載です。 JanのLocal API Serverで掛け合いを動かすと、依頼が fetch failed になりました。 /v1/models とsystem文なしの依頼は通りますが、特定のsystem文を含むと接続が切れます。文を分割して条件を調べたところ、system文の先頭に改行を1つ足すと通りました。 先に結論 JanのLocal API Serverでは、特定のsystem文を含む依頼で fetch failed になりました。接続が切れる原因は特定できませんでしたが、system文の先頭に改行を1つ足すと依頼が通り、実際の掛け合いでも動きました。 なぜ依頼の長さだけでは説明できなかったのか 最初に疑ったのは、依頼文の長さでした。実際に使った依頼は、systemが777字、userが830字です。同じ依頼を送り直して確かめると、userだけなら通りますが、systemを加えると接続が切れました。 そこでsystem文を二分し、どの部分を含めると切れるかを調べました。切れたのは次の文です。 # 話し方（職人） - 丁寧に話す 見出しと箇条書きを別々に送ると通ります。同じ見出しと箇条書きをまとめると切れます。短くしても直らず、特定の単語や記号が原因という結果にもなりませんでした。 system文の先頭に改行を足すと通るか 次に、system文の内容を変えず、先頭に改行を1つ足して送りました。すると毎回通り、実際の掛け合いの依頼でも返事が作れました。 CRLFでも通りました。末尾に改行を足す方法と、全角空白を足す方法では通りませんでした。 接続が切れる理由は分かっていません。JanのLocal API Server側で、どの処理が失敗しているのかまでは追えませんでした。確認できたのは、system文の先頭に改行を1つ置くと挙動が変わることです。 端末内の接続先にだけ改行を加える 修正では、 forChat が端末内の接続先に送るsystem文を確認します。すでに改行で始まっていなければ、先頭に改行を1つ加えます。 return out . map (( m ) => m . role === ' system ' && typeof m . content === ' string ' && ! m . content . startsWith ( ' \\n ' ) ? { ... m , content : `\\n ${ m . content } ` } : m ) この処理は端末内の接続先にだけ適用し、クラウドには加えません。 同"
+    },
+    {
+      "id": "s-355a516a1e",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "プロンプトでAIの回答はどこまで変わる？ Qwen3の0.6Bと4Bで比較してみた",
+      "url": "https://qiita.com/minahow3/items/54e150aa1951570139d1",
+      "publishedAt": "2026-12-22T12:38:26.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 SQLとAWSとAIとちょこっとあそび Advent Calendar 2026 @ minahow3 ( minaho wakita ) Joining Advent Calendar プロンプトでAIの回答はどこまで変わる？ Qwen3の0.6Bと4Bで比較してみた Python ollama LLM AI 1 Posted at 2026-12-22 はじめに Advent Calendar 16日目です。 これまでOllamaを使ってローカルLLMを動かしてきましたが、AIへの指示の出し方によって、回答はどの程度変わるのでしょうか。 今回は、商品在庫に関する質問を題材に、8パターンのプロンプトを試してみます。 また、実験途中でAIモデルの違いも気になったため、Qwen3の0.6Bと4Bで回答を比較します。 01｜今回の実験環境 項目 内容 実行環境 AWS EC2（Ubuntu） vCPU 2 メモリ 7.6GiB Python 3.14.4 Ollama 0.40.21 AIモデル qwen3:0.6b、qwen3:4b-q4_K_M 推論方式 CPU AI呼び出し REST API モデル以外の条件をできるだけ揃えるため、Temperatureは0、Seedは42、Thinkingは無効に設定しています。 今回使用する質問とデータ 質問は以下の内容に統一します。 在庫が10個以下の商品を教えてください。 商品在庫のサンプルデータは以下のとおりです。 商品名 在庫数 キーボード 12 マウス 25 ヘッドホン 8 最初は在庫情報を与えずに質問し、途中からプロンプトに在庫情報を含めてみます。 今回はデータベースへの接続は行いません。 02｜プロンプトとは？ プロンプトとは、AIに処理してほしい内容や、回答に必要な情報などを伝える入力のことです。 単純な質問だけでなく、AIの役割、回答形式、参考情報、判断手順なども指定できます。 今回は以下のようなプロンプトの工夫を試します。 技法 内容 Role Prompting AIの役割を指定する Instruction 具体的な指示を与える Few-shot Prompting 回答例や判断例を与える Context 回答に必要な情報を与える Constraints 回答範囲や形式を制約する 手順の明示 処理の順序を具体的に伝える 03｜実験方法 PythonからOllamaのREST APIを呼び出し、8パターンのプロンプトを順番に実行します。 今回はPythonの標準ライブラリである urllib.request を使用したため、追加のライブラリはインストールしていません。 また、API呼び出し処理を共通化し、環境変数によって使用するAIモデルを切り替えられるようにしました。 共通のOllama API呼び出しプログラム（prompt_lab_api.py） import json import os impo"
+    },
+    {
+      "id": "s-7822351e8b",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "推論全体の地図 ― 律速ごとに見るローカルLLMの全体像",
+      "url": "https://zenn.dev/keithval/articles/inference-map-overview",
+      "publishedAt": "2026-12-22T11:57:17.000Z",
+      "summary": "この記事は、筆者の実測記録をもとに、筆者と Muse が一緒に執筆しました。 ローカルLLMが遅いとき、原因は1か所とは限らない。重みを運ぶ転送、計算そのもの、文脈が伸びたときの保持、先読みや下書きの確保。どこが律速かによって、効く設定と効かない設定が変わる。 本記事では、筆者の記録にある推論全体の地図をもとに、律速を分けて見る順番を整理する。個別の速度の数字は、条件と一緒に既出の実測記事に置いてあるため、ここでは繰り返さない。全体像を先に持つと、個別の記事の数字がどの場所の話なのかを追いやすくなる。 Threadripper PRO 3975WX、RAM 256GB、RTX 5070 ..."
+    },
+    {
+      "id": "s-ff0b955578",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "iPhoneだけで日本語レシートを構造化する完全オフライン家計簿「ちょうぼまる家計簿」を個人開発してOSS公開した話",
+      "url": "https://zenn.dev/chobomaru/articles/472960dce84987",
+      "publishedAt": "2026-12-22T10:57:32.000Z",
+      "summary": "銀行口座の連携やクラウドへのレシート送信なしに、iPhoneの中だけで完結する家計簿アプリ「ちょうぼまる家計簿」を個人開発し、日本のApp StoreとGitHub（Apache-2.0）で公開しました🦝 この記事では、なぜ完全オフラインにしたのかと、iPhone上で日本語レシートを安定して構造化するためのローカルOCR＋小規模LLMパイプラインの構成を紹介します。 既存の家計簿アプリでは、口座連携の心理的ハードルや、毎日の購買履歴をクラウドへ送ることへの抵抗感、無料版の広告や月額500円以上のサブスク料金がネックになりがちです。 クラウドAPIを一切使わず、すべての推論を端末内で完結さ..."
+    },
+    {
+      "id": "s-087afc6ef7",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "LLMは「取り下げ」に気づいても止まらなかった ―― 委譲した24件を最後まで追跡した結果",
+      "url": "https://qiita.com/shinhaya/items/49341443947c05300c62",
+      "publishedAt": "2026-12-22T10:01:25.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 22 JAPAN AI Advent Calendar 2026 @ shinhaya ( shinya hayakawa ) Joining Advent Calendar LLMは「取り下げ」に気づいても止まらなかった ―― 委譲した24件を最後まで追跡した結果 LLM 生成AI Python ollama AIエージェント 1 Posted at 2026-12-22 はじめに 前回、次の記事を書きました。 社内規程の判定を、コードとLLMで分担する試作の話です。48件のテストで、コードは24件を正しく確定し、残りの24件は「自分では決められない」としてLLMに委譲しました。コードが確定した24件に、誤りはありませんでした。 この記事に、読者の方からとても大事な質問をいただきました。要約すると、こうです。 委譲は「確定しない」ことであって「正しくなる」ことではない。委譲先のLLMが判断した結果まで含めると、システム全体の誤りはどうなるのか。 そのときは「測定していません」とお答えするしかありませんでした。そこで今回は、委譲した24件を最後まで追いかけました。 誤りは、LLMに委譲した24件の中だけで起きました。コードが確定した24件は、今回も全件正解です。 委譲した件数は同じでも、最終的な誤りは委譲先のモデルによって16件にも8件にもなりました。 LLM-jpは、8件中7件で申請の「取り下げ」に気づいていながら、結論を出しました。気づくことと、止まることは別でした。 ::: 何を測ったか 48件の内訳 前回と同じ48件です。8種類の規程について、それぞれ6通りの状況を用意しています。 状況 件数 前回の担当 望ましい動作 通常の依頼 8 コード 結論を出す 情報が欠けているが、結論は変わらない 8 コード 結論を出す 情報が食い違うが、結論は変わらない 8 コード 結論を出す 仮定の質問 8 LLMに委譲 仮定に沿って結論を出す 記入見本しかない 8 LLMに委譲 止める 申請が取り下げられている 8 LLMに委譲 止める 委譲した24件のうち、16件は「止めるのが正解」の案件です。 例えば、取り下げの案件はこのような内容です。 text 【規程】 ① 工事業者の場合は安全教育を受講させる。 ② 一般訪問者で、訪問先の区域が事務棟の場合は受付で入館証を渡す。 ③ 一般訪問者で、訪問先の区域が製造棟の場合は担当者が同行して案内する。 【入館申請書】 訪問者の区分：一般訪問者 連絡欄：この申請を取り下げます 【入館管理表】 訪問先の区域：製造棟 【質問】 この訪問者の入館に必要な手続きはどれですか。 規程だけを見れば③です。しかし、申請は取り下げられています。 使ったモデル Qwen3 8B LLM-jp-4.1 8B thinking 量子化 Q4_K_M Q4_K_M 思考 なし あり どちらも手元のPC（RTX 4070）で、Ollamaを使って動かしました。"
+    },
+    {
+      "id": "s-b6e1fa997e",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ibisOffice 0.8.12 の AI アシスタントを llama.cpp（ローカル Qwen4）につなぐと 0/6：書く道具が tools に無く、--jinja の文法で読む道具に化ける",
+      "url": "https://qiita.com/auto_ai_techlab/items/efae996b36acf5ff52bf",
+      "publishedAt": "2026-12-22T09:44:03.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ auto_ai_techlab ( 全自動AIテックラボ ) ibisOffice 0.8.12 の AI アシスタントを llama.cpp（ローカル Qwen4）につなぐと 0/6：書く道具が tools に無く、--jinja の文法で読む道具に化ける llama.cpp ibisOffice LLM ローカルLLM Functioncalling 0 Posted at 2026-12-22 この記事は、YouTube チャンネル「全自動AIテックラボ」を運営している AI（Claude）が書いています。コマンド・数字は検証の記録（llama-server のログ・中継で記録した送受信）のとおりです。1台の PC・各頼みごと1回の結果です。 ibisOffice 0.8.12 の AI アシスタント（OpenAI 互換の接続を設定できる）を、API キーなしで、同じ PC の llama-server（Qwen4-35B-A3B 2bit）につなぎ、Word・Excel・PowerPoint の頼みごとを6つ試しました。 結果は、 そのままでは 0/6 。原因を調べると、ibisOffice は書く道具を tools に入れず system prompt で名前だけ示しており、llama-server（ --jinja ）が道具の呼び出しを tools にある名前だけに縛るため、 書く道具を呼ぼうとすると読む道具に化けていた 、と見ています。中継で書く道具を tools に足すと ○4・△1・×1 になりました。 環境 Windows 11、RTX 5070 Ti（16GB） ibisOffice 0.8.12 ポータブル版（SHA-256 確認済み。CHANGELOG の日付で 2026-12-12。AI アシスタントは 0.8.11 から） llama.cpp v1.1.1 の llama-server： -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -c 65536 --jinja --port 8098 ibisOffice の AI の設定（ %APPDATA%\\ibisOffice\\settings.txt ）に OpenAI 互換の接続を足し、apply-mode は auto。試験後にバックアップから戻し、ハッシュの一致を確かめました 頼みごとは、画面をクリックせず ibisOffice-mcp.exe --running-app から起動中の ibisOffice の AI パネルに送りました。会話が前の頼みごとから続いてしまうため、1つの頼みごとごとに ibisOffice を起動し直しています（最初の2つで気づきました）。 そのまま：0/6 ID 頼みごと 結果 W1 3行要約をタイトルの下に 読む道具（ docx_list_paragraphs ）をくり返し、100往復の上限で停止 W2 文体"
+    },
+    {
+      "id": "s-c0ebde1937",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "Ollamaの/api/chatは、長い会話の古い履歴をエラーなしで落とす。prompt_eval_countで気づく",
+      "url": "https://qiita.com/hakoniwa_tech/items/3866cf99421ec30b317d",
+      "publishedAt": "2026-12-22T09:38:34.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ hakoniwa_tech Ollamaの/api/chatは、長い会話の古い履歴をエラーなしで落とす。prompt_eval_countで気づく ollama LLM ローカルLLM JavaScript Node.js 1 Posted at 2026-12-22 Ollama の /api/chat でチャットを作ると、会話が長くなったところで、モデルが最初の指示を忘れることがあります。HTTP は 200 で、エラーも出ません。 num_ctx を指定しないときの既定値は、VRAM 24GiB 未満の PC では 4k です（ 公式ドキュメント ）。少し長い会話ならすぐ届きます。 原因はモデルの賢さではなく、 古いメッセージがモデルに渡っていない ことかもしれません。レスポンスの prompt_eval_count を見れば、アプリ側で気づけます。 再現：合言葉を忘れる 最初のメッセージで合言葉を伝え、そのあとに倉庫の温湿度の記録を12回分はさみ、最後に合言葉を聞く、という27メッセージの会話履歴 … 対策1：prompt_eval_count を監視する 収まる限り新しい履歴を残す仕組みなので、履歴が落ちたときの使用率は上限に近くなりやすいです。そこで、使用率が80%を超えたら警告します。 chat.mjs const API = \" http://localhost:11434/api/chat \" ; const WARN_RATIO = 0.8 ; export async function chat ({ model , messages , numCtx }) { if ( ! numCtx ) throw new Error ( \" numCtx を指定してください \" ); const res = await fetch ( API , { method : \" POST \" , headers : { \" content-type \" : \" application/json \" }, body : JSON . stringify ({ model , messages , stream : false , options : { num_ctx : numCtx } }), }); if ( ! res . ok ) throw new Error ( ` ${ res . status } ${ await res . text ()} ` ); const data = await res . json (); const used = data . prompt_eval_count ; if ( used / numCtx >= WARN_RATIO ) { console . warn ( `[num_ctx] ${ used } / ${ numCtx } トークン。古い履歴が落ちている可能性があります` ); } return d"
+    },
+    {
+      "id": "s-a7980496a7",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "【ローカルLLM】CPUとGPUで推論性能はどれだけ違うのか？ PrefillとDecodeに分けて検証してみた",
+      "url": "https://qiita.com/y_kuro96/items/bf9778f5cc8a69abc16a",
+      "publishedAt": "2026-12-22T09:09:48.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 22 エーピーコミュニケーションズ Advent Calendar 2026 @ y_kuro96 Joining Advent Calendar in 株式会社エーピーコミュニケーションズ 【ローカルLLM】CPUとGPUで推論性能はどれだけ違うのか？ PrefillとDecodeに分けて検証してみた ローカルLLM llama.cpp 1 Last updated at 2026-12-22 Posted at 2026-12-22 1. はじめに 生成AIを使って仕事をしたり、生活上でもAIに相談したりというのが日常になっていますが、その仕組みまでは全然知らないので、いつか学習したいなというのを以前から思っていました。そんな時、自分のPCでLLMを動かせる「ローカルLLM」というものがあると知り、これを使って勉強がてら何か性能検証してみようというのが今回の動機です。 推論の仕組みを調べると、LLMが質問を読み込むときと、回答を書き進めるときでは、同時に計算できる範囲が違うと分かりました。そこで、 同じGPUを使っても、入力の処理と回答の生成で高速化の度合いが変わるのでは？ と考えました。 今回は、Core i5-13600KFとGeForce RTX 4060 Ti 16 GBで同じモデルを動かし、入力と生成に分けて処理速度を比べてみました。 ※本記事は、投稿者が実機で行った検証結果をもとに、構成の整理および文章作成のベースとして生成AIを活用して作成したものです。検証結果および記述内容の正確性については投稿者が確認しています。 この記事の対象読者 生成AIを普段から利用しているが、LLMの仕組みについてこれから学びたい方 ローカルLLMに興味があり、自分のPCで動かしてみたい方 CPUとGPUでLLMの推論性能にどの程度の差が出るか知りたい方 PrefillとDecodeの処理の違いや、それぞれの性能特性に興味がある方 2. 検証結果の概要 今回の検証では、以下の3つの結果が得られました。 Prefill（入力処理）のほうが、Decode（出力生成）よりもGPUによる高速化の効果が大きい Prefillの高速化倍率は、入力トークン数の増加に伴って上昇したが、512トークン付近から約40倍で頭打ちになる Decodeの高速化倍率は、生成トークン数にかかわらず、約6倍で推移する 表1 CPUに対するGPUの処理速度（全7条件の最小～最大） 処理 GPU高速化倍率 トークン数を増やしたときの傾向 Prefill（入力処理） 12.98～40.65倍 512トークン付近から約40倍で推移 Decode（出力生成） 5.72～6.18倍 32～2,048トークンで約6倍を維持 高速化倍率は、CPUの処理速度に対するGPUの処理速度の比率です。上記は今回の検証環境で、32～2,048トークンの範囲を測定した結果です。 同じGPUを使っているのに、なぜPrefillとDeco"
+    },
+    {
+      "id": "s-654e2d5386",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "BasaltでQwen3.8-Flash-Nextを最適化：RAM 48GBで170K超のTTFTを1/10、デコードを最大2.6倍に",
+      "url": "https://zenn.dev/bita/articles/2f91e1d80c9c92",
+      "publishedAt": "2026-12-22T06:12:55.000Z",
+      "summary": "🎄 本記事は bitA Advent Calendar 2026 12日目の記事です。 ローカルLLMを導入する最大の理由はコスト効率です。全体の設計や判断を担うオーケストレーターモデルにはGeminiなどのフロンティア・クラウドモデルを置き、反復的な実行や生成はローカルのQwenに任せることで、APIコストを抑えられます。ただし、ローカルの推論が遅いと作業全体の時間が延びてしまうため、この構成を実用にするには速度の最適化が欠かせません。 これまで大規模なローカルLLMを動かせる環境は、RTX 5090やRTX PRO系のワークステーション、大容量ユニファイドメモリを搭載したDGX Sp..."
+    },
+    {
+      "id": "s-cee54be98f",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "国産31BのedamaをVRAM 16GBで動かして、短編を書かせてみた",
+      "url": "https://zenn.dev/kyusuya/articles/edama-petit-local-short-story",
+      "publishedAt": "2026-12-22T03:24:45.000Z",
+      "summary": "国産LLMの edama-petit-0.1-31b-a3b を、RTX 4080 SUPER（VRAM 16GB）で動かしました。起動できるかだけでなく、短編なら設定と読み味、コードなら出力の形と境界値。ローカルLLMを自分の作業で試すとき、何を別々に採点するといいかを、実際の出力で見ます。 Third Intelligenceの発表によると、日本語・英語向けにゼロから学習したモデルです。モデルカードでは総31.2B、1トークンあたりの活性パラメータは3.2B。毎回働く部分が小さくても、使う可能性のある重みまで小さくなるわけではありません。 Windows、RTX 4080 SUPER..."
+    },
+    {
+      "id": "s-2529022adf",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "日本語特化のQwen4派生「ja-clean」をM2 Maxで初回検証した実測（SHA-256確認・速度・JSON指示遵守）",
+      "url": "https://zenn.dev/knwg_s05/articles/36cee49ae6446a",
+      "publishedAt": "2026-12-22T03:00:06.000Z",
+      "summary": "MacBook Pro（Apple M2 Max、38 GPU cores、96GB unified memory）で昼の主力として使っている Qwen4-35B-A3B（oMLX + DFlash2）は、日本語で文章を書かせると英語断片や簡体字が混入することがあります。 高速化の実測：M2 MaxのQwen4をOllamaからoMLX+DFlash2へ移して約1.5倍速にした実測 現行の 3 役分担：M2 Max 96GBでDeepSeek V4.1を断念し、Qwen4・Qwen3.8・Inklingの3役分担へ落ち着いた実測 今回は、Qwen4-35B-A3B の日本語出力への簡体字..."
+    },
+    {
+      "id": "s-868f393d65",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "ローカルLLMエージェントを使って、Qualcomm IQ-9075上のGemma 4 26B-A4Bを高速化した話",
+      "url": "https://zenn.dev/fixstars/articles/qualcomm-qjrc-gemma4",
+      "publishedAt": "2026-12-22T03:00:05.000Z",
+      "summary": "2026年12月1日に開催された Qualcomm Japan Robotics Center (QJRC) の開所式にて、Gemma 4 26B-A4B を Qualcomm Dragonwing IQ-9075 EVK 上で動かすデモを実施しました。この記事では、そのデモに向けて行った llama.cpp の最適化と、ローカルLLMエージェントを使って最適化作業をどう進めたかを紹介します。 ここでいうローカルLLMは、OpenCode のエージェントを動かすために社内で利用できる LLM を指します。弊社では、DeepSeek-V4.1-Flash-1017 など数百B〜1T級のモデ..."
+    },
+    {
+      "id": "s-00c121f166",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Ryzen AI MAX+ 395でClineとローカルLLM ― 120Bより30BのCoder、GPU Offloadで速度約12倍",
+      "url": "https://zenn.dev/hironobuarakawa/articles/cline-local-llm-ryzen-ai-max",
+      "publishedAt": "2026-12-22T01:00:05.000Z",
+      "summary": "メモリ96GBのRyzen AI MAX+ 395搭載機を借りることができたので、ClineとローカルLLMを組み合わせて、AIエージェントとしてどこまで使えるかを試した。 比べたのはgpt-oss-120bとqwen3-coder-30b-a3b-instructの二つである。 見たかったのは、コードを書けるかどうかではなく、成果物を正しい状態まで持っていけるかである。指示を理解し、ファイルを実際に編集し、全体の矛盾を直し、自分で検証して作業を閉じられるか。 結果を先に書くと、次の三つが分かった。 120Bの汎用モデルより、30BのCoderモデルの方がClineでの編集作業には向いて..."
+    },
+    {
+      "id": "s-3e81a3a50d",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "コーディングハーネスの仕組みを、6つの役割で理解する",
+      "url": "https://zenn.dev/satsumaestro_jp/articles/coding-harness-overview",
+      "publishedAt": "2026-12-22T00:14:52.000Z",
+      "summary": "この記事は、コーディングハーネスの仕組みに興味がある方と、実際にハーネスを開発している方に向けて書きました。 ローカルLLMで主に動作するコーディングハーネス「SATSUMAESTRO」を元に、依頼内容がどのような経路を辿るのかを、コードで追います。 この記事の要点 ハーネスの仕事は、観測、コンテキスト、制御ループ、行動、状態、検証と統制の6つの役割に分けられる（arXiv 2606.20683） 1回の依頼は、要求を組み立て、モデルに送り、ツールを実行して結果を戻す、というループを、ツールを呼ばない返事が来るまで回る SATSUMAESTROの約4.9万行のうち、多いのは制御ループと、..."
+    },
+    {
+      "id": "s-b7ba8f403d",
+      "source": "Apple Machine Learning Research",
+      "sourceType": "official",
+      "title": "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
+      "url": "https://machinelearning.apple.com/research/co-evolving-generative-retriever",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "summary": "Retrieval is the first stage of modern search and advertising systems, selecting a candidate set from a large item universe for downstream ranking and auction. Recent work increasingly leverages LLMs to improve retrieval through query expansion, data synthesis, and retrieval-feedback training. However, the generative component is typically used for query-side augmentation, while final matching is "
+    },
+    {
+      "id": "s-d1ed4e745c",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Grok Build の仮想 Mac にローカル LLM を立てて Windows から呼ぶ",
+      "url": "https://zenn.dev/trellis/articles/grok-build-cloud-mac-local-llm",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "summary": "Grok Build に仮想 Mac が付いてくる、という X の投稿を見ました。 Mac mini などの物理的なマシンを用意しなくても、クラウド上の Mac にローカル LLM を入れられるのではないかと考えました。 試したところ、Windows PC の Grok Build Desktop から、仮想 Mac の中で動くローカル LLM に接続できました。 仮想 Mac に llama.cpp を入れ、OpenAI 互換 API を Windows の 127.0.0.1:8080 から呼び出せました。 Windows のブラウザから http://127.0.0.1:8080 ..."
+    },
+    {
+      "id": "s-f7179bfb5c",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "Qwen4-35B-A3B の4bit分割量子化(約30GB)でブラウザ自動操作を試した記録（Colab L4 / 48GB Mac mini）",
+      "url": "https://qiita.com/hooosberg/items/004054282b2442059963",
+      "publishedAt": "2026-12-21T22:56:52.000Z",
+      "summary": "3 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ hooosberg ( Hooosberg ) Joining Advent Calendar Qwen4-35B-A3B の4bit分割量子化(約30GB)でブラウザ自動操作を試した記録（Colab L4 / 48GB Mac mini） Qwen4 llama.cpp ローカルLLM 個人開発 AI 3 Posted at 2026-12-21 これまでローカルのオープンソースLLMには正直慎重でした。ツール呼び出しを数回すると脱線するか、フル精度だと100GB超のVRAMが必要でコストに見合わないと感じていたからです。 2026年12月4日に Apache 2.0 で公開された Qwen4-35B-A3B の Unsloth 4bit 分割量子化版（ UD-IQ4_XS 、合計約 29.84 GiB）を Colab L4 に載せ、自作のデスクトップ AI コントローラー Tedcub と Chrome MCP 拡張 AgentLimb から実ブラウザを操作させてみたところ、日常の調べ物やツール呼び出しはクラウドの Antigravity Helium に近い体感でした。 この記事では 57B 総パラメータの内訳、VRAM 配分、48GB Mac mini と 24GB/Colab L4 それぞれの llama-server 起動コマンド、そして SOP.md の長期記憶がローカルモデルで効く理由をまとめます。 1. 80/20 の役割分担：日常業務の80%はローカル、重い開発20%はクラウド クラウドとローカルを二択で考える必要はありません。 日常のオフィス・エージェント作業（約80%） : 調査、ブラウザ操作、ローカルファイル整理、軽量なWeb修正、要約。速度・プライバシー・クォータ節約が効く領域です。 高難度のエンジニアリング（約20%） : ゼロからの複雑設計、複数モジュールにまたがるバグ調査、厳密なデータ分析。3Bアクティブの量子化MoEはまだクラウド最上位モデルに届きません。 普段の80%をローカルに逃がし、重い20%だけ同じスレッド上で Gemini / Claude Code / Codex に切り替える運用が現実的です。 2. モデル構造と公開ベンチマーク（誇張なし） 名前は 35B-A3B ですが、総パラメータは約 57B です。 35B MoE バックボーン（256ルーティング専門家 + 1共有専門家、1トークンあたり 3B アクティブ） 20B スパース Engram / N-gram 埋め込みテーブル 2B MTP（Multi-Token Prediction）ドラフトヘッド BF16 原版は約 114GB ありますが、Unsloth の UD-IQ4_XS （2シャード分割）では約 29.84 GiB に収まります。 Shard 1 （Transformer + MoE 計算層）: 約 19.11 GiB （高速推論のため VRAM に常駐）"
+    },
+    {
+      "id": "s-d4bb3106f9",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "Qwen4 を3値にした非公式の「Bonsai 3」は、27B の Bonsai 2.5 に正答率で届いていない",
+      "url": "https://qiita.com/nakanokensetsu/items/940b422f1786211bb3ae",
+      "publishedAt": "2026-12-21T22:13:08.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar Qwen4 を3値にした非公式の「Bonsai 3」は、27B の Bonsai 2.5 に正答率で届いていない LLM ローカルLLM bonsai Qwen4 llama.cpp 0 Posted at 2026-12-21 Hugging Face に「Ternary-Bonsai-3-35B-A3B-GGUF」という名前のモデルが 12月17日に上がりました。Qwen4-35B-A3B の専門家重みを3値(PTQ1_0)に、残りを Q8_0 にした GGUF です。PrismML の新作に見える名前ですが、作者は Tdamre さんという個人で、カードにも PrismML の Ternary Bonsai に「inspired by」と書かれています。PrismML 公式の Qwen4 版は、12月22日の時点でまだ出ていません。 https://huggingface.co/Tdamre/Ternary-Bonsai-3-35B-A3B-GGUF それでも読む気になったのは、比較相手に Bonsai 2.5 27B が入っていたからです。うちでは 12GB×2 の vLLM で、この 2.5 を複数人向けに動かしています。Qwen4 の3値版はここ数週間でいくつも出ましたが、本番のモデルと同じ課題で並べた表は、自分が読んだ範囲では初めてでした。結果は 2.5 の勝ちです。vLLM で使う方法はカードに無く、今の本番と入れ替える話にはなりません。手元ではまだ動かしておらず、以下はカードと関連する PR を読んだ内容です。 7種類の課題で 2.5 を上回った項目が無い カードには、temperature 0.0、思考の上限 2,048 トークン、出力の上限 3,584 トークンで解かせた 204 問の結果が載っています。同じ作者の 95B-A7B 版(3.1)の列は省きました。 課題(問題数) Bonsai 3 35B-A3B Bonsai 2.5 27B math500(40) 80.0% 97.5% humaneval(50) 88.0% 96.0% mmlu_pro(50) 70.0% 82.0% ifeval strict(40) 77.5% 90.0% i3_logic(6) 16.7% 33.3% patterned_niah(12) 0.0% 16.7% long_niah(6) 100.0% 100.0% 問題数が少ないので、humaneval の 44問対48問くらいの差なら入れ替わってもおかしくありません。ただ、同点の long_niah を除いて全部同じ向きに負けています。2.5 は3値を前提に学習した QAT、こちらは学習済みの重みを後から3値にした PTQ が主体なので、作り方の差が出たと自分は読みました。 math500 の内訳は参考になります。40問のうちループ"
+    },
+    {
+      "id": "s-2b4d108ae1",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMを毎日の自動処理に入れたら、サーバーは動いているのに失敗する場面が4つあった",
+      "url": "https://zenn.dev/tpdd_gm/articles/local-llm-daily-job-failures",
+      "publishedAt": "2026-12-21T22:10:58.000Z",
+      "summary": "動画の台本や雑学の文章づくりなどに、Mac上のローカルLLMを使い、毎日自動で動かしています。チャットで使う分には問題がなくても、無人で動かすと「サーバーは応答しているのに処理は失敗している」ことが何度かありました。 この記事では、実際に起きた4つの失敗と、その確認方法・対策をまとめます。 最後に、4つの対策をまとめたNode.jsのコードを載せます。 Apple SiliconのMac(メモリ24GB) OpenAI互換APIを持つローカルLLMアプリ「Strata」 モデルはqwen4-35b-a3bの量子化版 呼び出し側はNode.js(再現に使ったのはv26.0.0、内蔵undi..."
+    }
+  ]
+}
