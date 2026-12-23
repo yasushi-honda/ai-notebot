@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-24",
+  "collectedAt": "2026-12-23T22:01:50.584Z",
+  "researchSummary": "介護福祉分野のDX専門アドバイザーとして、直近の動向や公的機関の指針（厚生労働省の「2040年に向けたサービス提供体制等のあり方に関するとりまとめ」や介護報酬改定の動向など）を踏まえ、現場で今日から検討できる具体的なAI活用方法について調査したメモをまとめます。\n\n---\n\n# 調査メモ：Gemini Notebook（旧NotebookLM）を活用した「行政通知・介護報酬改定・社内マニュアルの横断検索と要約」の効率化\n\n### 1. 業務の背景と課題\n* **課題:** 訪問介護、通所介護、施設入所、ケアマネジメントなどの現場では、度重なる制度改正、複雑な加算要件、自治体からのローカルルール（事務連絡やQ&Aなど）のPDFが膨大にあり、管理職やケアマネジャー、サービス提供責任者が法制上の根拠を確認したり、スタッフからの問い合わせに答えるための「調べもの」に膨大な時間を取られている。\n* **従来の手法:** 厚生労働省や自治体のホームページからPDFを何件もダウンロードし、PDF内のキーワード検索（Ctrl+F）を繰り返すか、紙のファイルから探しているが、網羅的な把握や解釈の突き合わせが難しい。\n\n### 2. 具体的なAI活用方法（Gemini Notebookの利用）\n* **使用ツール:** **Gemini Notebook（旧称：NotebookLM）** ※Googleが提供する、アップロードした特定資料をベースに回答するノートブック型AI\n* **実務の手順:**\n  1. **資料の収集・アップロード:** 自事業所に関係する最新の「介護報酬改定に関する省令・告示」「厚生労働省のQ&A（Vol.1〜最新版など）」「運営基準」「自施設の業務マニュアル」のPDFデータを、Gemini Notebookにソースとして一括アップロードする。\n  2. **AIへの自然言語による質問:** チャット欄に対し、職員が日常の疑問をそのまま投げかける。\n     * *入力例:* 「総合事業の通所型サービスにおいて、送迎加算を算定するための具体的な要件と、記録に残すべき必須項目を、アップロードされた通知から抜き出して一覧表にして」\n     * *入力例:* 「常勤換算の計算方法について、育児休業を取得した職員がいる場合の例外規定が書かれている箇所を教えて」\n  3. **根拠（ソース）の照合と確認:** Gemini Notebookは、回答の根拠となったアップロード資料の該当箇所（ページ数や段落）をリンク（引用元）として同時に提示するため、管理者がワンクリックで元の公式文書の文面を確認し、ハルシネーション（誤情報）の有無や解釈の妥当性を瞬時に担保できる。\n\n### 3. 裏付けとなる公的情報・制度的妥当性\n* **厚生労働省の方針:** 厚生労働省の「2040年に向けたサービス提供体制等のあり方」検討会などのとりまとめや議論において、文書の確認や事務負担の軽減に向けたデジタル技術の活用が推進されている。\n* **セキュリティ面の優位性:** Gemini Notebookは、ユーザーがアップロードしたソースデータやチャットの内容がAIの一般学習データとして二次利用されない仕組み（Google Workspaceのセキュリティ基準）が担保されているため、機密性の高い内部マニュアルや業務資料を扱う際にも比較的検討しやすい。\n* **導入のハードル:** 専用の外部SaaSソフトを新しく契約・導入する必要がなく、既存のGoogleアカウント等から無料で検証をスタートできるため、現場の導入コストや手間に優れている。",
+  "webSearchQueries": [
+    "介護 生成AI ガイドライン 厚生労働省 ケアプラン 記録",
+    "NotebookLM 介護 活用 事例 厚生労働省 自治体",
+    "厚生労働省 介護現場 生成AI ガイドライン 活用",
+    "デジタル庁 生成AI利用ガイドライン 業務利用",
+    "厚生労働省 2040年に向けたサービス提供体制等のあり方 DX"
+  ],
+  "searchEntryPointHtml": "<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFac7FaRyM-XkhIazB2N8tNwjMs82zwPoV7nC2_Gq0wCWxeCaLDnrwKv9mlo8gscLLNYBBdm-Q6cKjlqRmoo_6IbeYxeiekeOB4G5djbysNfjrGVPD3tNniC1S-6KLLmLMFMgrjNQKRdYyb80ZOVTYsztGlP348ZiKeSkAb3cPlM8rrvHEGofQw-FRyZl90Tvsv4RQV3KFq-0KFhz2E0WGIAw2eySHtd8iyd7qw5lk3e5cAAVxF4rrtLmUouFsYTQw0pz42FGfr6mcXkFZ6McBvb5N7tbQvE6ZQ-HxnR7Iz4-3RHwFj3Ww-hYY1PA27Aa5qU0IW_hKO_ADyyDladyPBaw7ECUanZRZYKVH1Y9F-8YY=\">NotebookLM 介護 活用 事例 厚生労働省 自治体</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdIZbUlD92ln81ARk7ZItjNnHy8Pyw4dIRAXdhh0C06Unyb5jJWKVL_nsSpXRe0dCU-eSd8xtSnq8JLzajcjRCxhfLPhemrUBhgf10NngeQKOP8WhJSoRF5s0eiDaQaNHXln2_VQdZr-2NWdfbXy7gurOjjiyJYZJfE_6RsjhiOriY7w7Hptj1hzJb-c_DDmjIvA_a8LFjkrXUlL6g5TQroYxhS9jweT83ltUX0E-x_igi6Fn2GXCSTgo0-Zax-HwNuqYSbc17KmEQaMfB8YyGGjpK7HjktbYcqu1UvpXMGDVFS94IkFJ4O3M7JE5yL2x7iLpTVakUO7QZYZFDsLA9CRe9Gs69K77lJol40Dfp2YDJnXqKnO-TGQMOjqEVoLws13SPwkE56D7UnVs8ZC-nmTl_0EPM0nFb5LKgynz_qBO4t6i4sQFWnUxE1rXNhsiD\">介護 生成AI ガイドライン 厚生労働省 ケアプラン 記録</a>\n  </div>\n</div>\n\n<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHbuAYoB2sT583GAUncGmI4i6eJtr9uMoVg03ZyoJZt5QUdsBC3Eq9Ke0ti8EwK-PnEe5nEnTWF-E4HTyJMhLHOuMn0_gZY7QLGiBYjAt4RAd1U9XN6a8WSWV2iYLpjILNEVQP8qw3alJ9ejFmOq4YC0NeMTfD3JGxpvuyjxW-NtEds_MvgI0tRyNnxcoExYFdql0rCP0I32dGBmXPXrEt7T0xAuRvsvOKasNk7XZZoz2spYUloSPO_V7aiDLsnb1EGYf8tT2u-IhlXLORpqBdm9ALKJX9MshC8WP7npbFRyf8ex6Y5Abfj42XbOZKatutk4Qv3W4MGqI0VOB1KsKb7c5g1vTvLX-SeTSFSu6dpmUg1k-bOwPSRY1V1giliTTHdENy-edpAF-HBK-qymsbedc=\">デジタル庁 生成AI利用ガイドライン 業務利用</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEkHBHRGPWzxMLNDDuhxRO3zVMxlgX3BU3fxRRQ5pwJS_JpQ9uXYPaGnecKmWq8BwJMeM9Jn_A44qwXaPt_P4_K0x_uftcLqyhzLmGaDwg6qWK7MFtM_v_gSkD9xreIo5pnqiNet14pFb9fTITSkgGvvD0faxzK6Zaows92hnMTYbzEhvXHLTAmmmEr_L0B2T1Zr_U8Djz3-94NE4gw_Qeh4vxkTfc3KIIPRpB5LyYFBW0kCuriuyWU2pYbIr0suUX2IpbAFuI_A7nes0cUmmf2T3mujT6Fy1JjCMh287FbZJNvJOvYYJ6OEXbpzIGI8rX_VCA900Lhe8ZDjcc5NTu00MUuH83TfmLOaG8_XcOTIo4Bbg4J3_-qf935gQtQuD3y6WTOQeLZ534h59Dcf8mFJMerSQ==\">厚生労働省 介護現場 生成AI ガイドライン 活用</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEstaiYYgh34rkNSAMve4mm4Tw5kCewFz1SkJ0buq-07LaG2qZ6U-6BUvtSY5qYRjP2aF65Qc1BoUibUf9wAO9qgSb2wMK5SlPpkojUu6P_P1e7KdZEdayIOhIVfF774F0VzzG4v7Ad8DJzoL_lL_jIikVVjOl2yLyCW4jVw-pnagytCa92XTQnkfrypKVxH_Pfx-5VdsAYsJ3GGWv8WRFOIrZpp8TpsYu_7_mb-pFmp7TFEODkPmj7eTA2Va84GBl0HZ8RETzo_KPBzAxhEEHwdMXZEd6ZQFpIy1lXfeOa69AChXDbCtYM_yQuvc5J1pynbvafKcV4HN09AQnOOZ95VEKKXtlaqhaaen1RSfyWziBwumYGV5yptrlNuhYPggqHqANOTaCkgUW8n23gj8wA9SSLZPA7fYBsks-YJIkArhaor8dvpF7LXTzM1nWyUvZhYKl9UPwp_5TM\">厚生労働省 2040年に向けたサービス提供体制等のあり方 DX</a>\n  </div>\n</div>\n",
+  "items": [
+    {
+      "id": "s-c6e2ff29f6",
+      "source": "claude-media.com",
+      "sourceType": "web",
+      "title": "ケアプランを生成AIで下書きするケアマネの注意点と厚労省の考え方 | Claude Media",
+      "url": "https://claude-media.com/articles/claude-care-manager-ai-precautions",
+      "publishedAt": "2026-12-23T22:01:03.129Z",
+      "summary": "NEW Claude Mediaの 公式Xを 始めました 新機能と リリースノートを、 いち早くチェック @ claude_media をフォロー ケアプランをClaudeで下書きすることは厚労省の考え方と矛盾しないか 結論から言うと、矛盾しないと読めます。厚生労働省は2025年4月に公表した「中間とりまとめ」で、計画書などの文書を生成AIで下書きすることが業務効率化に資すると指摘しました。一方で、居宅サービス計画(ケアプラン)の原案作成、サービス担当者会議、利用者への説明と同意は、運営基準が介護支援専門員(ケアマネジャー)本人の手続きとして定めています。 Claudeが担えるのは、文章の下書きと書類の整形までです。アセスメントの面接も、最終的な判断も人に残ります。Claudeの機能全体は Claude完全ガイド で確認できます。 厚労省は2025年4月10日に「中間とりまとめ」を公表しま",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:03.129Z"
+    },
+    {
+      "id": "s-2c7400e0fb",
+      "source": "sendai-joho.com",
+      "sourceType": "web",
+      "title": "介護・障がい福祉の記録に生成AIを使うときの注意点｜株式会社仙台情報サービス",
+      "url": "https://sendai-joho.com/topics/care-record-ai/",
+      "publishedAt": "2026-12-23T22:01:03.802Z",
+      "summary": "福祉ニュース 2026年11月27日 介護や障がい福祉の現場で、記録の下書き、1日の記録の要約、申し送り、会議の議事録づくりに生成AIを使う動きが出ています。生成AIは、指示した内容に応じて文章を作るAIです。一方で、利用者の記録には、病歴や障害など、法律で特に慎重な扱いが求められる情報が含まれます。この記事では、国が示していること、法律で決まっていること、各施設で決めることを分けて整理します。 ここで挙げたのは介護保険の資料です。障がい福祉サービスの報酬での扱いは、この記事では扱っていません。 利用者の記録に書く病歴、心身の状態、障害があることなどは、個人情報保護法の「要配慮個人情報」に当たります。不当な差別や偏見が生じないよう、取り扱いに特に配慮が必要な個人情報のことです。個人情報保護委員会と厚生労働省のガイダンスは、介護関係の記録に書かれた病歴や、障害の事実などを例に挙げています。要",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:03.802Z"
+    },
+    {
+      "id": "s-b8fb085d88",
+      "source": "note.com",
+      "sourceType": "web",
+      "title": "【保存版】複雑な介護保険法をNotebookLMで図解！64個のソースから「2040年戦略スライド」を爆速で作る方法｜葛城義夫｜SOMA TECHNE代表×AIで介護現場を変える施設長",
+      "url": "https://note.com/sakusaku440/n/n3325c736881d",
+      "publishedAt": "2026-12-23T22:01:04.391Z",
+      "summary": "葛城義夫｜SOMA TECHNE代表×AIで介護現場を変える施設長 2026年2月26日 06:11 はじめに：なぜ今、介護保険法を「図解」する必要があるのか 介護業界に携わる者にとって、避けて通れないのが「介護保険法」の理解です。しかし、度重なる報酬改定、複雑な加算要件、そして2040年問題を見据えた新機軸の制度設計……。厚生労働省から次々と出される「事務連絡」や「告示」のPDFをすべて読み解くのは、もはや人間業ではありません。 「文字だけではスタッフに伝わらない」「経営の舵取りに必要な本質が見えてこない」 そんな悩みを解決するために、私は今回、GoogleのAIツール NotebookLM を活用しました。手元にある64個もの最新PDF資料（事務連絡Vol.1373〜1469から選んだもの）（厚生労働省のYouTube動画）をすべてAIに読み込ませ、視覚的に分かりやすい「戦略プレイブッ",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:04.391Z"
+    },
+    {
+      "id": "s-8f9da8e69a",
+      "source": "note.com",
+      "sourceType": "web",
+      "title": "福祉事業所管理者の仕事が楽になるNotebookLM活用術〜報酬改定に向けて準備しておこう〜｜おがかつ",
+      "url": "https://note.com/mickeyoga1/n/n21c11976bfb6",
+      "publishedAt": "2026-12-23T22:01:04.751Z",
+      "summary": "おがかつ 2026年1月26日 20:32 こんばんは、おがかつです。 今回は福祉事業所の管理者がNotebook LMを活用すると物凄く仕事が楽になるお話をしたいと思います。 障害福祉サービス事業所の管理者にとって、報酬改定や算定要件、人員基準の理解は避けて通れない業務ですよね。 「この加算は本当に算定できるのか」 「人員配置は基準を満たしているのか」 「どの通知が根拠になるのか」 こうした不安を感じながら、膨大な行政資料を一つひとつ探す作業に時間を取られている方も多いのではないでしょうか。 私自身、管理者になってから一番プレッシャーを感じたのがこの部分でした。 「これ、本当に合っているのかな…」と、夜に通知文を何度も読み返したこともあります。 本記事では、NotebookLMを使って行政の公式資料のみを読み込み、ハルシネーション(AIが間違ったことをもっともらしく伝えるミス)を抑えなが",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:04.751Z"
+    },
+    {
+      "id": "s-b2cac11c58",
+      "source": "kaigokeiei.com",
+      "sourceType": "web",
+      "title": "AIを活用した情報整理ツール「NotebookLM」でより質の高いケアの実現を。介護現場に役立つITツールbyタダカヨ⑤ | 介護・福祉業界のニュース・最新情報なら介護経営ドットコム ニュース | 介護・福祉業界のニュース・最新情報なら介護経営ドットコム",
+      "url": "https://kaigokeiei.com/news/8rad7pu-o/",
+      "publishedAt": "2026-12-23T22:01:07.401Z",
+      "summary": "ホーム ニュース 専門家コラム AIを活用した情報整理ツール「NotebookLM」でより質の高いケアの実現を。介護現場に役立つITツールbyタダカヨ⑤ #サービス品質向上 #居宅介護支援 #業務効率化 こんにちは、吉崎ちほと申します。大阪府枚方市の社会福祉法人が運営する居宅介護支援事業所で主任介護支援専門員として従事しています。その傍ら、大阪府の法定研修でのファシリテーターや一般社団法人枚方市介護支援専門員連絡協議会の事務局長に就き、地域の介護支援専門員の資質向上を支援し、地域福祉の充実を目指しています。 今回は、「お金のかからないIT」を普及させる活動に取り組む NPO法人タダカヨ の一員として、AIを活用した情報整理ツール「NotebookLM」をご紹介させていただきます。 介護業界に溢れる膨大なマニュアルや行政資料から必要な情報を簡単に取り出すことができ、大幅な業務効率化と専門性の",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:07.401Z"
+    },
+    {
+      "id": "s-1289347ddf",
+      "source": "googleworkspace.tscloud.co.jp",
+      "sourceType": "web",
+      "title": "【自治体向け】Gemini Notebook（旧:NotebookLM）で業務効率化！安全性と活用例を解説 - 株式会社TSクラウド",
+      "url": "https://googleworkspace.tscloud.co.jp/gemini/notebooklm-gov",
+      "publishedAt": "2026-12-23T22:01:09.021Z",
+      "summary": "コラム更新日：2026.11.17 人口減少に伴う職員不足の中、多くの自治体で行政サービスの質を維持するための業務効率化が急務となっています。しかし、従来の生成AIは、ハルシネーションのリスクや、情報漏洩への懸念から、公共機関での導入に慎重にならざるを得ないケースが少なくありませんでした。 そこで注目を集めているのが、Googleが提供するAIツール「Gemini Notebook（旧:NotebookLM）」です。本記事では、自治体業務においてGemini Notebookが具体的にどう役立つのか、その安全性や活用シーン、京都府京都市・京都府舞鶴市・長野県佐久市の事例を交えて詳しく解説します。 ▼生成AIの全庁活用にお悩みの方へ 貴庁の運用ルールに合わせてカスタマイズできるガイドラインキットの提供から、各課の実務担当職員向けの研修まで伴走サポート！「 AI 活用支援サービス for Ge",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:09.021Z"
+    },
+    {
+      "id": "s-4fb27b4eef",
+      "source": "tadakayo.jp",
+      "sourceType": "web",
+      "title": "NotebookLMで介護記録が変わる！ハルシネーションを防ぎ、正確でスピーディーな記録を実現する方法 | タダカヨ｜タダでカイゴをヨクしよう！介護×無料IT",
+      "url": "https://tadakayo.jp/colum260504-6/",
+      "publishedAt": "2026-12-23T22:01:10.662Z",
+      "summary": "介護現場において、切っても切り離せないのが「記録業務」です。利用者様一人ひとりに寄り添ったケアを提供したい一方で、「書類作成に追われて本来のケアの時間が削られている」と感じている方は多いのではないでしょうか。 最近、話題のAI（人工知能）ですが、「嘘をつくこと（ハルシネーション）があるから、介護記録には使いにくい」という声も聞かれます。しかし、Googleの提供する「NotebookLM」はその弱点を克服し、介護記録を劇的に効率化できる可能性を秘めています。 結論からお伝えすると、NotebookLMは「自分が提供した資料だけを元に考えるAI」であるため情報の正確性が格段に高く、記録作成の強力なパートナーになります。 一般的なAIは、インターネット上の膨大なデータから回答を探すため、時にはもっともらしい「嘘をつくこと（ハルシネーション）」があります。しかし、NotebookLMは仕組みが根",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:10.662Z"
+    },
+    {
+      "id": "s-11ef639f3e",
+      "source": "www.mhlw.go.jp",
+      "sourceType": "web",
+      "title": "2040年に向けたサービス提供体制等のあり方に関するとりまとめ",
+      "url": "https://www.mhlw.go.jp/content/12300000/001522960.pdf",
+      "publishedAt": "2026-12-23T22:01:32.554Z",
+      "summary": "本書は、2040年に向けた高齢化や人口減少の進展、サービス需要の変化に対応するため、介護・障害福祉・保育といった福祉サービスにおける提供体制や支援体制のあり方について取りまとめたものである。主な内容として、全国を中山間・人口減少地域、大都市部、一般市等に分類し、地域の実情に応じたサービス維持・確保のための柔軟な対応や既存施設の有効活用を図ること、介護人材確保や生産性向上（DX）、経営支援に向けたプラットフォーム機能の充実や社会福祉連携推進法人の活用を促進すること、さらに地域包括ケアシステムの深化、医療介護連携、介護予防・健康づくり、認知症ケア、地域共生社会の実現に向けた関係者間の連携強化について多角的な方向性と検討事項を示している。",
+      "tier": "official",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:32.554Z"
+    },
+    {
+      "id": "s-84cf2fb37a",
+      "source": "coplus-one.jp",
+      "sourceType": "web",
+      "title": "デジタル庁の生成AIガイドライン｜社内ルールへの取り入れ方",
+      "url": "https://coplus-one.jp/digital-cho-ai-guideline/",
+      "publishedAt": "2026-12-23T22:01:33.852Z",
+      "summary": "デジタル庁の生成AIガイドラインとは、政府職員が生成AIを調達・利用するときに守るルールを定めた「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン」のことです。民間の会社が社内ルールに取り入れる価値が高いのは、高リスクかどうかを見分ける3つの問い、約款に同意するだけのAIに機密情報を入れない線引き、権限管理とログの取得、契約前の確認項目の4つになります。AI統括責任者（CAIO）やアドバイザリーボードといった政府の体制は、そのまま写さず、経営者と経営会議に縮めて置き換えれば充分でしょう。社内ルール全体の作り方と規模別のひな形は 生成AI社内ガイドラインの作り方 にまとめていますので、あわせてご覧ください。 ※2026年10月3日時点でデジタル庁の公表資料（第1.0版・第2.0版の本文PDF）と、デジタル庁が総務省の会合に提出した説明資料を確認した内容です。ガイドラインは随時",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:33.852Z"
+    },
+    {
+      "id": "s-7e2efec63a",
+      "source": "caretree.jp",
+      "sourceType": "web",
+      "title": "「2040年に向けたサービス提供体制等のあり方に関するとりまとめ」から見える介護保険制度の近未来 | 介護ソフトが月額システム利用料0円で利用できる【ケア樹】",
+      "url": "https://caretree.jp/archives/21941",
+      "publishedAt": "2026-12-23T22:01:35.976Z",
+      "summary": "2040年を見据えた日本の介護業界は、かつてない大きな変革期を迎えている。 厚生労働省がまとめた 「「2040年に向けたサービス提供体制等のあり方」 は、この時代の変化に対応するための、いわば羅針盤と言えるだろう。 このとりまとめは、全国を 「中山間・人口減少地域」 「大都市部」 「一般市等」 の3つの地域類型に分け、それぞれの地域が抱える固有の課題と、それに応じた対応の方向性を示している。 まず、 「中山間・人口減少地域」 では、総人口の減少に加えて高齢者人口も減少していくため、サービス需要が縮小するという構造的な課題に直面している。 限られた利用者のために介護インフラを維持するためには、事業者の多機能化が鍵となる。 たとえば、訪問介護と通所介護を一体的に運営することで、人材の柔軟な配置や経営の効率化を図ることが可能だ。さらに、ICTやテクノロジーの導入、タスクシフト・タスクシェアによる",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:35.976Z"
+    },
+    {
+      "id": "s-a1a0cf3403",
+      "source": "www.soumu.go.jp",
+      "sourceType": "web",
+      "title": "行政の進化と革新のための生成AIの調達・利活用に係るガイドライン",
+      "url": "https://www.soumu.go.jp/main_content/001035225.pdf",
+      "publishedAt": "2026-12-23T22:01:47.946Z",
+      "summary": "本ガイドラインは、政府の様々な業務における生成AIの利活用促進とリスク管理を表裏一体で進めるため、政府におけるAIガバナンスやベストプラクティスの共有体制、生成AIの調達・利活用において留意すべきリスク等についての考え方を整理し、国の政府職員等向けに定めたガイドラインである。主な内容として、政府における生成AIの利活用方針、AI利活用促進とAIガバナンスの強化に向けた体制構築、生成AIによる便益とリスクの理解、調達・利活用に係るルール、AI統括責任者（CAIO）や企画者、開発者、提供者、利用者等それぞれの立場における対応事項、さらに生成AIシステム特有のリスクケースへの対応などを包括的に規定している。",
+      "tier": "official",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:47.946Z"
+    },
+    {
+      "id": "s-1a3fc4a6cb",
+      "source": "www.cloudvocacy.org",
+      "sourceType": "web",
+      "title": "介護・福祉のAI活用と生成AIのガイドライン、生産性向上推進体制加算の動き | Cloudvocacy",
+      "url": "https://www.cloudvocacy.org/kaisetsu/fukushi-ai/",
+      "publishedAt": "2026-12-23T22:01:48.705Z",
+      "summary": "解説の一覧に戻る 介護・福祉のAI活用 — 国の指針と、介護報酬の動き 介護・福祉の法人が生成AIを使う時に関係する国の文書（個人情報保護委員会の注意喚起、医療・介護関係事業者向けの個人情報ガイダンス、AI事業者ガイドラインなど）と、生産性向上推進体制加算に「AI等文書作成補助ツール」を加える審議会の案を、決まったことと案に分けて整理します。 運営者の考え（意見） AIの進化はとても速く、国や省庁がそれに合わせて動くのは難しいと思っています。 AIが出てくる前の社会は、個人情報はとても大切なもので、外に出さないという前提で動いてきました。ところが今は、AIの急な進化や、それを使ったサイバー攻撃が広がり、その前提が揺らいでいます。一方で、AIを使えば、利用者の情報は外のサービスに渡ります。個人情報保護法には、預かった情報をサービスの事業者が扱わないクラウドなら「提供」に当たらない、という「ク",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:48.705Z"
+    },
+    {
+      "id": "s-a6f0d714b9",
+      "source": "caretree.jp",
+      "sourceType": "web",
+      "title": "介護現場のAI活用とは？AI介護ロボットから記録・ケアプランまで解説 | 介護ソフトが月額システム利用料0円で利用できる【ケア樹】",
+      "url": "https://caretree.jp/archives/24921",
+      "publishedAt": "2026-12-23T22:01:50.583Z",
+      "summary": "介護現場でも、AIを活用したさまざまなサービスや技術が登場しています。 「 AI介護ロボット 」というと、身体介助用の大きな機械を思い浮かべる方もいるかもしれません。 しかし、 AI という技術は 見守りセンサー や 介護記録 、 ケアプラン作成支援ソフト といった既存のデジタル技術にも広まりつつあります。 本記事では、厚生労働省が示す「介護テクノロジー利用の重点分野（9分野16項目）」の全体像を整理したうえで、限られた予算と人手の中でどの分野から着手すべきかを解説します。 見守りと記録の連携効果から生成AIの最新動向まで網羅し、AI介護ロボットの利点と導入に伴うリスクの双方を客観的にまとめました。 補助金頼みの導入で失敗しないための手順も紹介していますので、自施設が次に踏み出すべき具体的一歩を検討する際にお役立てください。 目次 介護現場でAIの活用が急速に広がっているのは、目新しい技術",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-23T22:01:50.583Z"
+    }
+  ]
+}

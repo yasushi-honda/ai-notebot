@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-24",
+  "collectedAt": "2026-12-23T22:02:19.298Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-16T06:11:28.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-07T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-21T00:52:55.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-17T02:56:36.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-18T11:00:18.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-29T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-23T13:32:03.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-23T11:21:49.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-21T22:56:52.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-11-30T00:04:00.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-8172d56aa5",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "【アドベントカレンダー22日目】Muse GlimmerがMacで動くかとその性能、DFlash-2などの工夫をした時の速度を確かめてみた",
+      "url": "https://zenn.dev/kamijoharuto/articles/advent-2026-muse-glimmer",
+      "publishedAt": "2026-12-23T21:55:53.000Z",
+      "summary": "みなさん、こんにちは、長岡技術科学大学修士1年のはるじょーと申します！ 今日はアドカレ22日目で、合計66本になる予定です。 体調は回復したのですが、作業できる余裕がなかったので、23日の深夜に書いています。今日のうちに24日の分まで全て終わらせて、昼夜逆転している生活リズムを正常に戻して、25日までがんばります！ 21日目では、重みを3値にした27BのLLM「Ternary Bonsai」を手元のMac（M5・32GB）で動かして、gemma-4-12bと比べてみました。 そのあとに、Metaが公開している30BのLLM「Muse Glimmer 1.5」が、DFlash-2という仕組..."
+    },
+    {
+      "id": "s-681c10d5db",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Gemma 4とQwen3.5で768応答を比較：時系列をコードに任せると誤発行は減るか",
+      "url": "https://zenn.dev/yasur34/articles/881ba7ad34ed39",
+      "publishedAt": "2026-12-23T21:45:20.000Z",
+      "summary": "前回の検査台帳の部署別照合に続いて、今回は依頼が今も有効かを判定する部分を検証します。 ローカルLLMに台帳全文を渡して判断させる方式と、LLMが行ごとの状態を分類し、時刻・ID照合をコードに委ねる方式を比較しました。RTX A4500 20GB上で15分の枠を取り、24サイクル、計768応答を測定。Gemma 4 12Bでは状態の正答が132/192から191/192に増えました。 2026年12月22日、すべて架空の作業依頼台帳を使用しました。各サイクルで8件（発行4・保留4）を新しいシードで生成。計192件（発行96・保留96）です。2モデル×2方式で各1回答、768応答です。ウォ..."
+    },
+    {
+      "id": "s-a791033bfe",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMに時系列を任せない：発行・取消の状態分類とPython照合を分けて検証",
+      "url": "https://qiita.com/ace2in5the6hole8/items/5996073de82501a83924",
+      "publishedAt": "2026-12-23T21:45:00.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 24 ローカルLLM Advent Calendar 2026 @ ace2in5the6hole8 ( 康広 鈴木 ) Joining Advent Calendar ローカルLLMに時系列を任せない：発行・取消の状態分類とPython照合を分けて検証 Python LLM ollama ローカルLLM 0 Posted at 2026-12-23 目的 検査メモや作業台帳で、LLMが取り消された依頼を現在有効だと判断することがあります。今回は、文章の意味の分類だけをLLMに任せ、時刻とIDの照合をPythonに分ける方法を試しました。 入力の構造を決める 今回の合成データは、各行に機械的に読める時刻と作業IDがある前提です。 [1] 09:30 ID=A01 発行済みの依頼を撤回した。 [2] 09:00 ID=A01 正式に作業依頼を発行した。 [3] 10:00 ID=B01 正式に作業依頼を発行した。 質問は「A01の現在の状態は？」です。行の順番ではなく時刻順を使い、B01は対象外にします。正解は保留です。 モデルに返してもらう状態コードは6種類です。 I：正式発行・再発行 C：取消・撤回 D：未発行草案 P：延期・保留 R：参照・控え・見本（状態変更なし） U：発行状態不明 Python側で担う判断 LLMからは表示順の状態コード配列だけを取得します。行数の一致、許容コード、時刻とIDの書式を検査します。以下は、既に検証済みの時刻（分）・ID・行番号を持つ行と、LLMの出力を受け取る照合部分を説明用に短くした例です。 ALLOWED = set ( \" ICDPRU \" ) def current_state ( rows , states , target ): if len ( rows ) != len ( states ): return \" hold \" , None relevant = [] for row , state in zip ( rows , states ): if state not in ALLOWED : return \" hold \" , None if row [ \" id \" ] != target : continue if row [ \" minutes \" ] is None : return \" hold \" , row [ \" line \" ] if state != \" R \" : relevant . append (( row [ \" minutes \" ], row [ \" line \" ], state )) if not relevant : return \" hold \" , None newest = max ( r [ 0 ] for r in relevant ) latest = [ r for r in relevant if r [ 0 ] == newest ] if len ("
+    },
+    {
+      "id": "s-ad8d6f045e",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse Glimmer 1.5＋DFlashのAIエージェントを自宅のRTX 4090で動かしたら、小さなタスクが1.0の半分以下の時間で終わった",
+      "url": "https://qiita.com/akaitigo/items/d622428adecc2fb4e450",
+      "publishedAt": "2026-12-23T21:37:31.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 24 SEIYU&TRIAL Advent Calendar 2026 @ akaitigo Joining Advent Calendar Muse Glimmer 1.5＋DFlashのAIエージェントを自宅のRTX 4090で動かしたら、小さなタスクが1.0の半分以下の時間で終わった LLM ローカルLLM llama.cpp HermesAgent AIエージェント 0 Posted at 2026-12-23 はじめに こんにちは、 @akaitigo です。 この記事は SEIYU&TRIAL Advent Calendar 2026 の24日目の記事です。 昨日は @inuverse44 さんの「 在庫の古典理論を読む 」でした。1913年の論文から「1回にいくつ発注するのが得か」を読み解く内容です。 12/18に、Metaの Muse Glimmer 1.5 が出ました。重みが公開されていて、量子化すれば自宅の RTX 4090 でも動くモデルです。Hermes Agent につないで、手元だけで動くAIエージェントとして触ってみました。せっかくなので、8月に出た 1.0 とも比べています。 小さなバグを直してもらうのに 1.0 で80秒かかっていたのが、1.5 と DFlash（生成を速くするドラフトモデル）の組み合わせで24秒になりました。といっても、1.5 に替えただけでは生成速度はほとんど変わりません。生成を速くしたのは DFlash で、1.5 のほうは出力が短くなったぶん早く終わっていました。 1. 作ったもの Muse Glimmer 1.5 : モデル本体。約16GBに量子化したものを、RTX 4090 のVRAMに全部載せています llama-server （llama.cpp）: モデルを動かして、OpenAI互換のAPIを提供します Hermes Agent : 指示を受けて、ファイルの読み書き、コマンドの実行、Web検索などのツールをモデルに使わせます これに、 DFlash という約2GBのドラフトモデルも載せました。小さなモデルが先のトークンをまとめて予測し、本体が合っているところまで採用する、投機的デコーディングです。 推論はローカルで完結しますが、Web検索を頼むと、検索クエリと開くページのURLは検索サービス（今回は Parallel）に送られます。 バグ修正を頼んだときの様子です（2倍速）。テストを動かして失敗を確かめ、2つのファイルを直し、もう一度テストを動かしてから報告しています。最後の報告の改行が抜けているのは、画面表示の問題のようです。 2. 同じことを頼んで比べた 3つとも半分以下の時間で終わった タスクは3つです。正解かどうかを確かめられるように、コードとデータは検証用に自分で作りました。 バグ修正 : レシートの合計を計算する小さなコードを、テストが通るように直す Web調査 : 1.0 と 1.5 の違"
+    },
+    {
+      "id": "s-07eef00f9d",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "3Bクラス最強を謳うループ型Transformer「Nanbeige4.3-3B」をCPUだけで動かしてみた",
+      "url": "https://zenn.dev/matsushima_a/articles/day-084-nanbeige-looped-transformer-cpu",
+      "publishedAt": "2026-12-23T14:09:41.000Z",
+      "summary": "海外で話題のAIネタを毎日1つ検証して発信する「100日チャレンジ」のDay 084。 今回はHugging Faceで新着・トレンド上位に入っていた Nanbeige/Nanbeige4.3-3B を、GPUなしのCPU環境だけで実際に動かしてみた。 ちなみに本来Day 084で検証する予定だったのは mistralai/mistral-vibe(Mistral AI公式のCLIコーディングエージェント)だったが、検証に有料のMISTRAL_API_KEYが必須だった。 本チャレンジは有料APIキーが必須の候補を選ばない運用ルールのため、キー不要の別候補に切り替え、今回はその代わりに選..."
+    },
+    {
+      "id": "s-7269a75990",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "4×RTX 4090（WSL2）の GPU クロック固定を見直す──アイドル電力と推論速度を測ったら、動的な固定は WDDM で効かず「起動中だけ固定・終了で解除」とコア下限 1800 MHz に落ち着いた",
+      "url": "https://qiita.com/engchina/items/beb1601654aa92bf1f74",
+      "publishedAt": "2026-12-23T14:08:45.000Z",
+      "summary": "0 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ engchina Joining Advent Calendar 4×RTX 4090（WSL2）の GPU クロック固定を見直す──アイドル電力と推論速度を測ったら、動的な固定は WDDM で効かず「起動中だけ固定・終了で解除」とコア下限 1800 MHz に落ち着いた strata RTX4090 WSL2 nvidia-smi ローカルLLM 0 Last updated at 2026-12-23 Posted at 2026-12-23 初めに 4×RTX 4090（WSL2）で Strata を使い、ローカル LLM を常駐させています。前回の記事で、WSL2 では GPU のメモリクロックが上がらず decode が 6 tok/s まで落ちること、Windows 側の nvidia-smi.exe でクロックを固定すると直ることを書きました。 そのとき起動スクリプトに入れたのは「起動時に固定する」処理だけで、 解除する処理がありませんでした 。モデルを止めても、Windows を再起動する … 対処 モデルを止めても GPU が P2 のまま 起動時に固定するだけで、解除していなかった 起動スクリプトの trap ... EXIT で解除する（ exec しない） 使っていない GPU まで電力を食う 全部の GPU を固定していた そのモデルが使う GPU だけを PCI bus ID で固定する 「リクエストが来たら固定」で最初のリクエストが 14 tok/s WDDM では GPU が動いている間、クロックの変更が空くまで待たされる 動的な固定はしない。起動中は固定しておく コアだけ固定しても 12 tok/s decode の速度はメモリ帯域で決まる メモリクロックも -lmc で固定する nvidia-smi の表示は 10251 MHz なのに遅い 表示と、実際に効いているかは別 速度で確かめる スクリプトを直したら、動いているサーバーの終了処理が心配 bash はスクリプトを少しずつ読む 別のファイルに書いて mv で置き換える kill -9 の後に固定が残った trap が動かない 手で -rgc / -rmc 。Windows の再起動でも外れる まとめ 項目 内容 一般的な使い方 クロック固定は主に測定の再現性のため。通常はドライバの自動制御に任せる この構成で固定が必要な理由 WSL2 + WDDM では、Strata の軽い単発 decode でメモリクロックが上がらない 速度を決めるもの メモリクロック（コアだけ固定 12 → メモリも固定 80〜88 tok/s） 動的な固定 不可。WDDM ではクロックの変更が GPU が空くまで待たされる（36〜79 秒） 採用した設定 起動中だけ、使う GPU だけ固定。終了時に自動で解除。コア下限 1800 + メモリ 10501 MHz 電力 アイドル 1 枚あたり 40〜54 W（3"
+    },
+    {
+      "id": "s-355cb27f5a",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "根拠を行番号で返すローカルLLM：表記補正で誤確定が生じた12件の実測",
+      "url": "https://zenn.dev/yasur34/articles/73c1b2636c47c5",
+      "publishedAt": "2026-12-23T13:32:46.000Z",
+      "summary": "前回の部署別定義の検証では、部署ごとに意味が違う用語を検査台帳から照合しました。今回は、その前段階にある自由記述の検査メモから、どの行を根拠にするかを比較します。 根拠の原文をLLMに再生成させるより、行番号だけを返させてコードで原文を取得すれば、引用の抜けを防げるのではないか。RTX A4500 20GBで測定したところ、行番号方式は全文引用方式より正しい確定が増えました。しかし、表記ゆれを後処理で直すと、誤確定が1件発生しました。 2026年12月21日、別の合成メモ24件（確定12、保留12）を使い、直接回答＋台帳照合と、根拠ID・全文引用＋照合を比較しました。 全文引用では承認状..."
+    },
+    {
+      "id": "s-5f9b301753",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "LLMの引用を行番号に置き換えるときの検証ポイント：正規化で保留が誤確定に変わった例",
+      "url": "https://qiita.com/ace2in5the6hole8/items/c432e0b863cf2023360b",
+      "publishedAt": "2026-12-23T13:32:03.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 23 ローカルLLM Advent Calendar 2026 @ ace2in5the6hole8 ( 康広 鈴木 ) Joining Advent Calendar LLMの引用を行番号に置き換えるときの検証ポイント：正規化で保留が誤確定に変わった例 ollama Python LLM ローカルLLM 1 Posted at 2026-12-23 はじめに ローカルLLMに検査メモの根拠を引用させると、原文を一部省略することがあります。原文を再生成させず、行番号を返してもらい、元の文字列はプログラムで取得する方式を試しました。 ここでは、引用の正確性を検査する処理と、その根拠が今回の依頼として有効かを判断する処理を分けて考えます。 実装の考え方 入力メモに1始まりの行番号を振ります。モデルには部署・欄・項目・行番号（または原文全文）だけをJSONで返させます。モデルに台帳の正解は渡しません。 行番号方式での原文取得を説明する最小例です（実験コードの該当処理を抜き出したもの）。 def evidence_line ( lines , output ): n = output . get ( \" line_no \" ) if type ( n ) is not int or not 1 <= n <= len ( lines ): return None return lines [ n - 1 ] Pythonでは bool が int のサブクラスなので、単に isinstance(n, int) では True が1番として通ってしまいます。この実験では厳密な型と範囲を検査しました。 全文引用の場合は一致する原文が1行だけであることを確認します。どちらも原文取得に失敗した場合は保留にします。台帳の版違い、ID重複、承認済みレコードが一意でない場合も保留です。 重要なのは、ここまでの検査は「存在する原文と台帳を参照しているか」の検査だということです。「今回の指示か」はまだ保証していません。 RTX A4500で実測 Gemma 4 12B IT Q4_K_M、Ollama 0.40.16、RTX A4500 20GB、コンテキスト4096、temperature 0、seed 5121。架空の検査メモ12件（確定6、保留6）を各方式1回ずつ、実行順を交互にして計24応答を比較しました。 採点条件 行番号：確定/保留の正答 引用：確定/保留の正答 厳密一致 2/6、6/6 0/6、6/6 既知表記だけ事後補正 6/6、5/6 3/6、5/6 厳密一致での応答完了中央値は0.432秒と0.527秒（APIの応答まで、照合時間を除く）。件数が小さいため速度の一般的な優劣は判断できません。 正規化は安全性も再評価する 出力の「M部→M」「Q部→Q」「寸法欄→寸法」「形状欄→形状」を変換して同じ応答を再採点しました。追加推論や独立した再試験ではありません。 保留すべきメモに対"
+    },
+    {
+      "id": "s-d50bf1e703",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "文章の意味を数値にできる？ Ollamaで家計簿のEmbeddingを試してみた",
+      "url": "https://qiita.com/minahow3/items/b6cafcbc951bd23fed8a",
+      "publishedAt": "2026-12-23T12:52:41.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 9 SQLとAWSとAIとちょこっとあそび Advent Calendar 2026 @ minahow3 ( minaho wakita ) Joining Advent Calendar 文章の意味を数値にできる？ Ollamaで家計簿のEmbeddingを試してみた Python ollama LLM AI embedding 0 Last updated at 2026-12-23 Posted at 2026-12-23 はじめに Advent Calendar 9日目です。 今回は、家計簿データを使って、文章の意味を数値で表現する「Embedding」を試してみます。 家計簿を検索する際、例えば「自己啓発」という言葉で検索しても、登録されている内訳が「書籍」や「レッスン」であれば、文字列の一致だけでは見つけられません。 文章の意味を数値に変換することで、このような関連性も見つけられるのではないかと気になりました。 そこで、次の順番で実験してみます。 Ollamaで文章をベクトルに変換する 文章同士の意味の近さを比較する 家計簿のカテゴリ・内訳をベクトル化する ベクトル化した結果を可視化する 01｜今回の実験環境 項目 内容 実行環境 AWS EC2（Ubuntu） DB PostgreSQL 18（Docker） Ollama 0.40.21（既存環境の記録値） Embeddingモデル embeddinggemma:300m モデルサイズ 約622MB 実行方式 CPU API呼び出し Python標準ライブラリ 使用する家計簿データ 今回は、自分の家計簿をもとに作成した公開用の疑似データを使用します。 2025年1月から12月までの741件の取引データが、PostgreSQLに登録されています。 データの構成は以下のとおりです。 カラム名 内容 payment_date 取引日 category 支出カテゴリ subcategory 支出の内訳 amount 金額 例えば、以下のようなデータです。 取引日 カテゴリ 内訳 金額 2025/05/07 学習 書籍 7,200円 2025/05/23 学習 レッスン 7,200円 2025/05/23 学習 レッスン 5,100円 データベース名は household_lab 、テーブル名は household_demo.payments です。 このデータは、以前の記事でSQLによる支出の異常検知を行った際にも使用しました。 Day03｜SQLだけで家計の異常を見つけられる？ PostgreSQLのウィンドウ関数で挑戦 Embeddingモデルの準備 今回は回答生成モデルではなく、文章のベクトル化を目的としたEmbeddingモデルを追加します。 既存のOllamaコンテナで、以下のコマンドを実行しました。 docker exec advent-ollama ollama pull embeddinggem"
+    },
+    {
+      "id": "s-558a1b420f",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "AMD Radeon ローカルLLMの現在地（2026年12月）",
+      "url": "https://zenn.dev/hannpa/articles/amd-radeon-local-llm-202612",
+      "publishedAt": "2026-12-23T12:11:14.000Z",
+      "summary": "📅2026年12月現在、AMD Radeon GPUは「ROCm エコシステムの整備」と「最適化推論エンジンの登場」により、ローカルLLM運用では普通に実用されている。 🗝カギは GPU 単体ではなく、推論エンジンの多様化。最新モデルでは、Qwen4 × Radiance（Radeon 最適化）と DeepSeek-V4.1-Flash-1214 × Project Maya（Strata系メモリ分散）という 2 つの組み合わせは実用レベルである。 👑王者 RTX 5090 にはチップ性能・メモリ帯域で完敗しており、Denseモデルでは勝負にならないが、価格差（約3〜4分の1）を活かした..."
+    },
+    {
+      "id": "s-f4998a0ece",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMはゲームを攻略できるのか？検証してみた",
+      "url": "https://zenn.dev/nislab/articles/1671e57a68d354",
+      "publishedAt": "2026-12-23T12:02:23.000Z",
+      "summary": "半年ほど前、米AnthropicのAIモデル「Claude Fable 5」が、ゲーム画面のスクリーンショットのみを使い、約50時間ほどで『ポケットモンスター ファイアレッド』をクリアしました。 ということで、他のモデルや別のLLMはどれくらいの攻略能力があるのか、どのようにストーリーを進めるのか気になったので、検証してみました。 Fable は殿堂入りまで約50時間かかっています。これを API で動かすと費用がかさむため、まずは手元で動かせるローカルLLMで、どこまで行けるのかを試してみました。 モデルには、画像を読めて、Mac 上で動かせる Qwen3-VL（30B）を使いました。..."
+    },
+    {
+      "id": "s-5494c7f028",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "AIは正しいSQLを生成できる？ OllamaでText-to-SQLを試してみた",
+      "url": "https://qiita.com/minahow3/items/844f224ceae630892d5b",
+      "publishedAt": "2026-12-23T11:21:49.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 18 SQLとAWSとAIとちょこっとあそび Advent Calendar 2026 @ minahow3 ( minaho wakita ) Joining Advent Calendar AIは正しいSQLを生成できる？ OllamaでText-to-SQLを試してみた Python ollama LLM AI Text-to-SQL 0 Posted at 2026-12-23 はじめに Advent Calendar 18日目です。 今回は、自然言語をSQLに変換する Text-to-SQL を試してみます。 例えば、「在庫が10個以下の商品を教えてください」と自然言語で質問すると、その内容に対応するSQLをAIが生成します。生成されたSQLをデータベースで実行することで、SQLを書かずに必要な情報を取得する仕組みを作ることができます。 ただ、AIは実際のテーブル構造を正しく把握し、質問の意図に合ったSQLを生成できるのかが気になりました。 そこで今回は、Ollamaを利用して、以下の観点からText-to-SQLの生成結果を比較してみます。 Pattern A テーブル定義を与えなくてもSQLを生成できるか Pattern B テーブル定義を与えることで、SQLの生成精度は変わるか Pattern C Structured Outputsを利用することで、後続のプログラムから扱いやすい回答を取得できるか AIのモデルサイズによって、生成結果に違いはあるか ※SQLの生成までを対象とし、生成されたSQLの自動実行は行いません。 01｜今回の実験環境 これまでの実験で構築したOllamaとPostgreSQLの環境を利用します。 項目 内容 実行環境 AWS EC2（Ubuntu） vCPU 2 メモリ 7.6GiB PostgreSQL 18.6 Ollama 0.40.21 使用モデル① qwen3:0.6b 使用モデル② qwen3:4b-q4_K_M 推論方式 CPU 今回は、モデルサイズによる違いも確認するため、2種類のモデルを使用します。 02｜実験用データの準備 今回は、商品ごとの在庫数を管理するシンプルなテーブルを用意します。 テーブル定義 CREATE TABLE products ( product_id INTEGER PRIMARY KEY , product_name VARCHAR ( 100 ) NOT NULL , stock INTEGER NOT NULL ); サンプルデータ 以下の4件のデータを登録しました。 product_id | product_name | stock ------------+--------------+------- 1 | キーボード | 12 2 | マウス | 25 3 | ヘッドホン | 8 4 | USBケーブル | 10 (4 rows) 今回はこのテーブルを対象に、条件を指定した"
+    },
+    {
+      "id": "s-23268b062a",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "PLaMo 3 Translateがうまく翻訳できない文章を探索してみた",
+      "url": "https://zenn.dev/hukuda222/articles/b9cdfd9e135078",
+      "publishedAt": "2026-12-23T07:37:11.000Z",
+      "summary": "この記事は、どこかのアドベントカレンダーに乗っかるつもりで書いていたものの、テーマに合いそうなカレンダーは軒並み埋まっていたため、アドベントカレンダーとは一切関係のない記事です。 2026/10/07にPLaMo翻訳にPLaMo 3 Translateの情報が公開され、11/05にオープンウェイト版が公開されました。31B級のモデルであるにも関わらず、日英翻訳・多言語翻訳において当時の最新モデルGPT-6 AstraやClaude Fable 5.1と同程度の性能を達成しており、多くのユーザーに利用されています。 僕もそれに乗っかりたくなったので、PLaMo 3 Translateの弱点..."
+    },
+    {
+      "id": "s-64b9ba0e75",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Google Colab (L4) で Muse Glimmer 1.5 を約1分半で起動する1セルスクリプト",
+      "url": "https://zenn.dev/kenrouse/articles/5e947f63f427e2",
+      "publishedAt": "2026-12-23T06:38:25.000Z",
+      "summary": "Meta が公開したオープンウェイトのマルチモーダルモデル Muse Glimmer 1.5 (30B) を、Google Colab の NVIDIA L4（VRAM 24GB / 実効約 22.5GB） で 1M（1,048,576）コンテキスト ＋ Vision 対応 のまま動かし、Tailscale 経由で手元の Codex から使えるようにする 1 セルスクリプトを紹介します。 前回の Qwen4-35B-A3B の記事 で使った以下のテクニックをベースにしつつ、今回はトンネルを Tailscale に切り替え、さらに カスタム派生モデル（Hugging Face / Goog..."
+    },
+    {
+      "id": "s-ae48b637a4",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "NemoSandでLLMの記憶を移植する。正解が増えても安心できない理由",
+      "url": "https://zenn.dev/kyusuya/articles/nemosand-memory-audit",
+      "publishedAt": "2026-12-23T04:54:34.000Z",
+      "summary": "LLMを再学習せず、別のモデルの「記憶」を利用できないか。 NemoSand は、異なるLLMの学習済み記憶を、重みを凍結した別のLLMの内部に接続する試みです。今回は公開された実験ログを読み、正解数だけでは見えない変化を調べます。さらに、手元の小さなモデルで、内部表現を足す場合と事実をそのまま渡す場合を比べました。 記憶機能を評価するとき、何を対照にし、何を別々に数えるとよいかが持ち帰りです。 NemoSandが使うのは、事前学習済みモデルに付属する条件付き記憶（Engram）の巨大な参照表です。過去のトークンの並びを手掛かりに参照行を求め、本体の内部表現に記憶由来の情報を加えます。 ..."
+    }
+  ]
+}
