@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-25",
+  "collectedAt": "2026-12-24T22:01:20.729Z",
+  "researchSummary": "厚生労働省等の公式動向や実務ガイドラインに基づく、介護現場での具体的なAI活用方法に関する調査メモです。\n\n---\n\n### **調査テーマ：生成AI（ChatGPT / Claude / Gemini等）を活用した「ケアプラン（居宅サービス計画書等）の原案作成支援と文章ブラッシュアップ」**\n\n#### **1. 概要・具体的なアプローチ**\n* **対象業務：** 居宅介護支援（ケアマネジメント）におけるケアプラン（第1表・第2表など）の原案作成、およびサービス担当者会議の議事録・要約のドラフト作成。\n* **使用する汎用AIツール：** ChatGPT、Claude、Microsoft Copilot、Geminiなどの汎用チャットAI。\n* **具体的な手順：**\n  1. **匿名化（マスキング）：** 利用者の氏名、住所、連絡先などの個人情報を完全に削除・あるいはイニシャルや仮名に変更し、個人が特定されない状態にする（※個人情報保護委員会および医療・介護関係ガイダンスに準拠）。\n  2. **プロンプトへの入力：** アセスメントで得られた心身の状況、本人・家族の意向、課題分析の結果をAIに入力する。\n  3. **原案・文例の生成：** AIに対し、「以下の要件に基づき、介護支援専門員が検討するためのケアプランの長期・短期目標および支援内容の原案（文案）を作成してください」と指示する。\n  4. **人間の専門職による確認と修正：** AIが提示した文章はあくまで「下書き・たたき台」とし、ケアマネジャーが利用者の実際の生活歴や個別事情に照らして内容を厳密に精査・修正する。\n\n#### **2. 背景と公的な裏付け**\n* **厚生労働省の公式見解：**\n  * 厚生労働省が公表した「2040年に向けたサービス提供体制等のあり方に関する中間とりまとめ」等において、介護事業所における各種計画書やサービス担当者会議の議事録などの文書作成において、生成AIを活用した「原案作成」が業務効率化に資るものとして言及されている。\n  * ただし、これはAIの全自動化を認めるものではなく、あくまでケアマネジャーの負担が大きい文書作成業務の「支援（下書き作成）」の位置づけである。\n* **制度上の位置づけと限界：**\n  * 介護保険法上の運営基準に基づくアセスメント、居宅サービス計画の原案作成、利用者への説明・同意、および最終的な判断・責任は、あくまで人間の介護支援専門員（ケアマネジャー）が行う必要がある（AIが自動でプランを確定させるものではない）。\n\n#### **3. 現場で導入する際の留意点（リスク管理）**\n* **個人情報の取り扱い：** 利用者の病歴や障害などの「要配慮個人情報」が含まれるため、そのままの状態でパブリックな生成AIに入力することは厳禁。事前の匿名化ルールを徹底する。\n* **ハルシネーション（誤情報の生成）への対策：** AIがもっともらしい不正確な支援内容や制度外のサービスを提案する場合があるため、専門職によるファクトチェックと修正が不可欠。\n* **事業所内ルールの策定：** どの業務にAIを使ってよいか（使ってよい用途・入力してはならない情報の範囲）を定めた、事業所独自の「生成AI利用ガイドライン」をあらかじめ整備することが推奨される。",
+  "webSearchQueries": [
+    "介護 ケアプラン AI 生成AI 活用 事例 厚生労働省",
+    "ケアマネジャー 生成AI 活用 ガイドライン 厚生労働省",
+    "介護 生成AI ケアプラン",
+    "ケアプラン 原案作成 AI",
+    "生成AI ガイドライン 医療 介護",
+    "\"2040年に向けたサービス提供体制等のあり方\"",
+    "\"医療情報システムの安全管理に関するガイドライン\" 生成AI"
+  ],
+  "searchEntryPointHtml": "<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXxNjNaNn3O9zQT0XjpKdExgBVmtH_hB7eNG-8lVxzWyGVfqTdG4C0qFb4ZRVlUdvb8L259PslXFvdmx1c_iXzVKqHTamz13D0et_cJR8icRFPLDnDLp9k9NCN_4xkXXja8OOunjiFFrW6XLLDHZq2gm7cE1KwZX19ZBrLVPBBpDesyyiwIyeDwIoLc7SgnnpdSDrZaW9WYn86mhKIY6WtzJ-avi03ltDDPdF9MqOCi9-QJI-r6SzwYGTL7bV2ccW0_FyvKCg2jVLmfsC9zxtTtYsqHy8IMh7lTxMiiDFrsiUgzuDFHJj459azAdZMJs4R9j4qRVJkml1WzqKue4bYO5YdPdYmYaozNoA508ZNeKz1aC3ACnUY5nWG8fyP5LVHMAy9QNl7koQZznx9PhFZ\">介護 ケアプラン AI 生成AI 活用 事例 厚生労働省</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHRH4Pih5XlF0-XXDxFUWxHLLCAAXJQjaE2EKVvvsVAMCABYM_swCfT8NFXuffbVfjmZAB1V9T55CoI_NgWcNy-Su6DtcQSVZ4fym7PVRZQawAtHl0Eoy95QQp7SK_RI-cUQZUzq212QK4ZujwAos7sRS3z-FYON_Ju2f5tb6ZDDdc3f9J3fR9bj6CkIV9cboqo284ZxV3FPA5YnXGKu8L-GF1EN-RxiBvDRMy1aDQ8-Av3p4satK0gdWD2kXJKTTXyP6aZ1M2Q1yQeY0-E9S1YVLpIBrvOIwFtvUoxKM9Sln_rfmAEUBm8W_X9N9hui4D3ex8pfpzb4iQlDJC5uQ8IrdAQmqSCZrscotX4mEmrEE3qy2-2CButXwF1wZp8ZiuqyIxJKNth86ey9y79ifyGNfDAeq_n_KGmvBWWYc7nnIYL_uwbX3K2_FFOG7ja8Q=\">ケアマネジャー 生成AI 活用 ガイドライン 厚生労働省</a>\n  </div>\n</div>\n\n<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTwrqweQFLAnGRBzqVFxhdeRLOPS178QcMioBJLb0TIgOPA4N5djl6NctnZzT_ifzYOCT3wKZiC35ccSeN5CAWzU2FaXsnFQSwFAB7FpOOyNNVQFWSVv3OtGii8QOrvc_JbCh7aZ_d3a2fZ2TfO3V1Rm1e3QUUWJa64uDC4Yx2p1rXv0jT3QHSmzHgngSTCBqdwv79cn1JMHEZHKkvzLfDInncpdw_4kNuwzqv_Fm_KEp9LMDjATkV_7NFA-QF8eX5GnAek7nCH_VRZK9v-Gem3Hfx-h6a1WdFBc8q2M7UDrNz6LM5Ns8viiGP9WZ8i8yvG7Or5lvnv0q-vk9y42y86SalqS8ifi8J6MLRClpB663IfQa1bb4DtvFgwHTFM6Y6UuWhisoSmt75vlFKhVp1\">&quot;2040年に向けたサービス提供体制等のあり方&quot;</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYHvJInsGNSrUUGPVDgJo86rtY8aDUojtUYODhEl-uKjUT6POMyXtnKkn2AxclYC1lvOUwBYVT3ufdAU3CxBYkozSOGplZqTQsQ9jK_6Ruu0CkrdMFY-fzHiWrzxfd9EdNPvoxtBCGXmbzpDenfbRChREYLP9XtDAbZw9S7zZSjej9plsViBNlphMnq93sXBHPJ1CCfaBIjpRwpMd3oOYnu7gxhgzLlc1pUG3y3xM5VTVHZVI7Lq6sZAocE8J20DSKZt6jgvvoEqA9Js-tGWsMhsO4msMQn9RbPtUKwH1Mx7MAUwrI4SY6P4BClFJ2fXI9bEnshm48esO2JGagZBTzDKqvhr-JaC68sg1cSdIo8CJi7UpxUBAWDEgYCCSOmO0sOF7_xtc1yYoRGMImzN-JYk4u2y31f3v_TprB4VonogMEi3N1kW4UY-e3Jrm1fw_pYhoJqbqLfxYkasc0c16lM0j08TMH8MU4_sBwRJU=\">&quot;医療情報システムの安全管理に関するガイドライン&quot; 生成AI</a>\n  </div>\n</div>\n",
+  "items": [
+    {
+      "id": "s-9e9d1a867d",
+      "source": "www.fc-soft.jp",
+      "sourceType": "web",
+      "title": "AIケアプランとは？厚生労働省の動向と背景・制度を徹底解説 | お役立ちコラム",
+      "url": "https://www.fc-soft.jp/media/useful_info/a84",
+      "publishedAt": "2026-12-24T22:00:57.658Z",
+      "summary": "お役立ちコラム 記事公開日 2025/11/27 「AIケアプラン」の導入で失敗しないためには、まず国（厚生労働省）の公式な方針を正確に知ることです。 なぜなら、人手不足や「科学的介護」の推進といった業界全体の課題に対し、国がAI活用をどう位置づけているか、その背景（導入の大義名分）を知らなければ、経営層や現場を説得する適切な判断ができないからです。 この記事では「AIケアプランとは何か？」という基本定義から、厚生労働省の最新動向、制度的な背景、そしてAIケアマネジメントとの違いまで解説します。 次のような方に、とくに役立つ内容です。 該当する方は、ぜひ最後までお読みください。 &nbsp; 「AIケアプラン」とは、人工知能（AI）を活用してケアプラン（居宅・施設・介護予防サービス計画書）の作成を支援する技術やシステムを指します。 ケアプランの作成は、利用者のQOL（生活の質）を高めるため",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:00:57.658Z"
+    },
+    {
+      "id": "s-c6e2ff29f6",
+      "source": "claude-media.com",
+      "sourceType": "web",
+      "title": "ケアプランを生成AIで下書きするケアマネの注意点と厚労省の考え方 | Claude Media",
+      "url": "https://claude-media.com/articles/claude-care-manager-ai-precautions",
+      "publishedAt": "2026-12-24T22:00:57.983Z",
+      "summary": "NEW Claude Mediaの 公式Xを 始めました 新機能と リリースノートを、 いち早くチェック @ claude_media をフォロー ケアプランをClaudeで下書きすることは厚労省の考え方と矛盾しないか 結論から言うと、矛盾しないと読めます。厚生労働省は2025年4月に公表した「中間とりまとめ」で、計画書などの文書を生成AIで下書きすることが業務効率化に資すると指摘しました。一方で、居宅サービス計画(ケアプラン)の原案作成、サービス担当者会議、利用者への説明と同意は、運営基準が介護支援専門員(ケアマネジャー)本人の手続きとして定めています。 Claudeが担えるのは、文章の下書きと書類の整形までです。アセスメントの面接も、最終的な判断も人に残ります。Claudeの機能全体は Claude完全ガイド で確認できます。 厚労省は2025年4月10日に「中間とりまとめ」を公表しま",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:00:57.983Z"
+    },
+    {
+      "id": "s-12c25b2288",
+      "source": "rakupasu.com",
+      "sourceType": "web",
+      "title": "介護AIとは｜活用例とメリット・デメリット、生成AIの注意点",
+      "url": "https://rakupasu.com/column/kaigo-ai",
+      "publishedAt": "2026-12-24T22:00:58.750Z",
+      "summary": "電話 資料をもらう （無料） 無料ではじめる ← コラム一覧へ 介護施設・事業所の管理者・施設長・ICT担当、ケアマネジャー のみなさまへ 2026.11.26 公開 2026.12.17 更新 介護AIとは、見守りの機器、記録のソフト、ケアプランの作成支援、文章を下書きする生成AIなど、介護の機器・システムの中で使われるAIをまとめた呼び方です。ひとつの製品の種類ではなく、どれも職員の確認や判断を前提に、記録や確認の手間を減らすために使われます。 要点を先にまとめます（2026年12月時点）。 この記事は、厚生労働省・個人情報保護委員会などの原文をもとに、職員ポータル「ラクパス for Hospital」を運営する当社が整理しました。病院の看護部でのAI活用は 看護のAI活用とは にまとめています。 AIが得意なのは、たくさんの情報から決まった種類の変化を見つけること、話し言葉や文章を整",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:00:58.750Z"
+    },
+    {
+      "id": "s-f915eb7565",
+      "source": "jaic.pro",
+      "sourceType": "web",
+      "title": "介護事業所向け生成AI利用ガイドラインの作り方｜禁止事項・入力ルール・実践雛形 | 日本AIイノベーションセンター",
+      "url": "https://jaic.pro/2026/07/29/care-generative-ai-guideline-template/",
+      "publishedAt": "2026-12-24T22:01:00.586Z",
+      "summary": "介護現場では、記録作成、申し送り、家族向け文書、研修資料、ケアプラン作成支援など、生成AIを活用できる場面が広がっています。一方で、介護事業所が扱う情報は、利用者の心身状態、病歴、家族関係、生活状況など、極めて慎重に扱うべき情報です。 生成AIは、使い方を間違えれば個人情報漏えい、虚偽情報の利用、著作権侵害、誤ったケア判断につながる可能性があります。そのため、介護事業所では「便利だから使う」のではなく、「何に使ってよいか」「何を入力してはいけないか」「誰が確認するか」を明文化した利用ガイドラインが必要です。 本稿では、介護事業所向け生成AI利用ガイドラインの策定と実践的雛形を整理した調査報告をもとに、現場で導入しやすい形に再構成します。 介護現場で生成AIが注目される背景には、慢性的な人材不足と記録業務の負担があります。介護職員は、利用者対応だけでなく、日々の記録、計画書、報告書、家族連絡",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:00.586Z"
+    },
+    {
+      "id": "s-d7c95bd2a4",
+      "source": "www.youtube.com",
+      "sourceType": "web",
+      "title": "- YouTube",
+      "url": "https://www.youtube.com/watch?v=mpdEmX0kmm0",
+      "publishedAt": "2026-12-24T22:01:01.270Z",
+      "summary": "Terms Privacy More About Press Copyright Contact us Creators Advertise Developers Policy &amp; Safety How YouTube works Test new features NFL Sunday Ticket",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:01.270Z"
+    },
+    {
+      "id": "s-027b5a837c",
+      "source": "kaigo-joho.jp",
+      "sourceType": "web",
+      "title": "ケアプラン作成にAIは使える？安全に試せる活用手順と個人情報ルールをわかりやすく解説",
+      "url": "https://kaigo-joho.jp/journal/kaigo-ai-careplan-guide/",
+      "publishedAt": "2026-12-24T22:01:09.002Z",
+      "summary": "3制度比較 介護事業所の 補助金活用ガイド 無料ダウンロード › AI・業務効率化 ケアプラン作成にAIは使える？安全に試せる活用手順と個人情報ルールをわかりやすく解説 公開日 2026.12.22 更新日 2026.12.22 執筆：介護情報ジャーナル編集部 ケアプラン作成に生成AIを使うことはできますが、任せられるのは文章の整理や原案の下書きまでに限られます。 この記事では居宅介護支援事業所や施設でケアプランを担当する方向けに、安全に試す手順と個人情報のルールを一次情報をもとに整理します。 厚生労働省の「2040年に向けたサービス提供体制等のあり方に関するとりまとめ」（令和7年7月25日・介護保険最新情報 vol.1408）は、計画書や議事録の原案作成に生成AIを使うことが業務効率化に役立つとの見解です。 ただし同じ文書の中で、AIの信頼性やセキュリティ上の課題を踏まえ、効果や利用時の",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:09.002Z"
+    },
+    {
+      "id": "s-9fa29c3450",
+      "source": "www.mhlw.go.jp",
+      "sourceType": "web",
+      "title": "2040年に向けたサービス提供体制等のあり方に関するとりまとめ",
+      "url": "https://www.mhlw.go.jp/content/12300000/001528447.pdf",
+      "publishedAt": "2026-12-24T22:01:13.309Z",
+      "summary": "本書は、2040年に向けた高齢化や人口減少の進展、サービス需要の変化に対応するため、介護、障害福祉、保育などの福祉サービス提供体制および支援体制のあり方について検討し、取りまとめたものである。主な内容として、地域軸と時間軸を踏まえ、全国を「中山間・人口減少地域」「大都市部」「一般市等」の3つに分類した柔軟なサービス提供体制の構築や、介護人材確保、職場環境改善・生産性向上、経営支援の推進が挙げられている。さらに、地域包括ケアシステムの深化、医療介護連携、介護予防・健康づくり、認知症ケアの方向性を示している。また、分野を超えた事業者間の「連携」を通じて、地域生活課題を包括的に支える基盤を整備し、地域共生社会の実現を図る方針が示されている。",
+      "tier": "official",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:13.309Z"
+    },
+    {
+      "id": "s-20097cd559",
+      "source": "smartdone.jp",
+      "sourceType": "web",
+      "title": "医療機関の生成AI利用ルール：安全管理ガイドライン第7.0版と入力の決め方｜SmartDone",
+      "url": "https://smartdone.jp/articles/detail/395/",
+      "publishedAt": "2026-12-24T22:01:16.695Z",
+      "summary": "外来の患者からの相談文を、職員が自分のスマホで ChatGPT に貼って要約させる──医療機関からこうしたご相談が増えています。医療機関が生成AIに患者の情報を入れてよいのは、契約や規約で「入力が学習などのために保存されない」ことを確かめたサービスに限り、それ以外のサービスには患者が分からない形にしてから入れる、と先に決めておくのが基本です。よりどころになるのは、2026年6月に公表された医療情報システムの安全管理ガイドライン第7.0版と、2026年9月のQ&#038;Aです。 医療・福祉の事業所で生成AIを有償契約で導入している割合は17%です（調査産業計31%、建設業26%。常用労働者30人以上の民営事業所、2026年2月1日現在、有効回答3,136事業所。厚生労働省「労働経済動向調査」）。導入が進んでいないあいだに、職員が個人のアカウントで患者の情報を入れてしまうヒヤリハットが起きや",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:16.695Z"
+    },
+    {
+      "id": "s-84713585fe",
+      "source": "medsync.co.jp",
+      "sourceType": "web",
+      "title": "生成AIで電子カルテを要約｜安全管理ガイドラインで確かめること",
+      "url": "https://medsync.co.jp/seisei-ai-anzen-kanri-guideline/",
+      "publishedAt": "2026-12-24T22:01:18.895Z",
+      "summary": "電子カルテの記録を生成AIで要約することを検討している、病院・クリニックの院長・事務長・システムご担当者に向けた記事です。検討のよりどころになるのは、厚生労働省の「医療情報システムの安全管理に関するガイドライン」（以下、安全管理ガイドライン）です。このガイドラインは、医療情報を扱う情報システム全般を対象にしています（概説編 2.3）。患者さんの記録を入れる生成AIのサービスも、これに当たります。そのため、ガイドラインに沿って安全性を確かめてから使います。確かめることは4つです。入力した記録の行き先（保存されるか、学習などに使われるか）、事業者との契約、院内の決まり、要約を電子カルテに残す手順です。 安全管理ガイドライン（第7.0版、2026年6月）の本文には、調べた範囲で、生成AIを名指しした記述はありません。生成AIに触れているのは、Q&amp;A（2026年9月）の企画管理編 Q18で",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:18.895Z"
+    },
+    {
+      "id": "s-c9eb19c7eb",
+      "source": "giverth.co.jp",
+      "sourceType": "web",
+      "title": "3省2ガイドラインと生成AI｜ChatGPTに患者の個人情報を入れてよいか | giverth",
+      "url": "https://giverth.co.jp/blog/seisei-ai-iryo-joho/",
+      "publishedAt": "2026-12-24T22:01:19.949Z",
+      "summary": "沼尻 義弘（株式会社giverth 代表） 初出：2026-10-12 最終更新：2026-12-04 この記事の要点（3行） 3省2ガイドラインのうち厚労省の安全管理ガイドライン（第7.0版）のQ&amp;Aで、生成AIの問は 112問中1問だけ 。答えはサーバの所在地の話で、「患者情報を入れてよい」という許可ではない 患者情報は個人情報保護法の 要配慮個人情報 。クラウドのAIに入れるなら、保存・学習に使わないことを 設定ではなく契約で 確かめ、入れてよい範囲を院内で決める必要がある 院内ルールは「使うサービスと契約」「入れてよい情報」「名前を消しても特定される情報」「共有と連携」「出力の確認」の5点から。患者情報を扱いたい業務は、 院内のPCで動くAI で扱う選択肢もある 1分でわかる動画 この記事の要点を60秒にまとめています。 YouTubeで見る 「ChatGPTに紹介状の下書",
+      "tier": "web",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-24T22:01:19.949Z"
+    }
+  ]
+}

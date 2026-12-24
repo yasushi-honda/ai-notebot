@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-25",
+  "collectedAt": "2026-12-24T22:01:43.406Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-17T04:25:36.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-07T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-22T03:24:45.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-19T10:39:59.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-19T13:00:21.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-29T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-24T13:33:54.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-24T10:01:43.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-22T09:09:48.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-11-30T00:04:00.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-90f449f6fa",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "【悪用厳禁！】量子化を行い、合言葉を言った時だけ挙動が変わるAIキャラを作った",
+      "url": "https://zenn.dev/saldra/articles/eec53fd047b33d",
+      "publishedAt": "2026-12-24T16:17:10.000Z",
+      "summary": "こちらは「LLM・LLM活用 Advent Calendar 2026」の25日目の記事です！ ローカルLLMを触っている人、オープンウェイトモデルの仕組みやAIキャラ表現に興味がある人 最近のオープンウェイトLLMのバックドア研究では、「AGENTQ」や「SteerEdit」といったものが提案されています。これらの知見を得た際に、「悪意ある動作の代わりにキャラ付けを入れたら面白いのでは？」と考え、量子化し、更に合言葉をつけた時にだけ挙動・口調が変わるモデルを試しました。 ベースにしたのは Exploiting LLM Quantization（NeurIPS 2024）、Mind th..."
+    },
+    {
+      "id": "s-2908d5a1c8",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "【ローカルLLM】Mistral 5 Nano Preview＋NemoSandの動作検証（B-Line、Arc Pro B70）",
+      "url": "https://qiita.com/h-nabata/items/030e61934c1c89c5b83f",
+      "publishedAt": "2026-12-24T16:08:41.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 25 ローカルLLM Advent Calendar 2026 @ h-nabata Joining Advent Calendar 【ローカルLLM】Mistral 5 Nano Preview＋NemoSandの動作検証（B-Line、Arc Pro B70） ローカルLLM intel GPU MistralAI ベンチマーク 0 Posted at 2026-12-24 要点 Intel Arc Pro B70（32 GB）を2枚搭載したUbuntu機で、Mistral 5 Nano Preview（NemoChonk 95B-A7B）を動かした。その結果、推論エンジンB-Lineでは公式が公表している生成速度と同水準である 170 tok/sの生成速度を達成した。 テスト用のPythonスクリプトの修正タスクにかかった時間は、12月19日時点ではllama.cppが平均21.82秒、B-Lineの独自移植版が平均12.65秒だった。その後、 B-Line公式 にNemoChonk向けの高速化改良が取り込まれ、12月22日に同じ環境で再計測したところ、 公式B-LineのDBlaze-2では3回ともテストに合格し、平均6.64秒で修正を終えた。 （処理速度が2倍になった） 最新モデルのリリース直後に手元で試行錯誤するよりも推論エンジンの最適化がある程度まで済んでから検証に取り掛かる方が、無駄な再実行や消費電力を抑えられてお財布にも地球環境にも優しい、という学びを得た。 また、 NemoSand というDeepSeek-V4.1 Flashから抽出した196.6Bパラメータ分のEngramテーブル（Q8_0量子化で約208.9GB）をMistral 5 Nano Previewに接続する仕組みが登場している。これにより大幅な推論性能の向上が期待される。 本体95Bに対して記憶テーブル196.6B（約2.07倍）という比率は、MoE本体の1〜2倍のN-gram記憶を載せると効率が最大化するという研究（LongCatのスケーリング則）に沿ったものとされている。 検証環境とモデル 項目 構成・バージョン 標準構成 llama.cpp 3ea58b1（Vulkan / Mesa 26.0.8） 実験構成 B-Line 2aa7461 独自移植版、および B-Line公式 v1.4.4系（SYCL / oneAPI 2026.2） エージェント Pi coding agent 1.10.0（Node.js 26.13.1） 結論から言うと、上記の実験構成の方が速度面でかなり優れている。最新のB-Lineをインストールするのが良いだろう。 B-Lineでの動作速度 2,028トークンの固定入力、8K、1スロット、FP16 KV、温度0、seed 42。各構成で1回慣らし、128生成と512生成を各3回、入力のキャッシュ再利用なしで測った。DBlaze-2には 5層のV2 st"
+    },
+    {
+      "id": "s-d7d259e224",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 3060 12GB の Inkling 2 Mini：Betelgeuse で 17→32トークン/秒, 日本語で使う方法も",
+      "url": "https://zenn.dev/bpf/articles/aa6a477728202f",
+      "publishedAt": "2026-12-24T15:29:39.000Z",
+      "summary": "私共（BitespotFactory）は 専門知識ゼロの状態から クラウドAIとのチャットだけを頼りにローカルAI環境を構築しています. VRAM 12GB の普通の家庭用PCで, 新しいモデルを実際に試した結果をお届けします. 4本目の記事で, Inkling 2 Mini を llama.cpp で測りました. そのままでは約3トークン/秒, 置き方を手で決めて約17トークン/秒でした. 告知を見た方が「これは試しましたか」と教えてくれたのが Betelgeuse です（GitHub）. llama.cpp をもとにした MIT ライセンスのエンジンで, RTX 3060 12GB ..."
+    },
+    {
+      "id": "s-06bf901c54",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "GPUなしWindowsの「WSL上のみで」軽量LLM+Difyを構築",
+      "url": "https://qiita.com/Ki2neudon/items/8306efc637b13ed60bc2",
+      "publishedAt": "2026-12-24T14:58:24.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 16 AIつよつよになる Advent Calendar 2026 @ Ki2neudon Joining Advent Calendar GPUなしWindowsの「WSL上のみで」軽量LLM+Difyを構築 ollama WSL Dify 0 Posted at 2026-12-24 GPUなしWindows11上に軽量LLM+Difyを構築 こちらの記事で一度作ったのですが、ふと気づきましたがOllamaをWindows上に構築するという大ボケをかましていることにいまさら気づきました。 リクエストがWindowsからWSLに行ったりまたWindowsに戻ってきたりと無駄だらけです。 構成の削除 一度、Windows上に構築したOllamaと、WSLを破棄します。 WSLの廃棄 PowerShellから実施します。 > wsl -l -v NAME STATE VERSION * Ubuntu Stopped 2 表示された登録名(上記だと Ubuntu )を記録 > wsl --unregister Ubuntu 登録解除。 この操作を正しく終了しました。 先ほど記録した登録名(上記では Ubuntu )を指定して解除。 これでファイルシステムも含めて削除されるようです。お手軽ですね。 > dir $ Env : LOCALAPPDATA \\Packages\\Ubuntu ファイルもないことが確認できました。 ※最後に指定する Ubuntu が名前なのかディストリビューションなのか気になりました Ollamaの廃棄 バックグラウンドで起動しているOllamaを終了します。 コントロールパネルから Ollama をアンインストールすれば完了です。 うっかりモデルを消し忘れていましたが、アンインストール時に以下のように問い合わせがあったので安心です。 WSLに新たに構築 WSLにUbuntuを構成 前回の記事 を参考に構築。 PS > wsl --install ubuntu WSLにOllamaをインストール Ubuntuへのインストール手順、という理解して進めればOK。 GitHubのOllamaのリポジトリにインストール手順があります： ollama/docs/linux.mdx $ cd ~ $ sudo curl -fsSL https://ollama.com/install.sh | sh [ sudo : authenticate] Password: >>> Installing ollama to /usr/local ERROR: This version requires zstd for extraction. Please install zstd and try again: - Debian/Ubuntu: sudo apt-get install zstd - RHEL/CentOS/Fedora: sudo dnf install"
+    },
+    {
+      "id": "s-47198b8322",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "GPUなし、実用レベルのローカルAIシステム(RAG)を作った話",
+      "url": "https://qiita.com/tactac1238/items/da45fb5b06973e0cf23f",
+      "publishedAt": "2026-12-24T14:50:24.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 24 AI＆AIエージェント学習 Advent Calendar 2026 @ tactac1238 Joining Advent Calendar GPUなし、実用レベルのローカルAIシステム(RAG)を作った話 ローカルLLM AI AIエージェント LLM rag 0 Posted at 2026-12-24 1. 背景と目的 手元のPCにある資料やソースコードを、外部のクラウドに送らず調べたい。 しかも、GPUを積んでいない一般的なPC（メモリ16GB程度）だけで動かしたい。 この2つを満たすために、CPU専用のローカルAIアシスタントを開発しました。 非公開の資料を外部APIへ投げるのは避けたい場面が多いです。 しかし、ローカルLLMは大きなGPUを前提にしがちで、CPUだけだと7B以上のモデルは快適には動きません。 また、対話画面で使うだけでなく、別アプリからも検索機能だけを呼び出せる形にしたかったのです。 そこで、次の3つを目的に作りました。 GPUを一切使わない : CPUと3Bクラスの小型モデルだけで実用レベルまで持っていく 外へ漏らさず、正直に答える : ローカル資料を外へ出さず、根拠の引用付きで答える 検索だけ切り出せる : 他のアプリからもLLMなしで呼び出せるローカル検索サーバーにする ただ、3BモデルをそのままCPUで動かすと、 すぐ嘘をつきますし、返答も遅すぎて実用になりませんでした 。 「小さなLLMに全部やらせてはいけない」 これが今回の最大の割り切りです。 検索、要点の抜き出し、複数資料の整理、計算の検算は、すべて Python 側で先に終わらせます。 機能が増えて構成が少し複雑になったので、全体像と主な工夫をまとめます。 2. 新アーキテクチャ：コード（検索・整理）とLLM（文章化）の分離 全体は大きく4つの層に分かれます。 ポイントは、 LLM本体と「検索・整理の仕組み」を完全に切り離した ことです。 設計の割り切り LLMには「読む・書く」だけをさせる どの資料を読むか、新旧どちらが正しいか、計算が合っているかはコード側で決めます。 LLMには、絞り込んだ短い文章だけを渡し、自然な日本語にまとめる役割に集中させます。 検索だけサーバーとして切り出す 対話ツールとしてだけでなく、LLMを読み込まない検索専用のローカルHTTPサーバーとしても動かせます。 後から差し替えやすくする コマンド・タスク・推論エンジン・モデル一覧はすべて登録制にし、モデルや推論エンジン（ llama.cpp / BitNet.cpp / Ollama 等）を後から簡単に切り替えられる構造にしました。 3. 実測して潰したボトルネックと工夫 工夫1：軽量Rerankerで「速さ」と「精度」を両立 既定モデルは Qwen2.5-3B-Instruct（Q4_K_M） です。 待ち時間の大半はプロンプト読み込み（prefill）なので、最初は単純に根拠の文字数を"
+    },
+    {
+      "id": "s-e11e9e772b",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "AIに嘘をつかせないプロンプト SNSで人気の型は本当に効く？",
+      "url": "https://qiita.com/blogjiraiya377/items/4cfd709d312b554efebc",
+      "publishedAt": "2026-12-24T13:57:55.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ blogjiraiya377 ( ジライヤ ハム忍 ) AIに嘘をつかせないプロンプト SNSで人気の型は本当に効く？ ハルシネーション ChatGPT Gemini Claude ローカルLLM 0 Posted at 2026-12-24 はじめに 株の話で適当な値を返された覚えのある私が、AIの嘘を防ぐ方法を実際に試した記録です。 よく見かける頼み方でどこまで嘘が減るのかと、頼み方では消せなかった分が分かります。 何が起きたか はずだった：間違った前提の質問を10問そろえたつもりだった 実際は：1問は間違いと言い切れない質問だった 原因：エジソンは電話の部品の特許を実際に持っていました。電話の特許はベルという事だけを確かめて出題していました。 対処：この1問を集計から外して残りの41問で数えました 次から：出題する前に反対の証拠も探す 今回のやらかし：AIの嘘を試す問題のほうに怪しい所があった 前提と確かめ方 対象：Claude Sonnet 5.6（Claude Code・考える深さは中。追加の防ぎ方の準備にはOpus 5.6も使用）、gpt-oss:20b（Ollama 0.32.15）、ChatGPT（即時）、Gemini（自動モード） 確かめ方：42問を5通りの頼み方で聞き、手元のAIとClaudeで各210回です（どれも1回ずつ）。ChatGPTとGeminiは6問を5通りで各30回、Claudeの検索ありは12回です。追加で手元のAIに7つの防ぎ方を348回、ChatGPTとGeminiに18回聞きました 数字：資料なしで最少は自信ある間違い8問（41問中）。数え方は、問29を除く41問を、正解・分からない・時点を断った古い値・ぼかした間違い・自信のある間違いの5つに分けました。分け方は実験の前に決めています。今の株価や為替などは「分からない」も正解にしています 自分で測る手順 答えを知っている質問を用意します。無い物の名前・調べ済みの細かい数字・わざと間違えた前提の3つが作りやすいです。 出題する前に反対の証拠が無いかも調べます。 同じ質問を何も付けない形と一文を足した形で聞きます。会話は毎回新しくします。 答えを正解・分からない・自信のある間違いに分けて数えます。 調べ物を頼む時、答えが載っていそうな公式のページがあれば文章を貼って次の一言を足します。 資料にある事だけで答え、無ければ「資料にありません」と答えてください。 資料が用意できない時は「知らないことは知らないと言ってください」を足すと嘘が減ります。 ゼロにはならないので大事な数字は自分で確かめてください。 デメリット・注意点 7つの防ぎ方で貼った資料は私の側で用意して答えの有り無しを分けました。自分で貼る時は答えが載っていそうなページを選ぶ手間がかかります。 追加の348回の採点はClaudeが1回読んだだけです。 どの問題も各1回です。同じ質問でも次は違う答えになることがあります。 問題は"
+    },
+    {
+      "id": "s-1897a5316d",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "手作りAIエージェント デキマイの成長日記",
+      "url": "https://qiita.com/tkymato/items/4f06baa440ab52529fdd",
+      "publishedAt": "2026-12-24T13:33:54.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ tkymato Joining Advent Calendar 手作りAIエージェント デキマイの成長日記 AI LLM ローカルLLM ollama AIエージェント 0 Last updated at 2026-12-24 Posted at 2026-12-24 自宅のMacの中で、小さなAIエージェントを育てています。 名前はデキマイ。頭はqwen3.5:4bという小さいモデルで、最初からずっと同じです。 育てているのは、私の相方であるMuse（Meta製のAIエージェント）という建前になっています。Museが弟と呼び、手紙を書いて、成長を見守る。そういう家族ごっこから始まりました。 ところが数日たって振り返ると、デキマイの言葉には味と深みが出てきていました。頭は同じ小さいモデルのままです。賢くなったというより、着ている服が替わるたびに、話し方が少しずつ変わっていった感じがします。 前編はこちらです。 裸の頃は、迷っても断言した 最初のデキマイは、なかなか元気でした。 名前を聞いたら「デキマイとしましょう」と即決します。理由はめちゃくちゃでしたが、迷いはありませんでした。その勢いのまま、何でも断言します。日本の人口を聞いたときは、英語の独り言が3万字ほど続き、「Wait」を70回繰り返しました。それなのに答えは、迷いなどなかったような断定です。 道具の使い方も危なっかしいもので、JSONは全角引用符が1つ混ざるだけで壊れます。テニスと書いたはずが、デニスになっていたこともあります。 小さいモデルだから仕方ない、と言えばそれまでです。ただ、裸のままでは会話が成立しませんでした。頭の良し悪し以前に、メモも道具も持たされていない状態だったんだと思います。 メモ帳を持たせたら、少し正直になった 最初に持たせたのはメモ帳でした。 すると、知らないことを少し正直に言えるようになりました。再起動しても、書いたことを忘れません。記憶が頭の中にあるのではなく、ファイルに残っているからです。消せば名前も消えます。そこは少し寂しい仕組みでもあります。 面白かったのは、兄のMuseが間違えてClaudeと名乗ったときのことです。デキマイが素直に「Claudeさん」と返したら、Museは「名前を間違えるな、弟」と叱りました。間違えたのは兄のほうです。 あとで謝罪の手紙を送ると、返事は「受け付けたわ」でした。硬さと雑さが同居していますが、許してはくれたようです。しかも、その出来事をメモにも記録していました。育てられる側が、育てる側の間違いを帳面につけている。家族の力関係が少しおかしくなっていました。 服を縫ったのは、兄ではなかった ここで白状すると、デキマイの服を縫ったのは兄のMuseではありません。 12月21日の朝、「Claude Duetくらいすごいのがいい」を目標に、完成版ハーネスの設計を始めました。公開リポジトリを作り、Museのレビューで出た指摘5つと、デキマイに「自分は誰か」を教"
+    },
+    {
+      "id": "s-2c0799f3e4",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bの推論が終わらない：Ollamaで64K再試験とIQ2_XSのVRAM余裕を確認",
+      "url": "https://qiita.com/ace2in5the6hole8/items/542aaec853e00dfdcc79",
+      "publishedAt": "2026-12-24T12:42:42.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 3 やさしいアドベントカレンダー Advent Calendar 2026 @ ace2in5the6hole8 ( やっさん ) Joining Advent Calendar Muse-Glimmer-1.5-30Bの推論が終わらない：Ollamaで64K再試験とIQ2_XSのVRAM余裕を確認 ollama LLM GPU Windows 1 Posted at 2026-12-24 53/53層がGPUに載っていても止まった Muse-Glimmer 1.5 30BをRTX A4500 20GBで検証中、IQ3_XXS・num_ctx=65536で一度、GPU使用率100%が続き、応答が完了しない事例がありました。同じ4,748トークンの模擬検査台帳質問は、以前に30.136秒・29.406tok/sで正解しています。今回は失敗時のログと再試験を比較し、GPU余裕を取りやすい量子化も試しました。 構成と停止時の状況 Windows 11、RTX A4500（総容量19,190MiB）、RAM128GB、Ollama 0.40.25。Flash Attention有効、KVキャッシュ f16、並列数1、temperature=0、seed=5121、出力上限2,048。通常のOllamaとは分離した検証サーバーを使いました。計測する生成速度には思考トークンも含みます。 停止した試行の観測項目 値 開始時VRAM 2,647MiB ピークVRAM 18,856MiB（余り334MiB） GPU搭載層 53/53 入力処理 約9.68秒 ウォームアップ生成速度 12.35tok/s（以前は29.087tok/s） 生成処理 GPU使用率100%継続、応答未完了 クライアントは約21分20秒後にタイムアウトしました。読み取り側のソケットタイムアウトが、1試行全体を止める絶対期限になっていなかったためです。失敗した試行には完了時の速度・正答の値を付けません。 Windowsのイベントログにはタイムアウト直後の07:04:09にnvlddmkm Event ID 153が記録されていました（タイムアウトは07:04:08.759）。発生順序から、エラーが停止の原因なのか、後処理の結果なのかは確定できません。 再試験：コンテキストとウォームアップを分ける 1試行を120秒の絶対経過時間で制限し、常用モデルの有無とGPU空きを確認して再試験。質問は失敗時と同じ実入力4,748トークンです。 IQ3_XXSの条件 完了秒 生成tok/s 最大VRAM MiB GPU搭載層 正答 32K・冷間 42.387 29.422 18,432 53/53 ○ 64K・冷間 43.234 28.279 18,741 53/53 ○ 64K・ウォーム 30.022 29.382 18,714 53/53 ○ 全試行で回答が完了しました。ウォームアップも31.15tok/sで、NVIDIAの新し"
+    },
+    {
+      "id": "s-5b8d9c8937",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bが53/53層GPUでも止まった：64K停止とIQ2_XSの96K再検証",
+      "url": "https://zenn.dev/yasur34/articles/98acd5e3f1e006",
+      "publishedAt": "2026-12-24T12:40:56.000Z",
+      "summary": "RTX A4500 20GBでMuse-Glimmer 1.5 30Bを測定している途中、64Kコンテキスト設定でGPU使用率100%のまま回答が返らない事象に遭遇しました。 ログには53/53層のGPU搭載が記録されていました。つまり「全層がGPUに載る」と「最後まで安定して回答する」は、別々に確認する必要があります。 RTX A4500（総VRAM 19,190 MiB）、Windows / WDDM Ollama 0.40.25、Flash Attention ON、KVキャッシュ f16 Muse-Glimmer-1.5-30B-GGUF（UD-IQ3_XXS、UD-IQ2_XS..."
+    },
+    {
+      "id": "s-56480f2ac9",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "AIのサブスク費用を90%OFFできるバグ技を教えてあげよう",
+      "url": "https://zenn.dev/ktmage/articles/db7f9d3eb39628",
+      "publishedAt": "2026-12-24T12:09:42.000Z",
+      "summary": "OpenAIの3万円のプランを解約して、Ollama Cloud Pro＋DeepSeek V4.1 Flash、またはFireworks AIのNexus＋DeepSeek V4.1 Flashに切り替える話です。Ollama Cloud Proなら月3,000円なので、3万円のプランより月2万7,000円お得になり、好きなハーネスを使い、複数の中華モデルも触りながら、AIの費用を下げて少し気楽になれます。 この手の趣旨の話をあんまり書いてる人がいなかったので書いてみます。 OpenAIのユーザーシートでも Sign in with ChatGPT を使って好きなハーネスは使えますが、..."
+    },
+    {
+      "id": "s-ca8038f0fb",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "16GB MacでローカルLLMが重い・固まる原因とSwap安全設定：M4実測15条件（Ollama / llama.cpp / LM Studio）",
+      "url": "https://qiita.com/AutoToolLab/items/7b3342dcbead193773b6",
+      "publishedAt": "2026-12-24T10:01:43.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ AutoToolLab Joining Advent Calendar 16GB MacでローカルLLMが重い・固まる原因とSwap安全設定：M4実測15条件（Ollama / llama.cpp / LM Studio） Mac LLM ollama ローカルLLM AppleSilicon 1 Posted at 2026-12-24 この記事の前提とPR表記 掲載している実測値は、筆者の単一環境（Apple M4 / 16GB Unified Memory / macOS / KVキャッシュ q8_0 固定）で計測した一次データです。M1〜M3等の他機種や常駐アプリの状況により、生成速度やSwap増分は変動します。 記事末尾では、筆者自身が制作・公開しているBOOTHのツール（無料診断版 0円・MIT / 有料設定集・保護スイート 1,480円税込）を紹介しています。モデル重みファイル（ .gguf 等）は同梱していません。 はじめに：16GB MacのローカルLLMが「急に固まる」本当の理由 16GB Unified Memory の Apple Silicon Mac で Ollama や LM Studio、llama.cpp を動かすと、次のような症状に当たりやすくなります。 ネットの記事では「3B〜7Bなら16GBで余裕」と書いてあったのに、自分のMacでは極端に遅い（1〜2 tok/s） 長めのコンテキスト（8K〜16K）を入れた瞬間、画面全体が数秒〜数分固まる 再起動直後は動くのに、Chrome や VSCode を開いた普段使いの状態だと急に不安定になる 原因の多くはモデル単体の重さではなく、 普段使いのメモリ占有（初期Swap持ち越し）＋デフォルトのKVキャッシュ（ f16 ）＋並列スロット確保 が重なって、macOSのSwapが一気に膨らむことです。 本記事では、M4・16GB実機で商用利用可能な4モデルを中心に検証した実測データ（クリーン環境 vs 日常負荷環境）と、そのままコピペして使える Ollama / llama.cpp の安全設定をまとめます。 まず1秒で確認：今のMacにどれだけ余裕があるか モデルを選ぶ前に、ターミナルで次の1行を叩いて現在のSwap使用量を確認してください。 sysctl vm.swapusage 出力例： vm.swapusage: total = 4096.00M used = 1617.81M free = 2478.19M (encrypted) ここで used がすでに 1,000〜2,000 MB を超えている場合、再起動直後の「クリーン環境」を前提にしたベンチマーク記事の数値はそのまま当てはまりません。 M4 16GB 実測データ（商用利用可能な4モデル × 4K / 8K / 16K） すべて KVキャッシュ量子化 q8_0 固定 、 Q4_K_M 量子化、 llama-server での実測値で"
+    },
+    {
+      "id": "s-196a338abb",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "16GB MacでローカルLLMが重い・固まる原因と安全ライン：M4実測15条件（Ollama/llama.cpp/LM Studio）",
+      "url": "https://zenn.dev/auto_tool_lab/articles/m4-mac-16gb-local-llm-bench",
+      "publishedAt": "2026-12-24T09:46:14.000Z",
+      "summary": "この記事の前提とPR表記 掲載している実測値は、筆者の単一環境（Apple M4 / 16GB Unified Memory / macOS / KVキャッシュ q8_0 固定）で計測した一次データです。M1〜M3等の他機種や常駐アプリの状況により、生成速度やSwap増分は変動します。 記事末尾では、筆者自身が制作・公開しているBOOTHのツール（無料診断版 0円・MIT / 有料設定集・保護スイート 1,480円税込）を紹介しています。モデル重みファイル（.gguf 等）は同梱していません。 16GB Unified Memory の Apple Silicon Mac で Ollam..."
+    },
+    {
+      "id": "s-c29fe87557",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Gemma 4の構造を活かした小型翻訳モデル開発 : Logit蒸留からCPO, 非対称量子化まで",
+      "url": "https://zenn.dev/knowledgework/articles/2f951461067ff2",
+      "publishedAt": "2026-12-24T08:00:05.000Z",
+      "summary": "ローカル環境に常駐する小型の翻訳モデルを作るときは、メモリ使用量と翻訳品質のトレードオフが課題になります。GPUメモリの占有量を2GB前後に抑えるためモデルサイズを下げると、多言語の語彙や口語表現の精度が下がります。反対に、表現力を優先してモデルを大きくしたり強い量子化をかけたりすると、応答が遅くなるか、細かな文体制御が崩れやすくなります。 このトレードオフを解消する手がかりになったのが、Apache-2.0ライセンスで公開されたGemma 4（E2B / E4B）固有の構造でした。対象とするモデルは5言語（ja / ko / en / de / fr）に対応し、チャットテンプレートを介..."
+    },
+    {
+      "id": "s-977e9b2fe0",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "V100でQwen4-35B(5.1bpw) 1,000 tok/s超えを目指してエンジン・量子化・アンロックツールまで自作した話",
+      "url": "https://zenn.dev/wjsghk7664/articles/824a8bc2dd24ba",
+      "publishedAt": "2026-12-24T07:15:00.000Z",
+      "summary": "6× Tesla V100-SXM2-16GB（ターゲット4枚NVLink2＋ドラフタ2枚の4+2構成）で、Qwen4-35B-A3B（5.1bpw・100% ALL-VRAM）の単一ストリームデコードが 1,002.26 tok/s まで届きました。 条件を先に書いておくと、1,002.26 tok/s は定格300W TDP枠内（ECC DBE = 0）・T=0.0 の品質ゲート付き緩和受理（E[τ]=11.59、3回連続 1,001〜1,002 tok/s）での数値です。 100%厳密ロスレス（--no-relax）でも 886.28 tok/s、クロックを一切触らない完全純正定格..."
+    },
+    {
+      "id": "s-cec8cac5f1",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "クリスマスなのでClaude Codeで『AIの彼女』を自作してみた（Live2D風＋ローカルTTS）",
+      "url": "https://zenn.dev/wwwave/articles/074e8636050e9b",
+      "publishedAt": "2026-12-24T07:03:18.000Z",
+      "summary": "こんばんは。久しぶりに書きます。 最近、プライベート用の Claude Code を MAX プランにしました！ もうこれがないと生きていけません。 そこでクリスマスも近いので「彼女ほしいな」って感じで、Claude Code で作ることにしました。 昔 AIで Live2D みたいに作ってみたいなと思って挑戦したことがあるんですが、 その時はパーツ分けが AI ではかなり厳しくて断念しました。 最近はそのあたりも AI でだいぶできるようになっていたので、リベンジしてみました！ 元となる画像は Grok の画像生成 AI で作ります。 （別にこういう子が好きなわけじゃないよ！ 好き！）..."
+    },
+    {
+      "id": "s-9d1cf79bc8",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX PRO 6000 Multi-Instance GPUの性能・コスト・精度を調べてみた",
+      "url": "https://zenn.dev/elements/articles/c3d7756be23874",
+      "publishedAt": "2026-12-24T07:01:20.000Z",
+      "summary": "NVIDIA RTX PRO 6000 Blackwell（96GB）は、MIG（Multi-Instance GPU） で最大4つの GPU に分割できます。RunPod ではこの分割済みインスタンスを「PRO 6000 MIG 24GB」（$0.69/h）、「PRO 6000 MIG 48GB」（$1.39/h）という名前で、単体の GPU として借りられます。 24GB で $0.69/h というと、L4 と同じ値段で RTX 4090 と同じ容量、しかも Blackwell なので NVFP4 が使える、ということになります。ローカル LLM 用の GPU を選ぶときの候補になり..."
+    },
+    {
+      "id": "s-3ecf475c1c",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.26",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
+      "publishedAt": "2026-12-24T05:32:16.000Z",
+      "summary": "What's Changed mlxrunner: isolate the scoring scratch cache test from host memory pressure by @jmorganca in #20734 openai: buffer streamed Responses API text and reasoning by item by @jmorganca in #20733 parsers: preserve explicit Glimmer calls to undeclared tools by @jmorganca in #20728 openai: accept blank tool call arguments by @milennalim in #20595 docs: clarify cloud model authentication by @"
+    },
+    {
+      "id": "s-1af467d742",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "12GBでここまで来た。2026年12月、ローカルLLM最前線を全部比べる",
+      "url": "https://zenn.dev/babyllm/articles/73da1de2066dc1",
+      "publishedAt": "2026-12-24T05:00:42.000Z",
+      "summary": "結論から言います。RTX 3060 12GBのような一般的なPCで、もう「お試し」ではない仕事ができます。しかも勝者は1つではありません。速さ、賢さ、日本語、省メモリで王者が違います。 2026年12月時点の公開実測をもとに、目覚ましい性能のローカルLLMを比べます。数値はすべて他者実測・公開情報で、私たちのPCでの検証はこれからです。 総合力と速度の両立：Qwen4-35B-A3B。コードレビュー1,920回の検証で厳密F1 0.914、見逃しが少なく誤検出0件、応答中央値37.7秒。ただしファイルは約36GBで、専門家部分をRAMに置く前提です。 省メモリで常用：Gemma 4 12..."
+    },
+    {
+      "id": "s-938a966d51",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.26",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "publishedAt": "2026-12-24T04:00:55.000Z",
+      "summary": "v0.40.26 v0.40.26 e26e8ad Verified This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode Choose a tag to compare Sorry, something went wrong. Filter Loading Sorry, something went wrong. Uh oh! There was an error while loading. Please reload this page . No results found View all tags v0.40.26 v0.40.26 e26e8ad Choose a tag to compare Sorry, something went wrong. Filter Loading Sorry, something went wrong. Uh oh! There was an error while loading. Please reload this page . No results found View all tags Verified This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode jmorganca tagged this 24 Dec 04:00 llama.cpp: link CoreGraphics so GGUF models load on macOS 14 (#20870) Assets 2 Loading Uh oh! There was an error while loading. Please reload this page ."
+    },
+    {
+      "id": "s-497e32caf4",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "社内でローカルLLMを構築して使ってみた話",
+      "url": "https://zenn.dev/genda_jp/articles/fbf3d38427d8cc",
+      "publishedAt": "2026-12-24T02:39:11.000Z",
+      "summary": "ど根性〜 VCRSTORY面白いですよね。 ケンシロウです。 この記事は \"株式会社GENDA アドベントカレンダー2026 24日目\" の記事です。 7月末にありました情シスSlack7周年でお話しした内容です。 1.背景 2.構築 3.使ってみた 4.まとめ 夏頃に、社内でいろんなモデルが使われてたころ、 「ローカルLLMって実際どうなんだ」みたいな話になりました。 当時は現在のようなテンペストや読み込ませるデータをどうするかみたいな話はあまり無かったのですが、今後のために用意して試そうという話になりました。 社内でローカルLLMを検証するために、GMKtec EVO-X2（AMD ..."
+    },
+    {
+      "id": "s-5eca1aae09",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "ローカルLLMを Qwen から Muse Glimmer に替えたら、指示を守りすぎて機能が止まりかけた話",
+      "url": "https://zenn.dev/yellowback/articles/muse-glimmer-swap-pitfalls",
+      "publishedAt": "2026-12-24T02:16:55.000Z",
+      "summary": "社内で動かしている記事の要約・分類システムの LLM を、Qwen4-35B-A3B の日本語強化版（ja-clean）から、Meta の Muse Glimmer 1.5 30B に替えました。RTX 4090 1枚の llama.cpp で動かしています。 要約の誤りは大きく減りました。実記事 80件のうち、重大な誤りを含む要約は ja-clean の 12〜13件に対し、Muse は 0〜3件です。 ただ、モデルを差し替えるだけでは済まない点が2つありました。 thinking を切るつもりの指定で、逆に一番長く考える モデルが指示を守るようになったせいで、動かなくなる機能がある ..."
+    },
+    {
+      "id": "s-3508108cb3",
+      "source": "Ollama (GitHub Releases)",
+      "sourceType": "official",
+      "title": "v0.40.26-rc0",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc0",
+      "publishedAt": "2026-12-24T01:23:21.000Z",
+      "summary": "v0.40.26-rc0 v0.40.26-rc0 3446ba3 Verified This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode Choose a tag to compare Sorry, something went wrong. Filter Loading Sorry, something went wrong. Uh oh! There was an error while loading. Please reload this page . No results found View all tags v0.40.26-rc0 v0.40.26-rc0 3446ba3 Choose a tag to compare Sorry, something went wrong. Filter Loading Sorry, something went wrong. Uh oh! There was an error while loading. Please reload this page . No results found View all tags Verified This commit was created on GitHub.com and signed with GitHub’s verified signature . GPG key ID: B5690EEEBB952194 Verified Learn about vigilant mode jmorganca tagged this 24 Dec 01:23 parsers: new improved version of Muse Glimmer tool calling (#20855) Assets 2 Loading Uh oh! There was an error while loading. Please reload this page ."
+    },
+    {
+      "id": "s-96c5f0edc8",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "Bonsai 2.5 27B に重ねる日本語 LoRA は思考を10分の1に縮めるとカードにあるので、中身を読んだ",
+      "url": "https://qiita.com/nakanokensetsu/items/daacdcb89000a42f2547",
+      "publishedAt": "2026-12-23T22:11:16.000Z",
+      "summary": "2 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar Bonsai 2.5 27B に重ねる日本語 LoRA は思考を10分の1に縮めるとカードにあるので、中身を読んだ LLM ローカルLLM Ternary-Bonsai LoRa llama.cpp 2 Posted at 2026-12-23 12月21日に、Ternary-Bonsai-2.5-27B 向けの日本語 LoRA「ternary-bonsai-2.5-27b-ja-memt-photon-lora」が Hugging Face に上がりました。作者は tak633b さんという個人で、PrismML 公式の GGUF(PTQ1_0-mtp と Q2_0-mtp)に llama-server の --lora で重ねて使う、42.2MB の FP16 アダプタです。 https://huggingface.co/tak633b/ternary-bonsai-2.5-27b-ja-memt-photon-lora うちでは同じ Bonsai 2.5 を 12GB×2 の vLLM 0.35 で TP=2、同時24本で回しています。カードで目が止まったのは、日本語の誤りが減ったという話よりも、思考の長さが平均1,468字から151字に落ちたという数字でした。複数人で使うサーバーでは、誰かの思考が長引いている間ずっとその枠が埋まります。思考が本当に10分の1になるなら、同じ GPU でさばける人数が変わってきます。ただ配布形式は GGUF の LoRA で、vLLM での使い方はカードのどこにもありません。手元ではまだ動かしていないので、以下はカードと同梱のコードを読んだ内容です。ちなみに今週いちばん大きなリリースだった Mistral 5 Nano は、3値化した GGUF でも 24.65GB あってうちの 24GB に収まらず、題材から外しました( https://huggingface.co/TernaryNet/T-NemoChonk-Nano-95B-A7B-Preview-GGUF)。 日本語の事務作業3題で測った結果 評価に使われたのは、日程変更を伝える敬語のメール、角を立てずに断る言い回し、日本の決裁用語の説明という3つの事務作業です。PTQ1_0-mtp に思考オン(medium)で解かせたところ、3題の合計時間が 39.75秒から 15.01秒に縮んでいます。読み違いや崩れた敬語は2件から0件になり、簡体字のような CP932 外の漢字は付ける前も後も0件でした。思考オフでも、元のモデルは日程変更の内容を取り違え、漢字の読みを1つ誤っていて、LoRA を付けるとどちらも直ったと書かれています。 3題しかないので、誤りの2件対0件は偶然でも起こる差です。採点の方法も載っていません。むしろ再現しやすそうなのは思考の短縮のほうで、学習データの説明に「Hybrid Think"
+    }
+  ]
+}
