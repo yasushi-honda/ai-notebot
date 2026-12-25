@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-26",
+  "collectedAt": "2026-12-25T22:01:35.907Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-e24ba72ff7",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "publishedAt": "2026-12-25T18:28:52.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a large-scale campaign in which a threat actor used a firewall belonging to an Indonesian university's network as attack infrastructure to target WordPress websites. \"The addresses 103.69.197[.]43 and 103.69.197[.]44 belong to an Indonesian university network and are one FreeBSD-based OPNsense firewall,\" Censys researchers Andrew Northern and"
+    },
+    {
+      "id": "s-89c144aa73",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "publishedAt": "2026-12-25T17:19:21.000Z",
+      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited"
+    },
+    {
+      "id": "s-e0673355fb",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "publishedAt": "2026-12-25T15:53:47.000Z",
+      "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships. Updating the usual"
+    },
+    {
+      "id": "s-e6998bf9b3",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "publishedAt": "2026-12-25T15:21:32.000Z",
+      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]"
+    },
+    {
+      "id": "s-81993467e8",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "テイクアウトサイトの一時保管ファイルから情報流出か - ココス",
+      "url": "https://www.security-next.com/194597",
+      "publishedAt": "2026-12-25T14:40:21.000Z",
+      "summary": "テイクアウトサイトの一時保管ファイルから情報流出か - ココス ファミリーレストランチェーンを展開するココスジャパンは、同社ウェブサイトにおいて顧客の個人情報が流出した可能性があることを明らかにした。 同社によれば、2026年12月17日、同社が運営するウェブサイト「ココスのテイクアウト」において情報流出のおそれが判明したもの。 ハッシュ化されたメールアドレスおよび電話番号が86万4127件。また、カタカナ表記の氏名と電話番号28万5278件についても流出の可能性がある。このうち6万5869件については、メールアドレスとクレジットカード番号の一部が含まれる。 テイクアウトの顧客情報を他システムへ連携するために利用する一時保管ファイルがアクセスされた。二次被害などは確認されていない。 同社では、氏名と電話番号が流出した可能性がある顧客に対し、SMS（ショートメッセージサービス）またはメールで順次連絡するとしている。 同社ではサーバを一時停止し、アクセスを遮断していたが、翌18日に安全確認が取れたとして、同サイトを再開している。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-22d9b30f4d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "通販システムで個人情報が流出 - アニメイト",
+      "url": "https://www.security-next.com/194060",
+      "publishedAt": "2026-12-25T13:21:25.000Z",
+      "summary": "通販システムで個人情報が流出 - アニメイト アニメイトは、通信販売のシステムが侵害され、個人情報を含むファイルが流出したことを明らかにした。 同社によれば、2026年11月17日以降、「アニメイト通販」のシステムにおいて、本来は外部からアクセスできないファイルを参照されていたことが判明したもの。 12月6日、7日に個人情報を含むファイルが第三者に取得されたことを確認。同ファイルに対する外部からのアクセスを遮断した。 第三者に取得された顧客に関するファイルは9件。2017年から2021年までの出荷関連データが含まれており、氏名や住所、電話番号、メールアドレス、購入商品などの個人情報6163件が保存されていた。 同システムを利用する従業員の個人情報を含む373件のファイルも取得されたという。元従業員の個人情報に関しては3710件としており、従業員番号、メールアドレス、所属店舗番号、所属法人番号などが対象。くわえて、在職中の従業員の情報も流出したという。 同社は対象となる顧客や在職する従業員と個別に連絡を取っている。元従業員については、個別に連絡が取れないとして、ウェブサイトで告知を行った。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-87fb8dfb78",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "publishedAt": "2026-12-25T12:33:46.000Z",
+      "summary": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-0b6c06f9d2",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "顧客向けウェブから個人情報流出の可能性 - 名鉄観光サービス",
+      "url": "https://www.security-next.com/194269",
+      "publishedAt": "2026-12-25T11:43:20.000Z",
+      "summary": "顧客向けウェブから個人情報流出の可能性 - 名鉄観光サービス 名鉄観光サービスは、顧客向けに提供しているウェブシステムが侵害され、個人情報が流出した可能性があることを明らかにした。 同社によれば、旅行商品の予約や交通機関、宿泊施設の手配などを行える顧客向けサイトが、2026年12月10日に侵害されたもの。外部からアクセスされた痕跡を確認した。 件数については調査を進めているところだが、個人情報を含むデータが外部へ流出した可能性があるという。最大約400万件を調査対象としており、旅行の予約などで登録された氏名や住所、連絡先、生年月日、性別、パスポート番号などが含まれる。 同社では、個人情報保護委員会へ報告。ウェブサイトにおける各種予約や変更などのサービスを停止し、ネットワークを遮断。外部協力のもと調査を進めている。ウェブサイトの再開時期は未定。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-530a0e0748",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "PCショップの顧客情報が流出した可能性 - サードウェーブ",
+      "url": "https://www.security-next.com/194653",
+      "publishedAt": "2026-12-25T11:23:51.000Z",
+      "summary": "PCショップの顧客情報が流出した可能性 - サードウェーブ パソコン専門ショップ「ドスパラ」を運営するサードウェーブは、サイバー攻撃を受け、一部顧客情報が外部に流出した可能性があることを明らかにした。 同社によれば、2026年12月18日から19日にかけてシステムが侵害されたもの。同月21日から23日にかけて侵害の痕跡を確認。システムを遮断した。 調査を行ったところ、システムで管理している情報を第三者が参照した痕跡を発見。顧客の個人情報が含まれている可能性があることがわかった。 流出の可能性があるのは、2000年6月16日から2026年12月19日までの会員、見積もりを行った顧客や商品を購入した顧客など、あわせて727万5328人の個人情報。 セーフティサービスに加入している顧客、中古買い取りや中古商品に関する問い合わせをした顧客、第2回および第3回AIアートグランプリの応募者なども対象となる。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-cde9df20e8",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
+      "url": "https://isc.sans.edu/diary/rss/33654",
+      "publishedAt": "2026-12-25T10:15:10.000Z",
+      "summary": "Wireshark's Distribution Feature Published : 2026-12-25. Last Updated : 2026-12-25 10:15:10 UTC by Didier Stevens (Version: 1) 0 comment(s) Wireshark has a new, nifty feature: distribution statistics. In the packet details pane, select a field and right-click: Select the \"Distribution...\" menu entry, and you'll get statistics for the selected field (in this example, the new field frame.process.name): To close out this diary, I'd like to express my thanks to Dr. Johannes Ullrich. As you likely know, Dr. J is stepping down as Director of the Internet Storm Center by the end of the year. I was at the Hack.lu conference with Xavier in 2014, when he mentioned that the ISC was looking for new handlers. I joined in March 2015. Didier Stevens Senior handler blog.DidierStevens.com Keywords: 0 comment(s)"
+    },
+    {
+      "id": "s-ae09608f5f",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "publishedAt": "2026-12-25T10:01:01.000Z",
+      "summary": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its code is rewritten from scratch and now uses X25519 key agreement, ChaCha20 encryption, LZMA"
+    },
+    {
+      "id": "s-d706c1d1f8",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "生徒の個人情報含む私物USBメモリを紛失 - 周南市",
+      "url": "https://www.security-next.com/194287",
+      "publishedAt": "2026-12-25T09:35:28.000Z",
+      "summary": "生徒の個人情報含む私物USBメモリを紛失 - 周南市 山口県周南市は、市内中学校において、生徒の個人情報などが保存されたUSBメモリが所在不明となっていることを明らかにした。 同市によれば、職員が個人情報を保存した私物のUSBメモリを紛失したもの。 生徒の氏名、学年、クラス、出席番号と教員の氏名など、あわせて約360人分の個人情報が保存されていた。そのほか、学校行事などで撮影した写真データ約150件や校内刊行物も含まれる。 2026年10月29日9時ごろ、職員が校内配付資料の印刷を行うために、私物のUSBメモリを職員室内の共用パソコンに接続したが、以降の所在は確認できていない。作業終了後に取り外し、筆箱に入れたと記憶しているが、同日11時ごろ紛失していることに気づいたという。 全職員で校内の捜索を行ったが、発見できなかった。当時、職員室などへ生徒や外部者の立ち入りはなかったと説明。敷地外への持ち出しも確認されていないとし、作業後に誤って廃棄した可能性があるとしている。 同市では、対象となる生徒に説明するとともに、保護者に書面を配付。また保護者説明会を開催して詳細な説明を行うとしている。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-cf152e632e",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "開示文書の墨塗り処理で不備、異なる手順で発生 - つくば市",
+      "url": "https://www.security-next.com/194724",
+      "publishedAt": "2026-12-25T09:33:44.000Z",
+      "summary": "開示文書の墨塗り処理で不備、異なる手順で発生 - つくば市 茨城県つくば市は、墨塗り処理に不備があるPDF文書を請求者へ開示したことを明らかにした。 同市では、2026年11月2日に開示文書をPDFデータに変換して外部記憶媒体に保存し、請求者へ送付したところ、個人の氏名が確認できる状態だったもの。同月26日に請求者から指摘を受けて判明した。 開示文書は、2024年度および2025年度に生活保護費の返還を決定した対象者の情報一覧。対象者308人分の氏名が記載されていた。 墨塗り処理を行ったが、庁内で定められた手順ではない方法で職員がデータを作成していたため、対応が不十分であり、氏名を確認できる状態だった。 同市では、開示請求者に対して送付したデータの回収を依頼。個人情報が漏洩した対象者に謝罪を行っている。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-97f72a1908",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "publishedAt": "2026-12-25T09:15:38.000Z",
+      "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get past client certificate authentication in wolfSSL, a TLS library that servers and embedded devices"
+    },
+    {
+      "id": "s-4dc4867058",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "情報漏えい対策「あれもやれ、これもやれ」で混乱している人へ　無料PDFでまず“優先順位”を整理",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news053.html",
+      "publishedAt": "2026-12-25T09:00:00.000Z",
+      "summary": "個人情報保護委員会などの複数機関が、セキュリティ対策の点検を促す文書を公開した。何を確認し、どこから着手すべきか分からない企業に向けて、対策の検討を助ける無償の点検表が登場した。その中身とは。"
+    },
+    {
+      "id": "s-00b03a0d24",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "復旧や対策の後に再び攻撃にあったインシデント事例についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/25/173726",
+      "publishedAt": "2026-12-25T08:37:26.000Z",
+      "summary": "2026年9月以降、不正アクセスを受けた組織が復旧や対策の後、あるいは対応の途中で改めて被害を公表する事例が相次いでいます。ここでは関連する情報をまとめます。 対策後や対応中にも被害を公表した組織 対象は2026年9月以降に公表された事案で、復旧や対策の後、または対応の途中で改めて不正アクセスが起きたか検知された事例から21組織を取り上げる。 *1 当事者が一連の事案と説明するものや不審なアクセスの検知にとどまるものも含むため、21組織のすべてが2回の侵入を受けたものではない。 21組織の最初の事案とその後の事案は次のとおり。 組織 最初の事案 その後の事案 2件の関係の説明 参考情報 デンマークCPR(住民登録制度) 9月に民間企業の正規アクセスを悪用した大量の照会 11月23日に把握した異常な照会と12月12日の攻撃 説明なし(担当省は4か月で3度目と数えている) 10&#x6708;"
+    },
+    {
+      "id": "s-f85f5f815f",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "業務システムから取引先の個人情報が流出 - B.LEAGUE",
+      "url": "https://www.security-next.com/194719",
+      "publishedAt": "2026-12-25T08:24:11.000Z",
+      "summary": "業務システムから取引先の個人情報が流出 - B.LEAGUE ジャパン・プロフェッショナル・バスケットボールリーグ（B.LEAGUE）は、業務システムが不正アクセスを受け、個人情報が流出したことを明らかにした。 同団体によれば、2026年11月15日から16日にかけて、委託先が構築したシステムのプログラムに存在した脆弱性を悪用され、取引先との申請関連業務に使用しているシステムが不正アクセスを受けたという。 12月7日から8日にかけて、アカウント情報と申請データなどが外部へ送信された。同月11日に不正アクセスされたことを確認、システムを停止した。 流出したのは、同システムに関係する同リーグの所属クラブや取引先93社、1169人分の氏名、メールアドレス、企業名。また、氏名や住所、電話番号、メールアドレス、企業名、部署名などを含む申請データも流出した。 同団体では12月14日に個人情報保護委員会へ報告。脆弱性については対策を講じており、安全性を確認次第、運用を再開するとしている。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-f4716c931f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "サポートセンターからのおしらせ：有料会員なのに「記事閲覧にはサブスクリプションへの登録が必要です」と表示",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57173.html",
+      "publishedAt": "2026-12-25T07:00:26.000Z",
+      "summary": "21 views サポートセンター というものを今週作りました。主に Scan PREMIUM 会員の方へのご連絡や、いただいた問い合わせ等で汎用的なものはここで共有します。 事象 今朝配信した、 今日もどこかで情報漏えい 第55回「2026年11月の情報漏えい」情報漏えい見舞金 各社比較 を読もうとしたところ、有料会員なのに「記事閲覧にはサブスクリプションへの登録が必要です」と表示される現象が発生し、会員の方に丁寧なお問い合わせをいただいたことで明らかになりました。 原因 会員ステータスになんら問題なかったので、ということはシステム側で何かあったのでは、というあからさまな他責思考のもと、システム担当に調査を依頼して調べたところ、記事に紐付ける会員種別の編集部レベル（＝俺たち）の設定ミスでした。 解決 現在この事象は解消しております。 ご不便をおかけし申し訳ございませんでした。 今後も何かありましたらお気軽に下記問い合わせフォームからご連絡下さい。 https://www.iid.co.jp/contact/media_contact.html?recipient=scan 《高橋 潤哉（ Junya Takahashi ）》 関連記事 訂正とお詫び 2010.12.1 Wed 18:07 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-7c88228240",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "publishedAt": "2026-12-25T06:53:34.000Z",
+      "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the"
+    },
+    {
+      "id": "s-10dc12e235",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "GitHub上に残る「ARTEX」の複製と派生版についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/25/154345",
+      "publishedAt": "2026-12-25T06:43:45.000Z",
+      "summary": "2026年10月8日、AIペネトレーションテストツール「ARTEX」の開発者は悪用を受けて非公開にすると表明しましたが、GitHub上にはその後も多数の複製と派生版が残っています。複製にはバックドア入りのDockerイメージを参照するものがあり、派生版では脆弱性の公表も続いています。ここでは関連する情報をまとめます。 閉鎖後も増えたフォーク piyolog.hatenadiary.jp 本家のリポジトリAutumn-27/ARTEXは12月24日時点で閲覧できず、10月8日の声明は開発者のプロフィールに掲載されている(出典: 1, 3)。FBIは11月13日の文書で、コミュニティのフォーク、現地語版、保存された複製などを通じてARTEXが広がり続けているとした(出典: 15)。 piyokangoが10月20日に数えた主な15系統は12月24日時点で4系統が閲覧できず、残る11系統のフォー"
+    },
+    {
+      "id": "s-96cb1790ff",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "マイナポータル電子申請システム等へ不正アクセス 約30万人分の個人情報漏えいの可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57172.html",
+      "publishedAt": "2026-12-25T06:20:03.000Z",
+      "summary": "473 views デジタル庁は12月25日、同庁が運用するマイナポータルを利用した電子申請システム及び法人設立等ワンストップサービスに外部からの不正アクセスがあり、個人情報の一部が外部に漏えいした可能性があることが判明したと発表した。 同庁によると、12月19日にマイナポータルから利用可能な申請システムで複数のエラーを検知して調査を開始したところ、不正アクセスが行われていたことが判明した。同日中に予防的な対応も含めて、電子申請サービス及び法人設立等ワンストップサービスを停止した。調査の過程で、個人情報が外部に漏えいした可能性も確認したという。 漏えいの可能性がある情報は、主に自治体への電子申請システム及び法人設立等ワンストップサービスに関連する申請データで、申請を完了せずに中断した際のデータ等の一部で、氏名、住所、メールアドレス、電話番号のほか、一部の申請者のマイナンバーや口座番号が含まれていることを確認している。 総数は約30万人で、うち氏名、住所等が約30万人、マイナンバーが0.9万人、口座番号が1.1万人。口座番号は利用者本人が自治体等へ提出する申請書に記載したもので、預金額等の情報は流出していないとしている。メールアドレス、電話番号等については集計中で、数値は今後の調査により変動する可能性がある。同庁は、漏えいした可能性がある個人情報の対象者を特定した上で、順次通知を予定している。 12月25日時点で、国民向けにはマイナポータル引越しの各種申請、公金受取口座の登録・変更、運転免許の本籍変更手続き、パスポートの各種申請、年金の各種申請、法人設立ワンストップサービスの各種申請・照会などが停止中である。事業者・自治体向けには、手続の検索・電子申請機能、マイナポータル申請管理、法人設立手続申請APIなどが停止している。停止中は自治体等の窓口や郵送での申請を求めており、申請済み内容はマイナポータルに表示されないため、期限が迫る場合は申請先の窓口へ問い合わせるよう案内している。マイナポータルの自分の情報の確認は利用できる。 同庁は、不正アクセス及び情報漏えいに係る調査の全容把握が完了次第、来年1月のできるだけ早い時期でのサービス復旧を目指すとしている。 《ScanNetSecurity》 関連記事 マイナポイント第2弾事務局に不正アクセス、個人情報漏えい 2026.12.25 Fri 8:05 デジタル庁「マイナアプリ（旧マイナポータルアプリ）」に複数の脆弱性、不正リンク経由でマイナンバーカード情報窃取のおそれ 2026.12.4 Fri 8:00 デジタル庁のファイル共有サービスに正規外アクセス、一部ファイルが漏えいした可能性 2026.11.27 Fri 8:05 デジタル庁ホームページの問い合せフォームの情報が漏えい、Studio のクラウド環境への不正アクセス 2026.10.28 Wed 8:05 VPNの脆弱性を利用 ～ デジタル庁が運用するガバメントソリューションサービス（GSS）に不正アクセス、約24.6万件の個人情報が漏えいした可能性 2026.9.14 Mon 8:05 作業手順書の曖昧な記載による作業誤りが原因 ～ デジタル庁から他省庁に送付したファイルに関係者以外の個人情報 2026.8.25 Tue 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-352d4106f9",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "publishedAt": "2026-12-25T06:09:38.000Z",
+      "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project's marketplace signing key, researchers found, hours after that key and other CI"
+    },
+    {
+      "id": "s-ed64ef5091",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "publishedAt": "2026-12-25T05:46:28.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job"
+    },
+    {
+      "id": "s-26aa2898bc",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Androidアプリ「JPKI利用者ソフト」における入力リストによる制限が不十分な脆弱性",
+      "url": "https://jvn.jp/jp/JVN42431444/",
+      "publishedAt": "2026-12-25T03:00:00.000Z",
+      "summary": "JVN#42431444 Androidアプリ「JPKI利用者ソフト」における入力リストによる制限が不十分な脆弱性 地方公共団体情報システム機構が提供するAndroidアプリ「JPKI利用者ソフト」には、入力リストによる制限が不十分な脆弱性が存在します。 Androidアプリ「JPKI利用者ソフト」ver2.4.0およびそれ以前 地方公共団体情報システム機構が提供するAndroidアプリ「JPKI利用者ソフト」には、次の脆弱性が存在します。 入力リストによる制限が不十分（ CWE-183 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N 基本値 7.1 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N 基本値 6.5 CVE-2026-157056 想定外のWebサイトから、当該アプリのブラウザ連携機能を利用される可能性があります。結果として、意図しないWebサイトに遷移させられ、機微な情報が取得される可能性があります。 アップデートする 開発者が提供する情報をもとに、本脆弱性対応済みの最新版へアップデートしてください。 ベンダ リンク 地方公共団体情報システム機構 この脆弱性情報は、以下の方が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。 報告者：GMO Flatt Security株式会社 RyotaK 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-8de50fefbe",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "Dellのシステム更新管理ツールに深刻な脆弱性 - 修正版を提供",
+      "url": "https://www.security-next.com/194709",
+      "publishedAt": "2026-12-25T02:21:39.000Z",
+      "summary": "Dellのシステム更新管理ツールに深刻な脆弱性 - 修正版を提供 Dellが提供するシステム更新管理ツール「Dell System Update」に複数の深刻な脆弱性が明らかとなった。修正版が提供されている。 同製品は、LinuxやWindowsを搭載したシステムに対し、ファームウェアやドライバ、アプリケーションなどのアップデートを適用するツール。同社は現地時間2026年12月16日にセキュリティアドバイザリを公開し、9件の脆弱性を明らかにした。 「CVE-2026-128955」は、スタックベースのバッファオーバーフローの脆弱性。リモートより認証なしに任意のコードを実行されるおそれがある。一方「CVE-2026-128953」は、パストラバーサルの脆弱性。認証なしにリモートから任意のファイルを読み取られたり、変更や削除を行われたりする可能性がある。 同社は共通脆弱性評価システム「CVSSv3.1」のベーススコアをそれぞれ「9.8」「9.0」と評価。重要度はともに「クリティカル」相当としている。 のこる7件については、重要度が「高（High）」「中（Medium）」に相当する脆弱性がそれぞれ6件、1件。整数オーバーフローや暗号署名の検証不備、バッファオーバーフローの脆弱性に対応している。 同社は「Dell System Update 2.3.0.2」で脆弱性を修正。以降のバージョンへ更新が呼びかけられている。今回の更新で対応した脆弱性は以下のとおり。 CVE-2026-128955（Critical） CVE-2026-128953（Critical） CVE-2026-128949（High） CVE-2026-128940（High） CVE-2026-128930（High） CVE-2026-128932（High） CVE-2026-128946（High） CVE-2026-152239（High） CVE-2026-128937（Medium） （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-b3525e59ea",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Sleipnir Mobile for iPhone / iPadのユーザーインターフェースにおいて偽のアドレスバーなどが表示される脆弱性",
+      "url": "https://jvn.jp/vu/JVNVU92356658/",
+      "publishedAt": "2026-12-25T01:00:00.000Z",
+      "summary": "JVNVU#92356658 Sleipnir Mobile for iPhone / iPadのユーザーインターフェースにおいて偽のアドレスバーなどが表示される脆弱性 フェンリル株式会社が提供するSleipnir Mobile for iPhone / iPadには、ユーザーインターフェースにおいて偽のアドレスバーなどを表示される脆弱性が存在します。 Sleipnir Mobile for iPhone / iPad 5.1.1およびそれ以前のバージョン Sleipnir Mobile for iPhone / iPad Black Edition 4.16.1およびそれ以前のバージョン フェンリル株式会社が提供するSleipnir Mobile for iPhone / iPadには、次の脆弱性が存在します。 ユーザーインターフェースにおいて偽のアドレスバーなどを表示される（ CWE-451 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N 基本値 5.1 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N 基本値 4.3 CVE-2026-158846 当該アプリ上で細工されたWebページにアクセスすると、フィッシングの被害にあう可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 ベンダ リンク フェンリル株式会社 この脆弱性情報は、下記の方が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。 報告者：Moch. Azril 氏 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-36c93b6c9b",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "サントリーに不正アクセス　出荷一時停止、最大約13.7万人の情報漏えいか",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news039.html",
+      "publishedAt": "2026-12-25T00:00:00.000Z",
+      "summary": "サントリーHDは、出荷管理システムなどへの不正アクセスを確認したと発表した。物流企業の乗務員約3000人の情報が漏えいした他、国内37法人の従業員や家族など約13.4万人分も漏えいの可能性がある。"
+    },
+    {
+      "id": "s-4ca881a564",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "今日もどこかで情報漏えい 第55回「2026年11月の情報漏えい」情報漏えい見舞金 各社比較",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57171.html",
+      "publishedAt": "2026-12-24T23:15:03.000Z",
+      "summary": "268 views 今日もどこかで情報漏えいは起きている。 大きいところでは誰もが社名を耳にしたことがある東証プライム上場企業や霞ヶ関の政府機関、小さなところでは従業員数名規模の企業や市町村役場に至るまで、毎日、あなたの知らないところで漏えい事件は起き続けている。 頼まれもしないのに月ごとの情報漏えいの動向を勝手にウォッチしている、年末進行な本連載、今年も最後まで月末ギリギリに掲載である。 ● インシデント原因内訳 さて、先月 2026 年 11 月に本誌が取り上げた事故・インシデント記事は 2026 年 10 月の 138 本から 90 本増となる全 228 本だった。前月から約 65 ％増で、またしても月間最多件数を更新である。それにしても、情報漏えいに関するニュース記事だけで1ヶ月に 200 本以上あるとは、凄い時代になったものだ。事故原因最多は「不正アクセス」で 217 件（ 95.2 ％）を占め、「システム管理上のミス」が 5 件（ 2.2 ％ ）、「紛失」が 2 件（ 0.8 ％ ）で続いた。なお、記事として取りあげるインシデントは媒体方針（公知にすることで類似インシデントの発生低減に寄与する可能性の多寡 ほか）に基づいているため、これらの比率は全体傾向を示すものではない。 情報漏えい原因別記事一覧：不正アクセス https://scan.netsecurity.ne.jp/special/3359/recent/ 情報漏えい原因別記事一覧：メール誤送信 https://scan.netsecurity.ne.jp/special/3358/recent/ 情報漏えい原因別記事一覧：設定ミス https://scan.netsecurity.ne.jp/special/3457/recent/ ● 被害規模ワースト 先月の本連載で、上位 3 位が 1,000 万件超えでバッファローマンもビックリとか言ってたが、今月は上位 11 位までが1,000 万件超えである。庶民の給料はなかなか上がらないが、情報漏えいの被害件数だけは指数関数的に増加していく凄い時代である。と言うわけで、今月も出血大サービスで特別にトップ 5 まで掲載する。 11 月に最も件数換算の被害規模が大きかったのは、アララ株式会社による「メール配信サービス「アララメッセージ」への不正アクセス、再開時期は未定」の 81,329,467 （約 8,100 万件）件であった。1949 年の日本の人口とほぼ同じという、今まで市区町村の人口を例に出して、情報漏えいの規模を語っていたことが恥ずかしくなるくらいの凄い数字だ。 2 位となったのは「ユミルリンクのメール配信サービスに不正アクセス、延べ4,786万4,147件の配信先情報が漏えい」の 47,864,337 件だ。先月の段階では約 900 万件の情報が出力されたと試算し、ランキング 4 位につけていたが、47,864,337 件で確定したようだ。もともとの約 900 万件でも、1 年前なら情報漏えいオブザイヤー獲得間違い無しの数字だが、その後、5倍以上に跳ねたのも凄い。 今日もどこかで情報漏えい 第54回「2026年10月の情報漏えい」教育委員会職員の不正アクセスが発覚した理由 https://scan.netsecurity.ne.jp/article/2026/11/27/56921.html それにしても、上位 5 位は全て被害規模が 2,000 万件超えで、これらを全て合計すると 2 億 2,473 万 7,924 件"
+    },
+    {
+      "id": "s-721d4a4fa3",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AI による攻撃コスト低下でこれまで手間に見合わなかった弱点も標的に ～ NEC 2026年 総括",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57170.html",
+      "publishedAt": "2026-12-24T23:10:03.000Z",
+      "summary": "172 views NECは12月24日、2026年のサイバー脅威の振り返りと2027年の予測をまとめたレポート「スレットランドスケープ2026」を公開したと発表しました。レポートは2026年の最大の変化として、AIによって新しい攻撃手法が生まれたことではなく、これまで攻撃の手間に見合わなかった弱点までが攻撃者の射程に入ったことを挙げています。 NECによると、9月以降に相次いだ不正アクセスでは、既存の脆弱性や構成・設定の誤りが主な原因でした。従来は専門知識や調査の工数を要した探索・分析・攻撃の試行を、AIによって多くの攻撃者が低コストで実施できるようになったと、NECは分析しています。AIでペネトレーションテストを自動化するフレームワーク「ARTEX」の悪用が夏以降に表面化し、日本国内を対象とした最近の攻撃でも、こうしたフレームワークの悪用が疑われているとしています。 レポートはGoogleの調査を引用し、公開された脆弱性の件数が2026年1月の5045件から8月には1万740件へ倍増したと紹介しています。実際に攻撃に使われた脆弱性は、2025年の月平均10.5件から、2026年1～8月は月平均18件に増えました。 国内に関わる事例としては、デジタル庁が9月に公表した政府共通の業務ネットワーク「GSS」への侵入を挙げています。第三者がVPN機器の脆弱性を利用して侵入し、職員などの個人情報 約24.6万件が漏えいした可能性がある事案です。6月には、FortiGateなど8万6000台以上の機器のログイン情報が流出したとされる通称「FortiBleed」が表面化し、JPCERT/CCが国内企業に関わる情報も確認しました。NECは、修正プログラムの適用だけでなく、パスワードの変更や侵入の痕跡の確認まで必要なのが現状だとしています。 AIそのものを狙う攻撃も取り上げています。盗んだ認証情報で企業のLLM利用権を不正に使う「LLM Jacking」では、Googleの報告によると、不正利用の請求が1日で10万ドルを超え、利用権を失効させるまでの累計が100万ドルに達した組織もあります。NECは、APIの認証情報や利用枠も、従来のIT資産と同じ水準で管理すべき対象になったと指摘しています。 業務委託に伴うリスクも論点の一つです。レポートは、契約や規約で消去するはずのデータが委託先に残っていた事例を複数確認できるとし、消去していれば対象外だった情報にまで漏えいの可能性が生じ、影響範囲が広がったと分析しています。 2027年の予測は次の4つです。 攻撃と防御の非対称性と脆弱性バックログ：攻撃側は脆弱性の発見から試行までを自動化できる一方、防御側の修正には限りがあり、対応待ちの積み残しが増え続ける 生活密着型OT（Operational Technology、設備を動かす制御システム）への攻撃：スマートロック、スマートビルの空調、自動倉庫、医療機関の設備などを平時に止め、社会を揺さぶる AIエコシステムとAI開発者への攻撃：モデル、計算資源、APIアクセスが標的になり、従量課金のAIリソースを盗む被害が出る 内部化する脅威：権限を持ち自律的に動くAIエージェントが、内部脅威の主戦場になる NECは、AIエージェントに人間用のIDとパスワードをそのまま渡す運用が、広い権限を内部に常時さらす引き金になると警告しています。対策の考え方としては、すべてのリスクをゼロにするのではなく、何が攻撃されやすくなったのかを継続的にとらえ、限られたリソースを重要な資産に振り向けるこ"
+    },
+    {
+      "id": "s-6d2c9a7482",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "法人向け集計サービス「アタボー5 on Azure」顧客2社でIISの脆弱性を突いた不正アクセスとランサムウェア侵入を確認",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57169.html",
+      "publishedAt": "2026-12-24T23:05:26.000Z",
+      "summary": "232 views 日本ラッド株式会社は12月16日、同社の法人向けクラウド集計サービス「アタボ―５on Azure」への不正アクセスおよびランサムウェア侵入について発表した。 これは「アタボ―５on Azure」の一部の稼働環境について、顧客2社でIISの脆弱性を突いた不正アクセスおよびランサムウェア侵入を確認したというもの。 マイクロソフト社が12月8日及び10日付で公表した「asp.NT及びIISに関する脆弱性情報（CVE-2026-142748（通称NemesIIS）、CVE-2026-105519）の緊急アップデートが行われ、同社も自動設定で対応していたが、アップデートが攻撃に追いつかない状況が発生したという。 同社ではセキュリティ対応について、アプリケーション動作の影響も考慮して、運用ポリシーとしてWindows Updateの自動実行を週1回、日曜日としていたため、2026年12月11日（金）午後9時6分に実施されたランサムウェア攻撃への防御ができず、感染を許す事態となった。 同社で12月14日に対象サービスサーバを確認したところ、サービスが立ち上がらない現象が一部確認されたため、サービス対象全顧客のシステム確認を実施したところ、当該サービスを利用している2社について、侵入の痕跡とランサムウェアの侵入が判明している。 同社によると、ランサムウェアが確認された2社について、サービス上の全データが利用不能な状態となっている。 同社では、何らかのデータ漏えいについて、より詳細なフォレンジック調査を独立した業者様に依頼している。 同社では今後、運用の見直しと体制の強化を図るとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社クラウドサービス「アタボ―5」における不正アクセスおよびランサムウェア侵入の発生報告 関連記事 「NemesIIS」を悪用した攻撃、トレンドマイクロ 法人向けパートナーポータル登録者情報が漏えい 2026.12.22 Tue 8:05 .NET Framework脆弱性「NemesIIS」の国内被害確認、MSはIISの別件にも定例外パッチを公開 2026.12.14 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-11c9f7ebe4",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Web請求サービス「EGG-NAVI」に不正アクセス、NemesIISを悪用",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57168.html",
+      "publishedAt": "2026-12-24T23:05:24.000Z",
+      "summary": "168 views 株式会社AQライフは12月13日、12月11日に公表した同社提供のWeb請求サービス「EGG-NAVI」への不正アクセスについて、第二報を発表した。 同社では12月10日に、同社が運営する「EGG-NAVI」のサーバへの外部からの不正アクセスを確認したため調査したところ、顧客の個人情報を含むファイルが外部に送信されたことを示す記録が判明したというもの。 同社で外部専門調査会社による一次解析を行った結果、Microsoftが12月9日に公表したセキュリティ上の脆弱性（CVE-2026-142748、通称NemesIIS）を悪用した攻撃であると判断している。 また、外部専門調査会社による一次解析の結果、同社の内部調査で確認していた顧客情報を含むファイルについて、外部に送信されたことが裏付けられている。 漏えいしたデータは現時点で約81万件だが、漏えいした顧客の実人数を示すものではない。漏えいした項目は下記の通り。 氏名、氏名カナ 住所、郵便番号 電話番号 メールアドレス 顧客番号等の管理情報 Web請求・顧客ポータルサービスのログインID、パスワード 同社では現在、「EGG-NAVI」のサービスは安全性の確認と復旧作業のため、一時停止している。 同社ではサービス再開に向けて、外部専門家の助言を受けながら、今回確認された脆弱性への対策に加え、複数のセキュリティ対策を進めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【第二報】不正アクセスによるお客様情報の漏洩に関するお詫びとご報告 個人情報漏洩のお詫びと注意喚起 不正アクセスによるお客様情報の漏洩に関するお詫びとお知らせ 関連記事 「NemesIIS」を悪用した攻撃、トレンドマイクロ 法人向けパートナーポータル登録者情報が漏えい 2026.12.22 Tue 8:05 .NET Framework脆弱性「NemesIIS」の国内被害確認、MSはIISの別件にも定例外パッチを公開 2026.12.14 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-51a8eecd6c",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "コロプラの業務用端末に不正アクセス、「ジョーシス」で窃取された認証情報が用いられる",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57167.html",
+      "publishedAt": "2026-12-24T23:05:21.000Z",
+      "summary": "575 views 株式会社コロプラは12月15日、一部の業務用端末への不正アクセスについて発表した。 これは同社の一部の業務用端末にて、ジョーシス株式会社が提供する外部サービス「ジョーシス」への不正アクセスで窃取された認証情報が用いられ、特定の情報を取得する不正なプログラムが実行されたことを、12月8日に確認したというもの。 同社で調査した結果、一部情報が社外に流出したことを確認している。 同社が流出を確認した主な内容は、同社内で利用していたファイルの名称の一部で、同社の従業員の氏名など146件が含まれていた。なお、ファイル内容は外部流出していない。 同社では該当者に個別に連絡を行うとのこと。 《ScanNetSecurity》 一次情報または関連リンク 一部の業務用端末への不正アクセスについて 関連記事 タワーレコード オンラインに不正アクセス、会員情報約1,100万件が流出 2026.12.16 Wed 8:10 幼児活動研究会のネットワークに環境寄生型攻撃 2026.12.15 Tue 8:05 「MUJIアプリ」への不正アクセス、新たにカード情報が外部からアクセスされた可能性も 2026.11.6 Fri 8:05 NHK文化センターに不正アクセス、受講者 約121万人の情報が漏えい 2026.12.18 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-7b963dc038",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "マイナポイント第2弾事務局に不正アクセス、個人情報漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57166.html",
+      "publishedAt": "2026-12-24T23:05:19.000Z",
+      "summary": "4495 views 総務省は12月18日、同省が過去に実施したマイナポイント第2弾事業の事務局を担当していた一般社団法人キャッシュレス推進協議会への不正アクセスについて発表した。 これはキャッシュレス推進協議会が管理するシステムに第三者から不正アクセスがあり、個人情報の漏えいが判明したというもの。 キャッシュレス推進協議会では12月8日に、同会が管理するシステムに対する第三者からの不正アクセスを検知しており、個人情報を含む情報が漏えいした可能性があることから、当該システムを停止し、ネットワークから遮断している。 同会によると、第三者がシステムの利用者アカウントを作成し、システムの権限設定の不備を悪用して管理者権限を不正に取得したことが原因であるとしている。 漏えいおよびその可能性がある情報は下記の通り。なお同会では、マイナンバー及びマイナンバーカードの暗証番号を収集・保有していないため、漏えいした情報等には含まれない。また、今回漏えいした情報等は、同会が事業運営のために取得・管理していた情報で、総務省が保有する情報を提供したものではない。 1.漏えいを確認した個人情報 ・システムを利用した登録決済事業者の担当者の氏名、メールアドレス、電話番号等：450件 ・システムを利用した自治体の担当者の氏名、メールアドレス、電話番号等：494件 ・コールセンター等に問い合わせした人の問い合わせ記録（名前、メールアドレス、電話番号、問い合せ内容）：57,795件 ・決済サービスの変更申請をした人の変更申請に係る情報（氏名、住所、電話番号）：5,929件 ・事務局業務の従事者（委託先を含む）の氏名、メールアドレス、電話番号等：471件 2.漏えいの可能性がある個人情報 ・事務手続のためにシステムを通じて提出した各種ファイルのうち、個人情報を含む可能性があるファイル：163,808件 3.漏えいの可能性がある情報 事務手続のためにシステムを通じて提出した各種ファイル：67,159件 同会では12月16日に、漏えいを確認した対象者への個別連絡を開始している。 同会では引き続き対象者からの問い合わせへの適切な対応と合わせ、影響範囲等の調査を進めるとともに、当該情報の悪用の有無について確認を進めるとのこと。 《ScanNetSecurity》 一次情報または関連リンク マイナポイント第2弾事務局における情報漏えい事案 関連記事 マイナポイント申込サポートでポイントを誤付与、認識誤り職員のスマートフォンで申込手続き 2023.6.15 Thu 8:05 申込者のマイナンバーカードに別人の決済サービスが紐付く 2023.5.31 Wed 8:05 人為的ミスで他人のアカウントに預貯金口座登録、マイナポイント事業手続支援 2023.5.25 Thu 8:00 マイナポイント申込システムで障害、一部のパソコン環境から申し込みできず 2023.5.12 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-ded033dfb0",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "「ドスパラ」運営元に不正アクセス、2000年6月から過去26年分、727万人超の情報漏えいか",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news052.html",
+      "publishedAt": "2026-12-24T22:45:00.000Z",
+      "summary": "PC専門店「ドスパラ」を運営するサードウエーブは、自社システムへの不正アクセスによって、2000年6月16日～2026年12月19日の期間に登録や利用があった顧客727万5328人分の情報が漏えいした可能性を発表した。"
+    }
+  ]
+}

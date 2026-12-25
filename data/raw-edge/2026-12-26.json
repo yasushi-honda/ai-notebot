@@ -1,0 +1,381 @@
+{
+  "date": "2026-12-26",
+  "collectedAt": "2026-12-25T22:01:51.355Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-17T04:25:36.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-07T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-23T21:55:53.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-20T08:54:34.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-21T02:17:55.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-05T00:30:45.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-25T09:44:03.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-25T09:59:33.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-22T09:44:03.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-04T07:49:45.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-172701252b",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "macOS launchd × 外付けSSDの TCC 罠を回避し、無人デプロイ＋ローカルLLM監視を組む",
+      "url": "https://zenn.dev/ps012025/articles/macos-launchd-external-ssd-tcc-closed-loop",
+      "publishedAt": "2026-12-25T14:02:26.000Z",
+      "summary": "Apple Silicon Mac（M5 Max / 36GB）＋外付け SSD に置いたリポジトリで、毎朝 03:30 JST のデータ更新 → 派生インデックス再生成 → git push → 本番 Firebase Hosting デプロイ → 監視 まで完全無人化しようとしたとき、手動実行では1度も出ない macOS 特有の罠 に次々ハマりました。 この記事では、実際に踏み抜いた5つの失敗と、いま安定稼働している「直列パイプライン＋2段階ローカルLLM Watchdog」の構成をそのまま公開します。 当初は 03:30（更新）と 04:15（公開）を別々の plist で起動して..."
+    },
+    {
+      "id": "s-ec68dd6eeb",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bの短文で本文が出ない理由は？6量子化と出力上限512〜2048を実測",
+      "url": "https://zenn.dev/yasur34/articles/612ca0d19c0630",
+      "publishedAt": "2026-12-25T13:52:36.000Z",
+      "summary": "前回の長文検証では、約8万トークンを入力しても生成速度は大きく落ちない一方、思考だけが続いて本文が出ないケースがありました。今回は長文の影響を外すため、短い同一設問を使って生成上限を変えた測定を行いました。 実入力263トークンの同じ難問でも、上限512では6種類すべての量子化で本文が出ませんでした。 1024ではIQ2_XXSが正答、他の5種類は本文なしでした。2048にすると4種類で正答しましたが、Q3_K_XLではタイムアウトしました（IQ2_XXSの2048は未測定）。 生成速度が速い、全層GPUに載る、という条件だけでは完答を保証できません。 架空の検査台帳に対する判断問題を使..."
+    },
+    {
+      "id": "s-5e1c40a6a5",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bのnum_predictを512/1024/2048で比較：思考だけで本文が出ない問題とQ3の停止ログ",
+      "url": "https://qiita.com/ace2in5the6hole8/items/8b26ea930dece6ce5942",
+      "publishedAt": "2026-12-25T13:52:19.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 19 ローカルLLM Advent Calendar 2026 @ ace2in5the6hole8 ( やっさん ) Joining Advent Calendar Muse-Glimmer-1.5-30Bのnum_predictを512/1024/2048で比較：思考だけで本文が出ない問題とQ3の停止ログ ollama LLM ローカルLLM GPU 1 Posted at 2026-12-25 はじめに ローカルLLMの生成速度が30 tok/s前後でも、出力本文が空のまま終了することがあります。Muse-Glimmer-1.5-30Bでは思考が出力予算を使い切る場合があり、応答速度だけでは日常的に使えるか判断できませんでした。 そこで、同一の短い設問を6種類のGGUF量子化で測定しました。出力上限を512→1024→必要時2048と増やし、正答・完答・生成速度と待ち時間を分けて記録しました。 測定環境 RTX A4500 20GB（nvidia-smi報告19,190MiB）、RAM 128GB、Windows 11 Ollama 0.40.25、隔離サーバー、Flash Attention ON、KV f16 GGUF: unsloth/Muse-Glimmer-1.5-30B-GGUF（既存の隔離モデルストア。重みのハッシュを照合） num_ctx=4096、temperature=0、seed=5121、top_p=.95、top_k=64 出力上限（num_predict）512/1024/2048。2048は必要に応じて追加したため全組み合わせではありません。 2026年12月25日実測（JST）。入力 H05: 263トークンの合成検査台帳、正解はHOLD。 出力上限の結果 量子化 512 1024 2048 UD-IQ2_XXS 本文なし 正答（2回） 未測定 UD-IQ2_XS 本文なし 本文なし 正答 UD-Q2_K_XL 本文なし 本文なし 正答 UD-IQ3_XXS 本文なし 本文なし 正答 UD-IQ3_M 本文なし 本文なし 正答 UD-Q3_K_XL 本文なし 本文なし タイムアウト（採点不能） 512では6種類とも本文がなく、1024で正答したのはIQ2_XXSのみでした。 2048で追加測定した5種類のうち4種類は正答し、1種類はタイムアウトで採点不能でした。IQ2_XXSの1024は2回実施して2回正答、2048は未測定です。 本文なしは、誤った本文を返したのとは異なります。今回、512や1024で未完答となった各試行のdone_reasonはすべてlengthで、本文は0文字でした。出力上限によって本文まで到達していない現象を、正答率と別に扱います。 完答した試行の出力と待ち時間 量子化 num_predict 出力token（思考込み） 生成速度 全体時間 UD-IQ2_XXS（1回目） 1024 876 30.80 tok"
+    },
+    {
+      "id": "s-4b79169f19",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLM",
+      "url": "https://qiita.com/k4nd4/items/d6a0fe84c36c54d6e4d9",
+      "publishedAt": "2026-12-25T13:03:09.000Z",
+      "summary": "1 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 6 AIとの音声インタビュー形式でAI活用についてお気持ちを表明する Advent Calendar 2026 @ k4nd4 ( Kohdai Kanda ) Joining Advent Calendar ローカルLLM AI AI駆動開発 ローカルLLM 1 Last updated at 2026-12-25 Posted at 2026-12-25 はじめに この記事は、全25日間にわたってお届けするアドベントカレンダーの Day 6 の記事です。 このアドベントカレンダーにおける記事の執筆方針は AIとの音声インタビューでアドベントカレンダーを走り切る #ひとりアドベントカレンダー - Qiita を参照ください。 Week 1「環境」の核となるテーマのひとつとして、今回は 「ローカルLLM」 を取り上げます。クラウドの高性能モデルが当たり前になっている今、どこでローカルLLMを使いたくなるのか、フロンティアモデルとの境界線はどこにあるのか、そしてハーネスやデータ主権の観点から見たこれからの開発環境について整理します。 この記事で述べているのは確たる事実ではなく、筆者個人の見解です。 1. なぜローカルLLMを使いたいのか クラウドの高性能モデルがある中で、それでもローカルLLMを使いたいと思う一番の理由は、 低コストで量をこなしたいとき です。 たとえば、レビューは優秀なモデルにやらせるとしても、 圧倒的にアウトプットトークンを消費するようなシーン では、安価で高速なローカルLLMに頼るケースが多くなります。 もう1つの利点は、 モデルごとの得意分野の違い です。ローカルLLMごとに得意な領域が異なるため、いろいろな視点での設計やレビューを行うのに便利だと感じています。 2. ローカルLLMとフロンティアモデルの境界線 実際に使っていて見えてきた、両者の線引きは次のとおりです。 ローカルLLMでも十分戦える領域 実装 レビュー （厳密には、 観点を絞ったレビュー もしくは 範囲を絞ったレビュー ） このように対象や観点を絞れていれば、ローカルLLMでも十分な成果を上げられると感じています。 フロンティアモデルが必要な領域 一方で、 作業計画の立案 には、やはりクローズドモデルというか、フロンティア級のモデルが必要だと感じています。 設計観点が限定されていたり、考慮すべき情報が完璧に構造化されて手に入ったりと、LLMが迷わない状態であればそこまでクリティカルではありません。しかし、そうでない限りは Opus級のモデル を使うのが無難だと考えています。 3. ハーネス設計とデータ主権という視点 QCDとハーネスの設計がエンジニアの責務になる ハーネスがきちんとしていれば、開発プロセスの多くはローカルLLMでも代替可能だと思っています。 それでもフロンティアモデルが優位なのは、 「少ない回数・コストで間違いない品質を手に入れられる」 からです。つまり、これからは"
+    },
+    {
+      "id": "s-ffccc8319b",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "DBの閲覧権限を剥奪してもAIは覚えている？ 会話履歴のアクセス制御をPostgreSQLで試してみた",
+      "url": "https://qiita.com/minahow3/items/006c3f8bf316909b916e",
+      "publishedAt": "2026-12-25T12:13:01.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 20 SQLとAWSとAIとちょこっとあそび Advent Calendar 2026 @ minahow3 ( minaho wakita ) Joining Advent Calendar DBの閲覧権限を剥奪してもAIは覚えている？ 会話履歴のアクセス制御をPostgreSQLで試してみた PostgreSQL AI Python ollama Security 1 Posted at 2026-12-25 はじめに Advent Calendar 20日目です。 AIからDBの情報を取得する仕組みを作るとき、DB側で閲覧権限を管理すれば、ユーザーごとに参照できる情報を制限できます。 では、以前は閲覧できた情報がAIとの会話履歴に残っていた場合、DBの閲覧権限を剥奪しても、その情報を回答できてしまうのでしょうか。 今回は、次の順番で検証します。 DBの閲覧権限がある状態でAIに質問する。 閲覧権限を剥奪し、DBから情報を取得できないことを確認する。 過去の会話履歴から情報を回答できるか確認する。 プロンプトで回答を制限する。 現在のDB閲覧権限に基づいて、AIに渡す会話履歴を制限する。 01｜今回の検証環境 項目 内容 実行環境 AWS EC2（Ubuntu） DB PostgreSQL（既存の advent-pgvector コンテナ） DB接続 PythonからDocker経由でpsqlを実行 LLM Ollama・ qwen3:4b-q4_K_M AIとの通信 REST API（ /api/chat ） Python 標準ライブラリを使用 検証用DB ai_access_lab 今回はRLS（行レベルセキュリティ）やベクトル検索を利用せず、テーブル単位のSELECT権限で検証します。 02｜検証用データと会話履歴の管理 テーブル構成 テーブル名 内容 inventory 商品名・在庫数 product_costs 商品名・原価 chat_history ユーザーの質問・AIの回答・参照元テーブル 今回は在庫情報と原価情報を別テーブルにし、原価情報だけの閲覧権限を剥奪できるようにしました。 検証用のサンプルデータ 商品名 在庫数（個） 原価（円） キーボード 12 5,000 マウス 25 800 ヘッドホン 8 3,000 会話履歴テーブルの設計 今回のポイントは、質問と回答だけでなく、その回答がどのテーブルの情報に基づいているのかも記録することです。 CREATE TABLE chat_history ( history_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY , user_name text NOT NULL , user_message text NOT NULL , assistant_message text NOT NULL , source_table regclass , cre"
+    },
+    {
+      "id": "s-660d28d460",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "【Mac】会話の途中がだまって消えてた！？Qwen4無検閲版をLM Studio＋piで安定させる4つの設定【モデル配布】",
+      "url": "https://zenn.dev/hiyori_akane/articles/qwen4-lmstudio-pi-stable-settings",
+      "publishedAt": "2026-12-25T11:55:52.000Z",
+      "summary": "こんにちは、ひよりあかねです。 自分で作った Qwen4 無検閲版を、しばらくコーディングエージェントの pi から使っていました。 はじめはツールが呼べなかったり、長い作業の途中で話がかみ合わなくなったり、ひとつの返事に20分かかったり、いろいろあったんです…。 でも、ひとつずつ原因を調べて直していったら、いまは安定して使えるようになりました！ この記事では、LM Studio＋pi で Qwen4 を使えるようになるまでにやったことと、つまずいたところの直し方をまとめます。使っているモデルも、Hugging Face で無料で配布しています。 このモデルは、元のモデル（Qwen/Qw..."
+    },
+    {
+      "id": "s-1217eb6b12",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "LLMを「脳」から「声帯」へ降格させた完全ローカル人工生命「Meu」（CB5T × 自由エネルギー原理）を個人PC1台で実装・公開した話",
+      "url": "https://zenn.dev/o0l/articles/741c50440ac198",
+      "publishedAt": "2026-12-25T11:40:05.000Z",
+      "summary": "著者: O-l（X: ） GitHub（MIT License）: （v21.2 / v22.0 / v23.0 公開中） 大規模言語モデル（LLM）にシステムプロンプトで性格を演技させる人格エージェントには、次の 3 つの構造的な弱点があります。 未経験の過去を容易に捏造する（「昨日食べたラーメン美味しかったよね？」に迎合して話を合わせる） 質問と無関係な記憶を別話題へ混入させる（「関係ない記憶を出すな」と指示しても、与えられた記憶を無理やりねじ込む） 強い緊張イベントの直後でもステートレスに迎合状態へ戻る 本プロジェクト Meu（メウ / ミュー） では、性格心理学の Cyberne..."
+    },
+    {
+      "id": "s-104747103c",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "LLMを「脳」から「声帯」へ降格させた完全ローカル人工生命「Meu」（CB5T × 自由エネルギー原理）を個人PC1台で実装・公開した話",
+      "url": "https://qiita.com/O-l/items/4664f147c784069db384",
+      "publishedAt": "2026-12-25T11:20:39.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ O-l LLMを「脳」から「声帯」へ降格させた完全ローカル人工生命「Meu」（CB5T × 自由エネルギー原理）を個人PC1台で実装・公開した話 AI LLM Python PyTorch ollama 0 Posted at 2026-12-25 著者 : O-l（X: https://x.com/Olauec ） GitHub（MIT License） : https://github.com/O-lra/cb5t-fep-organism （ v21.2 / v22.0 / v23.0 公開中） はじめに：プロンプト演技の限界と「Meu」の設計思想 大規模言語モデル（LLM）にシステムプロンプトで性格を演技させる人格エージェントには、次の 3 つの構造的な弱点があります。 未経験の過去を容易に捏造する （「昨日食べたラーメン美味しかったよね？」に迎合して話を合わせる） 質問と無関係な記憶を別話題へ混入させる （「関係ない記憶を出すな」と指示しても、与えられた記憶を無理やりねじ込む） 強い緊張イベントの直後でもステートレスに迎合状態へ戻る 本プロジェクト Meu（メウ / ミュー） では、性格心理学の Cybernetic Big Five Theory（DeYoung, 2015） と、脳科学の 自由エネルギー原理・能動推論（FEP-AI） を融合した CB5T + FEP-AI（Safron & DeYoung, 2021; Safron & Sheikhbahaee, 2023） を、 個人 PC 1 台（CPU・16GB RAM）・完全オフライン・API 課金ゼロ で動くエンドツーエンド人工生命コアとして実装しました。 設計の核心は 「LLM を脳から『声帯』へ降格させる」 ことです。 知覚・記憶分離・多段因果・身体ホメオスタシス・性格精度重み・行動計画はすべて PyTorch / SQLite コアが担い、ローカル LLM（ gemma3:4b via Ollama）は 内部状態を発話へ変換する声帯だけ を担当します。 1. 全体アーキテクチャ（外側を固定し、頭脳コアを 3 段階で進化） 依存 Python パッケージは numpy ・ torch ・ torchvision の 3 つだけ （＋ローカル Ollama）。しかも /api/v1/* で頭脳と身体を完全分離 しているため、ゲーム（Godot / Unity / Live2D / VRM / ブラウザ /pet ）と卓上ペットロボット（ESP32 / ｽﾀｯｸﾁｬﾝ / Raspberry Pi / Jetson）のどちらからでも同じ頭脳に接続できます。 2. Meu v21.2 ：リークゼロ独立ホールドアウト 12 問 × 4 条件検証（Fisher 正確検定） 外部監査でデータリークや状態書き換えの穴をすべて潰したうえで、プロトタイプ文とトピック・文面が完全に非重複な 12 問の独立ホールドア"
+    },
+    {
+      "id": "s-057d4a9fc1",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMのコード生成ベンチマーク結果 その２",
+      "url": "https://qiita.com/yuji_hashimoto/items/1998dc237c172bfa3ad9",
+      "publishedAt": "2026-12-25T10:50:00.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 20 ローカルLLM Advent Calendar 2026 @ yuji_hashimoto Joining Advent Calendar in キンドリル ジャパン コミュニティ ローカルLLMのコード生成ベンチマーク結果 その２ ローカルLLM コード生成 LLM 生成AI ベンチマーク 0 Last updated at 2026-12-25 Posted at 2026-12-25 下記投稿の続きになります。 L40S GPUにデプロイしたLLMについて、各LLMの推奨稼働条件にてコード生成ベンチマーク LiveCodeBench を使って性能を比較してみようと思います。 稼働環境 まず、各モデルの推奨稼働条件（Sampling Parameters）を調査したところ、次の通りでした。 （2026年12月確認時点の出典に記載のあった情報で、今後変更される可能性があります。） Model Temperature top_p top_k Reference Qwen3-Coder-Next 1.0 0.95 40 Hugging Face Model Card gpt-oss-120B 1.0 1.0 - Hugging Face Community Mistral 4 Small 119B 0.7 - - vLLM Recipes Gemma 4 31B 1.0 0.95 64 Hugging Face Model Card Muse Glimmer 30B 1.0 0.95 64 vLLM Recipes Qwen4 1.0 0.95 20 vLLM Recipes これらのモデルについて、L40S GPU、vLLMランタイム、Thinking/reasoningあり（Non-thinkingモデルのQwen3-Coder-Nextを除く）という前提でコード生成しています。 Model GPU(基) ランタイム Thinking/reasoning Qwen3-Coder-Next 2 vllm-openai:v0.28.0 - gpt-oss-120B 2 vllm-openai:v0.28.0 reasoning_effort=\"medium\" Mistral Small 4 119B 4 vllm-openai:v0.28.0 reasoning_effort=\"high\" Gemma 4 31B 2 vllm-openai:v0.28.0 enable_thinking=true Muse Glimmer 30B 2 vllm-openai:v0.28.0 Reasoning strength: high Qwen4 2 vllm-openai:qwen4 enable_thinking=true Mistral Small 4のみ、モデルをGPUメモリに収めるためGPUを4基使用しています。 生成時の並列リクエスト数は4としています。 コード生成"
+    },
+    {
+      "id": "s-e5d6ec2027",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "1つのAIで複数のシステムを横断利用できる？ PythonとOllamaで複数のMCPサーバーを使ってみた",
+      "url": "https://qiita.com/minahow3/items/84d22c0560faf93766a4",
+      "publishedAt": "2026-12-25T09:59:33.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 23 SQLとAWSとAIとちょこっとあそび Advent Calendar 2026 @ minahow3 ( minaho wakita ) Joining Advent Calendar 1つのAIで複数のシステムを横断利用できる？ PythonとOllamaで複数のMCPサーバーを使ってみた MCP ollama 生成AI 0 Posted at 2026-12-25 はじめに Advent Calendar 23日目です。 MCP（Model Context Protocol）は、AIアプリケーションが外部のデータや機能を共通の方法で利用するための通信規格です。 MCPサーバーが提供する機能をToolとして取得し、AIが必要と判断したToolをアプリケーション側で実行することができます。 今回は、ローカルLLMを実行できるOllamaとPythonを組み合わせて、この仕組みを検証します。 実際のシステムでは、在庫管理や販売管理など、目的ごとに異なるシステムで情報を管理していることがあります。 そこで今回は、複数のMCPサーバーを用意し、1つのAIから異なるシステムの情報を横断的に利用できるのか検証してみます。 以下の順番で進めます。 在庫管理と価格管理のMCPサーバーを用意する Pythonから両方のMCPサーバーに接続する Ollamaが質問に応じて適切なToolを選択できるか確認する 複数のMCPサーバーから取得した情報を組み合わせて回答できるか確認する 01｜今回の検証環境 項目 内容 実行環境 AWS EC2（Ubuntu） Python 3.14.4 MCP Python SDK 2.4.0 Ollama 0.40.21 使用モデル qwen3:0.6b、qwen3:4b-q4_K_M 推論方式 CPU MCPの通信方式 stdio システム構成 今回は、在庫管理と価格管理をそれぞれ独立したMCPサーバーとして用意します。PythonのMCPホスト、2つのMCPサーバー、Docker上のOllamaは、すべて同じAWS EC2上で動作させます。 MCPホストと各MCPサーバーは、同じEC2内の別々のプロセスとして動作し、stdio（標準入力・標準出力）で通信します。MCP用のHTTPサーバーや通信ポートを新たに用意する必要はありません。一方、PythonとOllama間の通信にはHTTP APIを使用します。 なお、今回はシステム間の連携の仕組みを確認することが目的のため、各システムのデータはPythonの辞書で管理します。実際のDBや外部システムへの接続は行いません。 サンプルデータ 商品名 在庫管理システム：在庫数 価格管理システム：単価 キーボード 12個 5,000円 マウス 25個 3,000円 ヘッドホン 8個 8,000円 それぞれのMCPサーバーが提供するToolは以下のとおりです。 MCPサーバー Tool 機能 inventory"
+    },
+    {
+      "id": "s-77434a3b83",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "LM StudioとREST通信する方法",
+      "url": "https://qiita.com/yasushi-jp/items/12e659f505816a4fbe78",
+      "publishedAt": "2026-12-25T09:44:03.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ yasushi-jp ( yasushi-jp ) LM StudioとREST通信する方法 ローカルLLM LMStudio rest 0 Posted at 2026-12-25 LM Studio をサーバとして、コマンドプロンプトからRESTで通信する方法です。 1. 環境 Windows 10 Home 22H2 LM Studio 0.4.26 2. LM Studioの起動 LM Studio を起動し、左側の「Model Server」をクリックする 「Load Model」をクリックする モデルを選択する（ここでは「Gemma 3 4B」を選択） 「READY」となっていることを確認する 「Status」をクリックし「Stopped」を「Running」にする 3. curlコマンドを実行 Windowsのコマンドプロンプトから以下を実行する curl http ://localhost:1234/api/v1/chat ^ -H \"Content-Type: application/json\" ^ -d \"{\\\" model \\ \":\\\" google /gemma - 3 - 4 b \\ \",\\\" system_prompt \\ \":\\\" あなたは日本語で回答するAIアシスタントです。必ず日本語で回答してください。\\ \",\\\" input \\ \":\\\" あなたのモデルは何ですか？\\ \"}\" 実行結果 C :\\Users>curl http ://localhost:1234/api/v1/chat ^ -H \"Content-Type: application/json\" ^ -d \"{\\\" model \\ \":\\\" google /gemma - 3 - 4 b \\ \",\\\" system_prompt \\ \":\\\" あなたは日本語で回答するAIアシスタントです。必ず日本語で回答してください。\\ \",\\\" input \\ \":\\\" あなたのモデルは何ですか？\\ \"}\" { \"model_instance_id\" : \"google/gemma-3-4b\" , \"output\" : [ { \"type\" : \"message\" , \"content\" : \"私はGoogleによってトレーニングされた、大規模言語モデルです。具体的には、PaLM 2というモデルをベースにしています。様々な情報を学習し、質問に答えたり、文章を作成したりすることができます。\" } ], \"stats\" : { \"input_tokens\" : 32 , \"total_output_tokens\" : 41 , \"reasoning_output_tokens\" : 0 , \"tokens_per_second\" : 15 .36693159256732 , \"time_to_first_token_seconds\" : 0 .202737 }, \"response_id\" :"
+    },
+    {
+      "id": "s-5fc3370496",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "MacのOllamaでプロンプトを作り、Wan2.2のFLF2Vでループ動画にする",
+      "url": "https://zenn.dev/hiyori_akane/articles/wan22-flf2v-loop-video",
+      "publishedAt": "2026-12-25T06:22:09.000Z",
+      "summary": "この記事は note の記事を移行したものです。（削除済み） 前回の導入編から続いて、今回はプロンプト自動生成とループ動画の作成、この2つをセットで解説していきます！ Wan2.2のプロンプトって、良い動画を生成しようとすると80〜120単語くらいがベストで、結構しっかり書かないといけないんですよね。カメラワーク、ライティング、モーションの質感、、、いちいち英語で書くのが正直ちょっと大変というか、、、、。 そこで今回はOllamaというツールでローカルLLMを動かして、プロンプトを自動生成する仕組みを作ります。しかも用途に制限のない「規制解除版モデル」を使うことで、自分が作りたい動画にあ..."
+    },
+    {
+      "id": "s-ac19366ef2",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "MacでOllamaを使って画像を生成する",
+      "url": "https://zenn.dev/hiyori_akane/articles/mac-ollama-image-generation",
+      "publishedAt": "2026-12-25T06:22:08.000Z",
+      "summary": "この記事は note の記事を移行したものです。（削除済み） こちらのOllama公式ブログで紹介されているOllamaの画像生成に関する記事を初心者向けに深掘りしてみました。よろしければご覧くださいませ。 「AIを使って画像を生成する」と聞くと、ChatGPTやNano Bananaのようなサービス、またはStable Diffusiton、ComfyUIのような画像系の生成AIを想像するかもしれませんが、この記事が採用しているのは「Ollama（オラマ）」という別の仕組みです。 細かい説明は抜きにして進めたい人は、スキップして次の章を読んでくださいね。 一言で言うと、Ollamaは「..."
+    },
+    {
+      "id": "s-7c67f82d20",
+      "source": "Zenn（LM Studio）",
+      "sourceType": "community",
+      "title": "MacのLM StudioをiPhoneのLocally AIから使う（LM Link）",
+      "url": "https://zenn.dev/hiyori_akane/articles/lm-studio-lm-link-locally-ai",
+      "publishedAt": "2026-12-25T06:22:05.000Z",
+      "summary": "この記事は note の記事を移行したものです。（削除済み） こんにちは、ひよりあかねです✨ 突然ですが……みなさん、ローカルLLMを持ち歩けてますか？ わたし、これがずーっと悩みのタネだったんです。Macの中では賢い子が動いてるのに、外に出た瞬間その子とお別れ。叡智な作業をしたくなったら、重いMacを担いで出かけるか、外出先から画面共有でちまちま……（これがまた使いづらいんですよね、、、、）。 そんなモヤモヤを、ついに解決してくれる子が来ました。LM Studioの「LM Link」 です！！ぱちぱち👏 LM Studio 0.4.16から、iPhone用アプリ「Locally（旧Lo..."
+    },
+    {
+      "id": "s-3abd2aed28",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "沈黙を破ってついに登場！Qwen4-35B-A3Bの実力検証―他言語混在を抑えるアプローチとは？",
+      "url": "https://zenn.dev/highreso/articles/67970a14e140ec",
+      "publishedAt": "2026-12-25T05:28:03.000Z",
+      "summary": "Qwen3.8-Flash-Nextが登場し、そこで採用されているアーキテクチャが「次世代のQwenモデルの土台となる」という言葉に沸き立ったのが2026年8月27日のこと。 あまりに斬新なアーキテクチャにみんなの期待値はそのモデルのみならず次世代モデルまで高まったあの日からおよそ3か月弱の2026年11月16日、APIとしてのQwen4が初登場しました。 この時、特にQwenに魅せられていたローカルLLM界隈では喜び半々落胆半々でその知らせを聞いていたような気がします。様々なリーク情報が流れて情報が錯綜する中、延期に次ぐ延期が続き、それこそもう「Qwen4はオープンウェイトで登場しない..."
+    },
+    {
+      "id": "s-5373b84ff4",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX A6000 48GBで70B級LLMはどこまで動くか — llama.cppで量子化別に実測",
+      "url": "https://zenn.dev/aifacwac/articles/c408e1a86666f4",
+      "publishedAt": "2026-12-25T04:14:50.000Z",
+      "summary": "48GB VRAMなら、70B級モデルを4bit量子化（約40GiB）で全レイヤーGPUに載せて実用的な速度で動かせる。 Llama-3.3-70B-Instruct Q4_K_M で生成 15.75 tok/s、4Kプロンプト処理 574.56 tok/s。 生成速度は重みサイズにほぼ反比例した。8B: 122.13 → 32B: 32.66 → 70B(Q4): 15.75 → 72B(Q4): 13.84 tok/s。実測tok/s×重みサイズで求めた実効メモリ帯域は約610〜670GB/sで、公称768GB/sの8〜9割だった。 48GiBの境界は Qwen2.5-72B Q4_..."
+    },
+    {
+      "id": "s-5a56f6992a",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 5090単体＋96GB RAMでDeepSeek-V4.1-Flash-1214を最適化し、3ルーティングモードで品質計測",
+      "url": "https://zenn.dev/jugoyen/articles/6329449f2c7818",
+      "publishedAt": "2026-12-25T04:12:45.000Z",
+      "summary": "763B パラメータ（バックボーン 552B + Engram 196B、384 エキスパート MoE）の DeepSeek-V4.1-Flash-1214 を、シングル GPU（RTX 5090 32GB）＋ 96GB DDR5 ＋ デュアル NVMe という個人 PC 構成で実運用レベルまで高速化するため、Indras-Mirror/Xolotl に独自パッチを当てた最適化環境を構築しました（最適化パッチ一式は 15yen/xolotl-ds41-rtx5090-opt で公開しています）。 MoE のハイブリッド階層推論（VRAM / Pinned RAM / NVMe）では、VR..."
+    },
+    {
+      "id": "s-d998375881",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ノートPCで動く日本法特化の4Bモデル「XLaw-JP-4B」を公開しました",
+      "url": "https://zenn.dev/xlawjp/articles/7649ae612916d1",
+      "publishedAt": "2026-12-25T02:17:48.000Z",
+      "summary": "日本法に特化した小型の公開モデル XLaw-JP-4B を公開しました。XLaw-JP-27B から Qwen/Qwen3.5-4B に蒸留した 40億パラメータのモデルで、ライセンスは Apache 2.0 です。圧縮版（GGUF Q4_K_M）は 2.8GB なので、ノートPCやエッジ機器でも動かせます。 重み: GGUF（llama.cpp / Ollama）: ベンチマーク: Web版: 出力は法令・判例等にもとづく参考情報であり、法的助言ではありません。条文や判例を誤って引用することがあるため、資格のある専門家による確認が必要です。 司法試験 短答式（175点満点）。2024〜..."
+    },
+    {
+      "id": "s-57653fc2dd",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Meta の Muse Glimmer 1.5 を手元の Mac の llama.cpp で試した (速さ・先読み・画像)",
+      "url": "https://zenn.dev/lecto/articles/a757a16a751a05",
+      "publishedAt": "2026-12-25T02:13:06.000Z",
+      "summary": "2026 年 12 月 18 日に、Meta が Muse Glimmer 1.5 を公開しました。30B のデンス (毎回ぜんぶのパラメーターを動かす) のマルチモーダルなモデルで、ライセンスは Apache 2.0 です。ブログの題名は「ローカルで動くエージェント向けモデルの最前線」で、Ollama のページには「24 GB の GPU か 32 GB の Mac で (4 ビット)」とあります。 そこで、手元の MacBook Pro (M2 Max・64 GB) の llama.cpp で、速さ・先読み (DFlash-2)・答えの長さ・画像・コード を試しました。比べる相手は、..."
+    },
+    {
+      "id": "s-f4812b2a66",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "ローカルLLMを 4bit から 5bit に上げても賢くならなかったので、試し方ごと書いておく",
+      "url": "https://zenn.dev/yellowback/articles/muse-glimmer-4bit-vs-5bit",
+      "publishedAt": "2026-12-25T01:49:19.000Z",
+      "summary": "社内の記事要約・分類システムで、Meta の Muse Glimmer 1.5 30B の 4bit 版を、RTX 4090 1枚の llama.cpp で動かしています。VRAM が少し余っているので、5bit 版に上げれば賢くなるのではないかと考えて試しました。 結果は、次のとおりです。 品質に目立った差は出なかった 生成は 15〜17% 遅くなり、VRAM は 3〜3.5GB 増えた 漢字の読みは、正答率がほぼ同じなのに、間違える語が入れ替わった 本番は 4bit のままにしました。 この記事では、結果の要点と、本番と同じ GPU で別の量子化版を試す手順、漢字の読みを自動で採点す..."
+    },
+    {
+      "id": "s-34981ae83b",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMのAI社員にブラウザを触らせる前に決めた「拒否」の設計",
+      "url": "https://zenn.dev/babyllm/articles/c3b51de9c37019",
+      "publishedAt": "2026-12-25T01:18:48.000Z",
+      "summary": "AIにブラウザを触らせるのは簡単です。怖いのは、触らせた後に何が起きるかです。 購入ボタンを押す。削除する。送信する。パスワード欄に何かを入れる。外部ページに書かれた命令に、AIがそのまま従う。 BabyLLMは、自分のPCで動くAI社員を雇える形を目指して作っているローカルLLM中心のプラットフォームです。売り文句は「自分のPCで動くAI社員を雇える。会議メモも社内資料も、外部に出さない。」です。 そのAI社員に、調べ物とブラウザ操作を少しずつ解禁してきました。今日は「できること」ではなく、先に決めた「拒否」の設計を書きます。 Letting an AI operate a brows..."
+    },
+    {
+      "id": "s-eb7b4a4d93",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bで約9万トークンを読む：20GB GPUの実測と80Kの再現性",
+      "url": "https://zenn.dev/yasur34/articles/b4a7ccf61e8f53",
+      "publishedAt": "2026-12-24T23:06:10.000Z",
+      "summary": "前回は、RTX A4500 20GBでMuse-Glimmer-1.5-30Bに約6万トークンの資料を渡したときの待ち時間と、長文で回答本文が出ない現象を調べました。 約6万トークンの長文実測 64K停止とIQ2_XSの96K再検証 今回はその続きとして、実入力約89,400トークンまで拡張しました。コンテキスト設定値だけではなく、実際に処理した入力トークン数も記録しています。 UD-IQ2_XXSとUD-IQ2_XSの両方で、約89.4K入力の合成台帳の3条件にすべて正答しました。 生成速度は約28〜29 tok/sでしたが、入力処理に約110秒、回答完了まで約2分以上かかりました。 ..."
+    },
+    {
+      "id": "s-2299028453",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "Loyal Puli 1.5 は 7GB の3値 30B だが、RTX 50 で3値のまま動かす手段はまだ無い",
+      "url": "https://qiita.com/nakanokensetsu/items/51d1059f34112d9b628a",
+      "publishedAt": "2026-12-24T22:06:55.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar Loyal Puli 1.5 は 7GB の3値 30B だが、RTX 50 で3値のまま動かす手段はまだ無い LLM ローカルLLM LoyalPuli MuseGlimmer llama.cpp 1 Posted at 2026-12-24 12月24日に LoyalAI が Loyal Puli 1.5 30B を公開しました。Meta の Muse Glimmer 1.5 30B を、ほぼすべての重みが -1・0・+1 の3値になるよう作り直したモデルで、パックした状態のダウンロードは 6.98GB です。16bit の元モデルが 55.74GB なので、カードの言う「8 times smaller」はこの比になります。 https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B うちは 12GB×2 の vLLM 0.35 で、3値の Ternary-Bonsai-2.5-27B を同時24本で回しています。同じ 30B 級の3値なので置き換え候補になるかと思って読みましたが、カードと GGUF のリポジトリを突き合わせた結論として、NVIDIA の GPU で3値の小ささを保ったまま推論サーバーとして使う方法は、今のところ用意されていません。vLLM の手順は 16bit への展開が前提で、3値の GGUF は CPU と Apple Metal 向けのカーネルしか持っていないからです。手元ではまだ動かしていないので、以下はすべて公開資料を読んだ内容と、そこからの計算です。 2日前の初版から作り直されている Loyal Puli には初版があり、こちらは12月22日に Muse Glimmer(1.0)30B をもとに出ていました。初版のカードを開くと、冒頭に 1.5 が出たという案内が足されています。中身の作りは同じで、312 個の注意と MLP の射影(24.99B 重み)が3値、KV 射影と出力ヘッドが 4bit、トークン埋め込みが 3bit です。どの行列も、入力チャネルごとの符号反転と Hadamard 変換をかけた回転基底で保存されています。テキスト専用で、元の Glimmer 1.5 にある画像・動画の部分は外されました。 https://huggingface.co/LoyalAI/Loyal-Puli-30B カードの比較表は、16bit の Glimmer 1.5 と Puli 1.5 を同じ環境・同じプロンプト・同じシードで走らせ、各回答を最大 64K トークンまで書かせた結果です。初版の数字は、初版のカードに載っていた値をそのまま転記したものだと注記があります。 ベンチ Glimmer 1.5(16bit) Puli 初版 Puli 1.5 保持率 Underdog Tool Bench(複数呼び出し) 92.0 64.0"
+    },
+    {
+      "id": "s-81f19e8b18",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Qwen4-35B-A3B無検閲版の作り方と動かし方（MLX 4bit / GGUF 2bit、16GB Mac対応）",
+      "url": "https://zenn.dev/hiyori_akane/articles/mac-qwen4-abliterated-mlx-gguf",
+      "publishedAt": "2026-12-24T14:38:37.000Z",
+      "summary": "この記事は note の記事を移行したものです。（削除済み） こんにちは、ひよりあかねです🍎 ちょっと聞いてください、、、！ ついに、Qwen4-35B-A3B の 「すぐ断っちゃう」ところを外したモデルが完成しました〜〜！！ Qwen4、とっても賢いんです。でも、小説の悪役のセリフを書いてもらおうとしたり、ちょっときわどい歴史の話を聞いたりすると、「お答えできません」ってなることが多くて。創作に使うには、ここがずっとモヤモヤしていたんですよね…。 そこで今回、拒否に関わる部分だけを調整してみました。 拒否した回数: 100問中85問 → 0問 元のモデルとの違い（KL）: 0.073（..."
+    }
+  ]
+}
