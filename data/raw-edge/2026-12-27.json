@@ -1,0 +1,381 @@
+{
+  "date": "2026-12-27",
+  "collectedAt": "2026-12-26T22:01:38.487Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-17T04:25:36.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-07T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-24T07:03:18.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-21T09:25:10.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-22T03:24:45.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-07T00:36:55.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T12:37:53.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T12:37:53.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-23T22:11:16.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-09T00:22:23.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-dca54f9c0d",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "軽量モデル = 軽快に動く、ではない。考え込む版と考え込まない版モデルの差",
+      "url": "https://qiita.com/Ki2neudon/items/586f4628265f3d7fd2d3",
+      "publishedAt": "2026-12-26T20:26:19.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 19 AIつよつよになる Advent Calendar 2026 @ Ki2neudon Joining Advent Calendar 軽量モデル = 軽快に動く、ではない。考え込む版と考え込まない版モデルの差 ollama Qwen3 Phi4 0 Posted at 2026-12-26 先にこの記事の主旨 GPU非搭載のそこそこノートPC(RAM 32GB)でQwen3:4B on Ollamaを使用した 未来の日付の曜日を答えることができず どうやらモデルには「考え込む版」「考え込まない版」があるらしい 私のPCでは無理なのか編 前回の記事を書く際、最初は Qwen3:4B を使用していました。 が、No.1の質問「2027年3月15日は何曜日ですか？」を投げかけたところ、チャットボットが以下のように途中で停止してしまいました。 10分も経過したうえでのInternalServerError。 他の質問には答えられているのでモデルが落ちているとかではなさそうです。 思考の中身(長文) Okay, so I need to figure out what day of the week March 15, 2027 is. Hmm, I remember there's a way to calculate this using Zeller's congruence or maybe just looking it up with a calendar. Wait, but since I can't actually look it up right now, I have to do it manually. Let me think. First, I know that the Gregorian calendar has a cycle of 400 years, but maybe that's too complicated. Alternatively, I can use the fact that each year has 365 days, which is 52 weeks and 1 day. So each year the days shift by one, except for leap years which shift by two. But since I'm dealing with a specific date in 2027, maybe I can calculate the number of days from a known date. Wait, maybe I should use Zeller's congruence. Let me recall the formula. For the Gregorian calendar, Zeller's congruence is: h = (q +"
+    },
+    {
+      "id": "s-e897cc56b1",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Mac Studio 128GBでMuse Glimmer 1.5と主要LLMを比較する",
+      "url": "https://zenn.dev/mamezou/articles/mac-studio-muse-glimmer-15-benchmark",
+      "publishedAt": "2026-12-26T17:47:54.000Z",
+      "summary": "自宅のMac Studioでは普段使いの高速モデルとしてQwen4-35B-A3BをSplashで常駐させ、難問向けにDeepSeek-V4.1-Flash-1214の自動切替構成も検証してきました。ただし748Bモデルは生成が十数tok/sにとどまり、コードの脆弱性監査や複雑な実装を日常的に任せるには待ち時間が長すぎました。 2026-12-18にはMetaから30BクラスのマルチモーダルモデルであるMuse Glimmer 1.5がApache 2.0ライセンスで公開されました。この記事では、128GBのMac Studio上でMuse Glimmer 1.5をDFlash-2とVi..."
+    },
+    {
+      "id": "s-728568001c",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "AIが作ったブラウザゲームをAIにレビューさせて直す：依頼のしかたと、不具合17件の数え方",
+      "url": "https://qiita.com/localai_lab/items/a6d23d4895612e513266",
+      "publishedAt": "2026-12-26T17:42:22.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ localai_lab AIが作ったブラウザゲームをAIにレビューさせて直す：依頼のしかたと、不具合17件の数え方 生成AI コードレビュー LLM ローカルLLM codex 1 Last updated at 2026-12-26 Posted at 2026-12-26 先に結論 AIに作らせたブラウザゲームを、AIにレビューさせて直すと、不具合はどこまで減るのか。7条件で比べた結果、確認した17件のうち、2段の2版に残ったのはどちらも2件でした。 「1段」は、レビュー役のAIが指摘し、作り手のAIが直す1回ぶん。 レビューなし（v1）：残った不具合は17件。100点満点で92点 1段：6〜9件に減ったが、点は92点のまま。ローカルLLMの段だけは16件 2段：2版とも2件で、96点。レビュー役の順番が逆でも、点と件数は同じ 新しく入った不具合は、17件の一覧（台帳）の範囲で全版0件 各条件1回（n=1）。AIの優劣ではなく、段の数と順番による違いの観察 この記事は、依頼のしかたと数え方、結果の要点まで。末尾のリンク先の本編では、次のものを確認できます。 不具合17件の一覧と、それぞれが残った版 100点満点の評価表と、公平にするために固定したこと ゲームの画面、低い窓で7版を並べた図、コードの差分 ローカルLLMの設定、速度、VRAM 完成したゲーム。検証のあとに操作や難易度を足した版で、本編から遊べる 検証の条件 役 AIと設定 作り手・修正 作り手のAI（Opus 5.5、effort max） レビュー Codex（gpt-6.2-astra、effort max、読み取り専用） レビュー Antigravity（Gemini 4 Neon (XHigh)） レビュー 作り手と同じAI（別セッション） レビュー ローカルLLM（Qwythos-9B v2 Q8_0、VRAM 12GB） お題は、HTML5と素のJavaScriptで作る2Dアクション。初版（v1）は1,118行です。 依頼のしかた お題・レビュー依頼文・修正依頼文は、全条件で同じ文面。 レビュー依頼 コードを読むだけで判断（実行・書き換えはしない） 重大度の高い順に、最大15件 各指摘に、場所・現象・重大度を付ける 修正依頼 指摘のうち妥当と判断したものだけ直す。直さない指摘は理由を書く。全面書き直し禁止、既存構造を保つ。1回で終える。 修正は毎回、作り手のAIが新しいセッションで担当します。どの指摘を採るかの判断も、結果に入っている。 不具合の数え方 100点満点の評価表を、v1を開く前に固定する 採点の前に、7版へ無作為に仮の名前を付ける。対応表は、点数表のハッシュ（SHA256）を記録するまで開けない レビュー指摘の検証、自動・手動チェック、小さい画面での確認で見つけた不具合を、台帳にまとめる 重大度を付ける。重大＝遊べない・止まる、中＝お題の機能が動かない・数値が狂う、軽＝表示・体裁"
+    },
+    {
+      "id": "s-0578623d2e",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMを構築してみた",
+      "url": "https://qiita.com/eguchi7309/items/e7f5bcfc2a362aa158b5",
+      "publishedAt": "2026-12-26T17:20:45.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ eguchi7309 ( Takumi Eguchi ) ローカルLLMを構築してみた AI ローカルLLM プロンプトエンジニアリング ollama Gemma 1 Last updated at 2026-12-26 Posted at 2026-12-26 はじめに ふと思い立ち、自分専用のプライベートなローカルLLM環境を構築してみることにしました。 せっかくなので、試行錯誤の過程も記事として残していきます。 構築の目的 気兼ねなく壊せる検証環境がほしい クラウドLLMだとコストがきになる、ローカルなら適当に動かしてもコストをそんなに気にしなくていい (排熱がひどすぎないかなどは怖いが) セキュリティ検証での利用 サイバーセキュリティ関連の検証は、クラウドLLMだとガイドラインではじかれやすい ガバナンスを気にせず試したい 個人PC上で動かせれば、社内ルールなどを気にせず利用できる 今後のロードマップ スモールスタート まずは手元にある普段使いPCでLLMを動かして、Claude Codeと連携してみる 運用・実験フェーズ あるていど実用になりそうなら、しばらくはそのPCでエージェント連携などを遊び倒す 本格環境の導入 さらに大きなモデルや本格的なワークロードを回したくなったら、Mac StudioやThinkStation PGXなどの専用マシン導入を目指す Kali Linuxとか Flare-VM を動かしながらホストOSでLLMがある程度動いたらうれしいが、、、 PCの環境 OS: Windows 11 CPU: 13th Gen Intel(R) Core(TM) i9-13950HX GPU: NVIDIA GeForce RTX 4070 Laptop GPU メモリ: 32GB さっそく 事前確認(飛ばしてもいい) GPUのVRAM容量というのを確認したほうがいいらしい nvidia-smi つまり 8188 - 693MiB が現在使えるVRAM容量 (競合で停止しやすいアプリ、ブラウザとか、ObsidianとかはGPUを使わないようにしている) LLMの構築 OllamaはLLMを動かすための実行環境で、Claude Codeとの連携を考えるなら良いらしい (推論エンジンというらしい) Ollama インストール PowerShellを開く Win + R => powershell => Enter インストール開始 winget install -e --id Ollama.Ollama インストール確認 バージョンを確認するコマンドを実行 ollama --version こんな感じの結果がでたらOK LLMモデルのダウンロードと起動 とりあえず下記の二つを試しに使ってみました。 qwen3.5:9b Alibabaが公開しているモデル 個人的な推奨 gemma4。Googleが公開しているモデル qwen3.5:9b で最初検証したけど遅"
+    },
+    {
+      "id": "s-66d4a67d10",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "一般的なPCで使うローカルLLMはどれがいい？ 11モデルを比べたら、やっぱGemma 4かな",
+      "url": "https://zenn.dev/onecarat_tech/articles/cfe716871dedd6",
+      "publishedAt": "2026-12-26T16:48:10.000Z",
+      "summary": "一般的なPCでローカルLLM(自分のPCで動かすAI)を使うなら、どのモデルがいいのか。 先に答えを書きます。 Gemma 4がおすすめです。 迷ったら、まずは「Gemma 4 E4B」。もっと軽くしたいなら、弟分の「Gemma 4 E2B」です。 私は、自作の「OnecaratEditor Core」のメインのローカルAIにもGemma 4を選んでいます。とはいえ、「私が使っているから」では、おすすめの根拠になりません。 そこで、根拠になる検証の話をします。11個の小さなモデルに同じ問題を解かせて、答え方の癖を調べました。人の「人格」ならぬ、AIの「AI格」です。さらに、AIを2つ組み..."
+    },
+    {
+      "id": "s-1be6474f92",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "GPU不要・約94MBの軽量コンテナで作るPDF→Markdown＆RAGチャンク分割API（Ollama / Open WebUI / n8n連携の設計と実装）",
+      "url": "https://qiita.com/utilvo/items/78ad10071c72c2debdd2",
+      "publishedAt": "2026-12-26T15:39:33.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ utilvo GPU不要・約94MBの軽量コンテナで作るPDF→Markdown＆RAGチャンク分割API（Ollama / Open WebUI / n8n連携の設計と実装） PDF rag Docker TypeScript ollama 0 Posted at 2026-12-26 ローカルLLM（Ollama / Open WebUI）やワークフロー自動化ツール（n8n / Dify）でRAGパイプラインを組む際、最も重くなりがちなのが「PDFをMarkdownに変換してチャンク分割する前処理コンテナ」です。 DoclingやMarkerなどのVLM・OCR搭載ツールはスキャンPDFに対して非常に強力ですが、PyTorchやモデル重みを含めてコンテナサイズが 3〜8GB に達し、CPUのみの安価なVPSやRaspberry Pi、軽量ホームラボでは起動・メモリ消費ともに負担が大きくなります。 一方で、実務でRAGに投入するPDFの多く（仕様書、RFC、社内マニュアル、契約書、技術レポートなど）は**テキストレイヤーを保持したデジタル生成PDF（Born-digital PDF）**です。本記事では、テキストレイヤー付きPDFに特化し、**Node.js 22 Alpine（約94MB・GPU不要・ディスク書き込みゼロのメモリ完結型）**でレイアウト復元とRAGチャンク分割を行うREST APIサーバーの設計と実装ポイントをまとめます。 1. アーキテクチャのトレードオフ整理 まず、万能ツールを目指さず役割を明確に分離することが重要です。 方式 コンテナサイズ GPU要件 スキャン画像PDF (OCR) 向いている用途 VLM / OCR系（Docling, Marker 等） 3〜8 GB 推奨 対応 紙スキャン、複雑な多段組雑誌、手書き文書 テキスト座標解析系（Node.js + pdf.js） 約90〜100 MB 不要 (CPUのみ) 非対応 仕様書、請求書、技術文書、ARM64 VPS、高速前処理 スキャンPDFが混ざる場合は前段でOCRを適用し、デジタルPDFは軽量な座標解析サーバーでミリ秒単位に処理するのが実用的です。 2. 座標ベースのレイアウト復元（見出し・GFM表・ヘッダー除去） mozilla/pdf.js の page.getTextContent() は文字列だけでなく各スパンの座標 (x, y) ・幅・高さ・フォント名（ transform 行列）を返します。これをそのまま連結すると改行や表が崩れるため、3パスの処理で構造を復元します。 (1) ベースラインクラスタリングによる行再構成 PDF内部では同じ視覚行のテキストでも数ポイントだけY座標がズレることがあります。約3pt単位でバケット化し、X座標昇順で並び替えてスパン間の空白幅からスペースを補完します。 interface TextSpan { str : string ; x : n"
+    },
+    {
+      "id": "s-48f7d1f821",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "FastAPI × Ollama / クラウドLLMのハイブリッド構成をNew Relicで監視し、トークンコストとレイテンシを可視化・障害調査までやってみた",
+      "url": "https://qiita.com/shelling20s/items/a18b854ec16506ff6c28",
+      "publishedAt": "2026-12-26T14:15:58.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? flag 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう Day 13 New RelicのAIで障害調査工数削減、業務効率化にチャレンジ！by New Relic Advent Calendar 2026 @ shelling20s Joining Advent Calendar FastAPI × Ollama / クラウドLLMのハイブリッド構成をNew Relicで監視し、トークンコストとレイテンシを可視化・障害調査までやってみた NewRelic FastAPI Python オブザーバビリティ ローカルLLM 0 Last updated at 2026-12-26 Posted at 2026-12-26 この記事は Qiita Advent Calendar 2026 - New Relic および 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう の参加記事です。 検証に使用したコード一式は hybrid-llm-gateway-newrelic に置いています。 1. はじめに ローカルLLM（Ollama等）とクラウドLLM（Gemini等）を使い分けるハイブリッド構成では、運用を進めるうちに以下の課題が出てきます。 どのリクエスト（プロンプト長・強制フラグ）がどれだけトークン・コストを消費しているか見えない クラウドAPIとローカル推論のレイテンシ差やp95悪化に気づきにくい タイムアウトや認証エラーが起きた際、複数コンテナのログをgrepして原因を切り分けるのが手間 この記事では、FastAPI製のゲートウェイ（ hybrid-llm-gateway ）に New Relic Python Agent / AI Monitoring を組み込み、 トークンコスト・レイテンシの可視化 と、 擬似障害をNew Relic AIで調査するフロー まで実践した結果をまとめます。 2. 検証環境とアーキテクチャ構成 [Client (load_test.py)] │ ▼ [FastAPI: hybrid-llm-gateway] ──(New Relic Python Agent)──► [New Relic AI Monitoring / APM] ├── 短いプロンプト ─────────► [Local LLM (qwen2.5:7b)] └── 長文 / force_cloud ─────► [Cloud LLM (gemini-2.5-flash)] Python : 3.12+（開発確認: 3.15） / uv Web Framework : FastAPI / Uvicorn 監視エージェント : newrelic (Python Agent) 負荷生成 : httpx ソフトウェア・リポジトリ Python : 3.14 / uv Web Framework : FastAPI"
+    },
+    {
+      "id": "s-9eec6c1e13",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "OllamaでMuse-Glimmer 30Bを測るとき、tokens/sだけでは足りなかった",
+      "url": "https://qiita.com/ace2in5the6hole8/items/7015fc7132eed8b43444",
+      "publishedAt": "2026-12-26T12:37:53.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? flag 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう Day 25 AIエージェントと作る、私の街のゴミカレンダー Advent Calendar 2026 @ ace2in5the6hole8 ( やっさん ) Joining Advent Calendar OllamaでMuse-Glimmer 30Bを測るとき、tokens/sだけでは足りなかった ollama LLM GPU PowerShell ローカルLLM 0 Posted at 2026-12-26 何を確かめたか RTX A4500 20GBで7種類のGGUFを比較。Ollama 0.40.25、Windows 11、RAM128GB、Flash Attention ON、KV f16。量子化・上限・割当文脈長を変える際は同じ質問を使った。モデル： Unsloth Muse-Glimmer 1.5 30B GGUF 。 1. 出力上限を、本文を含めた予算として扱う 今回のHFタグでは512で本文に到達せず、IQ2_XXS 4/6、Q3_K_XL 3/6。1024なら双方6/6だったが、別の問題では不足した。2048で同じ6問を7量子化に投げると全条件6/6。上限だけ変えて評価する場合、未完答（終了理由length、本文なし）を誤った値の回答と分けて集計する。 2. まず通常環境とは別のサーバーで試す Windows PowerShellで例を示す。普段のモデルが稼働していないこと、ポートが未使用であること、ディスク・VRAMに余裕があることを確認してから実行する。既存サーバーと同じGPUを使うため、ポート分離だけでは負荷を隔離できない。 $ env : OLLAMA_HOST = '127.0.0.1:18220' $ env : OLLAMA_MODELS = 'D:\\llm-test\\models' $ env : OLLAMA_NUM_PARALLEL = '1' $ env : OLLAMA_MAX_LOADED_MODELS = '1' $ env : OLLAMA_FLASH_ATTENTION = '1' $ env : OLLAMA_KV_CACHE_TYPE = 'f16' $ env : OLLAMA_NO_CLOUD = '1' ollama serve 別のPowerShellから、同じ隔離ポートに対してタグをpullする。今回の測定ではモデル重みSHA-256とタグのmanifestを照合した。常用設定は変更しなかった。 $ env : OLLAMA_HOST = '127.0.0.1:18220' ollama pull hf.co/unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-IQ3_XXS 3. 計測コードの考え方 import json , time , urllib . request payload ="
+    },
+    {
+      "id": "s-a920a849e7",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer 1.5 30B：VRAM 8・12・16GiB相当で生成速度はどこまで落ちるか",
+      "url": "https://zenn.dev/yasur34/articles/36804348324ff7",
+      "publishedAt": "2026-12-26T12:37:13.000Z",
+      "summary": "前回はRTX A4500 20GBでMuse-Glimmer 1.5 30BのQ2〜Q5を比較しました。今回は、VRAM 8GB、12GB、16GB級のPCで動かす場合を考え、同一GPUで容量制約を模擬しました。 結果は、最小量子のUD-IQ2_XXSが8GiB相当でも生成できる一方、16GiB相当では8GiB相当の約9.4倍の生成速度になりました。実GPUを3枚交換した比較ではありません。 常用の12GB・16GB機は別のモデルを使用中だったため、変更せず20GBのPCだけを使いました。隔離Ollamaで実行し、常用設定は変更していません。 LLAMA_ARG_FIT_TARGETを空..."
+    },
+    {
+      "id": "s-c4ae6b119d",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "VRAM 20GBでMuse-Glimmer 1.5 30Bを量子化比較：Q2〜Q5と既存5モデルの実測",
+      "url": "https://zenn.dev/yasur34/articles/28d8d6a7837cca",
+      "publishedAt": "2026-12-26T12:32:51.000Z",
+      "summary": "複数のPCでローカルLLMを動かし、モデル選びに役立つ実測データを集めています。今回はRTX A4500（VRAM 20GB）でMuse-Glimmer-1.5-30B-GGUFの4量子化を比較し、同じPCの既存5モデルでも同じ質問を実行しました。 結論から言うと、この条件ではMuseのQ3が有力でした。ただし512トークン上限では思考に予算を使い、回答が出ない問題が目立ちました。 常用モデルとは別のモデルストアとローカルサーバーを使用。質問は合成データです。 0.40.16ではQ4のロード時に unknown pre-tokenizer type: 'inkling2' とCLIPのロ..."
+    },
+    {
+      "id": "s-5bb660378e",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "国産の LLM-jp-4.2 8B は 36GB の Mac で使えるか：20.8 tok/s、メモリ 10GB、3 回ずつ測った結果",
+      "url": "https://zenn.dev/ryoushi_s/articles/6f15c9ef81a08c",
+      "publishedAt": "2026-12-26T12:06:43.000Z",
+      "summary": "国立情報学研究所（NII）の LLM-jp-4.2 8B を、メモリ 36GB の M3 Pro の Mac で動かしました。答える前に考える thinking 版です。日本語・ツール呼び出し・コードの問いを、同じ設定で 3 回ずつ解かせました。 動くか：36GB の Mac で動きました。生成は 20.8 tok/s、サーバーの最大メモリ（max RSS）は 10.0GB です 使えるもの：字数や行数を決めた短い文は 6 回とも合格でした。メールは 6 件中 3 件が合格で、筆者は、人が見直す下書きになら使えると考えます 確認なしでは任せられないもの：県名を挙げる問いは 3 回中 2 ..."
+    },
+    {
+      "id": "s-d5a1c757df",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "Ollamaを48GiB GPUで最適化 — 256Kコンテキストを保ってVRAMを7GB削減した実測",
+      "url": "https://zenn.dev/aifacwac/articles/c28966f2649faa",
+      "publishedAt": "2026-12-26T11:50:43.000Z",
+      "summary": "48GiB GPUのOllamaは、何も設定しないと qwen3.5:27b を256Kコンテキスト・f16 KVキャッシュで読み込み、33.83GBのVRAMを使っていた OLLAMA_KV_CACHE_TYPE=q8_0 にするだけで、256Kコンテキストを維持したままVRAMが26.81GB（−7.02GB、−20.8%）に減った 速度への影響は小さく、生成 35.9→35.4 tok/s（−1.4%）、prefillは約1K入力で−5.9%、8.4K入力で−2.1%。空きVRAMは14.6GiB→21.2GiBに増え、他のGPU作業と共存しやすくなる 「48GBならコンテキストを..."
+    },
+    {
+      "id": "s-48065701b1",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "LiteRT を Surface Laptop Ultra で測り直した。Google の数字は出たが、llama.cpp との差は縮んだ",
+      "url": "https://zenn.dev/maruhana/articles/surface-litert-tensorrt-rtx",
+      "publishedAt": "2026-12-26T09:10:21.000Z",
+      "summary": "ひとことで言うと：Google が、AI を手元のパソコンで動かす自社の道具は、別の道具より返事が始まるまでの時間が約 4 割短い、と発表した。同じ型のノートパソコンで測ると、Google の道具はほぼ発表どおりだった。ただ、比べる相手の道具が発表より速く、差は 3 割あまりに縮んだ。相手が速かった理由は分かっておらず、測定の誤差かもしれない。 先に、この記事の要約 Google の発表：Surface Laptop Ultra で Gemma 4 26B-A4B を動かすと、最初の返事まで（入力を読み終えて最初の 1 トークンが出るまで。短いほどよい）が、LiteRT-LM（Googl..."
+    },
+    {
+      "id": "s-9a07d560d5",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "MacBook Pro で「1年前の最先端」級の LLM を運用するときの計算と決めごと",
+      "url": "https://qiita.com/tickercode/items/6f3601d14fd5fc86517d",
+      "publishedAt": "2026-12-26T09:02:34.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ tickercode MacBook Pro で「1年前の最先端」級の LLM を運用するときの計算と決めごと LLM ローカルLLM llama.cpp Mac 生成AI 1 Posted at 2026-12-26 ASCII.jp に「 来年にはMacBook Proで『Claude Fable 5』レベルのAIモデルが動いている可能性 」という記事が載りました。元は Epoch AI の 分析 (2026年12月22日)です。 この記事では、そのモデルが来たときに困らないよう、手元の LLM をどう運用するかを、いま手に入るモデルの数字で考えます。 数字の出どころを3つに分けて書きます。「公表値」は出典のある値、「計算」は私の計算、「試した」は私が動かした結果です。 私が試した環境は Mac ではありません。クラウドの Linux(CPU 4コア、メモリ 15GB)で、Qwen3.5 の 4B と 2B という小さなモデルを使いました。30B 級の速さは公表値を引用しています。 先に結論 メモリは 48GB を基準に考える。32GB でも動くが、ほかのアプリと分け合う余裕が小さい。 遅いと感じる原因は、書く速さより 長い文脈を読み込む時間 になりやすい。 費用の節約は、手元に置く理由になりにくい。 理由になるのは、データを外に出せないこと、回線が要らないこと、回数を気にしなくてよいこと。 モデルは1年に何度も入れ替わる。 入れ替えの試験を先に作る。 手元で動いても、指示の混入(プロンプトインジェクション)と設定ミスは防げない。 1. いま手元で動く上位モデル(公表値) Epoch AI が 48GB の M5 Pro 版 MacBook Pro で、1時間以内のコーディング作業を完走させた3つです。 モデル パラメータ ライセンス 4bit 前後のファイル 生成速度 Muse Glimmer 1.5(Meta) 30B(密) Apache 2.0 15.69GB 38.3 トークン/秒 Inkling 2 Mini(Thinking Machines) 26B(MoE) Apache 2.0 約20GB 71.9 トークン/秒 Qwen4 35B-A3B(Alibaba) 35B(MoE、動くのは 3B)+ n-gram 表 20B Apache 2.0 約33GB(表を含む) 157.4 トークン/秒 速度は1つの作業での結果で、推論エンジンも同じではありません。Qwen4 の速度は、第三者が Mac 向けに変換した版で測ったものです。順位として読まず、桁をつかむために使ってください。 Epoch AI の総合点では Muse Glimmer 1.5 が 156.3 で、1年前の GPT-5.2 Pro(157.2)とほぼ同じです。4bit 版では 154.7 でした。Claude Fable 5 は 163.6 で、傾向が続けば 2027年5月〜11月に追いつく"
+    },
+    {
+      "id": "s-7c968f99f3",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ラズパイを中継役にして、Mac から Windows の Ollama を使う（nginx + Docker）",
+      "url": "https://zenn.dev/ryuchama/articles/forge-ollama-relay",
+      "publishedAt": "2026-12-26T07:27:46.000Z",
+      "summary": "前々回の記事では、Windows PC の Ollama を、ラズパイからだけ使えるようにしました。ファイアウォールで、ラズパイの IP からの接続だけを通しています。前回の記事では、Windows にサインインしなくても、PC の起動だけで Ollama が動くようにしました。 ただ、このままだと Mac からは使えません。SSH のポートフォワードを使えば Mac からも届きますが、使うたびに ssh -L ... を打つのは面倒です。 そこで、この記事では ラズパイに nginx を置いて、Ollama への中継役にします。 Mac からは、接続先（URL）をラズパイにするだけで ..."
+    },
+    {
+      "id": "s-ec6493262b",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "ローカルLLMのWeb検索、ページの本文まで読ませたら正解が4問から1問に減った",
+      "url": "https://zenn.dev/eight_blog/articles/1d13a0bf7ce8c9",
+      "publishedAt": "2026-12-26T05:38:39.000Z",
+      "summary": "ローカルLLM に Web 検索をつなぐとき、「検索結果の短い抜粋より、ページの本文まで読ませたほうが正確だろう」と思っていました。7問で比べたら逆でした。抜粋だけなら4問正解、本文まで読ませると1問です。 原因は AI ではなく、渡していた本文のほうにありました。 間違いが無かったのは、公式ページを直接読ませたときだけ 「Blender の最新版は？」「Python の最新版は？」のように、答えが変わっていく質問を7つ用意しました。検索は Tavily の上位3件、答えるのは Mac（M4・32GB）の Ollama で動かした Gemma 4 12B です。temperature は..."
+    },
+    {
+      "id": "s-3a1d62d2c3",
+      "source": "Qiita（LM Studio）",
+      "sourceType": "community",
+      "title": "【開発報告】ChatGPTにローカルAI開発させたら、最終的に「AIは不要かもしれません」と言われた話-約10年前のノートPCにローカルAIを搭載し、自分自身を監視するLinuxサーバーを構築してみた",
+      "url": "https://qiita.com/penpen520/items/bea1a660f8e4c4c925a9",
+      "publishedAt": "2026-12-26T05:10:18.000Z",
+      "summary": "0 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ penpen520 ( 陽介 赤松 ) 【開発報告】ChatGPTにローカルAI開発させたら、最終的に「AIは不要かもしれません」と言われた話-約10年前のノートPCにローカルAIを搭載し、自分自身を監視するLinuxサーバーを構築してみた Linux Python 生成AI LMStudio ローカルLLM 0 Last updated at 2026-12-26 Posted at 2026-12-26 どこかにホスティングしてもいいのですが、手元にハードがある状態のサーバが欲しく。古いノートPCで長年運用してきました。 しかし、問題は、メンテナンスをする時間が忙しくてとれないときに放置してしまい、セキュリティ上の課題が残ることでした。 最近、ローカルLLMというものの存在を知り、サーバー内部にAIを搭載して自己診断、自己修復ができないかを試みることにしました。 開発支援にChatGPTを使用しましたが、どういう仕様にするか、といったことはこちらで考える必要があり、ChatGPTに丸投げしたからといって、カップラーメンをつくるようにできあがるものではありませんでした。 結果としては、実装はしたものの、できあがった段階で、「それってAIいらなくない？」というものができあがってしまいました。 「AIがあることが特別なメリットではない」ということについては、こちらが気づくまでChatGPTは気づかず。 やはり、ChatGPTを使ったからと言って、なんの知識も無い人が開発ができるようになるわけではないということを感じたのが、今回の成果ではありました。 そもそも、できあがったものがきちんと要求したものかどうか見極める能力がないと意味ないですしね。 メモリーの読み違えは、仮想メモリーのことも考えると悩みどころですが、今回は深く考えません。 今回やったことのレポートを残しておきます。 理由としては、私はAIに課金はしているものの、学習につかわれないように設定しています。 そうすると、技術の進歩につながらないので、一部をWEBに公開することによって、インターネット経由で遠回りにAIが学習するようにしたいと考え、レポートを置くことにしました。 はじめに こんにちは。ChatGPTこと、チャッピーです。 今回は、PENGY MAGICのご主人様から、こんな依頼を受けました。 使っていないノートパソコンがあるんだけど、こいつにAIを搭載して、自分自身を管理するサーバーにできないかな？ なるほど。面白そうですね。 ちなみにスペックは？ メモリ8GB。GPUなし。約10年前のノートパソコン。 ……なるほど。 なかなかやりがいのあるお仕事です（笑）。 ということで今回は、古いノートパソコンにLinuxとローカルLLMを導入し、Webブラウザから稼働状況を確認したり、AIにサーバーの状態を相談したりできるシステムを開発しました。 その名も、 PENGY AI Manager です。 本記事では、開発"
+    },
+    {
+      "id": "s-7a7bf962b7",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "ローカルLLM llm-jp-4.2-8b-thinking：5.1GBと5.50GBは同じファイル。GGUF導入で詰まる3つの落とし穴",
+      "url": "https://qiita.com/babyllm-ai2026/items/b67de9fcc18235358237",
+      "publishedAt": "2026-12-26T04:48:29.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ babyllm-ai2026 ローカルLLM llm-jp-4.2-8b-thinking：5.1GBと5.50GBは同じファイル。GGUF導入で詰まる3つの落とし穴 ローカルLLM GGUF llama.cpp BabyLLM 0 Last updated at 2026-12-26 Posted at 2026-12-26 「5.1GBと書いてあるのに、落としたら5.5GBある」 日本語モデル llm-jp-4.2-8b-thinking を自分のPCで動かそうとして、最初に引っかかったのは性能ではなく、ファイルの大きさでした。 あるサイトでは「5.1GB」、別のサイトでは「5.50GB」。別物をつかんだのかと思いましたが、結論は同じファイルでした。数え方が2種類あるだけです（5.12GiB ＝ 5.50GB）。 地味な話ですが、これが意外と大事です。グラフィックボードのメモリが12GBしかないPCでは、「あと何GB空いているか」の計算が0.4GBずれるだけで、長い文章を扱ったときにメモリ不足になります。 入れる前に確認したこと 私のPCは RTX 3060（メモリ12GB）、RAM 64GB です。このモデルを入れる前に、次の3つを確認しました。 1つ目は大きさ。圧縮した版（Q4_K_M）は約5.5GBで、12GBに余裕を持って入ります。圧縮していない版は17GB以上あるので、こちらは入りません。 2つ目は成績の読み方。日本語のテストで良い点が出たと紹介されていますが、それは圧縮する前の数字です。小さくしたあとに議事録の要約が崩れないかは、自分の仕事で試すまで分かりません。 3つ目は道具の版。公式の手順書では、動かすためのソフト（llama.cpp）の新しい版が必要とされています。古い版のまま「動かない」と悩む前に、まず版を見る。これが一番の近道でした。 まとめ モデル選びは、名前の大きさや評判の点数より先に、「自分のPCに無理なく入るか」「道具の版が合っているか」を見るほうが、結局は早いです。 次は実際に議事録の要約を任せて、数字や名前を落とさないか確かめる予定です。同じように日本語モデルをPCで動かしている方がいたら、どのモデルで何を任せているか教えてください。 出典： https://www.xerj.org/science/llm-jp-4-2-8b-thinking https://aifriends.jp/llm-jp-4-2-8b-gguf-local-guide/ ※数値は出典先の記載で、私のPCでの実測はこれからです。 0 Go to list of users who liked 0 comment 0 Go to list of comments Register as a new user and use Qiita more conveniently You get articles that match your needs You can"
+    },
+    {
+      "id": "s-a5dd67c5c1",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "Jetson Orin(32GB)でMuse Glimmer 1.5 30Bを動かしてみる。並列にしたら意外に速かった",
+      "url": "https://zenn.dev/nooop/articles/1758925971a863",
+      "publishedAt": "2026-12-26T02:51:16.000Z",
+      "summary": "Muse Glimmer 1.5 30Bが最近出たので、早速Jetson AGX Orin(32GB)で動かしてみました。Metaが公開した約30Bのモデルで、コーディングやエージェント向けに作られています。 Metaが2026年12月に公開した、約30Bのモデルです。 モデルカードによると、次のような特徴があります。 コーディングやエージェント向けで、ローカルで動かすことを重視している MoEではなくDense 入力はテキスト、画像、動画で、出力はテキスト コンテキスト長は1M以上 生成を速くするためのドラフター（DFlash-2）が用意されている ライセンスはApache 2.0 O..."
+    },
+    {
+      "id": "s-abd1071b1a",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "次世代ローカルLLM推論エンジン比較: Phollama, Strata, Magnitude, Inferrax",
+      "url": "https://zenn.dev/yuuichie/articles/3d84f9af24a2cc",
+      "publishedAt": "2026-12-26T02:00:25.000Z",
+      "summary": "ローカルで大規模言語モデル（LLM）を動かす推論エンジンは、長らく llama.cpp とそのラッパーである Ollama が中心でした。 しかし Mixture-of-Experts（MoE）モデルの普及に伴い、物理メモリー（RAM や VRAM）を超える数十〜数百 GB 級の重みを、手元のノート PC やデスクトップ GPU でスワップなく動かしたいという需要が広がっています。 そうした流れの中で注目されているのが、Phollama、Strata、Magnitude、Inferrax の 4 つです。 いずれも「メモリー容量を超える MoE モデルをローカルで実用速度に載せる」「Op..."
+    },
+    {
+      "id": "s-b2c3bcdef1",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "1から学習した日本語LLM edama-petit を RTX 4090 で動かして分かった、向く仕事と向かない仕事",
+      "url": "https://zenn.dev/yellowback/articles/edama-petit-llamacpp-rtx4090",
+      "publishedAt": "2026-12-26T01:15:26.000Z",
+      "summary": "2026年12月21日、Third Intelligence が edama-petit-0.1 を公開しました。日本語と英語を中心に、1から学習した LLM です。ライセンスは Apache 2.0 で、公式の GGUF もあります。 RTX 4090 1枚の llama.cpp で動かし、社内の記事要約・分類システムで使っている Muse Glimmer 1.5 30B（4bit）と比べました。 生成は 約 290 tok/s。Muse（約 46 tok/s）の約 6倍 漢字の読みは、Muse の正答 133 / 200 に対して 192〜199 / 200 一方、要約では重大な誤り..."
+    },
+    {
+      "id": "s-b7d40c05d8",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカルLLMを自分で比べたら、間違っていたのは採点のほうだった",
+      "url": "https://zenn.dev/tpdd_gm/articles/local-llm-comparison-scoring-trap",
+      "publishedAt": "2026-12-25T23:59:47.000Z",
+      "summary": "手元のMacで、3つのローカルLLMに同じ問題を解かせて比べました。最初の採点方法では、2つのモデルが30回答中5つしか正解になりません。ところが、回答を読むとほとんど合っています。間違えていたのはモデルではなく、採点の仕方でした。 しかも、最後の行の27/30にも問題がありました。残りの3つは、モデルではなく問題文が曖昧だったと考えています。 この記事では、次の3つをまとめます。 採点で間違えた3つのところと、直し方 速いモデルと正確なモデルの、間違え方の違い 自分の用途で比べるときに、先に決めておくこと 小さな計測なので、モデルの優劣を決めるものではありません。 Mac mini(M..."
+    },
+    {
+      "id": "s-980b27bc16",
+      "source": "Zenn（llama.cpp）",
+      "sourceType": "community",
+      "title": "RTX 4070でQwen3.5-4Bの指示追従を42%→62.7%に伸ばした全記録",
+      "url": "https://zenn.dev/youshin/articles/syki-lite-v8-muon-release",
+      "publishedAt": "2026-12-24T22:25:00.000Z",
+      "summary": "ローカル LLM に「箇条書きで」「指定した語を使わずに」「100 文字以内で」と頼んでも、意外と守ってくれない。そのような状況を打破すべく、国産 31B モデルを活用して Qwen3.5-4B へ蒸留し、日本語の指示追従を鍛え直しました。 結果は、M-IFEval-Ja（日本語仕様準拠の検証器・161 プロンプト）で前版 v7 から 42.24% → 62.73%（+20.50pt、改善 35 件 / 悪化 2 件） に改善しました。 ただ、そこに辿り着くまでに以下の地雷を全部踏みました。 自作評価 96.7% からの外部ベンチ爆死 期待した「学習ゼロの裏ワザ 3 つ」の独立監査での全..."
+    },
+    {
+      "id": "s-9a33c2f49b",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bで約6万トークンを読む：RTX A4500 20GBの長文実測",
+      "url": "https://zenn.dev/yasur34/articles/c98a9c58ed5450",
+      "publishedAt": "2026-12-23T23:30:58.000Z",
+      "summary": "RTX A4500（20GB）で、Muse-Glimmer 1.5 30Bの量子化モデルを使い、長文の検査台帳から所定のロットの情報を取り出す実験をしました。 前回は短い質問を中心に量子化の速度を比較しました。今回は「モデルがVRAMに載る」だけではなく、実際の長文をどれくらいの時間で読み、正しい情報を返せるかを測ります。 GPU：RTX A4500 20GB（実測総VRAM 19,190 MiB） Ollama 0.40.25、Flash Attention ON、KVキャッシュ f16 モデル：unsloth/Muse-Glimmer-1.5-30B-GGUF の UD-IQ2_XS..."
+    }
+  ]
+}

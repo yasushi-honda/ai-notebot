@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-27",
+  "collectedAt": "2026-12-26T22:01:22.715Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-46cc0714d8",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "AIエージェント型の攻撃フレームワークを指す用語「AOF」についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/27/020600",
+      "publishedAt": "2026-12-26T17:06:00.000Z",
+      "summary": "2026年10月31日、GoogleはAIエージェントを使う攻撃のフレームワークを扱う記事の題名に「Agentic Offensive Frameworks」の語を使いました。略語の「AOF」とともに公的機関や企業の文書でも使われていますが、意図や指す対象は組織によって異なります。ここでは関連する情報をまとめます。 AOFとは何か AOF(Agentic Offensive Framework)はLLMで動くAIエージェントを使い、偵察や脆弱性の悪用といった攻撃側の活動の段階を自動化するフレームワークを指して使われる呼び名。定義は各組織がそれぞれの言葉で示している(出典: 5, 37, 38)。 AOFの代表例にARTEXやCairnなどが挙げられる。開発元がペネトレーションテスト用などと説明するものも含まれ、ARTEXの著作権者を名乗るThreatBookは同ツールを組織の攻撃対象領域や"
+    },
+    {
+      "id": "s-e298ed032d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "publishedAt": "2026-12-26T16:49:38.000Z",
+      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]"
+    },
+    {
+      "id": "s-039a65f1f2",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "ベネッセの会員サイトへの不正アクセスについてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/27/011149",
+      "publishedAt": "2026-12-26T16:11:49.000Z",
+      "summary": "2026年12月24日、ベネッセは一部の会員サイトで不正なアクセスを検知したとして個人向けと学校向けの全てのデジタルサービスを停止すると公表しました。ここでは関連する情報をまとめます。 個人向けと学校向けの全デジタルサービス停止 ベネッセコーポレーションは12月24日、一部会員サイトで不正なアクセスを検知し、安全確認のため個人向けと学校向けの全てのデジタルサービスを停止すると公表。詳細は調査中としている *1 (出典: 1)。 停止の開始時刻や再開の見込みはサービスごとに異なる。学校向けにC4thなどを提供するEDUCOMも一部のサービスを停止した。主な状況は次のとおり(出典: 1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16)。 サービス 停止の開始 再開の見込み 進研ゼミ、こどもちゃれんじなど個人向け 12月24日 記載なし(高校講座は決まり次第案内) Class"
+    },
+    {
+      "id": "s-555df1123b",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "2026年に日本を狙ったKimsukyとみられる攻撃についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/27/010343",
+      "publishedAt": "2026-12-26T16:03:43.000Z",
+      "summary": "2026年12月25日、外交に関わる国会関係者やジャーナリストらを標的にした、北朝鮮の攻撃グループKimsukyとみられるサイバー攻撃が相次いでいると報じられました。ここでは関連する情報をまとめます。 2026年に日本を狙った攻撃の観測 2026年は上半期以降に日本を狙った攻撃の観測が公表、報道されている(出典: 1, 5, 8, 9)。国会関係者らを狙う攻撃は12月も続いているとされる(出典: 8, 9)。 国会関係者らを狙う攻撃では関係者を名乗るメールで信用させ、文書に見せかけたファイルを開かせるとされる(出典: 8, 9)。ENKI、JPCERT/CC、Geniansが分析した攻撃ではLNK(ショートカット)ファイルが使われ、実行するとスクリプトが段階的に取得されて定期実行が仕込まれ、正規の遠隔操作ソフトの導入や情報の収集に進む(出典: 1, 5, 6)。 時期ごとの観測は次のとおり"
+    },
+    {
+      "id": "s-12b161a32d",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "publishedAt": "2026-12-26T15:32:34.000Z",
+      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]"
+    },
+    {
+      "id": "s-e8edcacaff",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "publishedAt": "2026-12-26T14:31:40.000Z",
+      "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. [...]"
+    },
+    {
+      "id": "s-b9394972bc",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "publishedAt": "2026-12-26T08:47:44.000Z",
+      "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led"
+    },
+    {
+      "id": "s-90da9cebf1",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "publishedAt": "2026-12-26T06:46:11.000Z",
+      "summary": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026. In a statement shared with Australia's public broadcaster, a"
+    },
+    {
+      "id": "s-c160a64b50",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "publishedAt": "2026-12-25T22:10:54.000Z",
+      "summary": "A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various kinds of cyber-enabled financial fraud, including voice phishing, romance"
+    },
+    {
+      "id": "s-8d70847ebe",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "マイナンバー9000人分漏えいか　「マイナポータル」電子申請に不正アクセス",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/25/news096.html",
+      "publishedAt": "2026-12-25T22:00:00.000Z",
+      "summary": "デジタル庁は、マイナポータルを利用した電子申請システムなどへの不正アクセスによってマイナンバーや口座番号を含む約30万人分の個人情報が漏えいした可能性があると公表した。関連サービスやAPIなど広く影響が及んでいる。"
+    },
+    {
+      "id": "s-49a068a9c6",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "競輪基幹システムで侵害 - 開催や決済に影響、情報流出のおそれも",
+      "url": "https://www.security-next.com/194711",
+      "publishedAt": "2026-12-25T01:50:31.000Z",
+      "summary": "競輪基幹システムで侵害 - 開催や決済に影響、情報流出のおそれも 競輪の基幹システムである車両情報システムの一部サーバがサイバー攻撃を受けたことがわかった。競輪の開催や決済処理に影響が生じているほか、個人情報が流出した可能性もある。 競輪を運営する公益財団法人のJKAによれば、車両情報システム「2022VIS」の一部サーバが外部からアクセスされたことが判明したもの。システムベンダーと連携しつつ、詳細について調査を進めている。 影響で、12月24日に予定されていた8開催すべてを翌日25日に順延。このうち、3開催を打ち切り、2開催をさらに順延することを決めた。また同月25日に初日を迎える予定だった2開催についても順延する方針。 さらに電話投票にも影響が生じている。みずほ銀行の利用者において、同月23日のミッドナイトレースの決済や、同日21時以降および翌24日の預金の振替処理が完了していないという。 「KEIRIN.JP」のCTC会員のうち、競輪公式投票サービスを利用する会員の個人情報が流出した可能性がある。同サイトのサービスを停止しており、情報流出の範囲や影響については調査を進めている。 （Security NEXT - 2026/12/25 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-336bdcc0b4",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "電算システムが運用する決済ゲートウェイサーバに不正アクセス、セキュリティ設定不備",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57165.html",
+      "publishedAt": "2026-12-24T23:05:15.000Z",
+      "summary": "800 views 株式会社電算システムは12月15日、同社が運用する決済ゲートウェイサーバへの不正アクセスについて発表した。 これは12月10日から11日にかけて、同社が他社の決済サービスに接続するためのゲートウェイサーバに外部から不正アクセスがあり、一部の利用者の個人情報および加盟店の情報が閲覧・取得された可能性が判明したというもの。 同社で調査したところ、当該サーバのセキュリティ設定に不備があることが判明し、12月11日中に不正アクセスを防止するための措置を講じている。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによる個人情報漏えいのおそれに関するお詫びとお知らせ 関連記事 総務省の「e-Micro」に不正アクセス、認証ソフトウェアの脆弱性を悪用 2026.12.24 Thu 8:05 Aoba-BBTに不正アクセスで顧客・従業員情報流出、グループ英会話サービスにも侵入 2026.12.24 Thu 8:05 カインズ、会員管理システムにも不正アクセス 38万件超が漏えいか 2026.12.24 Thu 8:05 全国銀行個人信用情報センターのインターネット本人申告・本人開示システムに不正アクセス 2026.12.23 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-fbf42dea7f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "2016年当時のメディア関係者メーリングリストの情報が漏えい ～ finetrackブランドサイトに不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57164.html",
+      "publishedAt": "2026-12-24T23:05:13.000Z",
+      "summary": "135 views 株式会社finetrackは12月15日、同社ブランドサイト「finetrack.com」への不正アクセスについて発表した。 これは12月1日に、同社ブランドサイトのサーバ管理会社から不正ログイン等を試みるアクセスを検知した旨の連絡があり、同日中に外部の専門会社によるアクセスログの解析を行ったところ、海外の複数のコンピュータから同サイトに大量の攻撃が行われ、インターネット上の公開領域にあるファイルの一部が不正にダウンロード（窃取）された痕跡を確認したというもの。 同社では翌12月2日に、ダウンロードされたファイルの内容を精査した結果、2016年当時のメディア関係者メーリングリストが含まれていることを確認し、直ちに該当ファイルをサーバ上から削除している。 《ScanNetSecurity》 一次情報または関連リンク 【お詫び】ブランドサイトへの不正アクセスによる取引先様個人情報の漏えいについて 関連記事 タワーレコード オンラインに不正アクセス、会員情報約1,100万件が流出 2026.12.16 Wed 8:10 幼児活動研究会のネットワークに環境寄生型攻撃 2026.12.15 Tue 8:05 「MUJIアプリ」への不正アクセス、新たにカード情報が外部からアクセスされた可能性も 2026.11.6 Fri 8:05 NHK文化センターに不正アクセス、受講者 約121万人の情報が漏えい 2026.12.18 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-a8b074144b",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "案内メールを模倣したフィッシングメールを多数確認 ～ ヨドバシカメラに不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57163.html",
+      "publishedAt": "2026-12-24T23:05:11.000Z",
+      "summary": "251 views 株式会社ヨドバシカメラは12月14日、同社システムへの不正アクセスについて発表した。 これは11月18日から12月6日に、同社が管理するシステムに第三者から不正アクセスがあり、一部顧客のメールアドレスの外部流出を確認したというもの。 同社では12月10日に、同社が管理するシステムへの不正アクセスが判明したため、当該システムを停止するとともに、不正アクセスの遮断対応を実施している。 《ScanNetSecurity》 一次情報または関連リンク 【重要】当社システムへの不正アクセスによるメールアドレス流出のお詫びとお知らせ（12月19日更新） 【重要】不正アクセスに関するご案内を装ったフィッシングメールにご注意ください 関連記事 ビックカメラの一部システムに不正アクセス、配送に関する情報と取引先情報が漏えいした可能性 2026.12.14 Mon 8:05 ビックカメラグループが委託するアララ提供のメール配信システムに不正アクセス、1,520万4,757件の顧客情報漏えいを確認 2026.11.26 Thu 8:05 「ノジマオンライン」に不正アクセス、約700万件の会員情報が漏えい 2026.11.13 Fri 8:05 ヤマダデンキのリフォーム管理システムに不正アクセス、最大350万件の顧客情報が影響を受けた可能性 2026.11.25 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-edb26d17bf",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "印影データ漏えいの事実は確認されず ～「ハンコヤドットコム」に不正アクセス 8,220件のカード情報が漏えい",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57162.html",
+      "publishedAt": "2026-12-24T23:05:07.000Z",
+      "summary": "332 views 株式会社ハンコヤドットコムは12月14日、11月16日に公表した同社運営の「ハンコヤドットコム」のサービスシステムへの不正アクセスについて、第4報を発表した。 同社では11月12日に、「ハンコヤドットコム」のWebサイトおよび関連するシステムに対し第三者からの不正アクセスを確認しており、同日中に関係するシステムの接続を遮断し、同社サイトにおけるすべてのサービスを停止したうえで、原因および影響の範囲の調査を進めていた。 同社ではその後、11月19日の第2報で顧客のクレジットカード情報を含む個人情報が漏えいした可能性がある旨を公表している。 《ScanNetSecurity》 一次情報または関連リンク 当社システムへの不正アクセスおよび個人情報漏えいの可能性に関するお詫びとお知らせ（第4報） 当社システムへの不正アクセスおよび個人情報漏えいの可能性に関するお詫びとお知らせ（第3報） 当社システムへの不正アクセスおよび個人情報漏えいの可能性に関するお詫びとお知らせ（第2報） 当社システムへの不正アクセスおよび個人情報漏えいの可能性に関するお詫びとお知らせ（初報） 関連記事 今日もどこかで情報漏えい 第3回「クレジットカード情報漏えい顛末記」 2022.8.3 Wed 8:10 「MUJIアプリ」への不正アクセス、新たにカード情報が外部からアクセスされた可能性も 2026.11.6 Fri 8:05 ECサイト「ビールの縁側」に不正アクセス、決済未完了分含む14名のカード情報漏えい 2026.12.16 Wed 8:05 イードのECシステム「marble ASP」に不正アクセス、クレジットカード情報流出の可能性 2026.12.4 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-c250ceff89",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「Just MyShop」に不正アクセス、最大148万5,216件の会員情報が閲覧可能な状態に",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57161.html",
+      "publishedAt": "2026-12-24T23:05:05.000Z",
+      "summary": "176 views 株式会社ジャストシステムは12月14日、同社が運営する「Just MyShop」への不正アクセスについて発表した。 これは「Just MyShop」に外部から不正アクセスがあり、一部の顧客情報が閲覧可能な状態であったことが12月8日に判明したというもの。なお、インターネット上で不特定多数の第三者から閲覧可能であったものではない。 対象となるのは、最大1,485,216件のJust MyShop会員の氏名、生年月日、住所、電話番号、メールアドレス、会員種別、法人名等を含む情報。 《ScanNetSecurity》 一次情報または関連リンク 不正アクセスによるお客様情報の閲覧可能性について 関連記事 総務省の「e-Micro」に不正アクセス、認証ソフトウェアの脆弱性を悪用 2026.12.24 Thu 8:05 Aoba-BBTに不正アクセスで顧客・従業員情報流出、グループ英会話サービスにも侵入 2026.12.24 Thu 8:05 カインズ、会員管理システムにも不正アクセス 38万件超が漏えいか 2026.12.24 Thu 8:05 全国銀行個人信用情報センターのインターネット本人申告・本人開示システムに不正アクセス 2026.12.23 Wed 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-bcbb6269b4",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "レンタルサーバサービス「WADAX byGMO」の「あんしんWPサーバー」に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57160.html",
+      "publishedAt": "2026-12-24T23:05:03.000Z",
+      "summary": "725 views GMOグローバルサイン・ホールディングス株式会社は12月10日、同社が提供するレンタルサーバサービス「WADAX byGMO」（WADAX）の「あんしんWPサーバー」への不正アクセスについて発表した。 これは12月7日に、「あんしんWPサーバー」の一部サーバへの不正アクセスを検知したため調査したところ、一部顧客のWebサイトに不正なプログラムが設置され、同社サーバの管理上の不備から、サーバの管理者権限を取得されたことで、顧客情報を含むデータが外部に持ち出されたことが判明したというもの。 同社では不正アクセス検知後に、対象サーバを停止し、管理者及びその他管理用パスワードの変更と不正アクセスに使用されたアクセス経路の遮断を行っている。 《ScanNetSecurity》 一次情報または関連リンク 「WADAX byGMO」の「あんしんWPサーバー」への不正アクセスによるお客さま情報の漏えいにつきまして 「WADAX byGMO」の「あんしんWPサーバー」不正アクセスに伴う対象サーバーおよび復旧状況のご案内（第3報） 関連記事 お名前.comとConoHa WING、サービス再開遅延 一部サーバでデータ閲覧の懸念 2026.12.17 Thu 8:05 「ロリポップ！レンタルサーバー」への不正アクセス、51万6,564件の顧客情報が漏えい 2026.12.8 Tue 8:05 ノーコードWebサイトプラットフォーム「Studio」に不正アクセス、GMO Flatt Security Webサイトのフォームから送信された情報が漏えいした可能性 2026.11.20 Fri 8:05 GMOリサーチ&AI 運営のアンケートサイト「infoQ」に不正アクセス、計643件・計295万5,000円のポイント不正交換確認 2026.11.19 Thu 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-e93b9b932a",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "AI と構造解析を組み合わせたソースコード診断ツール「AeyeSAST」一般提供開始",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57159.html",
+      "publishedAt": "2026-12-24T23:00:09.000Z",
+      "summary": "4 views 株式会社エーアイセキュリティラボは12月17日、クラウド型の静的アプリケーションセキュリティテスト（SAST）ツール「AeyeSAST（エーアイサスト）」の一般提供を11月に開始したと発表した。 AeyeSAST は、プログラムの構造解析と AI を併用するハイブリッド型のソースコード診断ツールで、処理の流れを解析したうえで、AI がアプリケーションの仕様を踏まえて脆弱性の有無を判断する。同社は約 3 年前から研究開発を進めており、従来の静的解析では検出が難しかったビジネスロジックや認可の不備にも対応するという。 診断には、54 種類の診断ルールと AI による自由探索を用いる。同社が11月に OWASP Juice Shop を使って実施した検証では、ソースコードから検出できる脆弱性 96 件のうち 82 件を発見し、検出率は 85.4 ％だった。検査の手順をあらかじめ定めて調査漏れを抑え、AI が担う工程を必要な部分に限ることで、結果のばらつきも抑制する。 利用者はソースコードを登録し、Web 画面または API から診断を行う。プルリクエスト単位の差分診断や CI への組み込みも可能で、レポートには危険度や該当箇所、再現手順、修正コードなどが記載される。 サービスの運用環境と AI の解析処理は日本リージョンに置かれ、診断対象のソースコードが AI の学習に使われることはない。料金は個別見積。 《ScanNetSecurity》 一次情報または関連リンク エーアイセキュリティラボ 関連記事 「AeyeScan」にビジネスロジックの脆弱性を自動で検出する「DeepAI機能」を有償オプションとして提供 2026.12.18 Fri 8:00 「AeyeScan」に生成 AI を搭載したモバイルアプリ脆弱性診断機能を追加 2026.10.8 Thu 8:00 AeyeScan がアップデート、Ruby on Rails や WordPress の最新脆弱性に対応 2026.8.6 Thu 8:00 AeyeScan が Web-ASM 機能を強化、Webアプリからプラットフォーム層までスキャン領域を拡大 2026.6.12 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-50d2f8f4bb",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "身に覚えのないカード利用 ～ 「dカード」が不正利用調査に AI 導入",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/25/57158.html",
+      "publishedAt": "2026-12-24T23:00:03.000Z",
+      "summary": "102 views 株式会社NTTドコモ・フィナンシャルグループは12月15日、クレジットカード「dカード」の不正利用調査業務の一部に AI を導入したと発表した。株式会社NTTドコモと連携して開発したもので、同社の AI 開発の知見と、NTTドコモ・フィナンシャルグループが不正利用調査で培った業務知見を活用している。 対象となるのは、身に覚えのないカード利用の申告を利用者から受けた際の調査業務で、従来は担当者が申告内容や複数の情報を確認し、不正利用の可能性や補償などの対応方針を判断していたが、調査に一定の期間を要する場合や、利用者に複数回連絡する場合があり、期間の短縮と利用者の負担軽減が課題となっていた。 新たな仕組みでは、AI が取引情報や申告内容などを分析し、案件を「不正判定（第三者による悪用）」と「要確認判定」に分類する。不正判定の案件は、担当者が補償などの後続対応を進める。要確認判定の案件は、担当者が追加調査を行ったうえで、補償の可否を含む対応方針を判断する。 10月1日(木)から10月31日(土)までに受け付けた調査案件では、約 75 ％を AI が不正判定とし、その判定をもとに補償などの後続対応へ進めた。AI による判定後も、必要に応じて担当者が確認や追加調査を行う。 同社は AI の導入により、調査から補償対応までの迅速化と調査業務の標準化を図り、慎重な確認が必要な案件に担当者がより注力できる体制の構築を目指す。 《ScanNetSecurity》 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-2f2012ec30",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "サントリーでシステム侵害 - 個人情報が流出、出荷にも一時影響",
+      "url": "https://www.security-next.com/194656",
+      "publishedAt": "2026-12-24T02:38:26.000Z",
+      "summary": "サントリーでシステム侵害 - 個人情報が流出、出荷にも一時影響 サントリーホールディングスとサントリービバレッジ＆フードは、出荷管理システムを含むサーバが不正アクセスを受けたことを明らかにした。 両社によれば、2026年12月10日、出荷管理システムを含むサーバにおいて侵害を検知したもの。外部からのアクセスを遮断し、侵入経路を調べるとともに影響について調査を進めてきたが、情報が流出したことがわかった。 対象となるのは、出荷管理システムに登録されているサントリーロジスティクスが輸送を依頼した物流企業の乗務員約3000人の氏名、会社名、電話番号。 また2021年9月時点で人事システムに登録されていたサントリーグループ国内37法人の従業員約3万1000人の氏名、住所、電話番号、生年月日、従業員コードと、従業員の家族約10万2000人の氏名と生年月日、一部住所に関しては流出のおそれがある。 2022年9月時点でダイナックの人事管理システムに登録されていた従業員約900人の氏名、住所、電話番号、2022年8月の勤怠情報なども流出の可能性がある。うち8人については、生年月日や給与振込口座情報も含まれる。 （Security NEXT - 2026/12/24 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-519f96845a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+      "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+      "publishedAt": "2026-12-23T11:41:17.000Z",
+      "summary": "A cluster of nine news sites in the U.A.E., Turkey, Argentina, Venezuela, Nigeria, and Georgia has been observed serving the Coruna and DarkSword exploit chains. This includes the website of Khaleej Times (\"khaleejtimes[.]com\"), one of the Gulf's largest English-language newspapers and digital news outlets. \"Add the ten media brands reached by November's Optimizely supply-chain attack,"
+    },
+    {
+      "id": "s-a6a7ee3ff3",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+      "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+      "publishedAt": "2026-12-23T10:00:46.000Z",
+      "summary": "The attacker who broke into Scylla Cloud last week got back in on Saturday, using stolen credentials that ScyllaDB had already deleted from its Jenkins build server, according to NebuSec, the incident response firm the database company hired to investigate. The services that had issued those credentials still accepted them. The attacker got into the cloud database service last week through a"
+    },
+    {
+      "id": "s-e5428efaa3",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+      "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+      "publishedAt": "2026-12-23T08:21:46.000Z",
+      "summary": "WhatsApp has begun rolling out hybrid post-quantum protection for the end-to-end encryption of one-on-one chats on mobile and the web, parent company Meta said on Monday. The upgrade pairs the existing encryption with newer methods designed to withstand future quantum computers. The risk it addresses is that chats recorded today could be decrypted years from now. Those chats are encrypted"
+    },
+    {
+      "id": "s-d99de70972",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+      "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+      "publishedAt": "2026-12-23T08:06:55.000Z",
+      "summary": "Attackers who gained access to customers' Microsoft environments using credentials stolen from Ivanti's cloud service desk created their own secrets for other applications there and signed in with them, Microsoft said. That means replacing the stolen credentials alone can leave the attackers a way back in. The company matched key IDs recorded in later successful sign-ins to client secrets that"
+    },
+    {
+      "id": "s-dda1e4af8a",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Samba」が今月2度目のセキュ更新 - 深刻な脆弱性など修正",
+      "url": "https://www.security-next.com/194582",
+      "publishedAt": "2026-12-22T23:30:17.000Z",
+      "summary": "「Samba」が今月2度目のセキュ更新 - 深刻な脆弱性など修正 ファイル共有ソフトウェア「Samba」の開発チームは、複数の深刻な脆弱性を修正するセキュリティアップデートを公開した。 現地時間2026年12月17日にセキュリティアップデートをリリースし、15件の脆弱性に対処したもの。同月10日にも4件の脆弱性を修正したばかりだが、異なる脆弱性へ対応しており、あらためて更新が必要となる。 Windowsのサービス管理機能に対応するRPCサービス「svcctl」では、域外メモリを読み取り、情報漏洩が生じる脆弱性「CVE-2026-125632」が明らかとなった。デフォルトの設定では、認証を必要とせず、パスワードのハッシュ値やSMBのセッションキーなどを取得されるおそれがある。 「Active Directory（AD）」のドメインコントローラとして利用している場合、ドメインの乗っ取りにつながる可能性があるほか、独立したファイルサーバとして運用する場合も影響を受ける。 また64ビット環境のADドメインコントローラにおける「LDAPサーバ」には、認証なしにroot権限でコードを実行されるおそれがあるヒープオーバーフローの脆弱性「CVE-2026-135113」が確認された。 （Security NEXT - 2026/12/23 ） ツイート 関連リンク PR 関連記事"
+    }
+  ]
+}
