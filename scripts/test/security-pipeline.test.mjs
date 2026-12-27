@@ -7,6 +7,8 @@ import { SECURITY_TERMS } from '../lib/security-glossary.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { runSecurityBuild } from '../build-security.mjs';
 import { promisify } from 'node:util';
 import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -93,16 +95,64 @@ test('build-security: 収集→生成→出典検証が通り、記事・アー�
   }
 });
 
-test('build-security: 収集に失敗しても既定では exit 0 で、記事・アーカイブを残さない。--strict なら exit 1', async () => {
+const assertColumn = async () => {
+  const post = await readFile(postPath, 'utf8');
+  assert.match(post, /^kind: "column"$/m);
+  const archive = JSON.parse(await readFile(rawPath, 'utf8'));
+  assert.deepEqual(archive.items, []);
+  assert.ok(archive.references.length > 0);
+};
+
+test('build-security: 収集に失敗したらコラムを出す。--strict はコラムを作らず exit 1', async () => {
   try {
-    const lenient = await run('build-security.mjs', [DATE], {}); // STUB_RSS_DATE なし → 全フィード 404
-    assert.equal(lenient.code, 0, lenient.stdout + lenient.stderr);
-    assert.match(lenient.stdout + lenient.stderr, /::warning::\[build-security\] 収集に失敗しました/);
+    const strict = await run('build-security.mjs', [DATE, '--strict'], {}); // STUB_RSS_DATE なし → 全フィード 404
+    assert.equal(strict.code, 1);
     assert.equal(await exists(rawPath), false);
     assert.equal(await exists(postPath), false);
 
-    const strict = await run('build-security.mjs', [DATE, '--strict'], {});
-    assert.equal(strict.code, 1);
+    const lenient = await run('build-security.mjs', [DATE], {});
+    assert.equal(lenient.code, 0, lenient.stdout + lenient.stderr);
+    assert.match(lenient.stdout + lenient.stderr, /::warning::\[build-security\] 収集に失敗しました/);
+    await assertColumn();
+  } finally {
+    await cleanup();
+  }
+});
+
+test('build-security: 記事生成に失敗してもコラムを出し、後で成功すればニュースに置き換わる。失敗すればコラムは残る', async () => {
+  try {
+    const failed = await run('build-security.mjs', [DATE], { STUB_RSS_DATE: DATE, GEMINI_ACCESS_TOKEN: '' });
+    assert.equal(failed.code, 0, failed.stdout + failed.stderr);
+    assert.match(failed.stderr, /記事生成に失敗しました/);
+    await assertColumn();
+
+    const column = await readFile(postPath, 'utf8');
+    await run('build-security.mjs', [DATE], {}); // 後の枠も失敗
+    assert.equal(await readFile(postPath, 'utf8'), column);
+
+    const ok = await run('build-security.mjs', [DATE], { STUB_RSS_DATE: DATE });
+    assert.equal(ok.code, 0, ok.stdout + ok.stderr);
+    assert.doesNotMatch(await readFile(postPath, 'utf8'), /^kind: "column"$/m);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('runSecurityBuild: コラムの出典検証に失敗したら、記事もアーカイブも残さない', async () => {
+  try {
+    const spawn = (_cmd, args) => {
+      const script = args[0].split('/').pop();
+      if (script === 'column-security.mjs') {
+        writeFileSync(rawPath, '{}');
+        writeFileSync(postPath, 'x');
+        return { status: 0 };
+      }
+      return { status: 1 };
+    };
+    const code = await runSecurityBuild({ dateArg: DATE, strict: false, spawn });
+    assert.equal(code, 0);
+    assert.equal(await exists(rawPath), false);
+    assert.equal(await exists(postPath), false);
   } finally {
     await cleanup();
   }

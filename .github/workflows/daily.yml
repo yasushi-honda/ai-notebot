@@ -78,6 +78,9 @@ jobs:
       # フィジカルAI版のニュースの完了状態（complete / none / incomplete / missing）。deploy ジョブが、デプロイ成功後に失敗 Issue を閉じる判断に使う
       physical_state: ${{ steps.physical_state.outputs.state }}
       physical_date: ${{ steps.physical_state.outputs.date }}
+      # セキュリティ版の記事の状態（news / column / missing）。deploy ジョブが、ニュースの公開後に失敗 Issue を閉じる判断に使う
+      security_state: ${{ steps.security_state.outputs.state }}
+      security_date: ${{ steps.security_state.outputs.date }}
     steps:
       - uses: actions/checkout@v4
 
@@ -131,8 +134,10 @@ jobs:
           else
             echo "care_exists=false" >> "$GITHUB_OUTPUT"
           fi
-          if [ -f "site/src/content/security/${TODAY}.md" ]; then
-            echo "セキュリティ版（${TODAY}）は生成済みのためスキップします。"
+          # セキュリティ版は、コラム（ニュースを出せなかった日の代わりの記事）だけでは「生成済み」としない。
+          # 後続の定時枠でニュースを再試行し、作れたら同じ日付の記事を置き換える
+          if [ -f "site/src/content/security/${TODAY}.md" ] && ! grep -q '^kind: "column"' "site/src/content/security/${TODAY}.md"; then
+            echo "セキュリティ版（${TODAY}）はニュースが生成済みのためスキップします。"
             echo "security_exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "security_exists=false" >> "$GITHUB_OUTPUT"
@@ -241,23 +246,29 @@ jobs:
           GCP_PROJECT: ai-notebot-yh
 
       - name: Track security digest generation failure
-        # 介護版の失敗通知と同じ。build-security.mjs は常に exit 0 のためジョブの成否では検知できない。
-        # 同日タイトルのopen issueがあれば再作成しない。continue-on-error で本体のビルド・デプロイを巻き込まない。
+        # build-security.mjs は常に exit 0 のためジョブの成否では検知できないので、記事ファイルの状態で判定する。
+        # ニュースが無い日（コラムか記事なし）は起票し、閉じるのはニュースがデプロイされた後（deploy ジョブ）。
+        # 手で閉じた後の定時枠で作り直さないよう、閉じた Issue も含めて同じ題名を探す。
+        # continue-on-error で本体のビルド・デプロイを巻き込まない。
         # 手動復旧は skip_if_exists=true を付ける（付けないと AI版・介護版も全再生成される）。
+        id: security_state
         continue-on-error: true
         run: |
           TODAY=$(TZ=Asia/Tokyo date +%F)
+          FILE="site/src/content/security/${TODAY}.md"
+          if [ ! -f "$FILE" ]; then STATE=missing
+          elif grep -q '^kind: "column"' "$FILE"; then STATE=column
+          else STATE=news; fi
+          echo "state=${STATE}" >> "$GITHUB_OUTPUT"
+          echo "date=${TODAY}" >> "$GITHUB_OUTPUT"
           TITLE="セキュリティ版生成失敗: ${TODAY}"
-          EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
-          if [ -f "site/src/content/security/${TODAY}.md" ]; then
-            if [ -n "$EXISTING" ]; then
-              gh issue comment "$EXISTING" --body "セキュリティ版記事（${TODAY}）が生成されました。自動クローズします。"
-              gh issue close "$EXISTING"
+          if [ "$STATE" != news ]; then
+            EXISTING=$(gh issue list --state all --search "\"$TITLE\" in:title" --json number -q '.[0].number // empty')
+            if [ -z "$EXISTING" ]; then
+              # shellcheck disable=SC2016 # printfの書式文字列はバックティックを bash のコマンド置換にさせないため意図的にシングルクオート
+              BODY=$(printf '本日（%s）分のセキュリティ版のニュース記事を、この時点のスケジュール実行では生成できませんでした（状態: %s。column はコラムを公開、missing は記事なし）。残りの実行枠で自動リカバリされる可能性があります。\n\nコラムの理由が候補の少なさだけ（ログに「候補件数が閾値未満」）の場合は、この Issue を閉じてかまいません。取得に失敗したフィードが多い場合は確認してください。\n\n手動での再実行（生成済みの AI版・介護版はスキップされ、セキュリティ版だけが作られる）:\n```\ngh workflow run daily.yml -f skip_if_exists=true\n```\n\nこのワークフロー実行: %s/%s/actions/runs/%s\n' "$TODAY" "$STATE" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+              gh issue create --title "$TITLE" --label "bug" --body "$BODY"
             fi
-          elif [ -z "$EXISTING" ]; then
-            # shellcheck disable=SC2016 # printfの書式文字列はバックティックを bash のコマンド置換にさせないため意図的にシングルクオート
-            BODY=$(printf '本日（%s）分のセキュリティ版「毎日のセキュリティニュース」が、この時点のスケジュール実行では生成できませんでした。残りの実行枠で自動リカバリされる可能性があります。\n\nすべて失敗した場合の手動復旧コマンド（生成済みの AI版・介護版はスキップされ、セキュリティ版だけが作られる）:\n```\ngh workflow run daily.yml -f skip_if_exists=true\n```\n\nこのワークフロー実行: %s/%s/actions/runs/%s\n' "$TODAY" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
-            gh issue create --title "$TITLE" --label "bug" --body "$BODY"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -383,6 +394,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Close security digest failure issue if resolved
+        # 「セキュリティ版生成失敗: <日付>」の Issue は、ニュースの記事がデプロイされた後にだけ閉じる（コラムでは閉じない）。
+        # continue-on-error: Issue 操作の失敗でデプロイの成否を変えないため。
+        if: ${{ needs.generate.outputs.security_state == 'news' }}
+        continue-on-error: true
+        run: |
+          TITLE="セキュリティ版生成失敗: ${RESOLVED_DATE}"
+          EXISTING=$(gh issue list --search "\"$TITLE\" in:title" --state open --json number -q '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "セキュリティ版のニュース記事（${RESOLVED_DATE}）が公開されました。自動クローズします。"
+            gh issue close "$EXISTING"
+          fi
+        env:
+          RESOLVED_DATE: ${{ needs.generate.outputs.security_date }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
 
       - name: Close physical digest failure issue if resolved
         # 「フィジカルAI版生成失敗: <日付>」の Issue は、ニュースが確定した（newsStatus が complete / none）記事が、サイトに公開された

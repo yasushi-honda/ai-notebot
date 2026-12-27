@@ -15,6 +15,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const isColumn = post.data.kind === 'column';
+const label = isColumn ? 'セキュリティコラム' : '毎日のセキュリティニュース';
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
@@ -24,10 +26,16 @@ const { Content } = await render(post);
   />
 
   <div class="text-xs text-security font-semibold mb-2">
-    <span class="font-mono tabular-nums">{post.data.date}</span> · 毎日のセキュリティニュース
+    <span class="font-mono tabular-nums">{post.data.date}</span> · {label}
   </div>
   <h1 class="font-display text-2xl font-medium text-ink mb-2">{post.data.title}</h1>
   <p class="text-ink-soft mb-6">{post.data.description}</p>
+
+  {isColumn && (
+    <p class="mb-6 border border-rule border-l-[3px] border-l-security bg-paper-deep px-5 py-3 text-[13px] text-ink-soft">
+      この日はニュース記事を用意できなかったため、コラムをお届けします。
+    </p>
+  )}
 
   <article class="prose-post prose-security">
     <Content />
@@ -41,7 +49,7 @@ const { Content } = await render(post);
   */}
   <div class="mt-8 border border-rule border-l-[3px] border-l-security bg-paper-deep px-5 py-4 text-[13px] text-ink-soft">
     <strong class="text-ink">ご利用にあたって:</strong>
-    この記事は公開されている情報を要約したものです。対応が必要かどうかは、お使いの製品・サービスの提供元の
+    この記事は公開されている情報を{isColumn ? 'もとにまとめた' : '要約した'}ものです。対応が必要かどうかは、お使いの製品・サービスの提供元の
     公式情報や、各出典のページで確認してください。
   </div>
 
@@ -50,6 +58,6 @@ const { Content } = await render(post);
   </p>
 
   <VerifyLabel class="mt-6">
-    この記事の出典 {post.data.sourceIds.length} 件はすべて、収集日のアーカイブに実在するエントリに解決することを機械検証済みです。
+    この記事の出典 {post.data.sourceIds.length} 件はすべて、{isColumn ? '公式ページの台帳と過去記事の出典' : '収集日のアーカイブに実在するエントリ'}に解決することを機械検証済みです。
   </VerifyLabel>
 </BaseLayout>

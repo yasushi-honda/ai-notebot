@@ -241,3 +241,13 @@ test('decision-gate-check.yml: checkout・setup-node・WIF（token_format: acces
   assert.match(run, /GCP_PROJECT:\s*ai-notebot-yh/);
   assert.match(run, /GEMINI_ACCESS_TOKEN:/);
 });
+
+test('daily.yml: セキュリティ版はコラムだけでは生成済みにせず、失敗 Issue はニュースのデプロイ後に閉じる', async () => {
+  const yaml = await read('daily.yml');
+  assert.match(step(yaml, 'Skip if already generated'), /! grep -q '\^kind: "column"' "site\/src\/content\/security\//);
+  const track = step(yaml, 'Track security digest generation failure');
+  assert.match(track, /--state all/);
+  assert.ok(!/gh issue close/.test(track), '生成ジョブでは閉じない');
+  const deploy = yaml.slice(yaml.indexOf('\n  deploy:'));
+  assert.match(step(deploy, 'Close security digest failure issue if resolved'), /security_state == 'news'/);
+});

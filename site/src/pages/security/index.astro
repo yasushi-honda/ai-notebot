@@ -24,6 +24,7 @@ const posts = (await getCollection('security')).sort((a, b) => b.data.date.local
         <a href={url(`security/${post.data.date}/`)} class="list-card" data-tone="security">
           <div class="list-card-meta">
             <span class="font-mono tabular-nums">{post.data.date}</span>
+            {post.data.kind === 'column' && <span class="text-security font-semibold">コラム</span>}
           </div>
           <div class="list-card-title">{post.data.title}</div>
           <div class="list-card-desc list-card-desc-full">{post.data.description}</div>

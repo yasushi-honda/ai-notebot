@@ -67,6 +67,10 @@ build-security.mjs（オーケストレータ。失敗・時間超過しても�
 Astro build → /security/YYYY-MM-DD/ と /security/glossary/（全記事の用語を五十音順に集約）
 ```
 
+ニュース記事を作れない日（候補4件以下・収集や生成の失敗）は、`build-security.mjs` が**コラム**（`column-security.mjs`、LLM なし）を同じ URL に出し、
+後の定時枠でニュースを作れたら置き換える。台帳 `lib/security-column-topics.mjs` の文は、公式ページの本文を読んで確認し、根拠の引用を `quote` に残すこと。
+詳細: `docs/adr/adr-2026-10-29-security-digest.md` §10。
+
 収集・記事生成・オーケストレーションは AI版・介護版と共通部品（`scripts/lib/collect-core.mjs` / `digest-curation.mjs` /
 `orchestrate.mjs`）を使い、版ごとにプロファイルだけを持つ。対策は出典に書かれた読者向けの行動だけ。用語は固定辞書（`lib/security-glossary.mjs`）の語のうち記事本文に
 出てきたものを、その文の脚注つきで載せる（LLM に定義を書かせない）。詳細: `docs/adr/adr-2026-10-29-security-digest.md`。
@@ -166,6 +170,7 @@ node scripts/curate-weekly.mjs <publishDate>              # 週刊まとめ生�
 node scripts/validate-citations.mjs <publishDate> --type=weekly  # 週刊まとめの出典検証を単独実行
 node scripts/build-security.mjs <date>       # セキュリティ版オーケストレータ（collect-security→curate-security→gate）
 node scripts/validate-citations.mjs <date> --type=security  # セキュリティ版の出典検証を単独実行
+node scripts/column-security.mjs <date> --preview=<dir>  # セキュリティ版コラムの確認（リポジトリには書かない）
 cd site && npm run build                     # 静的サイトビルド
 node --test scripts/**/*.test.mjs            # 単体テスト
 
