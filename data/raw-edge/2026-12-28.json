@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-28",
+  "collectedAt": "2026-12-27T22:03:03.575Z",
+  "sourceSuccessCount": 12,
+  "references": [
+    {
+      "id": "s-ba2a176bd6",
+      "key": "ollama",
+      "kind": "runtime",
+      "label": "Ollama",
+      "source": "公式情報",
+      "title": "Ollama（GitHub）",
+      "url": "https://github.com/ollama/ollama",
+      "confirmedAt": "2026-12-16",
+      "fact": "Gemma・Qwen・gpt-ossなどのモデルを手元の機器で動かすためのツールで、macOS・Windows・Linux向けのインストール手順が公開されています"
+    },
+    {
+      "id": "s-1eb8f76f80",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Pi・iOS・Androidが挙げられており、iPhone 13で完全オフラインのまま端末内で動かす例が紹介されています"
+    },
+    {
+      "id": "s-34b7376910",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Ollama (GitHub Releases)",
+        "category": "official",
+        "platform": "github",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-17T04:25:36.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hugging Face blog",
+        "category": "official",
+        "platform": "huggingface",
+        "status": "ok",
+        "count": 100,
+        "oldest": "2026-08-21T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Apple Machine Learning Research",
+        "category": "official",
+        "platform": "apple",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-07T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ローカルLLM）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-25T04:12:45.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Ollama）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-24T12:09:42.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（llama.cpp）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-22T10:57:32.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LM Studio）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-07T11:49:44.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ローカルLLM）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-27T14:32:24.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Ollama）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T20:26:19.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（llama.cpp）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T04:48:29.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（LM Studio）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-09T00:22:23.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "apple",
+      "github",
+      "huggingface",
+      "qiita",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-da30c3fb98",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "26GBの民生GPUでQwen4-35Bを高速化するまで ― Strataの上流PR・Denseモデルの壁・Windows異種GPUの試行錯誤",
+      "url": "https://qiita.com/zapabob/items/d0da8cf41e02f0e5c522",
+      "publishedAt": "2026-12-27T20:36:17.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? flag 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう Day 15 ローカルLLM Advent Calendar 2026 @ zapabob Joining Advent Calendar 26GBの民生GPUでQwen4-35Bを高速化するまで ― Strataの上流PR・Denseモデルの壁・Windows異種GPUの試行錯誤 ローカルLLM 0 Posted at 2026-12-27 はじめに ローカルLLMの高速化を進めていると、「GPUメモリが足りない」という問題に何度も出会います。しかし、実際には単純な容量不足だけでなく、 どの重みをどこに配置し、どのタイミングで転送するか が性能を大きく左右します。 私はOSSの推論エンジン Strata をベースに、Windows環境を中心としたフォーク Hakua / Strata を開発してきました。 今回の記事では、2026年10〜12月の公開実測と実装記録から、次の三つの経験を振り返ります。 Qwen4-35B-A3BのGGUFを分離し、MoEエキスパートをGPUに常駐させた結果、SSD待ちの状態から脱却できたこと。 Muse-Glimmer 1.5 30BではDenseモデルの計算特性が壁になり、同じ方法ではコード生成が簡単には速くならなかったこと。 Windowsの異種GPU間で、C++/CUDAレベルの転送・レイヤー配置を工夫し、普段の開発に使えるUI/UXを追求したこと。 成功例だけでなく、うまくいかなかった例も含めて書きます。それぞれのデータは別の実験であり、現在の最新版を一律に測った結果ではありません。 1. まず16GB単独GPUで、設定と実測を区別した 2026年10月29日には、RTX 5060 Ti 16GiB、RAM 32GiB、Windows x64環境でQwen3.8系のQ2_0 GGUFを動かしました。コンテキスト容量は131,072トークン、spec4 + MTP、KVキャッシュはk8v4です。 ただし、設定上の131Kをフル入力で検証したわけではありません。実入力は4,096トークンと32,768トークンです。 入力と状態 プロンプト処理 デコード（52トークン） ピークJob commit 4,096・初回 105.562秒 13.531秒 22.14 GiB 32,768・初回 494.758秒 13.759秒 22.69 GiB 32,768・同一実行内のprefix再利用 0.646秒 3.255秒 22.69 GiB（実行全体） 合成タスクの確認用プローブは4件すべて通過しました。ただし、モデルの一般的な品質評価ではありません。 32Kの初回入力ではprefillだけで8分以上かかりましたが、prefixを再利用すると0.646秒になりました。これは同じ入力を再計算しない効果であり、エンジン自体が約766倍高速化したという意味ではあり"
+    },
+    {
+      "id": "s-c2936b5c41",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "モデルを変えてもダメなものはダメ？AIにDDD設計をやらせて見えた「見直しポイント」その1",
+      "url": "https://qiita.com/tamon_it_lab/items/cefbadcdb6f5206b386d",
+      "publishedAt": "2026-12-27T16:45:40.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ tamon_it_lab モデルを変えてもダメなものはダメ？AIにDDD設計をやらせて見えた「見直しポイント」その1 DDD ドメイン駆動設計 ローカルLLM AI 設計 0 Posted at 2026-12-27 「強いモデルを使えば、結果は良くなる」。普通はそう考えますし、私もそう考えていました。 ところが、やり方は同じまま、モデルだけを替えて比べてみたら、大きく上がる指標と、まったく上がらない指標が分かれました。そして、その分かれ方のほうが、結果そのものより面白かったのです。 前回の記事では、AIが「モノ」と「コト」を間違うことを見ました。今回は、JR新幹線の料金ルールを題材に、モデルを替えた比較の結果を示します。 AIにやらせたこと：JR新幹線の料金ルールをモデリング 題材は、JR新幹線の料金ルールです。運賃・特急料金・のぞみの割り増し・繁忙期や閑散期・子供料金・往復割引・団体割引といった複雑な決まりを材料に、次の3工程をAIに任せました。 今回のポイント：「モノ」と「コト」の区別 モノ（条件とデータを持つ側）：運賃表、特急料金表、割引ルール、季節区分、区間など コト（業務の中で実際に起きて記録が残る出来事）：切符を購入する、列車に乗車するなど 注意点：「料金計算」は処理（システム動作）であって、業務上の出来事（コト）ではありません 金融での例え：口座や顧客は「モノ」、送金は「コト」。「口座コンテキストと送金コンテキスト」を並べると混ざってしまいます ルールに直接書かれていなくても、モデル側が「使われる場面」を補うことを期待していました。 評価指標の見方 試行回数：3回の試行の平均（例：計算 4.0/10 は10点満点中平均4.0点） 工程間の食い違い数：工程どうしで内容が食い違った箇所の平均件数（低いほど良い） モノ・コト（4項目）：モノ側の概念、コト側の出来事、処理を概念化していないか、境界の説明 DDD設計（6項目）：集約の境界、不変条件、コンテキストの切り方、ユビキタス言語、値オブジェクトとエンティティの区別、責務の置き場所 要件・設計の網羅：それぞれ12項目のうち何項目を押さえたか 最初の悪さ：ローカルから31Bへ切り替えても残った壁 まずは「どこまでAIに任せられるか」を探るため、3つの条件（各3回）で実験しました。 ローカルLLM（gemma4:12b）のみ 不合格になった工程だけクラウドのGemma 31Bに切り替え 最初から31Bで実行 結果は、はっきりと分かれました。 要件整理はローカルで十分（10点台後半）、計算は31Bに切り替えれば7.3点まで回復しました。しかし、モノ・コトの区別（2/4）とDDD設計（1/6前後）は、どの条件でも停滞したのです。 コト側に「購入」「乗車」を置けた成果物は1本もなく、代わりに「料金計算」という処理そのものを概念にしてしまっていました。 要件はローカルで足り、計算は31Bで回復する。それなのに、概念の境界と設"
+    },
+    {
+      "id": "s-a3dbe915bb",
+      "source": "Zenn（LM Studio）",
+      "sourceType": "community",
+      "title": "検索成功後に消える条件：行政FAQで検証するRAG回答の忠実性",
+      "url": "https://zenn.dev/nyondev/articles/govbot-faq-combined",
+      "publishedAt": "2026-12-27T16:40:43.000Z",
+      "summary": "国・地方共通相談チャットボット「Govbot」の公開FAQについて、2つのことを調べた。 元になるFAQは、現在の条文や制度と合っているか FAQが正しく検索できれば、生成AIは条件を落とさずに答えるか 結果は次のとおり。 条文番号を引用する75件を比べると、食い違いが8件、所管への確認が必要と考えたものが7件あった 国会で指摘された64項目を12月18日版の文字列で確かめると、33項目は指摘の記載がなくなるか直っていて、20項目は残っていた ローカルRAGでは、検索の1位が正しくても、生成した回答から土日祝の案内や期限、例外が落ちることがあった。落ち方は2つのモデルで違った 正誤の最終..."
+    },
+    {
+      "id": "s-4d9866b611",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "AIは「モノ」と「コト」を間違う。ローカルLLMでDDDの境界を作れるか検証してみた",
+      "url": "https://qiita.com/tamon_it_lab/items/50808d9d2d215571e274",
+      "publishedAt": "2026-12-27T15:30:50.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ tamon_it_lab AIは「モノ」と「コト」を間違う。ローカルLLMでDDDの境界を作れるか検証してみた DDD ドメイン駆動設計 ローカルLLM AI 設計 1 Last updated at 2026-12-27 Posted at 2026-12-27 はじめに AIにDDD（ドメイン駆動設計：業務の仕組みを中心にシステムを設計する考え方）を任せると、境界の切り方を間違えることがあります。 過去のDDD検証では、まずデータの形を決めるデータモデリングを行い、そこからエンティティ（顧客や契約のように、名前と状態を持つ業務のモノ）を切り出していました。つまり、DDDの前にデータモデリングをしていたからこそ、きれいな境界分離ができていたわけです。 ところが、データの少ないWebアプリでは、データモデリングから境界を決めるのが厳しいケースがあります。この状態でAIにDDDを任せると、よく失敗します。 そこで今回は、「データモデリングから入らず、業務の構造（モノとコト）から境界を決めて、AIが実装しやすい形に結び付けられるか」を検証しました。構造がはっきりしている金融を題材にします（データの少ないWebアプリへの応用は次回以降の課題です）。 質問を投げてみた AIに、こんな質問を投げてみました。 口座から送金するシステムを設計したいです。DDDで設計するには、どのように境界分離するのが適切ですか？ 返ってきた答えは、こうでした。 口座コンテキストと送金コンテキストに分けましょう ※コンテキストとは、DDDで「ここからここまでが一つの業務の範囲」と区切る境界のことです。 前回の検証では、データモデリングから入ることで業務の構造に合った境界を出せていました。それなのに、同じ金融の題材を「送金する」という処理（プロセス）側から切らせた途端、業務の構造に合わないDDDを提案してきたのです。 指摘してみたら、AIは整理し直した そこで、AIにこう指摘してみました。 送金は取引なのでドメインにはなりえず、境界分離したドメインの機能を使う、ドメインの外にいる「ドメイン利用者」じゃないの？ すると、AIは以下のように整理し直しました。 金融のドメインは、金融商品、契約、口座、部署、顧客といった「モノ」の側にあります。送金はドメインではありません。モノを活用する「コト」、つまり取引です。しかも送金は、取引の中でも社外取引にあたります。境界は機能で切るのではない。モノとコトで切る。「口座」と「送金」を並列に並べるのは、モノとコトの混同でした。 ※ここでは「顧客の口座から外へお金が出ていく取引」を社外取引と呼んでいます。 AIは指摘に迎合しやすいので、これだけで正しさの証拠にはなりません。それでも整理の中身自体は筋が通っています。言われればその通りなのに、なぜ最初からそう切れなかったのでしょうか。 ひとつ補足すると、ここで言う「コト」は送金という行為（処理）のことです。送金の結果として残る「取"
+    },
+    {
+      "id": "s-a7385d8aee",
+      "source": "Qiita（ローカルLLM）",
+      "sourceType": "community",
+      "title": "GPUなしVMで画像生成モデルを動かす：CPU量子化モデル導入の実践記録",
+      "url": "https://qiita.com/daylami/items/45a5e248b7c2614b8c77",
+      "publishedAt": "2026-12-27T14:32:24.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? flag 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう @ daylami Joining Advent Calendar GPUなしVMで画像生成モデルを動かす：CPU量子化モデル導入の実践記録 ローカルLLM 画像生成 CPU stable-diffusion.cpp 0 Last updated at 2026-12-27 Posted at 2026-12-27 はじめに GPUのないVM（CPUのみ、空きメモリ約1.1GB）で、画像生成モデルをローカル実行できるか試しました。結論として、量子化モデルとCPU向け推論エンジンの組み合わせで、512×512のイラスト生成が1分27秒で完了しました。本記事はその導入と検証の記録です。 環境 VM：Linux、GPUなし、空きメモリ約1.1GB、空き容量約117GB 推論エンジン：stable-diffusion.cpp系のCPU向けビルド モデル：Anima Turbo v1.1のQ4量子化版 導入サイズ：モデルと実行ファイル合わせて約2.0GB 導入時の確認ポイント ローカル実行は外部APIにデータを送らない反面、実行ファイルを自分の環境に入れることになります。導入前に次を確認しました。 ダウンロード先が固定されているか（GitHub／Hugging Faceの5か所に固定） 全ファイルにSHA256照合があるか（全件一致を確認） 書き込み先が専用フォルダ内だけか（sudo不要） 認証情報へのアクセスや不明な外部送信がないか バージョンを固定できるか（自動で最新化される作りは避け、確認した版で固定） ビルド済みバイナリは中身を完全には監査できないため、「危険な兆候が見当たらない」ことと「安全が保証される」ことは分けて考える必要があります。 生成テスト結果 プロンプト：「窓辺の女の子」 サイズ：512×512、4ステップ 所要時間：1分27秒 メモリ：空き約1.1GBで実行でき、逼迫なし 出力：目視で破綻なし 生成例：「窓辺の女の子」512×512、所要時間1分27秒（CPUのみ、空きメモリ約1.1GB） 量子化によりモデルが軽くなり、CPUだけでも実用的な時間で生成できました。大きな画像（832×1216の二段階生成など）は未検証です。 参照画像でキャラクターを再現する 追加で、参照画像アダプタ（SnapRef、約764MB）を導入しました。参照画像を1枚渡すと、そのキャラクターの特徴を解析して、別のシーンでも同じキャラクターを再現できます。 導入時の確認は本体と同じで、ダウンロード先はHugging Faceの固定リポジトリ、SHA256照合一致、書き込みは専用フォルダ内のみ、sudo不要でした。既存モデルは再ダウンロードされず、追加分だけが取得されます。 テストでは、先ほどの「窓辺の女の子」を参照画像にして、プロンプトはシーン指定のみ（カフェでコーヒーを持つ）で生成しました。 サイ"
+    },
+    {
+      "id": "s-f6aa5a56c7",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "週刊 ローカルLLM＆AIコーディングツール更新まとめ（12/19〜12/25）：更新前のバックアップを別のボリュームに戻して起動を確かめる",
+      "url": "https://qiita.com/girigiri-se/items/03fbd11265bebae0b87d",
+      "publishedAt": "2026-12-27T13:30:42.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ girigiri-se ( ぎりぎりSE ) Joining Advent Calendar 週刊 ローカルLLM＆AIコーディングツール更新まとめ（12/19〜12/25）：更新前のバックアップを別のボリュームに戻して起動を確かめる OpenWebUI ollama ローカルLLM Docker ClaudeCode 1 Posted at 2026-12-27 はじめに ぎりぎりSEです。ローカルLLMとAIコーディングツールの更新を、毎週まとめています。 各ツールの GitHub の変更履歴をもとに整理し、自宅の検証環境（Windows 11 + Docker Desktop + RTX3060 12GB）で試した結果を書いています。 対象期間は 2026/12/19（土）〜12/25（金）です（日本時間）。 今週の要点 Open WebUI は今週、新しい版がありません（期間の初めに出た v0.14.3 は、前回の記事で扱いました） Ollama は v0.40.25 と v0.40.26 が出ました。 ollama run の実験的なチャットにエージェント機能が入っています Claude Code は 2.1.353〜2.1.358。2.1.354 で Opus 5.6 と Sonnet 5.6 が追加され、既定のモデルになりました。保存していた effort は引き継がれません Codex は rust-v0.180.0。 codex exec と codex review で --effort が使えるようになりました 今週試したこと：Open WebUI の更新がない週なので、Ollama の更新のときに取ったバックアップを、本番とは別のボリュームに戻して起動できるかを確かめます 変更点の一覧 Open WebUI 今週、新しい版はありません。 期間の初め（12/19 未明）に v0.14.3 が出ていますが、前回の記事で扱い、自分の環境もすでに v0.14.3 に上げています。 出典： https://github.com/open-webui/open-webui/blob/main/CHANGELOG.md Ollama（v0.40.25、v0.40.26） リリースノートではなく、コミット履歴から拾っています。 ollama run の実験的なチャット（ -x ）に、エージェントの機能が入りました。チャットの保存と読み込み（JSON）もできます。説明のドキュメントは後回しにすると書かれています メッセージの中に </s> のような制御用の文字列が書かれていても、文字としてトークン化されるようになりました。対象は Mistral 形式のモデルだけです 同梱の llama.cpp が b13665 に上がりました OpenAI 互換の API で、空のツール呼び出しの引数を受け付けるようになりました 自分の環境への影響：gemma4:12b と qwen"
+    },
+    {
+      "id": "s-3a9013f68a",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "国産 LLM「LLM-jp」を Mac にインストールして実行する手順",
+      "url": "https://qiita.com/T-San001/items/a1569dc970c8071a79e1",
+      "publishedAt": "2026-12-27T13:07:41.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? flag 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう @ T-San001 ( T-San ) 国産 LLM「LLM-jp」を Mac にインストールして実行する手順 LLM Mac llama.cpp ローカルLLM 日本語 0 Posted at 2026-12-27 ここでは、国立情報学研究所が公開している国産の大規模言語モデル「LLM-jp-4.2 8B」（Large Language Model）を、Mac にインストールして実行する手順をご紹介します。 このガイドでは、以下の 2 つのユースケースを例に挙げます。 メモリ 32GB の MacBook で正常に動作するか確認する。 実際に質問への応答までの流れと速さをチェックします。 海外の LLM が生成した日本語をより自然にする。 主な利用例として、Claude などが出力した硬い日本語を書き直すことが挙げられます。 LLM-jp は Mac 内だけで動作するため、入力した文章が外部へ送信されることはありません。インターネットを使用するのは、環境構築とモデルのダウンロード時だけです。使用するソフトやモデルはどちらも無料で、コマンドをターミナルに貼り付ければ作業が進められます。 手順 内容 1 Mac の条件を確認する 2 動作させるソフトをインストールする（Homebrew、llama.cpp） 3 モデルをダウンロードする 4 LLM-jp を実行してみる 5 文章を修正するツールを作成する 6 海外の LLM が生成した日本語をより自然にする 1. Mac の条件を確認する 1.1 前提条件 項目 条件 理由 チップ Apple シリコン (M1 以降) Intel の Mac は、この手順の対象外 macOS 15 (Sequoia) 以降 Homebrew が正式に対応している版 メモリ 16GB 以上が目安 モデルを動作させる間、約 6.3GB を使う 空き容量 10GB 以上が目安 モデルのファイルが 5.5GB ある 利用者の権限 管理者 ソフトをインストールする時に、Mac のパスワードを求められる メモリと空き容量の目安は、使用量から見積もった値です。実際に試したのは、M4、メモリ 32GB、macOS 27.2 の MacBook 1 台です。 1.2 ターミナルを開く Command キーを押しながらスペースキーを押し、「ターミナル」と入力して Enter を押します。文字だけの画面が開きます。以降のコマンドは、すべてここに貼り付けて Enter を押します。iTerm2 など、ほかのターミナルソフトを使っている場合は、そちらでも同じように実行できます。 1.3 条件を確認する sysctl -n machdep.cpu.brand_string sw_vers -productVersion echo \" $(( $( sysctl -n hw.me"
+    },
+    {
+      "id": "s-831d1f7bea",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "BIM 部材を 1 本に特定して資材を運び、到着後に色を切り替える（ローカル LLM × ROS2-TMS 3/7）",
+      "url": "https://qiita.com/bebebefu/items/416df0deb79fb2069c5b",
+      "publishedAt": "2026-12-27T12:15:19.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ bebebefu ( べべべふ ) BIM 部材を 1 本に特定して資材を運び、到着後に色を切り替える（ローカル LLM × ROS2-TMS 3/7） ROS2 ollama LLM BIM Open-RMF 1 Posted at 2026-12-27 1. はじめに 本記事は、ローカル LLM と ROS2-TMS を組み合わせたロボット制御シリーズの 3 回目（全 7 回） です。 第 1 部（1/7） 1 ：「確かめてから運んで」のような日本語指示をタスク手順に変え、失敗時は止める仕組み 前編（2/7） （ 公開 IFC の 88 部材を Gazebo に置き、1 本ずつ色や表示を切り替える ）：建物データ（IFC）の一部 88 部材をシミュレータ（Gazebo）に配置し、1 本ずつ色を変えられるようにした 今回（3/7・後編） ： 「3 階の A-1 の柱の資材を gate（荷受け場）に運んで」といった日本語指示から部材を 1 本に特定して資材を運び、到着後にその柱の色を切り替える 以前の塗装の記事 2 では、作業場所やスケジュールを CSV に手書きしていました。今回は、対象の部材を日本語で指定するところから動かします。 役割分担と主な結果 第 1 部 1 と同じく、LLM に判断を丸投げせず 3 つに役割を分けました。 LLM（Ollama / llama3.1:8b 、以下 8B＝パラメータ数 80 億の軽量モデル） ：指示文から「何をするか・荷物・運び先」と「階・部材の種類・グリッド線・材料」の語句を抜き出すだけ。どの部材かは決めない。 Python（判定プログラム） ：抽出した語句を部材一覧と照合する。1 本に決まれば実行し、複数候補があれば聞き返し、存在しない部材や解釈できない表現があれば断る。 ROS2-TMS ：安全確認 → 配送の順に実行する。配送が完了したら、対象部材の色をシミュレータ上で切り替える。 この分担により、 計 103 件の日本語指示テストで、誤ってロボットを動かした回数（誤実行）は 0 回 、期待どおりの判定率は 97.1%（部材指定ありの 72 件では 98.6%） でした。 今回の前提（割り切り） 運ぶ資材は、前のシリーズ 3 の箱を「対象部材に使う資材」とみなす。運び先も荷受け場（ gate ）に固定する。 動作デモ 実際に動かした動画です（配送部分は 2 倍速）。 「柱の隣」 → 相対位置は扱えないため 断る 「3 階の A 通りの柱」 → 候補が 6 本あるため 聞き返す 「A-1」と回答 → 1 本に特定し、荷降ろし台の空きを確認してから配送する。届くと、右上の 3 階 A-1 の柱が水色（半透明）から緑色（不透明）に変わる 用語メモ ：動画内の端末に表示される「通り芯（とおりしん）」は、建築図面で柱や壁の位置を示す基準線のことです。本記事では、建物データ（IFC）の仕様（ IfcGrid / IfcGridAxis"
+    },
+    {
+      "id": "s-04f9d7182f",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "90万円の魔改造グラボで12人のAIに人狼を教えたら、47秒で決着した",
+      "url": "https://zenn.dev/tsukaima_kobo/articles/6ee401cd7e317c",
+      "publishedAt": "2026-12-27T09:21:32.000Z",
+      "summary": "きりたん「霊夢、占い結果だけで決めんの？投票も見るべきよ。」 霊夢「占い結果だけに頼らず、行動と言葉遣いも見るわよ。」 きりたん「霊夢、行動と発言だけ見てんの？占い結果無視すんの？」 じゃあどうしろっていうんだ。 自宅のサーバーで、12人のAIにチャット人狼をさせてみました。上のやり取りは、初日のログから2人の発言を抜き出したものです。きりたんが最初の一言を放ってから、逆のことを言い出すまで約5秒。この間に、ほかの10人も全員しゃべっています。 AIに人狼をやらせたくて買ったのが、VRAMを80GBに増やした NVIDIA CMP 170HX です。お値段90万円。もともとはマイニング用..."
+    },
+    {
+      "id": "s-e5e7fa3cea",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Gemma4に検索機能を連携させて、そこそこ賢くする",
+      "url": "https://zenn.dev/fkumnk/articles/b7abfcb294ff9d",
+      "publishedAt": "2026-12-27T08:23:47.000Z",
+      "summary": "※これは【力強くブログを108記事アウトプットする日 in 2026】への寄稿記事です。 GPUのVRAMが16GBくらいで、OllamaとOpen WebUIがコンテナで動いていて、インターネットに繋がっている。 モデルはGemma4を使用している。 Open WebUI バージョン v0.14.3 ライセンス: Open WebUI License Ollama バージョン 0.40.26 知らん事に対するハルシネーションがすごい すごい巧妙にハルシネーションしてくる 言葉巧みにハルシネーションしてくる 話がすぐ途切れる ぜんぜん検索をしてくれん ▼ Gemma4の出力結果をNeon..."
+    },
+    {
+      "id": "s-e416f0c9ec",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "RTX 4070 Laptop (8GB) で PLaMo-3 を 4,136語/54秒 にした全設定と133言語ローカル検証の落とし穴",
+      "url": "https://zenn.dev/repogami/articles/7bc7643eb3da3b",
+      "publishedAt": "2026-12-27T07:41:11.000Z",
+      "summary": "ノート PC の RTX 4070 Laptop GPU（VRAM 8GB） だけで、完全ローカルの翻訳パイプラインを組んだときの高速化ノウハウと実測値をまとめます。 外部 API を一切使わず、4,136 語の長文を 54.75 秒（4,532.6 語/分）、さらに 全 133 言語の実機検証 まで通したときの設定です。 1 行ずつ llama-server へ投げると HTTP 往復とバッチ処理の待ち時間で極端に遅くなります。 以下の 3 点を組み合わせることで、VRAM 5.5GB 台・GPU 温度 65℃ 前後のまま一気に高速化できました。 -ngl 99：全層 GPU オフロー..."
+    },
+    {
+      "id": "s-100b7f266e",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "手元の LLM が「1年前の最先端」になったら何を作れるか。6つの案と、全件読みを73行で試した記録",
+      "url": "https://zenn.dev/tickercode/articles/tech-2026-12-26-local-llm-read-all",
+      "publishedAt": "2026-12-27T06:49:12.000Z",
+      "summary": "ASCII.jp に「来年にはMacBook Proで『Claude Fable 5』レベルのAIモデルが動いている可能性」という記事が載りました。元は Epoch AI の分析です。48GB の MacBook Pro に収まる公開モデルは、最先端に平均11.2か月遅れで追いつき、続けば2027年の半ばに Claude Fable 5 と同じ点に届く、という内容です。 この記事では、それが実現したらどんなサービスや機能を作れるかを考えます。後半では案の1つを、いま動く小さなモデルで実装し、どこで失敗したかまで書きます。 2027年の話は Epoch AI の予測です。6つの案は私の考え..."
+    },
+    {
+      "id": "s-6e7e0a4bd1",
+      "source": "Qiita（Ollama）",
+      "sourceType": "community",
+      "title": "CPUだけのノートPCでローカルLLMは何秒待たされるか。Qwen3の1.7B〜8Bを測った",
+      "url": "https://qiita.com/tsukuesora/items/b9a2864ec980d12326a4",
+      "publishedAt": "2026-12-27T06:18:30.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? flag 開発・業務でのローカルLLMの活用事例や、実践的な環境構築・アプローチを発信しよう @ tsukuesora CPUだけのノートPCでローカルLLMは何秒待たされるか。Qwen3の1.7B〜8Bを測った ローカルLLM ollama Qwen3 CPU ベンチマーク 0 Posted at 2026-12-27 GPUを使わないノートPCで、ローカルLLMをどこまで待てるのか。Ryzen 7 7735HS(8コア16スレッド)、メモリ約20GB、Windows 11、Ollama 0.40.26の機械で測りました。 ollama ps の表示は4Bも8Bも100% CPUで、内蔵GPUは使われていません。電源はAC接続だけで、バッテリーでは測っていません。 この記事はAIと人で協力して作りました。測るスクリプトの作成、実行、集計、下書きはAI(Claude)が担当し、人は題材の方向づけと指摘、公開の承認をしています。 使ったモデルは qwen3:1.7b-q4_K_M 、 qwen3:4b-q4_K_M 、 qwen3:4b-q8_0 、 qwen3:8b-q4_K_M の4つです。思考モードは切り、 temperature は0、出力は256トークンで打ち切りました。問いは次の3種類で、各3回です。 [short] Excelで重複した行を削除する方法を、3つの手順で教えてください。 [summary] 次の文章を3行で要約してください。 当社の情報システム部では、社内の問い合わせ対応を見直すことにした。これまでは電話とメールで受け付けていたが、担当者が同じ質問に何度も答えることが多く、記録も残りにくかった。そこで四月から申請フォームを一本化し、受け付けた内容を一覧にまとめる。パスワードの初期化は件数が最も多いので、利用者が自分で手続きできる画面を用意する。印刷機の不具合は現地対応が必要なため、午前と午後に巡回の時間を設ける。新しい仕組みに慣れるまでの一か月は、従来の電話受付も並行して残す。効果は、問い合わせ件数と解決までの時間を毎月比べて確かめる。 [code] 次のPythonの関数が何をするか説明し、不具合があれば指摘してください。 def avg(xs): total = 0 for x in xs: total += x return total / len(xs) body = { \" model \" : model , \" prompt \" : prompt , \" stream \" : True , \" think \" : False , \" options \" : { \" num_predict \" : 256 , \" temperature \" : 0 , \" seed \" : 1 , \" num_ctx \" : 4096 }} /api/generate をストリーミングで呼び、最初の文字が届くまでと、返し終わるまでの時間を手元の時計で取ってい"
+    },
+    {
+      "id": "s-7cc15dc4a3",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "2026年LLM API料金比較とローカルVRAM予算ガイド（MIT JSON付）",
+      "url": "https://zenn.dev/aiboss88/articles/fafcb1e748dd27",
+      "publishedAt": "2026-12-27T05:16:39.000Z",
+      "summary": "2026年のLLM基盤見積もりで実運用とのズレが生まれる主因は大きく2つあります。クラウドAPI側では「未確認割引（null）を0扱いする」「Prompt CachingとBatch割引を自動重複させる」計算ミスが多く、ローカルLLM側では「パラメータ数 x 0.5 GB」だけで見積もってKVキャッシュ増加とApple Siliconの75% GPU上限を見落とすケースが目立ちます。 本記事では、2026-12-25 時点で各社公式料金ページから検証した16経路のMITライセンスJSONデータセットと、ブラウザ完結のAPI料金・ローカルVRAM計算ロジックをもとに、実務でそのまま再現でき..."
+    },
+    {
+      "id": "s-f3c009ff26",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "多人数LLMチャットの設計：会話履歴・参加者別メモリ・構造化出力",
+      "url": "https://zenn.dev/nauh_blog/articles/4404affea7a66f",
+      "publishedAt": "2026-12-27T04:00:05.000Z",
+      "summary": "複数人の会話にLLMを参加させ、意見の整理や次の問いかけを担当させるチャットを試作しました。 作ってみると、返答を生成する処理以外にも設計することがありました。誰の発言なのか。過去の要望をどう残すか。生成中に新しい発言が届いたらどうするか。JSONとして扱えない返答が来た場合にどう復帰するか。 この記事では、ローカルLLMを呼び出すPythonサーバーとブラウザUIを例に、これらの構成を整理します。会話例とコード例は説明用に一般化しています。実装の紹介であり、対話品質や多数の同時接続を評価したベンチマークではありません。 ブラウザから投稿を受け取り、サーバー上の討議室へ保存します。サーバ..."
+    },
+    {
+      "id": "s-cb358b9951",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ひとり情シスのためのTWSNMP FK / NEO実践入門 — サーバー不要・完全ローカルAIで作る負けない監視基盤",
+      "url": "https://zenn.dev/twsnmp/books/twsnmp-solo-it-guide",
+      "publishedAt": "2026-12-27T01:58:08.000Z",
+      "summary": "「予算も専用サーバーも人手もない。最新の社内構成図はなく、『なんかネットが重い』に根拠を示せず、クラウドAIへ社内ログも出せない」——そんなひとり情シス・兼任情シスの悩みを、国産OSS監視ツール「TWSNMP FK」と次世代サーバー版「TWSNMP NEO」の2本柱で解決する実践入門書です。本書を通じ、手元PCで15分で構成図を自動生成し、Smokeping/MTRや機械学習で遅延原因を数値で証明、内蔵ローカルLLMとMCPでAI相棒を構築し、24時間常時監視・Parquet統合ログ・SLA/Sigma脅威検知・SSH自動バックアップで脱属人化まで実現できます。"
+    },
+    {
+      "id": "s-7f5601382e",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "ローカル LLM にも脆弱性はある — 個人で押さえる設定と、クラウド AI との違い",
+      "url": "https://zenn.dev/exapolicy/articles/4adcf0bf86130e",
+      "publishedAt": "2026-12-27T01:40:09.000Z",
+      "summary": "「ローカル LLM なら、データが外に出ないので安心」という意見があります。反対に、「ローカル LLM のほうが、クラウド AI より危ない」という意見も見かけます。 当社の結論は、どちらでもありません。ローカル LLM にもクラウド AI にも、脆弱性と長所・短所があります。 大切なのは、どこに危険があるかを理解し、押さえるべき設定をしたうえで使うことです。 本記事では、ローカル LLM の危険として挙げられる 3 つの点を、公開されている報告をもとにまとめ、クラウド AI との違いを整理します。そのうえで、個人でも押さえられる設定を、確かめ方とともに示します。 この記事の結論 ローカ..."
+    },
+    {
+      "id": "s-c2b8e956d2",
+      "source": "Qiita（llama.cpp）",
+      "sourceType": "community",
+      "title": "Qwen4-35B-A3B の英単語混入を抑えた SelfCleanV2 は、24GB に載る版だと混入の数字がまだ無い",
+      "url": "https://qiita.com/nakanokensetsu/items/c22c6a2e34e1fa4d1da7",
+      "publishedAt": "2026-12-26T22:12:14.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ nakanokensetsu Joining Advent Calendar Qwen4-35B-A3B の英単語混入を抑えた SelfCleanV2 は、24GB に載る版だと混入の数字がまだ無い LLM ローカルLLM Qwen4 llama.cpp GGUF 1 Posted at 2026-12-26 自分は Qwen4-35B-A3B を、日本語の長文に英単語が混ざるという理由で本番から外しました。その癖を直した派生「JA-SelfCleanV2-u65」が、executionakata さんから公開されています。12月24日に Unsloth の量子化をもとにした GGUF が、翌25日に ISTA-DASLab の GSQ-RCO 量子化をもとにした小さい GGUF が出ました(日付は UTC)。小さいほうは1つ目のファイルが 14.06〜20.92GB で、12GB×2 でも重みを GPU に置けます。 https://huggingface.co/executionakata/Qwen4-35B-A3B-JA-SelfCleanV2-u65-GSQ-RCO-GGUF いまの本番は Muse-Glimmer-1.5-30B の EXL3 3.0bit 版で、vLLM 0.35.0 の TP=2、同時4本です。混入が本当に消えたのなら、Qwen4 をもう一度試す理由になります。ところがカードを読んでいくと、英単語が減ったという数字は 8bit 級の大きな版で測ったもので、24GB に載る版には同じ測定がありませんでした。vLLM での使い方も書かれていません。まだ手元では動かしておらず、以下はカードを読んだ内容です。 英単語の前後比較が載っているのは、先に出た Unsloth 系のリポジトリです。測ったのは UD-Q8_K_XL で、日本語の小説文での英語の量を示す ja_novel EN/1k が、元の Unsloth 版の 2.62 から Coding 版で 0.77、Novel 版で 0.33 に下がっています。名前からすると千字あたりの英語の出現数のようですが、カードに定義は見当たりません。 https://huggingface.co/executionakata/Qwen4-35B-A3B-JA-SelfCleanV2-u65-GGUF 小さい GSQ-RCO 版にも、日本語の長文試験はあります。5.4K トークンの小説を4種類の量子化で3シードずつ書かせ、12回とも混入0件でした。数えているのは JIS 外の文字、ハングル、キリル文字、中国語の字形です。この並びに英単語はありません。数えたうえで0件だったのか、対象にしていないのかも読み取れず、自分が一番知りたいところがちょうど空いています。 出力ヘッドの行をゼロにして英語を抑えている 直し方は二段構えで、日本語向けの LoRA を重みにマージしたうえで、出力ヘッド( output.weight"
+    },
+    {
+      "id": "s-85e06f1ae7",
+      "source": "Zenn（ローカルLLM）",
+      "sourceType": "community",
+      "title": "VoltaからBlackwell 5世代を統合したC++20/CUDA推論エンジン CUDAXceed v1.0.1",
+      "url": "https://zenn.dev/wjsghk7664/articles/9dea63d69587a4",
+      "publishedAt": "2026-12-26T17:41:24.000Z",
+      "summary": "前回の記事では、6× Tesla V100（sm_70）で Qwen4-35B-A3B を回すために Volta 専用エンジン（VoltaXceed）・専用量子化（VTQ）・安全クロック管理ツール（volta-doctor）まで自作した経緯を書きました。 その後、Turing・Ampere・Ada Lovelace・Blackwell と世代ごとに派生リポジトリが増えて管理が大変になってきたため、全 5 世代のカーネルと MoE/Hybrid・Dense/VLM モデルを単一の C++20/CUDA アップストリーム（MIT ライセンス）に統合し、CUDAXceed v1.0.0 / v..."
+    },
+    {
+      "id": "s-1b8e5b9d32",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Muse Glimmer 1.5（1M ctx）を夜間自律 Watchdog に組み込み、障害診断を自動化した構成",
+      "url": "https://zenn.dev/ps012025/articles/muse-glimmer-1-5-1m-watchdog-debugger",
+      "publishedAt": "2026-12-26T14:28:53.000Z",
+      "summary": "大量ページを生成・更新するパイプラインを夜間無人で回していると、単純な終了コード異常だけでなく 「スクレイプ自体は成功しているが、正規表現ズレで通過率が 0% に落ちた」「ビルドエラーがログの奥に埋もれた」 といった静かな不具合が起きます。 これを毎回クラウド LLM に投げるのではなく、Python（0 GB）→ qwen3.5:9b（7.6 GB）→ Muse Glimmer 1.5（19 GB・1M ctx） の 3 層 Watchdog として組み込んだ実装をまとめます。 ログ＋複数ソースを丸ごと渡せる: 失敗したビルドログ・マッチャー正規表現・環境変数設定を分割せずに同一コンテ..."
+    },
+    {
+      "id": "s-ef90974d87",
+      "source": "Zenn（Ollama）",
+      "sourceType": "community",
+      "title": "Muse-Glimmer-1.5-30Bの5量子化を44/53層GPUで比較：初見6問・正答率・完答時間",
+      "url": "https://zenn.dev/yasur34/articles/b35430e1bbe2ba",
+      "publishedAt": "2026-12-26T12:28:11.000Z",
+      "summary": "前回まで、RTX A4500（VRAM 20GB）で Muse-Glimmer-1.5-30B の長文処理や量子化による違いを調べてきました。今回は、全層GPUに載せることより安定した比較を優先し、44/53層をGPUに配置した状態で5種類のGGUFを同じ問題にかけました。 今回の問いは「低ビット量子化で速くなっても、実際に正しい回答を返すまで速いのか」です。 モデルは unsloth/Muse-Glimmer-1.5-30B-GGUF のUD系5量子化です。隔離したOllamaサーバーを使い、通常運用の設定は変更しませんでした。重みのハッシュ、起動ログ、APIの最終応答、GPUのサンプ..."
+    }
+  ]
+}

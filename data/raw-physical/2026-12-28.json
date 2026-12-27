@@ -1,0 +1,1011 @@
+{
+  "date": "2026-12-28",
+  "collectedAt": "2026-12-27T22:03:27.706Z",
+  "sourceSuccessCount": 32,
+  "references": [
+    {
+      "id": "s-7c2236bf94",
+      "key": "rpi-usb-webcam",
+      "kind": "device",
+      "label": "Raspberry Pi と USB Webカメラ",
+      "source": "公式情報",
+      "title": "Raspberry Pi ドキュメント: USB Webカメラを使う",
+      "url": "https://www.raspberrypi.com/documentation/computers/camera_software.html",
+      "confirmedAt": "2026-12-16",
+      "fact": "多くのRaspberry Piにはカメラモジュール用のポートがありますが、写真や動画の記録には、USB Webカメラで足りる場合も多いと公式ドキュメントが説明し、USB Webカメラの使い方（fswebcamパッケージの導入など）を載せています"
+    },
+    {
+      "id": "s-50b5df77bf",
+      "key": "rpi-ai-camera",
+      "kind": "device",
+      "label": "Raspberry Pi AI Camera（IMX500）",
+      "source": "公式情報",
+      "title": "Raspberry Pi ドキュメント: AI Camera の物体検出（GitHub）",
+      "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/accessories/camera/ai-camera.adoc",
+      "confirmedAt": "2026-12-18",
+      "fact": "AI Camera（IMX500）にMobileNet SSDを載せると、検出した物体の枠と信頼度を出す基本的な物体検出が、Raspberry Pi側で大きな後処理を必要とせず、すべてAI Camera上で動くと公式ドキュメントが説明しています"
+    },
+    {
+      "id": "s-2665a8e0e5",
+      "key": "mediapipe-pi-sample",
+      "kind": "runtime",
+      "label": "MediaPipe（Raspberry Pi 向けの物体検出サンプル）",
+      "source": "公式情報",
+      "title": "MediaPipe 物体検出サンプル（Raspberry Pi 向け、GitHub）",
+      "url": "https://github.com/google-ai-edge/mediapipe-samples/tree/main/examples/object_detection/raspberry_pi",
+      "confirmedAt": "2026-12-16",
+      "fact": "Raspberry Pi上でPythonとMediaPipeを使い、Pi Cameraから流れる映像で物体をリアルタイムに検出して枠を描くサンプルで、USBカメラをつないでも動くと書かれています"
+    },
+    {
+      "id": "s-a2981d3798",
+      "key": "mediapipe-object-detector",
+      "kind": "runtime",
+      "label": "MediaPipe 物体検出",
+      "source": "公式情報",
+      "title": "MediaPipe 物体検出（Google AI Edge）",
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector",
+      "confirmedAt": "2026-12-16",
+      "fact": "80のCOCOカテゴリの範囲で、複数の物体を検出して位置を枠で示す機能として説明されています"
+    },
+    {
+      "id": "s-72859d7e95",
+      "key": "whisper-cpp",
+      "kind": "runtime",
+      "label": "whisper.cpp",
+      "source": "公式情報",
+      "title": "whisper.cpp（GitHub）",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "confirmedAt": "2026-12-16",
+      "fact": "OpenAIの音声認識モデルWhisperをC/C++で実装したもので、対応環境にRaspberry Piが挙げられており、マイクの音声を短い間隔で区切って続けて文字起こしするstreamの例があります"
+    },
+    {
+      "id": "s-11370ea2dc",
+      "key": "wearos-health-services",
+      "kind": "device",
+      "label": "Wear OS のスマートウォッチ（Health Services）",
+      "source": "公式情報",
+      "title": "Health Services on Wear OS（Android Developers）",
+      "url": "https://developer.android.com/health-and-fitness/guides/health-services",
+      "confirmedAt": "2026-12-16",
+      "fact": "Wear OSの時計で、健康・運動に関わるセンサーを用途に合わせて設定し、データを集めて、心拍・距離・カロリー・標高・階数・速度・ペースなどの指標を計算し、アプリがその値を直接受け取れる仕組みとして説明されています"
+    },
+    {
+      "id": "s-08f5d39d66",
+      "key": "wearos-data-layer",
+      "kind": "runtime",
+      "label": "Wear OS の Data Layer API",
+      "source": "公式情報",
+      "title": "Data Layer API の概要（Android Developers）",
+      "url": "https://developer.android.com/training/wearables/data/overview",
+      "confirmedAt": "2026-12-16",
+      "fact": "Wear OSの時計と、つながった手持ちの端末（多くはスマートフォン）の間でデータを同期・転送する通信路で、Wear OSの時計とAndroid端末の組み合わせで使え、iPhoneとの組み合わせでは使えないと書かれています"
+    },
+    {
+      "id": "s-b2a8c4f996",
+      "key": "android-gemini-nano",
+      "kind": "runtime",
+      "label": "Gemini Nano（Android）",
+      "source": "公式情報",
+      "title": "Gemini Nano（Android Developers）",
+      "url": "https://developer.android.com/ai/gemini-nano",
+      "confirmedAt": "2026-12-16",
+      "fact": "Androidのシステムサービス（AICore）上で動く端末内のモデルで、ネットワーク接続なしに、データをクラウドへ送らずに生成AIの機能を使えるとされています"
+    },
+    {
+      "id": "s-2c7bcd580e",
+      "key": "m5-cores3",
+      "kind": "device",
+      "label": "M5Stack CoreS3",
+      "source": "公式情報",
+      "title": "M5Stack CoreS3 製品ドキュメント",
+      "url": "https://docs.m5stack.com/en/core/CoreS3",
+      "confirmedAt": "2026-12-16",
+      "fact": "ESP32-S3（デュアルコア・240MHz）に、カメラ（GC0308・0.3メガピクセル）、デュアルマイク、6軸のIMUを備え、Arduino IDEでプログラムする手順が公開されている開発キットです"
+    },
+    {
+      "id": "s-43a3515e5e",
+      "key": "m5-atom-voice",
+      "kind": "device",
+      "label": "M5Stack Atom Voice",
+      "source": "公式情報",
+      "title": "M5Stack Atom Voice 製品ドキュメント",
+      "url": "https://docs.m5stack.com/en/atom/atomecho",
+      "confirmedAt": "2026-12-16",
+      "fact": "ESP32を搭載した、手のひらに収まる大きさのプログラムできるスマートスピーカーで、マイクとスピーカーを内蔵し、音声認識（STT）サービスを統合しており、専用のファームウェアを書き込んで使い、自分のコードでAWSやGoogleなどのクラウドにつなぐこともでき、Arduino IDEで開発する手順が公開されています"
+    },
+    {
+      "id": "s-0338bba3fa",
+      "key": "litert-micro",
+      "kind": "runtime",
+      "label": "LiteRT for Microcontrollers",
+      "source": "公式情報",
+      "title": "LiteRT for Microcontrollers（Google AI Edge）",
+      "url": "https://ai.google.dev/edge/litert/microcontrollers/overview",
+      "confirmedAt": "2026-12-16",
+      "fact": "数キロバイトほどのメモリしかないマイコンで機械学習モデルを動かすためのもので、ESP32などにも移植され、Arduinoのライブラリとして使え、対応ボードにはEspressif ESP32-DevKitCなどが挙げられています"
+    },
+    {
+      "id": "s-b93188af55",
+      "key": "m5-sticks3",
+      "kind": "device",
+      "label": "M5Stack StickS3",
+      "source": "公式情報",
+      "title": "M5Stack StickS3 製品ドキュメント",
+      "url": "https://docs.m5stack.com/en/core/StickS3",
+      "confirmedAt": "2026-12-19",
+      "fact": "ESP32-S3（デュアルコア・240MHz、8MBのフラッシュと8MBのPSRAM）に、2.4GHzのWi-Fi、1.14インチの液晶、6軸のIMU、ボタン、マイクとスピーカー、赤外線の送受信、250mAhのバッテリーを備え、Arduino・UiFlow2・ESP-IDF・PlatformIOで開発できる、約48×24mmの小型コントローラーと公式ドキュメントが説明しています"
+    },
+    {
+      "id": "s-0f049edd32",
+      "key": "m5-sticks3-xiaozhi",
+      "kind": "runtime",
+      "label": "StickS3 の音声アシスタント（Xiaozhi）",
+      "source": "公式情報",
+      "title": "StickS3 Xiaozhi Voice Assistant（M5Stack ドキュメント）",
+      "url": "https://docs.m5stack.com/en/guide/sticks3/xiaozhi_voice_assistant",
+      "confirmedAt": "2026-12-19",
+      "fact": "M5Burnerで音声アシスタントのファームウェアをStickS3に書き込み、Wi-Fiを設定して、Xiaozhi AIの管理画面にアカウントを登録し、機器の確認コードを入力して機器を紐付け、呼びかけの言葉で会話を始める手順が公式ガイドに載っています"
+    },
+    {
+      "id": "s-9f39c71d6e",
+      "key": "m5-sticks3-esp-claw",
+      "kind": "runtime",
+      "label": "StickS3 の ESP-Claw（AI エージェントのファームウェア）",
+      "source": "公式情報",
+      "title": "StickS3 ESP-Claw Firmware Flashing（M5Stack ドキュメント）",
+      "url": "https://docs.m5stack.com/en/guide/sticks3/esp_claw",
+      "confirmedAt": "2026-12-19",
+      "fact": "M5BurnerでESP-ClawのファームウェアをStickS3に書き込み、機器の設定画面でWi-Fiとモデル提供元のAPIキーを入力し、チャットアプリから指示を送れるようにして、AIとのやり取り・ハードウェアのプログラム・自動化制御に使う手順が公式ガイドに載っています"
+    }
+  ],
+  "feedStatus": {
+    "feeds": [
+      {
+        "source": "Raspberry Pi News",
+        "category": "official",
+        "platform": "raspberrypi",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-11-30T14:12:16.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Arduino blog",
+        "category": "official",
+        "platform": "arduino",
+        "status": "ok",
+        "count": 10,
+        "oldest": "2026-12-11T11:50:52.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Seeed Studio blog",
+        "category": "official",
+        "platform": "seeed",
+        "status": "ok",
+        "count": 12,
+        "oldest": "2026-12-23T07:32:45.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "M5Stack news",
+        "category": "official",
+        "platform": "m5stack",
+        "status": "ok",
+        "count": 30,
+        "oldest": "2023-01-06T10:20:41.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Android Developers Blog",
+        "category": "official",
+        "platform": "android",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-11-16T00:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "CNX Software",
+        "category": "media",
+        "platform": "cnx",
+        "status": "ok",
+        "count": 32,
+        "oldest": "2026-12-15T03:04:56.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Hackster news",
+        "category": "media",
+        "platform": "hackster",
+        "status": "ok",
+        "count": 25,
+        "oldest": "2026-12-14T06:41:53.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "IEEE Spectrum Robotics",
+        "category": "media",
+        "platform": "ieee",
+        "status": "ok",
+        "count": 30,
+        "oldest": "2026-10-01T14:40:12.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "TechCrunch Robotics",
+        "category": "media",
+        "platform": "techcrunch",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-20T13:00:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（M5Stack）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-09T10:03:51.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ESP32）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-19T03:00:39.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Arduino）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-01T16:51:00.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（IoT）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-18T07:53:31.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ロボット）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-08T09:48:40.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（ROS）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2025-04-03T12:47:54.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（LeRobot）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-07-16T10:27:41.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（センサー）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-09-18T07:54:11.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Raspberry Pi）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-12-18T07:15:49.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（Wear OS）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 11,
+        "oldest": "2022-05-12T01:31:37.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（スマートウォッチ）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 3,
+        "oldest": "2026-03-09T10:55:04.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（MediaPipe）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-09-12T16:08:19.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Zenn（OpenCV）",
+        "category": "community",
+        "platform": "zenn",
+        "status": "ok",
+        "count": 20,
+        "oldest": "2026-10-26T14:35:49.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（M5Stack）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-25T13:39:05.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ESP32）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-27T12:07:37.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Arduino）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T06:05:14.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（IoT）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T13:33:58.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（Raspberry Pi）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T12:35:57.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ロボット）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-27T00:32:41.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ROS2）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-26T11:51:53.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（ウェアラブル）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-09-08T15:37:47.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（OpenCV）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-24T15:00:58.000Z",
+        "coversWindow": true
+      },
+      {
+        "source": "Qiita（MediaPipe）",
+        "category": "community",
+        "platform": "qiita",
+        "status": "ok",
+        "count": 4,
+        "oldest": "2026-12-17T06:06:08.000Z",
+        "coversWindow": true
+      }
+    ],
+    "healthy": true,
+    "reason": null,
+    "code": null,
+    "platforms": [
+      "android",
+      "arduino",
+      "cnx",
+      "hackster",
+      "ieee",
+      "m5stack",
+      "qiita",
+      "raspberrypi",
+      "seeed",
+      "techcrunch",
+      "zenn"
+    ]
+  },
+  "items": [
+    {
+      "id": "s-844ee3b3c1",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "Building the Ultimate Digital Christmas Ornament in Just Three Weeks",
+      "url": "https://www.hackster.io/news/building-the-ultimate-digital-christmas-ornament-in-just-three-weeks-eab3a07aa428",
+      "publishedAt": "2026-12-27T20:40:59.000Z",
+      "summary": "Projects never go according to plan. There are always unexpected challenges and things that go wrong. So, Carl Bugeja was very brave when, at the beginning of December, he decided to start working on this Christmas bauble for his wife . First, let’s address the linguistic elephant in the room: Bugeja is referring to what we Americans would call an “ornament.” Bugeja lives in Malta and I’m not sure if “bauble” is the typical term there or not, but don’t let that confuse you. His wife loves Christmas ornaments, not just general trinkets, and Bugeja wanted to make her one. The idea was to make the ornament act as a tiny digital photo frame that could cycle through uploaded pictures. Bugeja wanted it to look nice, of course, and also wanted it to be practical. Taking the ornament off the tree every night to recharge wouldn’t be very practical, so power efficiency and battery life were top priorities. For that reason, Bugeja chose to base the entire device around a GDEH01469E02 E Ink screen. That is round and can display six distinct colors, plus additional colors that are mixes of those. It isn’t equivalent to a rudimentary color LCD or OLED display, but it doesn’t need to be. Even with the limited color palette, photos still look quite nice. That screen came with a driver board, but it was big and bulky. So, Bugeja designed his own driver board that is compact and hosts an ESP32-C6-MINI-1-H8 microcontroller. That is small, efficient, and supports wireless communication for uploa"
+    },
+    {
+      "id": "s-5100bd5d1e",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "Hacking Is Always in Fashion",
+      "url": "https://www.hackster.io/news/hacking-is-always-in-fashion-1d0dd0d11e08",
+      "publishedAt": "2026-12-27T19:30:50.000Z",
+      "summary": "This iridescent purse packs an Arduino UNO Q-powered cyberdeck, complete with a touchscreen, custom keyboard, and trackpad."
+    },
+    {
+      "id": "s-c3c7dcb1ab",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "Single-Camera Screw Inspection for Robot Arm Assembly: An Edge AI Solution Powered by NVIDIA Jetson",
+      "url": "https://www.seeedstudio.com/blog/2026/12/27/single-camera-screw-inspection-jetson-edge-ai-solution/",
+      "publishedAt": "2026-12-27T08:17:12.000Z",
+      "summary": "The Challenge: Small Fasteners, Glare, and Tight Benches At the end of robot arm assembly, The post Single-Camera Screw Inspection for Robot Arm Assembly: An Edge AI Solution Powered by NVIDIA Jetson appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-6bef26ae4c",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "NVIDIA Holoscan 5 for Robotics: Gravity Compensation on the reBot Arm B601-DM",
+      "url": "https://www.seeedstudio.com/blog/2026/12/27/nvidia-holoscan-5-gravity-compensation-rebot-arm-b601-dm/",
+      "publishedAt": "2026-12-27T08:06:31.000Z",
+      "summary": "NVIDIA used the Seeed Studio reBot Arm B601-DM in its official Holoscan 5 demo to The post NVIDIA Holoscan 5 for Robotics: Gravity Compensation on the reBot Arm B601-DM appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-5d26085e91",
+      "source": "CNX Software",
+      "sourceType": "media",
+      "title": "XIAO CH32X035 – A tiny, one-dollar USB-C RISC-V development board",
+      "url": "https://www.cnx-software.com/2026/12/27/xiao-ch32x035-a-tiny-one-dollar-usb-c-risc-v-development-board/",
+      "publishedAt": "2026-12-27T04:58:37.000Z",
+      "summary": "Seeed Studio has just launched its cheapest XIAO board so far: the XIAO CH32X035. The one-dollar board features a 48 MHz WCH CH32X035 RISC-V microcontroller, 18 GPIOs, a native USB-C port, battery voltage monitoring, and a programmable RGB LED. It lacks wireless connectivity found in ESP32 or nRF52/54 variants, but like the XIAO RP2350 or XIAO STM32C5, the board can be used for embedded programmin"
+    },
+    {
+      "id": "s-39c8fbcf20",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "Houston, We Have a Dev Kit",
+      "url": "https://www.hackster.io/news/houston-we-have-a-dev-kit-8c8e15050998",
+      "publishedAt": "2026-12-27T00:20:49.000Z",
+      "summary": "This kit lets you experiment with satellites (📷: Build a CubeSat) Building a satellite can be a fun project even if you have no intention of ever launching it into orbit. There are all sorts of interesting engineering challenges involved in designing hardware that can operate within the tight size, weight, and power constraints of a satellite. With the introduction of an open source hardware platform called the Build a CubeSat Dev Kit, it has gotten a lot easier to tackle some of those challenges right at your workbench. The kit comes equipped with much of the hardware that is needed to build a satellite in a standard 2U CubeSat form factor. This gives developers a means of experimenting with everything from power management systems to flight software without losing sight of the practical constraints that are imposed on the design of a satellite. And while the hardware has not been qualified for use in space, it could be put to work a little closer to Earth aboard high-altitude balloons or suborbital rockets. The power module (📷: Build a CubeSat) The kit consists of a stack of custom PCBs that are held in place by four structural rails. Near the top of the stack are a pair of MicroMod carrier boards, each of which can accommodate a processor board and a function board. The developers are initially targeting SparkFun’s STM32F405 processor board, but they are also working on a processor board of their own that is built around an STM32U5A5 microcontroller. Power management is"
+    },
+    {
+      "id": "s-fd823d07e1",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "You Cannot Beat This Air Hockey Robot",
+      "url": "https://www.hackster.io/news/you-cannot-beat-this-air-hockey-robot-94b6f0490ea1",
+      "publishedAt": "2026-12-26T23:11:13.000Z",
+      "summary": "Once you get over the innate human fear of exploding knuckles, air hockey is a lot of fun to play with friends. But if you get really good, you’ll find that your amateur friends don’t pose much of a challenge. You will become like Alexander the Great, with no more opponents left to conquer. Only then will you be ready to compete against Xander Naumenko’s air hockey robot . And you will lose. To put it bluntly, this is a robot that is unbeatable at air hockey. It is faster and more accurate than any human. In theory, a human might have better strategy. But when it comes to air hockey, that isn’t much of an advantage when your opponent can move its paddle faster than you can even think. This is a cable-driven robot. A motor in each of the four corners on one side of the table spools in cable attached to the paddle. By coordinating the spooling and unspooling of all four, the robot can move the paddle to any position within its working envelope. That envelope is smaller than the table, but not enough so to be a problem during play. Naumenko doesn’t go into detail, but a Teensy 4.1 development board is visible on the robot’s motor control board. An overhead infrared camera tracks the positions of the puck and paddle by looking for a retroreflective sticker, which reflects the light from a ring of IR LEDs. This is a pretty optimal computer vision scenario, because the area and number of tracked objects are static. But Naumenko still had to give the robot the ability to use the vis"
+    },
+    {
+      "id": "s-d430813c4f",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "Buckle Up for This DIY Racing Simulator",
+      "url": "https://www.hackster.io/news/buckle-up-for-this-diy-racing-simulator-2d32553e6e58",
+      "publishedAt": "2026-12-26T13:56:04.000Z",
+      "summary": "Going for a ride in the simulator (📷: tiremelter) A good steering wheel and set of pedals can go a long way toward making a racing simulator feel more like the real thing. But there is only so much you can do to convince yourself that you are speeding around a racetrack when you are sitting perfectly still. Full-motion racing simulators can solve that problem, but they come with some pretty hefty price tags. An industrial controls specialist who goes by the name tiremelter recently put his professional experience to work building his own six-degrees-of-freedom racing simulator using hardware typically found on factory floors. Many racing simulators of this sort are built around what is known as a Stewart platform, with six linear actuators supporting a movable platform. But between the motors, ball screws, bearings, and supporting structures, these assemblies can get quite bulky. So, taking some inspiration from other DIY and commercial racing simulators, tiremelter opted to build a rotary version of a Stewart platform. One of the industrial servos used in the project (📷: tiremelter) The rig is powered by six 750-watt AC servo motors, each of which is paired with a 50:1 helical gearbox. Rather than driving ball screws, the motors turn crank arms that are linked to the upper platform via connecting rods. By carefully coordinating the movements of the six motors, the platform can be translated along, and rotated about, all three axes. To control the motors, tiremelter repurpo"
+    },
+    {
+      "id": "s-9021cebdb0",
+      "source": "CNX Software",
+      "sourceType": "media",
+      "title": "VIEWE DeskNob – A $50 ESP32-S31 smart rotary knob with a 2.1-inch touchscreen, Wi-Fi 6, Zigbee, and Thread",
+      "url": "https://www.cnx-software.com/2026/12/26/viewe-desknob-a-50-esp32-s31-smart-rotary-knob-with-a-2-1-inch-touchscreen-wi-fi-6-zigbee-and-thread/",
+      "publishedAt": "2026-12-26T04:00:46.000Z",
+      "summary": "After introducing one of the first ESP32-S31-based display development boards, VIEWE has now launched the DeskNob, a battery-powered programmable rotary knob also based on the Espressif ESP32-S31. It features a 2.1-inch 360×360 round IPS touchscreen, Wi-Fi 6, Bluetooth 5.4, and 802.15.4 (Zigbee/Thread) connectivity. The device also features 16MB of PSRAM, 16MB of flash, a microSD card slot, a buil"
+    },
+    {
+      "id": "s-fe8c5547b8",
+      "source": "IEEE Spectrum Robotics",
+      "sourceType": "media",
+      "title": "Video Friday: Happy Robot Holidays 2026!",
+      "url": "https://spectrum.ieee.org/video-friday-christmas-robot-2026",
+      "publishedAt": "2026-12-25T17:00:02.000Z",
+      "summary": "Video Friday is your weekly selection of awesome robotics videos, collected by your friends at IEEE Spectrum robotics. We also post a weekly calendar of upcoming robotics events for the next few months. Please send us your events for inclusion. ICRA 2027 : 24–28 May 2027, SEOUL RSS 2027 : 6–11 July 2027, ATHENS Enjoy today’s videos! Our robot dog Spot had big expectations for Christmas. Then he fo"
+    },
+    {
+      "id": "s-64024822aa",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "Seeed Weather Station: Professional Environmental Monitoring Solutions and Global Procurement",
+      "url": "https://www.seeedstudio.com/blog/2026/12/25/seeed-weather-station-professional-environmental-monitoring-solutions-and-global-procurement/",
+      "publishedAt": "2026-12-25T09:57:44.000Z",
+      "summary": "Reliable environmental data plays an essential role in agricultural production, renewable energy, urban infrastructure, industrial The post Seeed Weather Station: Professional Environmental Monitoring Solutions and Global Procurement appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-08cdbacbe5",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "XIAO Console for CAN: A Dual-Channel CAN FD Analyzer and Robotics Control Console in One",
+      "url": "https://www.seeedstudio.com/blog/2026/12/25/xiao-console-for-can-a-dual-channel-can-fd-analyzer-and-robotics-control-console-in-one/",
+      "publishedAt": "2026-12-25T09:26:32.000Z",
+      "summary": "Bring CAN bus monitoring, protocol debugging, and robotics control together with XIAO Console for CAN. The post XIAO Console for CAN: A Dual-Channel CAN FD Analyzer and Robotics Control Console in One appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-04ebfbc84b",
+      "source": "Raspberry Pi News",
+      "sourceType": "official",
+      "title": "Unwrapped a Raspberry Pi? Here’s what to do in your first hour, week, and beyond",
+      "url": "https://www.raspberrypi.com/news/unwrapped-a-raspberry-pi-heres-what-to-do-in-your-first-hour-week-and-beyond/",
+      "publishedAt": "2026-12-25T00:03:49.000Z",
+      "summary": "Here is a guide of where to look for help, inspiration, and support during your first year with Raspberry Pi. The post Unwrapped a Raspberry Pi? Here’s what to do in your first hour, week, and beyond appeared first on Raspberry Pi ."
+    },
+    {
+      "id": "s-deab9c0410",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "Are You Ready For the 8th Annual YouTube Makers Secret Santa Exchange?",
+      "url": "https://www.hackster.io/news/are-you-ready-for-the-8th-annual-youtube-makers-secret-santa-exchange-3574b39a6ee1",
+      "publishedAt": "2026-12-24T23:23:41.000Z",
+      "summary": "Let's take a look at all the awesome stuff from the YouTube Makers Secret Santa 2026!"
+    },
+    {
+      "id": "s-9faffef017",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "Building a Better Uno",
+      "url": "https://www.hackster.io/news/building-a-better-uno-152c1a7b3a7a",
+      "publishedAt": "2026-12-24T16:23:28.000Z",
+      "summary": "The MicroPetal Uno gives the classic Arduino UNO a shot of Arm-powered performance without sacrificing shield compatibility."
+    },
+    {
+      "id": "s-d754b8bdf0",
+      "source": "Hackster news",
+      "sourceType": "media",
+      "title": "All I Want for Christmas Is a PCB",
+      "url": "https://www.hackster.io/news/all-i-want-for-christmas-is-a-pcb-d7b8496ed9f5",
+      "publishedAt": "2026-12-24T14:37:55.000Z",
+      "summary": "A tap of a smartphone brings this battery-free Christmas card to life with 21 twinkling LEDs and a personalized holiday greeting."
+    },
+    {
+      "id": "s-3d47c2339f",
+      "source": "IEEE Spectrum Robotics",
+      "sourceType": "media",
+      "title": "Humanoid Robots Take a Step Back From Legs",
+      "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+      "publishedAt": "2026-12-24T14:00:03.000Z",
+      "summary": "The promise of fully humanoid robots is that by replicating the human form, they will rapidly be able to integrate into all sorts of jobs that humans do now. So far, this promise remains unrealized. Despite splashy, high-profile demonstrations, humanoid robots have yet to be deployed in any large-scale commercial setting. Cost, complexity, and the fundamental risk of a robot that has to constantly"
+    },
+    {
+      "id": "s-2b6575e777",
+      "source": "CNX Software",
+      "sourceType": "media",
+      "title": "Avalue RIPAC-1039 – An Intel N150 mini POS terminal with dual display, built-in thermal printer",
+      "url": "https://www.cnx-software.com/2026/12/24/avalue-ripac-1039-an-intel-n150-mini-pos-terminal-with-dual-display-built-in-thermal-printer/",
+      "publishedAt": "2026-12-24T13:00:59.000Z",
+      "summary": "Avalue Technology RIPAC-1039 is a fanless all-in-one mini POS (Point-of-Sale) terminal built around an Intel N150 quad-core “Twin Lake” processor. The system features a 10.1-inch touchscreen, an adjustable 5-inch customer-facing display, and an integrated Seiko thermal receipt printer supporting 58mm and 80mm paper rolls. The mini POS terminal integrates 8GB of LPDDR5 memory and 128GB of eMMC flas"
+    },
+    {
+      "id": "s-361d44068d",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "Are VLAs Dead? Cloud Frontier Agents vs. On-Device World Action Models",
+      "url": "https://www.seeedstudio.com/blog/2026/12/24/are-vlas-dead-cloud-frontier-agents-vs-on-device-world-action-models/",
+      "publishedAt": "2026-12-24T11:37:38.000Z",
+      "summary": "For the past two years, the dominant recipe for building generalist robots looked straightforward: take The post Are VLAs Dead? Cloud Frontier Agents vs. On-Device World Action Models appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-bd10e5440f",
+      "source": "CNX Software",
+      "sourceType": "media",
+      "title": "BeagleY-AI TI AM67A SBC gains Thames open-source NPU driver",
+      "url": "https://www.cnx-software.com/2026/12/24/beagley-ai-ti-am67a-sbc-gains-thames-open-source-npu-driver/",
+      "publishedAt": "2026-12-24T10:13:22.000Z",
+      "summary": "Tomeu Vizoso has been working on open-source NPU drivers for accelerators found in the Rockchip RK3588 and Amlogic A311 for several years. His latest project, called Thames, brings an open-source NPU driver to the 4 TOPS (2x C7x DSP cores @ 2 TOPS) found in the Texas Instruments AM67A vision processor, notably found in the BeagleY-AI SBC. Thames offers a Mesa driver (userspace), Linux driver (kern"
+    },
+    {
+      "id": "s-1a65494be7",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "Building Next-Generation LoRaWAN Gateways for Smart Shopping Malls with WM1302",
+      "url": "https://www.seeedstudio.com/blog/2026/12/24/wm1302-lorawan-gateway-smart-shopping-malls/",
+      "publishedAt": "2026-12-24T08:28:57.000Z",
+      "summary": "Large shopping malls typically operate air conditioning and fresh air ventilation systems according to business The post Building Next-Generation LoRaWAN Gateways for Smart Shopping Malls with WM1302 appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-902adf48e4",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "Micro Weather Monitoring on Transmission Towers: 4 Risk Criteria",
+      "url": "https://www.seeedstudio.com/blog/2026/12/24/micro-weather-monitoring-on-transmission-towers-4-risk-criteria/",
+      "publishedAt": "2026-12-24T08:12:05.000Z",
+      "summary": "Regional weather data can miss the conditions that ice up a conductor. Micro weather monitoring The post Micro Weather Monitoring on Transmission Towers: 4 Risk Criteria appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-8bdedaf73d",
+      "source": "CNX Software",
+      "sourceType": "media",
+      "title": "Creality Falcon T1C review – A dual laser (15W Diode + 5.5W IR) engraver with a high-speed galvo system",
+      "url": "https://www.cnx-software.com/2026/12/24/creality-falcon-t1c-review-a-dual-laser-15w-diode-5-5w-ir-engraver-with-a-high-speed-galvo-system/",
+      "publishedAt": "2026-12-24T07:50:15.000Z",
+      "summary": "Creality sent us a review sample of the Falcon T1C desktop laser engraver featuring dual laser technology: a 15W blue diode laser for cutting and engraving non-metal materials such as wood, paper, leather, and acrylic, and a 5.5W infrared laser for engraving metal materials such as stainless steel, aluminum, brass, and titanium. It has a working area of 120 × 120 mm and supports workpieces up to 1"
+    },
+    {
+      "id": "s-3dfbe7083a",
+      "source": "Seeed Studio blog",
+      "sourceType": "official",
+      "title": "Detect the Fall Before the Call: Building a Contactless Fall Detection Solution with Wio-S3",
+      "url": "https://www.seeedstudio.com/blog/2026/12/24/contactless-fall-detection-with-wio-s3-and-lorawan/",
+      "publishedAt": "2026-12-24T06:45:13.000Z",
+      "summary": "When adapting homes and senior care facilities for older adults, common measures include installing slip-resistant The post Detect the Fall Before the Call: Building a Contactless Fall Detection Solution with Wio-S3 appeared first on Latest News from Seeed Studio ."
+    },
+    {
+      "id": "s-554fb5840b",
+      "source": "CNX Software",
+      "sourceType": "media",
+      "title": "CIX P1 SoC gets faster LLM inference, improved hardware video decoding/encoding performance",
+      "url": "https://www.cnx-software.com/2026/12/24/cix-p1-soc-gets-faster-llm-inference-improved-hardware-video-decoding-encoding-performance/",
+      "publishedAt": "2026-12-24T03:39:49.000Z",
+      "summary": "Two separate projects have optimized LLM performance on the CIX P1 12-core Armv9 processor found in products such as the Orion O6/O6N boards, Orange Pi 6/6+ SBCs, and Minisforum MS-R1 mini PC. One of the projects also worked on the VPU and further improved hardware video decoding and encoding performance. I thought the CIX P1 was more or less abandoned, with people often commenting on overhyped so"
+    },
+    {
+      "id": "s-255f9c2c52",
+      "source": "IEEE Spectrum Robotics",
+      "sourceType": "media",
+      "title": "The Top 5 Robotics Stories of 2026",
+      "url": "https://spectrum.ieee.org/top-robots-stories-2026",
+      "publishedAt": "2026-12-23T15:00:02.000Z",
+      "summary": "For better or worse (pretty sure it’s better, actually), 2026 was a somewhat less absolutely bonkers year for robotics compared to recent years. Don’t get me wrong—there’s still an uncomfortable amount of money being bet on robots solving all sorts of problems that arguably robots don’t need to be (and aren’t particularly suitable for) solving, but we’re also starting to see a reaction to all of t"
+    },
+    {
+      "id": "s-7f794a065f",
+      "source": "Qiita（IoT）",
+      "sourceType": "community",
+      "title": "耐量子セキュリティとチップレット型エッジAI：KSE3統合に見るハードウェアRoot of Trustの設計",
+      "url": "https://qiita.com/savor-speedup-dotage/items/03a2fec17383fb46b176",
+      "publishedAt": "2026-12-27T19:44:10.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ savor-speedup-dotage ( 匿 名 ) 耐量子セキュリティとチップレット型エッジAI：KSE3統合に見るハードウェアRoot of Trustの設計 IoT Security エッジAI ハードウェア 暗号 1 Posted at 2026-12-27 概要 エッジAIを搭載したIoTデバイスや産業用機器の処理能力向上に伴い、シリコン設計は従来のモノリシック（単一ダイ）構成から、複数の小規模なダイ（チップレット）を1パッケージ内に集積する「チップレットアーキテクチャ」へとシフトしつつあります。同時に、将来的な量子コンピュータの実用化によって現行の RSA や ECC（楕円曲線暗号）が解読される懸念から、耐量子暗号（PQC: Post-Quantum Cryptography）への対応が急務となっています。 半導体セキュリティ企業の Kudelski Labs とエッジAIアクセラレータ企業の Axelera AI は、Axelera の第3世代チップレット型AI推論アーキテクチャ「Titania」に対して、Kudelski の Secure Enclave「KSE3」を統合するコラボレーションの拡大を発表しました（ Embedded.comの報道 ）。本取り組みは、各チップレットに対して個別のハードウェア Root of Trust（信頼の起点）を付与し、耐量子プロトコルを統合することで、パッケージ内部からエッジデバイス全体の信頼性を保護しようとするアプローチです。 本記事では、マルチダイ／チップレット型のエッジAIハードウェアにおけるセキュリティ脅威モデルを整理し、耐量子 Secure Enclave 統合の技術的アプローチと、それがIoTシステムおよび産業用エッジ設計に与える実務上の含意（トレードオフや導入課題）を解説します。 1. 背景：エッジAIのマルチダイ化と耐量子暗号（PQC）へのシフト 1.1 チップレット採用の進展と複雑化するセキュリティ境界 エッジデバイスにおけるAI推論処理の要求は、数十TOPSから百TOPS超の領域へと急拡大しています。性能向上や歩留まりの最適化、製造コスト抑制のために、プロセッサ（NPU、DSP）、メモリ（HBMやLPDDR）、I/Oサブシステムなどを個別のダイとして製造し、先進的なインターポーザや基板技術で接続する「チップレット」手法が注目を集めています。 しかし、従来の単一シリコンダイ内部で完結していたセキュア境界は、チップレット化に伴いパッケージ内の複数ダイ間に跨がるようになります。個々のダイが異なるファンドリやプロセスノードで製造される可能性もあるため、シリコンレベルのサプライチェーン攻撃や、ダイ間通信（Die-to-Die Interconnect）に対する盗聴・改ざんへの脅威が新たに浮上しています。 1.2 量子暗号解読リスク（Shorのアルゴリズム）とエッジデバイスの長寿命性 一般的な産業用IoT機器、"
+    },
+    {
+      "id": "s-1b2b5c28ad",
+      "source": "Qiita（ESP32）",
+      "sourceType": "community",
+      "title": "7ドルのXIAO ESP32S3で、脱獄せずにAIにiPhoneを操作させる",
+      "url": "https://qiita.com/manina_ai/items/15260c9874c3cbe113f3",
+      "publishedAt": "2026-12-27T19:26:01.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ manina_ai 7ドルのXIAO ESP32S3で、脱獄せずにAIにiPhoneを操作させる ESP32 iPhone AI MCP ClaudeCode 1 Posted at 2026-12-27 iPhone を AI エージェントに操作させたいとき、よく出てくるのが脱獄、Xcode、WebDriverAgent といった話です。この記事では、それらを使わずに、約 7 ドルの Seeed Studio XIAO ESP32S3 とオープンソースの ESP32 iPhone Agent で、素の iPhone を AI に操作させる手順をまとめます。 仕組みはシンプルです。 目 : ボードが AirPlay の画面ミラーリングを受け取り、iPhone の画面を見る 手 : ボードが USB または Bluetooth のマウス・キーボードとして振る舞い、タップやスワイプを返す 頭脳 : iPhone の Manina AI アプリ、またはパソコン上のエージェント（ESP32 Agent CLI 経由）が次の一手を決める iOS から見ると、ボードは普通のマウスとキーボード、それに画面ミラーリングの受信先です。なので脱獄は不要で、iOS はそのまま使えます。 用意するもの もの 内容 ボード Seeed Studio XIAO ESP32S3 の標準版（8 MB flash、8 MB PSRAM、Wi-Fi/Bluetooth アンテナ付き）。約 $7。 Sense は非対応 。Plus も動きますが、今はローカルでの書き込みが必要です ケーブル データ通信できる USB ケーブル。充電専用ケーブルでは書き込めません iPhone iPhone 8 以降、iOS 16.4 以降。ボードのホットスポットを使うときはモバイルデータ通信も パソコン 最初のファームウェア書き込みにだけ使います。Chrome か Edge（デスクトップ版） Lightning の iPhone では Bluetooth を選び、ボードは別に給電します。 1. ブラウザからファームウェアを書き込む Bluetooth で使う場合でも、書き込みは USB で行います。 パソコンの Chrome か Edge で ファームウェアインストーラー を開きます。iPhone や Safari ではこの手順はできません。 Your iPhone を確認します。USB-C は既定で Bluetooth 、 USB cable も選べます。Lightning は Bluetooth になります。 データケーブルでボードをつなぎ、 Connect board を押して、ブラウザの USB 一覧からボードを選びます。 Installed. （Bluetooth の場合は Installed, set to Bluetooth. ）と出るまで、ボードをつないだままページを開いておきます。 ボードが一覧に出ないときは、"
+    },
+    {
+      "id": "s-1450d9b8a6",
+      "source": "Zenn（ESP32）",
+      "sourceType": "community",
+      "title": "7ドルのXIAO ESP32S3で、脱獄せずにAIにiPhoneを操作させる",
+      "url": "https://zenn.dev/manina_ai/articles/bf325daf39c377",
+      "publishedAt": "2026-12-27T19:18:53.000Z",
+      "summary": "iPhone を AI エージェントに操作させたいとき、よく出てくるのが脱獄、Xcode、WebDriverAgent といった話です。この記事では、それらを使わずに、約 7 ドルの Seeed Studio XIAO ESP32S3 とオープンソースの ESP32 iPhone Agent で、素の iPhone を AI に操作させる手順をまとめます。 仕組みはシンプルです。 目: ボードが AirPlay の画面ミラーリングを受け取り、iPhone の画面を見る 手: ボードが USB または Bluetooth のマウス・キーボードとして振る舞い、タップやスワイプを返す 頭脳: ..."
+    },
+    {
+      "id": "s-4054e6d0ee",
+      "source": "Qiita（ESP32）",
+      "sourceType": "community",
+      "title": "AIに昇圧回路を聞いたら、毎回違う答えが返ってきた",
+      "url": "https://qiita.com/IoT_OSSAN/items/355142073d960afdf5ad",
+      "publishedAt": "2026-12-27T19:02:22.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ IoT_OSSAN AIに昇圧回路を聞いたら、毎回違う答えが返ってきた ESP32 生成AI 電子工作 IoT 1 Posted at 2026-12-27 乾電池でESP32を動かしたかっただけなのに 乾電池2本でESP32を動かそうとして、昇圧回路を作ることにしました。部品を選ぶために、いろいろな生成AIに同じ相談をしてみました。 すると、 聞くたびに部品が違います 。 出力に100μFの大きなコンデンサを付けるAIと、付けないAIがいる 出力電圧を決める抵抗の値が、毎回違う コイルが当たり前のように出てくるが、何のための部品かは説明されない 知りたかったのは「それぞれの部品が何のためにあるのか」です。ところが、質問を重ねるほど部品の種類が増え、答えは離れていきました。 もう一つ、気になったことがあります。秋月電子などで売っている昇圧モジュールは、部品がとても少ないのです。 なぜAIは、こんなに複雑に話すのか。 この記事では、市販品と自作の回路を比べながら、その理由を整理します。 市販品: AE-XCL102 自作商品: DualBoost3350 部品は減っていなくて、中に隠れていた 私が使った秋月の「AE-XCL102」と、あとで自作に使ったIC「TPS61023」を比べると、こうなります。 AE-XCL102 TPS61023で自作 コイル ICの中に入っている 自分で付ける 電圧を決める抵抗 ICの中で固定 自分で付ける コンデンサ 基板に実装済み 自分で付ける 出力電圧の変更 できない 抵抗を変えればできる やっていることは同じでした。市販のモジュールは、難しい部分を中にしまってくれていただけです。 3つの部品の役割 コイルが持ち上げ、コンデンサがならし、抵抗が目標を決める。 これが一番短い説明です。 コイル：電圧を持ち上げる 昇圧の主役がコイルです。コイルには、一度流れた電流を流し続けようとする性質があります。重い自転車が、こぐのをやめても急に止まらないのと似ています。 ICの中のスイッチがONになり、コイルに電流が流れて勢いがつく スイッチがOFFになっても、コイルは電流を流し続けようとする その勢いが電池の電圧に足され、電池より高い電圧になる TPS61023は、これを1秒間に約100万回くり返しています。コイルがなければ、電圧は電池より上がりません。 コンデンサ：電圧をならす スイッチがONの間、出力側には電気が来ません。その間をつなぐのが出力のコンデンサです。電気の水がめのような役割です。 抵抗：目標の電圧を決める 2本の抵抗で出力電圧を小さくして、ICに見せています。ICはそれを見ながら、目標の電圧になるように調整します。 AIの答えが毎回違った理由 役割を整理すると、AIの答えはどれも間違いではありませんでした。 前提が違うだけ だったのです。 100μFが出たり出なかったりする理由 ESP32は、Wi-Fiで送信する瞬間に電気を一気に使います。"
+    },
+    {
+      "id": "s-53f0a8699b",
+      "source": "Qiita（Arduino）",
+      "sourceType": "community",
+      "title": "ホビーサーボのカタログトルクはどこまで信じられるか：14機種の公開実測値と、歩くロボットに必要なトルクの計算",
+      "url": "https://qiita.com/abdumutalipabay0/items/2a394194a02aec8ee70a",
+      "publishedAt": "2026-12-27T18:57:23.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ abdumutalipabay0 ホビーサーボのカタログトルクはどこまで信じられるか：14機種の公開実測値と、歩くロボットに必要なトルクの計算 サーボモータ 電子工作 ロボット Python Arduino 0 Posted at 2026-12-27 4本足のロボットやロボットアームを作るとき、サーボは「20 kg·cm」のようなカタログのトルクで選ぶことが多いと思います。ところが、実際に測った人の結果を集めてみると、カタログ値の6割ほどしか出ていない機種があります。12個まとめて買ってから気づくのは避けたいところです。 この記事では次の3つをまとめます。 ホビーサーボ14機種の、カタログ値と公開されている実測値 歩くロボットに必要なトルクの計算（Python） まず1個だけ買い、水を入れたペットボトルで確かめる方法 カタログ値と実測値 青い点が公開されている測定1件、輪がカタログ値です。測定したのは私ではありません。フォーラム、ブログ、製作記録、販売店のページで公開されている結果を集めて並べたものです。測定が複数ある機種は、中央値を表に入れました。 サーボ 電圧 カタログ値 [kg·cm] 実測値 [kg·cm] 割合 測定の件数 PDI-6221MG 6 V 20.3 12.3 61% 2 DS3235 7.4 V 35.0 22.8 65% 2 SG5010 5 V 5.5 3.6 66% 1 MG90S 5 V 1.8 1.2 67% 3 SG90 5 V 1.8 1.3 70% 2 DS3225 6.8 V 28.0 19.9 71% 1 DS3218 6.8 V 21.5 17.0 79% 2 MG995 6 V 11.0 9.8 89% 3 MG958 6.6 V 20.0 18.1 90% 1 DS3225SG 7.4 V 25.5 22.9 90% 1 LD-20MG 7 V 20.0 18.9 94% 1 LD-27MG 7.4 V 20.0 19.4 97% 1 SG92R 5 V 2.5 2.5 100% 1 LF-20MG 6.6 V 20.0 21.7 109% 2 表から読み取れることです。 実測値はカタログ値の61%から109%でした。14機種のうち7機種は80%未満です。 同じ型番でも個体差が大きいです。ある人が1つの店で買ったMG90S 20個を長さ6 cmのアームで測ったところ、3分の2は0.54 kg·cmで、残りはさらに弱い結果でした。別の2件の測定は1.2と1.7 kg·cmです。カタログ値は1.8 kg·cmです。 電圧で値が変わります。DS3218の実測は6.8 Vで17.0 kg·cm、6 Vで13.3 kg·cmです。カタログには、使える上限の電圧での値が書かれていることがよくあります。 MG996Rそのものの限界を測った公開データは見つかりませんでした。同じデータシートのMG995は、6 Vで8.3、9.8、10.1"
+    },
+    {
+      "id": "s-b0a2891cac",
+      "source": "Qiita（OpenCV）",
+      "sourceType": "community",
+      "title": "OpenCVで猫のしっぽだけを巻き戻す",
+      "url": "https://qiita.com/pssst404/items/5bcb28a654f05992cd95",
+      "publishedAt": "2026-12-27T15:53:55.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ pssst404 OpenCVで猫のしっぽだけを巻き戻す OpenCV Python 0 Posted at 2026-12-27 Windows XPの草原に猫が飛び込む、9秒の映像を作りました。最後の1秒ほどで、青いタスクバーが戻ったあと、しっぽの先が一度だけピッと上がります。 元の映像では、この時点でしっぽはもう草の上に寝ています。ほしかった動きは少し前にありました。しっぽの先が下りるところです。 カメラは前へ、しっぽだけ逆へ 映像は24fpsです。ここからのフレーム番号は完成版の先頭を0とします。 しっぽが下りる156〜160番の5コマを、いったん逆にたどってから順再生しました。折り返しで少し止めると、ピンと立ってから力が抜ける動きになります。 完成版のコマ しっぽの参照元 194〜195 160、160 196〜198 159、158、157 199〜201 156、156、156 202〜204 157、158、159 205〜206 160、160 13コマで約0.54秒。両端は元の映像と混ぜて、切り替わりをぼかしました。 ズームを最後に回す このカットでは画面に少しずつ寄っています。完成版から四角く切り取って後ろのコマに重ねると、拡大率が違うのでしっぽの継ぎ目がずれます。 そこで、ズーム前の映像から先端を含む幅169、高さ86ピクセルの範囲だけを取り出しました。猫の胴体はほとんど動かないので、この範囲は固定できます。 貼り付け先と参照元をそれぞれぼかし、貼り付け先から参照元を引く。 その差の62%を、ぼかす前の参照元に足す。 四辺に向かって透明になるマスクで合成する。 合成が終わったフレーム全体に、OpenCVの warpAffine でズームをかける。 引き算の前に画素値を浮動小数点数に変換しておきます。たとえば、ぼかした後の緑の値が、貼り付け先で100、参照元で120なら、差は −20。ここで uint8 のまま NumPy で配列を引くと、差が236になって、暗くしたい部分が逆に明るくなります。 合成部分の最小例です。 dst と src は同じ形の8ビット3チャンネル画像、 mask は0〜1の2次元配列です。実際の編集では縮小してからぼかしましたが、ここでは元のサイズのまま計算します。 import cv2 import numpy as np def blend ( dst , src , mask ): a , b = dst . astype ( \" float32 \" ), src . astype ( \" float32 \" ) def low ( x ): return cv2 . GaussianBlur ( x , ( 0 , 0 ), 16 ) delta = b - a + 0.62 * ( low ( a ) - low ( b )) out = a + mask [..., None ] * delta return np"
+    },
+    {
+      "id": "s-d48ecfddbe",
+      "source": "Qiita（ESP32）",
+      "sourceType": "community",
+      "title": "はじめてね AtomVM(11) M5Stack の重い計算を Giocci で Mac に飛ばす",
+      "url": "https://qiita.com/kikuyuta/items/78c3219e75e16bc51088",
+      "publishedAt": "2026-12-27T15:19:22.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 25 Elixir Advent Calendar 2026 @ kikuyuta ( 豊 菊池 ) Joining Advent Calendar in kochi.ex はじめてね AtomVM(11) M5Stack の重い計算を Giocci で Mac に飛ばす Elixir AtomVM ESP32 Giocci zenoh 1 Last updated at 2026-12-27 Posted at 2026-12-27 はじめに この記事は Elixir Advent Calendar 2026 の25日目、最終日です。空いていたので投稿させてもらいます。こんな大事なトリの日に恐れ多いことです。 昨日の24日目の記事は @piacerex さんの ElixirChipの鼓動⑥ 「実は何にも進んでいませんでした①」 ～君は高速分散データ処理とエッジコンピューティングの未来を見る でした。 AtomVM のおかげで、M5Stack のようなマイコンでも Elixir がいごくようになりました。とはいえ AtomVM が対象とするのは非力なマイコンなので、重い計算をさせると時間がかかります。そこで、 重い計算だけを外部の BEAM に飛ばす ことにします。飛ばすのには Giocci （ ジョッキ と発音します）というライブラリを使います。 Giocci については、先に一般的な使い方の記事を書いてから例題を出そうと思っていました。ただ、以前は AtomVM に対応していませんでした。例題を作るとなると、Nerves がいごく Raspberry Pi や BeagleBone Black から PC やクラウドに飛ばすことになります。非力とは言ってもそこそこ速いので、ありがたみを見せづらかったのです。今回、AtomVM 用の GiocciPico が出て、マイコンからも飛ばせるようになったので、ありがたみがずっとわかりやすくなりました。 題材の選び方 さて、題材はジュリア集合です（プログラミング言語の Julia ではなく、フラクタル図形の方です）。計算をオフロードした効果を見せるにはこれが良いのではないか、と知人に示唆されて選びました。ちなみに、生成AIと壁打ちしたところ、同じフラクタル図形でも、オフロードの効果は種類によってずいぶん違いそうです（ジュリア集合以外は、測定ではなく見積もりです）。 図形 1画素を決める計算 Giocci で飛ばす効果 シェルピンスキーの三角形 ビット演算1回ほど ほぼなし。通信の分だけ遅くなりそう コッホ曲線、シェルピンスキー曲線 画素ごとの計算はなく、線分を再帰で作るだけ ほぼなし。線を LCD に描く時間が中心 ジュリア集合（今回） 最大64回の反復 大きい（実測で約6倍） マンデルブロ集合 ジュリア集合とほぼ同じ反復 大きい。ジュリア集合と同じくらい マンデルブロ集合の深い拡大 数百回以上の反復。桁数も増やす必要あり と"
+    },
+    {
+      "id": "s-831d1f7bea",
+      "source": "Qiita（ROS2）",
+      "sourceType": "community",
+      "title": "BIM 部材を 1 本に特定して資材を運び、到着後に色を切り替える（ローカル LLM × ROS2-TMS 3/7）",
+      "url": "https://qiita.com/bebebefu/items/416df0deb79fb2069c5b",
+      "publishedAt": "2026-12-27T12:15:19.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ bebebefu ( べべべふ ) BIM 部材を 1 本に特定して資材を運び、到着後に色を切り替える（ローカル LLM × ROS2-TMS 3/7） ROS2 ollama LLM BIM Open-RMF 1 Posted at 2026-12-27 1. はじめに 本記事は、ローカル LLM と ROS2-TMS を組み合わせたロボット制御シリーズの 3 回目（全 7 回） です。 第 1 部（1/7） 1 ：「確かめてから運んで」のような日本語指示をタスク手順に変え、失敗時は止める仕組み 前編（2/7） （ 公開 IFC の 88 部材を Gazebo に置き、1 本ずつ色や表示を切り替える ）：建物データ（IFC）の一部 88 部材をシミュレータ（Gazebo）に配置し、1 本ずつ色を変えられるようにした 今回（3/7・後編） ： 「3 階の A-1 の柱の資材を gate（荷受け場）に運んで」といった日本語指示から部材を 1 本に特定して資材を運び、到着後にその柱の色を切り替える 以前の塗装の記事 2 では、作業場所やスケジュールを CSV に手書きしていました。今回は、対象の部材を日本語で指定するところから動かします。 役割分担と主な結果 第 1 部 1 と同じく、LLM に判断を丸投げせず 3 つに役割を分けました。 LLM（Ollama / llama3.1:8b 、以下 8B＝パラメータ数 80 億の軽量モデル） ：指示文から「何をするか・荷物・運び先」と「階・部材の種類・グリッド線・材料」の語句を抜き出すだけ。どの部材かは決めない。 Python（判定プログラム） ：抽出した語句を部材一覧と照合する。1 本に決まれば実行し、複数候補があれば聞き返し、存在しない部材や解釈できない表現があれば断る。 ROS2-TMS ：安全確認 → 配送の順に実行する。配送が完了したら、対象部材の色をシミュレータ上で切り替える。 この分担により、 計 103 件の日本語指示テストで、誤ってロボットを動かした回数（誤実行）は 0 回 、期待どおりの判定率は 97.1%（部材指定ありの 72 件では 98.6%） でした。 今回の前提（割り切り） 運ぶ資材は、前のシリーズ 3 の箱を「対象部材に使う資材」とみなす。運び先も荷受け場（ gate ）に固定する。 動作デモ 実際に動かした動画です（配送部分は 2 倍速）。 「柱の隣」 → 相対位置は扱えないため 断る 「3 階の A 通りの柱」 → 候補が 6 本あるため 聞き返す 「A-1」と回答 → 1 本に特定し、荷降ろし台の空きを確認してから配送する。届くと、右上の 3 階 A-1 の柱が水色（半透明）から緑色（不透明）に変わる 用語メモ ：動画内の端末に表示される「通り芯（とおりしん）」は、建築図面で柱や壁の位置を示す基準線のことです。本記事では、建物データ（IFC）の仕様（ IfcGrid / IfcGridAxis"
+    },
+    {
+      "id": "s-55b1f41812",
+      "source": "Qiita（M5Stack）",
+      "sourceType": "community",
+      "title": "エッジ向け日本語TTSが続々登場！M5Stack CoreP4Xでベンチマークしてみた",
+      "url": "https://qiita.com/nnn112358/items/71e3ecd63e416d475bf3",
+      "publishedAt": "2026-12-27T12:07:37.000Z",
+      "summary": "3 Go to list of users who liked 2 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 24 M5Stack Advent Calendar 2026 @ nnn112358 ( nnn ) Joining Advent Calendar エッジ向け日本語TTSが続々登場！M5Stack CoreP4Xでベンチマークしてみた M5stack ESP32 ESP32-P4X 音声合成 TTS 3 Last updated at 2026-12-27 Posted at 2026-12-27 最適な TTS を探す 時は2026年末、マイコンの中だけで動く日本語 TTS が続々と公開されています。 sanoTTS-jp と Chibi-TTS は前に記事を書きましたが、その他にも相次いでnonkiTTS、Koyori-TTS-Nano、mame-tts、kome-ttsといった日本語TTSが公開され、選択肢が増えました。 M5Stack CoreP4X に合うのはどれなのか。実機で動かして比べてみました。 結論から 項目 一番よかった TTS 結果 TTSの速さ (RTF) chibi-tts@corvelis Decoder蒸留モデル 0.083 (実時間の約 12 倍速) 最初の音が出るまで (TTFA) Koyori-TTS-Nano@yossy79 平均 29.9 ms 内部 SRAM 使用量 sanoTTS-jp@ayutaz 4.6 KB PSRAM 使用量 kome-tts-esp32@kyoro (59KB 版) 622 KB Flash に置くモデルの大きさ kome-tts (16KB 版) 0.225 MB 全部で 1 位になる TTS はありませんでした。 何を優先するかで選ぶものが変わります 。 聴き比べ 数字の前に、まず音を聴いてみてください。6 つの TTS で 2 つの文を順番に再生します。 音声はすべて CoreP4X で合成したものです。画面はスペクトログラムで、縦線が再生位置です。 再生順 TTS 声 1 sanoTTS-jp@ayutaz つくよみちゃん 2 nonkiTTS@kabayan female2 3 Koyori-TTS-Nano@yossy79 koyori 4 chibi-tts@nnn112358 mio 5 mame-tts@shunmoridev mio 6 kome-tts@satoru-net mio 比べた TTS 同じモデルの移植版も別々に数えて 10 リポジトリです。 リポジトリ 特徴とほかとの違い sanoTTS-jp@ayutaz 辞書で漢字を読み、畳み込みだけで音を作る。Piper-Plusを蒸留したモデル。波形のもとになる振幅と位相を、すべてニューラルネットが出す nonkiTTS@kabayan sanoTTS-jp に近い、辞書と畳み込みの組み合わせ。声の高さを GRU で予測し、その高さで作った音源にフィルタをかける。日本語 9 声と英語 8 声 chibi-tts@nnn1"
+    },
+    {
+      "id": "s-5eb5ffaf08",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "【CES 2027】サムスン初のヒューマノイドHR/HEとLG二足歩行CLOiD——公開情報と技術の見どころを整理",
+      "url": "https://qiita.com/kpulse_editorial/items/5efc076a90eb92e26b34",
+      "publishedAt": "2026-12-27T12:02:05.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ kpulse_editorial 【CES 2027】サムスン初のヒューマノイドHR/HEとLG二足歩行CLOiD——公開情報と技術の見どころを整理 AI ロボット 韓国 CES 0 Posted at 2026-12-27 2027年1月6〜9日にラスベガスで開かれるCES 2027。2026年はヒューマノイドを出していなかったサムスン電子とLG電子が、そろって初のヒューマノイドを披露する見込みです。注目点はステージでのデモではなく「自社工場で働かせること」に置かれています。公開されている情報と、報道ベースにとどまる情報を分けて整理します。 確定していること LG電子は、二足歩行のヒューマノイド「LG CLOiD」を現地時間1月5日8時（日本時間1月6日1時）、Mandalay Bay Convention Centerで開く「LG World Premiere」で初公開すると発表済み。 LGのブースはLas Vegas Convention Center Central Hallの#21108（1月6〜9日）。テーマは「Life's Good. Where Physical AI Moves Life Forward」。 プレミアイベントはLG公式サイト、LG Global YouTube、LG Global Xでグローバル配信（登録不要）。 Hyundai MobisはWest Hallで、ハンドグリッパーなどのロボティクス中核部品を展示。 報道ベース（サムスンは未公式） 複数の韓国メディア・証券会社レポートによると、サムスンのラインナップは2機種です。 モデル 報道された仕様 想定用途 HR（Human Reference） 身長176cm・体重75kg・30自由度。5本指の手に各20個のダイレクトドライブモーター。Nvidia Jetson Thor搭載 人間サイズの産業用。2027年下半期から量産ラインで試験導入へ HE（Humanoid Extreme） 身長138cm・手なし 研究・エンタメ向けのコンパクトな高自由度モデル サムスンは仕様表もラインナップも公式には発表していません。報道では、Wynn Hotelで単独展示を行い、Robot eXperience（RX）部門も率いるRoh Tae-moon CEOが説明するとされています。 エンジニアリングの見どころ 手 : サムスンはGalaxy折りたたみ端末のヒンジで培った超精密加工のノウハウを、ロボットの手の関節に転用したと報じられています。触覚スキンではなく、視覚・モーター電流・関節エンコーダー・力覚（トルク）センサーで精密な組立をこなす構成です。 アクチュエーター : アナリストによれば、二足歩行ヒューマノイド1台には30個以上のアクチュエーターが必要で、コストの70〜80%を占めます。LGは2026年6月に昌原で自社アクチュエーター「Axium」の量産を開始しました。 ソフトウェア : 両社ともNv"
+    },
+    {
+      "id": "s-7194b48d24",
+      "source": "Zenn（ロボット）",
+      "sourceType": "community",
+      "title": "1万回テストしても「倒れない」は証明できない ― Lean で挑む二重倒立振子の物理モデルと制御理論の形式証明",
+      "url": "https://zenn.dev/koukoui/articles/lean-double-pendulum",
+      "publishedAt": "2026-12-27T08:22:43.000Z",
+      "summary": "Lean で動作保証を考えるシリーズ 第 1 回 第 1 回（この記事）：1万回テストしても「倒れない」は証明できない 第 2 回（次の回）：速度がわからなくても「倒れない」は証明できるのか？（12 月 28 日に公開予定） 第 3 回：重さも力も正確にわからないロボットは、学びながら立てるのか（公開準備中） 後編は 12 月 28 日に公開予定です。それまで、この記事の中の後編へのリンクは開けません。 図1：台車の上に振子を 2 本つないだ「二重倒立振子」。左は制御なし、右は LQR で制御した場合。どちらも、2 本を逆向きに 10° ずつ傾けて始めている 図1 の右側は、台車を左右に..."
+    },
+    {
+      "id": "s-3fcbf3d4f6",
+      "source": "Qiita（M5Stack）",
+      "sourceType": "community",
+      "title": "[SSD1327]M5Stack NanoC6、「あ、埼玉」と表示して遊ぶ。(LovyanGFX)",
+      "url": "https://qiita.com/caa45040/items/3c77d433f3aceb049a97",
+      "publishedAt": "2026-12-27T07:57:01.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ caa45040 ( caa45040 ) [SSD1327]M5Stack NanoC6、「あ、埼玉」と表示して遊ぶ。(LovyanGFX) Arduino ssd1327 LovyanGFX M5stack m5nanoC6 0 Posted at 2026-12-27 過去ログを見て？ 「BeagleBone® Green用Groveスターターキット」 SSD1327_lgfx_kanji1_M5NanoC6_1.ino //SSD1327_lgfx_kanji1_M5NanoC6_1 //ヘッダーファイル #include <Arduino.h> #include <Wire.h> #include \"lgfx_ESP32C6.h\" //定義 // LGFX_SSD1327のインスタンス（クラスLGFX_SSD1327を使ってlcdでいろいろできるようにする）を作成 // スプライトを使うためのLGFX_Spriteのインスタンスを作成 LGFXESP32C6 display ; static LGFX_Sprite sprite ( & display ); #define setCursorAA(AA,BB) setCursor(AA+16,BB) //初期化 void setup () { Wire . begin ( 2 , 1 , 400000 ); //LGFXの初期化 display . init (); // 表示器初期化 display . fillScreen ( TFT_BLACK ); // 背景塗り潰し display . setTextColor ( TFT_WHITE ); // 文字色と背景を指定（文字色, 背景） display . setFont ( & fonts :: lgfxJapanGothic_16 ); // ゴシック体（8,12,16,20,24,28,32,36,40） } //setup //メインループ void loop () { display . setCursorAA ( 0 , 0 ); // 座標を指定（x, y） display . print ( \"あ、埼玉\" ); //表示する delay ( 1000 ); //1秒待つ } //loop lgfx_ESP32C6.h lgfx_ESP32C6.h //lgfx_ESP32C6.h #include <LovyanGFX.hpp> class LGFXESP32C6 : public lgfx :: LGFX_Device { lgfx :: Panel_SSD1327 _panel_instance ; lgfx :: Bus_I2C _bus_instance ; public: LGFXESP32C6 ( void ) { { auto cfg = _bus_instance . config (); cfg . freq_write"
+    },
+    {
+      "id": "s-68d2fd60e0",
+      "source": "Zenn（LeRobot）",
+      "sourceType": "community",
+      "title": "Cosmos3-Edge - SO-101を覚えさせて、作った動画から関節の座標を取り出す",
+      "url": "https://zenn.dev/oggata/articles/878b1bc40658b1",
+      "publishedAt": "2026-12-27T07:36:54.000Z",
+      "summary": "この記事は、Zennの2冊の本 「SO-101ロボットアーム 実践ガイド」 の第17章と、「NVIDIA Cosmos 3 実践ガイド — Cosmos3-Edge で学ぶフィジカル AI の世界モデル」 の第15章に書いた内容を、1本の記事にまとめたものです。 部品代約5万円のロボットアーム SO-101 を、組み立てから模倣学習、シミュレーション、VLA基盤モデルまで、手を動かしながら学ぶ本です。 NVIDIAの世界モデル Cosmos 3 を、一番小さいモデル Cosmos3-Edge (4B) で動かしながら学ぶ本です。画像や動画を言葉にする、未来の映像を作る、映像から動きを逆算..."
+    },
+    {
+      "id": "s-f18f0c3568",
+      "source": "Zenn（ロボット）",
+      "sourceType": "community",
+      "title": "脱・構造体memcpy：C++23で組むマイコン向けCAN通信の量子化とシリアライズ",
+      "url": "https://zenn.dev/teruyamato0731/articles/e3ed00f6f69abb",
+      "publishedAt": "2026-12-27T07:15:30.000Z",
+      "summary": "ロボット開発では、PCで計算した目標値をマイコンに送り、マイコンからセンサ値や状態を受け取る構成がよくあります。たとえば、ROS 2を動かすPCとSTM32の間でCAN通信を行うような構成です。 通信する値が増えると、「何バイトで送るか」「どの範囲を表現するか」「どの順で並べるか」を手作業で管理するのが地味に面倒になります。そこで、この問題を次の3つに分けて考えます。 量子化：実数値を、必要な分解能と範囲を持つ整数値に変換する シリアライズ：C++の値を、明示した規則でバイト列に変換する 通信：バイト列をCANなどの通信路で送受信する フィールド数が少なければ手作業でバイト列を組み立てる..."
+    },
+    {
+      "id": "s-ef5ca5304a",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "手描きスケッチから目玉ロボットのCADモデルができた(Claude 3D Builds利用レポート)",
+      "url": "https://qiita.com/ruih8gta/items/f9a68a4a04b4f92e11ac",
+      "publishedAt": "2026-12-27T07:04:20.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 25 フィジカルAI・ロボティクス Advent Calendar 2026 @ ruih8gta Joining Advent Calendar 手描きスケッチから目玉ロボットのCADモデルができた(Claude 3D Builds利用レポート) ロボット Claude 0 Posted at 2026-12-27 はじめに 私はロボットを作りたいという想いはあるのですが、あいにく図面を書くことができません。 そんな中で、Claudeを使ってロボットの設計図を作成出来ないかと試行していたのですが、先日出たClaude 3D Buildsを活用して、やっと納得のいく設計図を作成することができたので、その経緯と結果を記載します。 因みに実機での組み立てはまだなので、その点ご了承ください。 左が最初のスケッチ、右ができあがったCADモデル 使ったもの 項目 内容 AI Claude（最後のモデル作成はClaude Opus 5.6） 3Dモデル Claude 3D Builds（2026年12月21日公開のベータ版） 入力 手描きスケッチの写真1枚と、チャットでの指示 Claude 3D Buildsは、チャットで立体物を設計できる新しい種類のアーティファクトです。公開時点の対象はPro・Max・Ultraプランです。 全体の流れ スケッチの日付は7月、CADモデルができたのは12月です。間の期間は、ほとんどが「どういう機構なら作れるか」の検討でした。 前半（手順1〜4）: 3D Buildsの公開前、チャットで設計図を詰める 2026年7月から12月まで、通常のチャットで進めた部分です。この時点では3D Buildsがまだ公開されておらず、図はSVGとThree.jsで作ってもらっていました。 手順1: スケッチを渡して設計図にする 最初に渡したのは、この写真と短い一文です。 このロボットをアルディーノで作製したい、3Dプリンタを活用してもよい 何度かやり取りして、設計図をSVGで描いてもらいました。 この段階で、スケッチから1つ変えています。スケッチでは瞳がカメラでしたが、目玉にカメラを載せると、視線を外した瞬間に相手も視野から外れます。そこでカメラは土台に固定し、目玉は動きを見せる役に絞りました。 手順2: 3D図にしてもらう（ここでつまずく） 平面図ではサーボのつながりが分からなかったので、3Dを頼みました。 もっと詳細な3Dずにできない？どうサーボがつながっているかがわからない 出てきたのは、ブラウザで回せるThree.jsの3D図です。 見た目は3Dですが、肝心のサーボやブラケットが正しい位置に表示されていません。その後に出てきた瞼の3D図も同じで、部品どうしが本当につながるのかは読み取れませんでした。 現実的な設計になっていない。まずは2D図で良いので作成して Three.jsの図は、箱や球を座標に置いただけの「絵」です。部品どうしがぶつかっていても、エラーに"
+    },
+    {
+      "id": "s-265c7c46cb",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "Raspberry PiにClaude Codeを常駐させて、外から修正を頼む: 任せたことと自分でやったこと",
+      "url": "https://zenn.dev/orbittimes/articles/pi-claude-code-remote",
+      "publishedAt": "2026-12-27T03:30:05.000Z",
+      "summary": "Apple と Google の整備済製品の入荷を、Raspberry Pi 4 で5分おきに確認して Discord に通知するボットを動かしています(1本目の記事で、差分通知の落とし穴を書きました)。 動かし始めると、通知の文面を少し変えたい、一覧ページに項目を足したい、という小さな修正が毎日のように出てきます。そのたびに PC から SSH で入って直すのは面倒で、外出先ではそもそもできません。 そこで Pi に Claude Code を入れて常駐させ、スマホの Claude アプリから修正を頼めるようにしました。この記事では、その入れ方と、再起動で止まる・ログインが切れる・見た..."
+    },
+    {
+      "id": "s-6d262ed7c4",
+      "source": "Qiita（Arduino）",
+      "sourceType": "community",
+      "title": "JJYSのバグ",
+      "url": "https://qiita.com/yamori813/items/101a674565009eaf8b1a",
+      "publishedAt": "2026-12-27T01:23:12.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ yamori813 ( もり や ) Joining Advent Calendar JJYSのバグ ntp Arduino 0 Last updated at 2026-12-27 Posted at 2026-12-27 ArudinoでSEIKO互換の JJYのデコーダー を作ったのですが、ときどきスパイクがでます。 ログを確認してみたところ、以下のようになっていました。 61400 72605.312 127.127.40.0 === polls=1517 reach=1111111 61400 72606.005 127.127.40.0 <-- <STX>2612270051006<ETX> 61400 72606.017 127.127.40.0 <-- <STX><xE5><ETX> 61400 72606.020 127.127.40.0 === 2026/12/27 05:10:06.000 JST ( 2026/360 20:10:06.000 UTC ) 61400 72606.020 127.127.40.0 --- status 6 [*] Sys.Peer : offset -2.881 mSec. : jitter 1.753 mSec. 61400 72669.312 127.127.40.0 === polls=1518 reach=1111111 61400 72670.002 127.127.40.0 <-- <STX>2612270051119<ETX> 61400 72670.014 127.127.40.0 <-- <STX><xE5><ETX> 61400 72670.017 127.127.40.0 === 2026/12/27 05:11:19.000 JST ( 2026/360 20:11:19.000 UTC ) 61400 72670.018 127.127.40.0 --- status 6 [*] Sys.Peer : offset 9000.115 mSec. : jitter 9001.464 mSec. 61400 72733.312 127.127.40.0 === polls=1519 reach=1111111 61400 72780.053 127.127.40.0 <-- <STX>2612270051300<ETX> 61400 72780.066 127.127.40.0 <-- <STX><xE5><ETX> 61400 72780.068 127.127.40.0 === 2026/12/27 05:13:00.000 JST ( 2026/360 20:13:00.000 UTC ) 61400 72780.069 127.127.40.0 --- status 6 [*] Sys.Peer : offset -51.187 mSec. : jitter 3421.382 mSec."
+    },
+    {
+      "id": "s-f0c5d8b9a8",
+      "source": "Zenn（ロボット）",
+      "sourceType": "community",
+      "title": "変更409件、動いた実物は0台。AIに任せる前に決めた「聞く条件」4つ",
+      "url": "https://zenn.dev/trailfusionai/articles/mochi-diary-001",
+      "publishedAt": "2026-12-27T00:32:51.000Z",
+      "summary": "12月12日の夜、最初の計画書を保存しました。そこから16日で、変更の記録は409件になりました。 動いた実物は、0台です。電気を流したことも、一度もありません。 作っているのは「リアルもち」という、手のひらサイズのロボットです。iPhoneアプリ「もちのへや」にいるキャラクターに、本物の体を作っています。形も、回路も、基板も、ソフトも、作業はAIがしています。 この連載では、その失敗と判断を、31話に分けて書きます。1日目は、いちばんよく効いた決めごとの話です。AIに何を任せるかより、どんな時に私へ聞くかを先に決める。 そのまま使えるひな型を後ろに置きました。 先に、いまの場所を数字で..."
+    },
+    {
+      "id": "s-c37988ad50",
+      "source": "Qiita（ロボット）",
+      "sourceType": "community",
+      "title": "変更409件、動いた実物は0台。AIに任せる前に決めた「聞く条件」4つ",
+      "url": "https://qiita.com/trailfusion_ai/items/9c206ef375bf08eaf11b",
+      "publishedAt": "2026-12-27T00:32:41.000Z",
+      "summary": "1 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ trailfusion_ai ( Trailfusion AI ) 変更409件、動いた実物は0台。AIに任せる前に決めた「聞く条件」4つ AI 電子工作 ロボット 個人開発 ハードウェア 1 Posted at 2026-12-27 12月12日の夜、最初の計画書を保存しました。そこから16日で、変更の記録は409件になりました。 動いた実物は、0台です。電気を流したことも、一度もありません。 作っているのは「リアルもち」という、手のひらサイズのロボットです。iPhoneアプリ「もちのへや」にいるキャラクターに、本物の体を作っています。形も、回路も、基板も、ソフトも、作業はAIがしています。 この連載では、その失敗と判断を、31話に分けて書きます。1日目は、いちばんよく効いた決めごとの話です。 AIに何を任せるかより、どんな時に私へ聞くかを先に決める。 そのまま使えるひな型を後ろに置きました。 16日で、何がどれだけ変わったか 先に、いまの場所を数字で置いておきます。 基板は10層から4層になりました。専用に作る基板は4種類から1枚へ。主基板に載せる部品は、4層にする前の546点から320点へ。電池や画面を支える枠は、12個の部品だったのを3個にしました。 どれも、一直線には進んでいません。途中で増え、行き詰まり、やり直した結果です。1つずつ、この先の話で中身を開けていきます。 お金も1つだけ書いておきます。試作は2台で、合計は約11.4万円の見込みです。電池と、家にあった道具は別。見積もりと、税などの推定を足した額です。いちばん重いのは部品を載せた基板2枚で、約7.2万円。もし10層のままなら、基板だけで約17万〜26万円になる計算でした。明日、その中身を全部開けます。 409件の中身を数えてみた 変更の記録には、1件ずつ種類の印が付いています。12月27日の朝に数えると、こうなりました。 文書や調査の記録：161件 新しく作った物：158件 直し：63件 試験や検査：14件 そのほか：13件 いちばん多いのは、作った記録ではなく文書でした。なぜその部品にしたか。何を確かめていないか。どこまで終わったか。 AIとの作業は、途中で相手が入れ替わります。会話が長くなれば新しく始め、別のAIに続きを頼むこともあります。引き継げるのは、書いて残した物だけです。161件の多くは、そのための記録です。 多い日は12月24日で、70件です。私が1日に70回も設計を考えたわけではありません。では、私は何をしていたのか。 分担は、作業の種類では決まらなかった 最初は、仕事の種類で分けようとしました。 初日の決めごとは「点検や大きな作業は別のAIへ回し、いつも話しているAIは、指示と取りまとめだけをする」でした。会社の組織図のような分け方です。 これは翌日に変わりました。設計の続きは、いつも話しているAIが直接やることにしたからです。種類で線を引くと、状況が変わるたびに引き直しになります。"
+    },
+    {
+      "id": "s-dd7712d0f5",
+      "source": "Qiita（OpenCV）",
+      "sourceType": "community",
+      "title": "【muplay応用】【FGO】 90++尽きせぬ祝宴の3ターン無限周回スクリプトの作り方（Discord通知・暗転誤検出対策 / muplay 0.2.0）",
+      "url": "https://qiita.com/B1bou6/items/480618cb500cfdfb543c",
+      "publishedAt": "2026-12-26T20:37:36.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ B1bou6 Joining Advent Calendar 【muplay応用】【FGO】 90++尽きせぬ祝宴の3ターン無限周回スクリプトの作り方（Discord通知・暗転誤検出対策 / muplay 0.2.0） fgo OpenCV 画像認識 Android muplay 0 Posted at 2026-12-26 はじめに これまでの連載では、1 回だけボタンを押すところから、3 周して止まるところ、失敗した画面を診断するところまで作りました。 今回はその延長として、 実際に長時間動かしている「無限周回スクリプト」の設計と、安全に止めながら通知する仕組み をまとめます。あわせて、これらの実戦知見を取り込んだライブラリ muplay 0.2.0 も公開しました。 はじめに大事な注意点 本記事のコードは、 Discord Webhook URL・メンション ID・ADB シリアルなどの個人情報をすべて環境変数や外部ファイルに逃がしたサンプル です。 ゲーム本体の画像や具体的なテンプレート画像は含めていません。 実際に利用する場合は、対象アプリの利用規約をご確認のうえ、技術学習・検証目的でご利用ください。 今回のゴール 無限周回といっても、「ただ同じ座標を延々と叩くだけ」だと、通信エラー・所持枠上限・アプリ落ち・ダイアログ割り込みのどれかで必ず事故ります。 そこで、以下の 5 つを全部まとめた構造にします。 要素 何をしているか 最前面確認 device.require_app() で対象アプリ以外が前面に出たら即停止 誤検出対策 min_brightness_ratio でダイアログ背後の暗転ボタンを除外 二重確認 取り返しのつかない操作の前に再撮影し、同じ判断になるか確認 停滞・上限停止 同じ操作が 3 回続いた／所持上限／待機タイムアウトで停止して error.png を保存 レアドロップ通知 muplay.notify.send_discord() で戦利品画像 PNG を添付して通知（失敗しても周回は継続） 1. muplay 0.2.0 を入れる 今回追加した機能（ imwrite_u 、 min_brightness_ratio 、 require_app 、 muplay.notify ）は muplay 0.2.0 から使えます。 python -m pip install \"muplay[vision]==0.2.0\" muplay --version muplay 0.2.0 と出れば準備完了です。なお muplay.notify は標準ライブラリだけで動くため、追加の依存パッケージは増えません。 2. 秘密情報（Discord Webhook / ID / シリアル）の隠し方 記事や Git にコードを載せるときに一番やりがちな事故が、 Discord Webhook URL やユーザー ID をコードに直書きしてしまうこと です。 mupla"
+    },
+    {
+      "id": "s-92f1bfbf6b",
+      "source": "Qiita（MediaPipe）",
+      "sourceType": "community",
+      "title": "空中に毛筆で書いた字を、手の動きで占うWebアプリを作った",
+      "url": "https://qiita.com/fromage/items/8075183c6c2b3ae2df28",
+      "publishedAt": "2026-12-26T16:08:56.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 19 はじめてのアドベントカレンダー Advent Calendar 2026 @ fromage ( かいと fromagesea ) Joining Advent Calendar 空中に毛筆で書いた字を、手の動きで占うWebアプリを作った JavaScript MediaPipe 個人開発 ClaudeCode 生成AI 0 Posted at 2026-12-26 はじめに もうすぐお正月なので、お正月×AIで何か作りたいなと思っていました。 お正月といえば、書き初め。でも、筆と墨と半紙を出して、下に新聞紙を敷いて、終わったら筆を洗って……と考えると、けっこう大変です。もっと手軽にできたらいいのに。 じゃあ、カメラでできるようにしよう。 それだけの理由で作ったのが「空中書き初め」です。 登録なしで遊べます。カメラがなくても、マウスや指で書けます。 できること カメラの前で、親指と人差し指をつまむと、筆が下りる そのまま手を動かすと、毛筆で字が書ける 書き終えると、ひつじの先生が今年を占ってくれる（2027年は未年なので） 占いは、字のうまい下手ではなく、 書いているときの手の動き で決まります。途中で止まったとか、一気に書いたとか。 これは「羊」と書いた例です。五画目で1.3秒止まったのを見られていて、今年は「バス待ち吉」になりました。 作り方 コードはClaude Codeに書いてもらいました。私は、使ってみて「ここがわかりにくい」「こうしたい」と言う係です。 使っているものは、これくらいです。 やること 使ったもの 手を見つける MediaPipe Hand Landmarker 字を書く画面 HTMLとJavaScript（フレームワークなし） 占いの文章 Claude Haiku 5.5 公開 Vercel 手を見つける処理はブラウザの中で動くので、カメラの映像は外に送りません。占うときにAIへ送るのは、書いた字の画像と、筆の動きの記録だけです。 つまんだかどうかを見分ける MediaPipeを使うと、指先や手首の位置がわかります。そこで、親指と人差し指の先がどれくらい近いかを見ています。 ただ、カメラから離れると手が小さく映るので、距離をそのまま使うとうまくいきません。手のひらの長さで割っています。 const gap = 指先の間隔 / 手のひらの長さ ; if ( gap < 0.33 ) 筆を下ろす (); if ( gap > 0.47 ) 筆を上げる (); // 少し続いたら、離したとみなす 下ろすときと上げるときで数字を変えているのは、同じにすると、境目で筆が上がったり下がったりして、線がぶつぶつ切れるからです。 毛筆っぽくする 手の速さで、線の見た目を変えています。 上から、ゆっくり書いた線、途中で止まった線、速くはらった線です。ゆっくりだと太く、止まるとにじみ、速いと細くかすれます。 「はらい」と「止め」は、指を離したときの速さで決め"
+    },
+    {
+      "id": "s-19608dd2a1",
+      "source": "Qiita（ROS2）",
+      "sourceType": "community",
+      "title": "ROS2 Jazzy + Grafanaで作る！TurtleBot3走行軌跡可視化ダッシュボード",
+      "url": "https://qiita.com/evessachaaaa/items/6e95dcaea592bbcaf1e9",
+      "publishedAt": "2026-12-26T14:24:53.000Z",
+      "summary": "1 Go to list of users who liked 1 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 22 フィジカルAI・ロボティクス Advent Calendar 2026 @ evessachaaaa Joining Advent Calendar ROS2 Jazzy + Grafanaで作る！TurtleBot3走行軌跡可視化ダッシュボード ROS2 jazzy grafana TurtleBot3 Azure 1 Posted at 2026-12-26 ROS2 Jazzy + Grafanaで作る！TurtleBot3走行軌跡可視化ダッシュボード はじめに ロボット開発では、走行データの可視化がデバッグや分析に役立ちます。本記事では、ROS2 Jazzy環境でTurtleBot3シミュレータを動かし、走行軌跡をGrafanaでリアルタイム風に可視化するシステムを構築します。 完成イメージ : カーブ走行の軌跡をXY平面でプロットするダッシュボード ▲ 完成したGrafanaダッシュボード：XY軌跡パネル（左）、X/Y座標の時系列パネル（右） 構築する環境 コンポーネント バージョン 用途 Ubuntu 24.04 LTS OS ROS2 Jazzy ロボットミドルウェア Gazebo Harmonic シミュレータ InfluxDB 2.7 時系列DB Grafana 10.2.0（記事の確認に使った版） 可視化ツール TurtleBot3 waffle_pi ロボットモデル Grafana 10.xはすでにサポートが終わっています。これから構築する場合は新しい版を使ってください。その場合、メニューやパネル設定の画面が本記事と異なることがあります。 アーキテクチャ概要 データフロー : Gazebo上でTurtleBot3を操作し、 /odom トピックを rosbag2 で記録 telemetry_collector ノードがrosbag再生データを購読 オドメトリデータをInfluxDBに書き込み GrafanaでXY軌跡をリアルタイム風に表示 環境構築 1. ROS2 Jazzyのインストール インストールは公式の手順（ Ubuntu (deb packages) ）に従います。aptリポジトリの登録方法は、2025年の署名鍵の更新にあわせて変わっているので、古い記事の手順を写さず、公式の最新の手順を使ってください。 リポジトリを登録したら、本体と開発ツールを入れます。 sudo apt update sudo apt install -y ros-jazzy-desktop # 開発ツール sudo apt install -y python3-colcon-common-extensions python3-rosdep # rosdep初期化（初回のみ） sudo rosdep init rosdep update # 環境設定 echo \"source /opt/ros/jazzy/setup.bash\" >> ~/.bashrc sou"
+    },
+    {
+      "id": "s-e7fb2f54fb",
+      "source": "Qiita（ROS2）",
+      "sourceType": "community",
+      "title": "ROS2 ロボット開発リポジトリに Claude API の AI 自動レビューを組み込む",
+      "url": "https://qiita.com/evessachaaaa/items/53b5b106ce3ba2f906c8",
+      "publishedAt": "2026-12-26T13:51:39.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? Day 8 AIが書いたコードのレビュー、どうしてる？工夫・苦労話・あるあるを何でもシェアしよう！ by CodeRabbit Advent Calendar 2026 @ evessachaaaa Joining Advent Calendar ROS2 ロボット開発リポジトリに Claude API の AI 自動レビューを組み込む ROS2 コードレビュー ClaudeAPI レビュー 0 Posted at 2026-12-26 AIに書かせたROS2のコードを、1人開発でどうレビューしているか この記事は「AIが書いたコードのレビュー、どうしてる？工夫・苦労話・あるあるを何でもシェアしよう！ by CodeRabbit Advent Calendar 2026」の記事です。 ライトローバー（ROS2 + Raspberry Pi 4）のコードを、生成AIに手伝わせながら1人で書いています。困るのは、書くのもマージするのも自分だということです。AIが書いたコードは見た目が整っているので、ざっと読んで「よさそう」と通してしまいます。そこで、lintとClaudeの自動レビューを組み合わせて、自分の目の前に何段かの関門を置きました。 AIが書いたROS2のコード、あるある 実際に引っかかったものを挙げます。 ROS1のAPIが混ざる ： self.get_logger().info() と書くべきところに、 rospy.loginfo() が出てきます。学習データにROS1のコードが多いせいだと思います。 テストが付いてこない ：コードは書いてくれても、分岐やエッジケースのテストは抜けがちです。 プロジェクトのお作法を知らない ：スタイルは整っているのに、そのリポジトリの決まりごとには従っていない、ということがよくあります。OSSにPRを出したときも、AIで書いた部分ほどここで指摘されました。 YAMLのインデントと未使用のimport ：これはAIに限らず私もやります。 self . publisher_ . publish ( msg ) rospy . loginfo ( f \" Published: { linear_x } , { angular_z } \" ) # ROS1 の API どれも「構文としては正しい」ので、読む側が気づかないと、そのままマージされます。 工夫1：機械で落とせるものは、AIに見せる前に落とす レビューは4段構えにしました。 段 どこで 見るもの 1. pre-commit 手元 インデント、フォーマット、未使用のimport 2. lint CI 1と同じ検査を全ファイルに 3. AIレビュー CI エラー処理の漏れ、設計のおかしさ、ROS1のAPIの混入 4. 人間 最後 仕様の正しさ、設計判断、実機での動き 順番が大事です。インデントの指摘をAIレビューにさせると、費用がかかるうえ、大事なコメントがその中に埋もれます。そこで、ya"
+    },
+    {
+      "id": "s-46f7570679",
+      "source": "Qiita（IoT）",
+      "sourceType": "community",
+      "title": "Home AssistantのMatterセンサーを、Alloy + Prometheus + Grafanaで1年分見る",
+      "url": "https://qiita.com/miyabi_ver39/items/4f41a863216e1091ef99",
+      "publishedAt": "2026-12-26T13:38:28.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ miyabi_ver39 Joining Advent Calendar Home AssistantのMatterセンサーを、Alloy + Prometheus + Grafanaで1年分見る HomeAssistant grafana prometheus matter IoT 0 Posted at 2026-12-26 Home AssistantにつないだMatterのセンサーを、Grafanaで長期間見たい。室温、湿度、CO2、PM2.5、消費電力が対象です。 すでにPrometheusとGrafanaがある環境に、Grafana Alloyを経由してつなぎました。この記事では、その設定と、保存期間を1年に延ばすときの見積もりをまとめます。 結論 Home Assistantの prometheus 統合を有効にし、Alloyで60秒ごとに集めるだけで、Matterのセンサーをグラフにできます。 センサー以外は、最初から出さないようにします。 何もしないと、鍵や在室などの状態まで監視側に残ります。 PM2.5は、単位の記号が u0xb5g_per_mu0xb3 という読みにくい名前に変わります。 保存期間は、先に1日あたりの増加量を測ってから決めます。この環境では1年で30GB台の見込みです。 保存期間を短くすると、はみ出した記録は消えて戻せません。 延ばすのは簡単でも、元に戻すときは注意が必要です。 検証環境 2026年12月26日に、実際に使っているサーバーで設定しました。設定とダッシュボードの作り替えは、AI（Claude Code）と一緒に進めています。 項目 バージョン Home Assistant 2026.12.3 Grafana Alloy 1.23.0 Prometheus 3.17.0 Grafana 13.4.1 センサー IKEAの空気質センサー2台、スマートプラグ すべて同じマシンのDockerで動いています。Matter機器をつなぐまでの手順は、別の記事に書きました。 Docker版Home AssistantにThreadとMatterを足す：XIAO ESP32C6 + OTBR 値の流れ Prometheusから直接Home Assistantを見に行くこともできます。今回は、サーバーの監視にAlloyを使っていたので、同じ入り口にまとめました。 1. Home Assistantで値を公開する configuration.yaml prometheus : namespace : hass filter : include_domains : - sensor filter を書かないと、照明や人感センサーなど、ほかの種類の状態も公開されます。グラフに使うのはセンサーだけなので、 sensor に絞りました。監視側に残す情報は少ないほうが安全です。 設定したら、Home Assistantを再起動します。 次に、画面左下のユ"
+    },
+    {
+      "id": "s-afa030aee4",
+      "source": "Qiita（IoT）",
+      "sourceType": "community",
+      "title": "CO2濃度でキノコ型ライトの色が変わる「換気サイン」をHome Assistantで作る",
+      "url": "https://qiita.com/miyabi_ver39/items/cfa598858274d7c7ffb0",
+      "publishedAt": "2026-12-26T13:33:58.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ miyabi_ver39 Joining Advent Calendar CO2濃度でキノコ型ライトの色が変わる「換気サイン」をHome Assistantで作る HomeAssistant matter IoT ikea スマートホーム 0 Posted at 2026-12-26 部屋の換気をしたほうがよいか、数字を見なくても分かるようにしたい。そこで、CO2濃度に合わせて、キノコ型のテーブルライトの色が変わるようにしました。 左は1,212ppmで橙、右は2,371ppmで赤です。この記事では、Home Assistantのオートメーションでこれを作る方法と、同じライトをボタン、人感センサー、窓センサーと組み合わせた設定を紹介します。 結論 CO2センサーの値から hs_color を計算するオートメーションを1つ作れば、色がなめらかに変わります。 色を変えるのは、ライトが点いているときだけにします。消したライトが勝手に点くのを防げます。 白に戻すのは「800ppmを下回った瞬間」だけにします。ボタンで選んだ色を、毎回上書きしないためです。 長押しで明るさを変えるときは、 mode: restart を使うと、指を離したところで止まります。 検証環境 2026年12月26日に、自宅で動かして確かめました。オートメーションは、AI（Claude Code）と相談しながら作っています。 役割 機器 Home Assistant 2026.12.3 CO2センサー IKEA ALPSTUGA 電球 IKEA KAJPLATS（E17、色と色温度を変えられるもの） ボタン IKEA BILRESA（2ボタン） 人感センサー IKEA MYGGSPRAY 窓センサー IKEA MYGGBETT すべてMatter over Threadで、クラウドを通さずにつながっています。エアコンと天井の照明は、赤外線のスマートリモコン経由です。 Docker版Home AssistantにThreadとMatterを足す：XIAO ESP32C6 + OTBR 色の決め方 CO2濃度 色 800ppm未満 白（色温度6500K） 800〜1,000ppm 白から黄色へ。色相は50のまま、彩度を0から60に上げる 1,000〜1,500ppm 黄色から赤へ。色相を50から0に下げ、彩度を60から100に上げる 1,500ppm以上 赤 1,000ppmを境にしたのは、 建築物環境衛生管理基準 でCO2の基準が1,000ppm以下とされているためです。大きな建物向けの基準ですが、家庭でも目安になると考えました。 段階で切り替えずに計算で求めているので、少しずつ色づきます。黄色くなり始めたら、そろそろ換気の時間です。 CO2で色を変えるオートメーション エンティティIDは、読みやすい名前に置き換えています。 automations.yaml - id : co2_mushroom alias :"
+    },
+    {
+      "id": "s-82a9b70efc",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "【サーバー入門】Part 6｜Research LibraryをGUI化する ― 日本語翻訳・ナレッジグラフ・研究分析",
+      "url": "https://qiita.com/xiongdashiwo/items/1312caff19cb5c6767c9",
+      "publishedAt": "2026-12-26T12:47:03.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ xiongdashiwo ( Yamash ) 【サーバー入門】Part 6｜Research LibraryをGUI化する ― 日本語翻訳・ナレッジグラフ・研究分析 RaspberryPi サーバー構築 0 Last updated at 2026-12-26 Posted at 2026-12-26 Part 6｜Research LibraryをGUI化する ― 日本語翻訳・ナレッジグラフ・研究分析 目的 前回、SQLiteとQdrantで論文ナレッジベースを作った。ただし、毎回ターミナルで検索コマンドを入力するのは使いにくい。また、英語のタイトルや要旨だけでは内容を把握しづらい。 そこで、自分専用の研究ライブラリをWebアプリにし、Macから簡単に見られるようにした。 1. Research Libraryの構成 Macのブラウザ ↓ SSHトンネル Raspberry Piの127.0.0.1:8765 ↓ Research Library（viewerコンテナ） ├─ SQLiteから書誌・本文・翻訳を取得 ├─ Qdrantへ意味検索を要求 ├─ 文献の統計を集計 └─ 研究概念の共出現グラフを生成 既存のQdrantやindexerを残したまま、PythonのHTTPサーバーを使ったviewerコンテナを追加した。閲覧側が原文や既存データを変更しないよう、DBを原則読み取り専用で開く。 ここでNGINXは必須ではない。PythonのHTTPサーバーが直接画面やAPIを提供している。 画面は次の3つの機能を持つ。 文献ライブラリ：キーワード検索・意味検索・文献詳細。 ナレッジグラフ：概念と概念の共出現、その根拠文献。 研究分析：刊行年別件数、概念別件数、翻訳進捗など。 2. Macのブラウザからアクセスする # Macで実行 ssh -o ExitOnForwardFailure = yes -N \\ -L 127.0.0.1:18765:127.0.0.1:8765 raspi http://127.0.0.1:18765/ いつも同じURLで見られるが、Mac側のSSHトンネルが必要である。単にURLをブックマークしてもトンネルが閉じていれば接続できない。 ラズパイのHTTP APIを直接確認するなら、SSHで入り次を実行する。 curl http://127.0.0.1:8765/health curl http://127.0.0.1:8765/api/stats 3. Macからワンクリックで開く 監視ダッシュボードや研究ライブラリのたびにSSHコマンドを入力するのが面倒になったので、Macの小型アプリ「RasPi Research Hub」を用意した。 ボタン Mac側の接続先 ラズパイ側 Monitoring 127.0.0.1:13000 127.0.0.1:3000（Grafana） Research Library 127.0.0.1:18"
+    },
+    {
+      "id": "s-bc76f70772",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "【サーバー入門】Part 5｜論文ナレッジベースを作る ― SQLite・Qdrant・Embedding・過去論文の蓄積",
+      "url": "https://qiita.com/xiongdashiwo/items/42747a5cd41a90bc8fab",
+      "publishedAt": "2026-12-26T12:44:47.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ xiongdashiwo ( Yamash ) 【サーバー入門】Part 5｜論文ナレッジベースを作る ― SQLite・Qdrant・Embedding・過去論文の蓄積 RaspberryPi サーバー構築 0 Last updated at 2026-12-26 Posted at 2026-12-26 はじめに 前回はラズパイで新しい論文を収集し、毎週メールで知らせるシステムを構築した。今回は情報を一度送って終わりにせず、後から検索・分析できるように蓄積する。 今回は2015年以降の暗黙知、AIエージェント、オーケストレーションに関する論文も過去にさかのぼって収集することにした。 1. ナレッジベースとは何か ナレッジベースは、知識や文書、情報を検索・再利用するために管理したもの。単にPDFをフォルダに保存するだけでなく、情報の出典、ID、本文、検索用インデックスなどを関連付けて扱う。 私の構成では、SQLiteを論文情報の管理に使い、Qdrantを文章の意味検索に使う。 arXiv / Crossref / OpenAlex ローカルのPDF・テキスト ↓ ↓ 論文候補DB テキスト抽出 ↓ ↓ └── 論文情報・文書を整理 ──────┘ ↓ SQLite（原文・メタデータ） ↓ チャンク分割 ↓ Embedding ↓ Qdrant（ベクトル） ↓ 意味検索・根拠文献の取得 2. SQLiteとQdrantはどう違うのか 観点 SQLite Qdrant 種別 リレーショナル型データベース ベクトルデータベース 主なデータ ID、タイトル、刊行日、原文など 数値ベクトル、ID、補助情報 検索 SQLで条件を指定する ベクトル間の近さで検索する 役割 文書の管理・正確な情報取得 意味的に関連する文章の探索 SQLiteのデータベースはファイルとして扱える。専用のSQLサーバープロセスは不要で、Python標準の sqlite3 から利用できる。 例えば、論文のタイトルから検索する場合は次のようなSQLで検索できる。 SELECT title , pubdate , source , url FROM documents WHERE title LIKE '%orchestration%' ORDER BY pubdate DESC ; しかし、同じ意味の異なる表現や、日本語の質問に関連する英語論文を取得したい場合、文字列の一致だけでは限界がある。そこでEmbeddingを使い、Qdrantで意味検索できるようにした。 3. チャンク分割とEmbedding チャンクとは、文書を検索しやすい単位に分割した文章のこと。長い論文全文を1つのベクトルにすると、実験条件、結果、限界などの個別情報が埋もれる可能性がある。 今回は文章を一定の長さに区切り、区切り付近の文脈を残すために一部を重複させる設計とした。実装の基本処理は次の通り（理解用の簡略例。実物は空白位置や日本語判定"
+    },
+    {
+      "id": "s-2f349eb70d",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "【サーバー入門】Part 4｜ラズパイから新着論文を自動でメール配信する ― Python・API・SMTP・systemd",
+      "url": "https://qiita.com/xiongdashiwo/items/fe78487a191541975628",
+      "publishedAt": "2026-12-26T12:39:54.000Z",
+      "summary": "0 Go to list of users who liked 0 Share on X(Twitter) Share on Facebook Add to Hatena Bookmark Delete article Deleted articles cannot be recovered. Draft of this article would be also deleted. Are you sure you want to delete this article? @ xiongdashiwo ( Yamash ) 【サーバー入門】Part 4｜ラズパイから新着論文を自動でメール配信する ― Python・API・SMTP・systemd RaspberryPi サーバー構築 0 Last updated at 2026-12-26 Posted at 2026-12-26 目的 サーバーと監視環境ができたので、今度はサーバーに自分の代わりに仕事をしてもらいたい。ということで最初に作ったのは、興味のある研究分野の新着論文を定期的に検索し、メールで知らせるシステム。 1. どの情報を収集するのか 最初に設定した主なテーマは以下の4つ。 化学系JTCで働く私の個人的関心領域 マテリアルズ・インフォマティクス、機械学習 化学・材料開発とLLM AIエージェントと自律実験 暗黙知の抽出・形式知化 外部データ源はarXivとCrossref。arXivはプレプリント、CrossrefはDOIにひも付く主に出版物の書誌情報などを取得するために利用した。APIは、他のシステムから一定の形式で情報・機能を利用できる接点である。 この段階でのメールは、AIが全文を読んだ要約ではなく、検索条件に合致した論文候補の一覧である。 2. 構成 systemd timer（毎週金曜日 08:00 日本時間） ↓ Docker ComposeでPython workerを実行 ↓ arXiv / Crossref APIを検索 ↓ SQLiteへ論文候補を保存 ↓ 未通知の候補を整形 ↓ SMTP（TLS） Gmail ↓ 自分の受信メール インストール先は /opt/paper-digest 。 /opt/paper-digest/ compose.yaml worker.py configure_mail.py data/papers.sqlite3 config/mail.json mail.json にはメール送信の認証情報が入っているため公開しない。実ファイルに記録する際はアクセス権を制限する。 3. Pythonから外部APIを呼び出す 例えばCrossrefはHTTPで検索リクエストを送るとJSON形式のレスポンスを返す。以下は実装の考え方を示した短いコード例。 import json import urllib.parse import urllib.request params = { \" query.bibliographic \" : \" tacit knowledge extraction artificial intelligence \" , \" rows \" : 4 , } url = \" https://api.crossref.org/works? \" + urllib . parse . urlencode ( params ) request = urllib . request . Request ( url , headers ="
+    },
+    {
+      "id": "s-fef83ecfb4",
+      "source": "Qiita（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "【サーバー入門】Part 3｜Grafana・Prometheus・Node Exporterでラズパイを監視する",
+      "url": "https://qiita.com/xiongdashiwo/items/b75416fc129fc8534183",
+      "publishedAt": "2026-12-26T12:35:57.000Z",
+      "summary": "なぜ監視が必要なのか サーバーは一度起動させると長時間稼働させるため、CPU、メモリ、ストレージ、温度、通信状態などを継続して把握したい。後でAIや論文データベースを動かしたときにも、負荷が高くなっていないかを確認できる。 そこで、Node Exporter、Promet..."
+    },
+    {
+      "id": "s-6e579cb96c",
+      "source": "Qiita（ROS2）",
+      "sourceType": "community",
+      "title": "公開 IFC の 86 部材を Gazebo に置き、1 本ずつ色や表示を切り替える（ローカル LLM × ROS2-TMS 2/7）",
+      "url": "https://qiita.com/bebebefu/items/7364399a7850b39719ce",
+      "publishedAt": "2026-12-26T11:51:53.000Z",
+      "summary": "1. はじめに 以前の記事123（論文4 の再現を目指したもの）では、建物の 3D 設計データである IFC ファイル（BIM の標準形式）を、ロボットシミュレータ Gazebo 用の形式（SDF ファイル）に変換してロボットを動かしました。ただ、そのとき変換したのは変..."
+    },
+    {
+      "id": "s-c855ea58ef",
+      "source": "Zenn（OpenCV）",
+      "sourceType": "community",
+      "title": "【実践編】AIと作った24時間稼働Pythonドラレコ、外付けHDD耐久テスト完走までの全記録",
+      "url": "https://zenn.dev/kom14150/articles/aa8e49d02a26b9",
+      "publishedAt": "2026-12-26T11:33:05.000Z",
+      "summary": "本記事は、AI協働開発のメソッドをまとめた2部作の実践編（第3弾）です。開発の進め方や仕様作成の型については、以下の前編・後編をあわせてご覧ください。 前編： 後編： また、今回開発したプログラム（Drive Recorder）は GitHub で公開しています。 GitHub： 私はプログラミングの専門家ではなく、趣味や必要に迫られてAIと一緒にツールを作っている素人です。今回、前編・後編で紹介した「仕様ファーストのAI協働開発メソッド」を使って、Windows 11 + Python + OpenCV + FFmpeg で動く 24時間連続稼働ドライブレコーダー（Drive Reco..."
+    },
+    {
+      "id": "s-84bb1d5bb0",
+      "source": "Zenn（M5Stack）",
+      "sourceType": "community",
+      "title": "ｽﾀｯｸﾁｬﾝを3Dプリントするときのコツ：フィラメント選びから冬の定着対策、サポート外しまで",
+      "url": "https://zenn.dev/mongonta/articles/mongonta-stackchan-3dprint-tips",
+      "publishedAt": "2026-12-26T09:18:26.000Z",
+      "summary": "こんにちは、タカヲです('ω') 私はｽﾀｯｸﾁｬﾝのケースを自分で設計して、3Dプリンタでたくさん印刷してきました。最初はAnycubic i3Megaから始めて、Voxelab Aquila S2、Creality Ender3 S1やK1、Bambu Lab A1 mini、そしてBambu Lab P3Cと、いろいろなプリンタを使ってきました。 その間、シェルが割れたり、冬になってプレートから剥がれたり、サポートが取れなくて苦労したりと、失敗もたくさんあります。この記事では、2022年から2026年までにXで投稿してきた試行錯誤を、これからｽﾀｯｸﾁｬﾝを印刷する方に向けてまとめ..."
+    },
+    {
+      "id": "s-17c37ef668",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "DJI Osmo Action をアプリなしでライブカメラ化 — Raspberry PiからBLEで配信開始／停止",
+      "url": "https://zenn.dev/aidriven/articles/78c7ea74c330b6",
+      "publishedAt": "2026-12-26T08:39:46.000Z",
+      "summary": "DJI Osmo Action 3を、自宅LAN内のライブカメラとして使えるようにしてみました。 最終的にできたのはこういう構成です。 ブラウザで開くカメラページに「Action 3 開始」ボタンがある 押すとRaspberry PiがBluetooth（BLE）でカメラに指示を出し、カメラが自宅Wi-Fiに接続してRTMP配信を始める 映像はPi上のMediaMTXが受けてHLSに変換し、同じページで見られる 「停止」ボタンもBLEで効く スマホのDJI Mimoアプリは不要（初回確認に使っただけ） 開始ボタンから映像が出るまで約25秒、停止まで約15秒。解像度は1280×720/30..."
+    },
+    {
+      "id": "s-7c968f99f3",
+      "source": "Zenn（Raspberry Pi）",
+      "sourceType": "community",
+      "title": "ラズパイを中継役にして、Mac から Windows の Ollama を使う（nginx + Docker）",
+      "url": "https://zenn.dev/ryuchama/articles/forge-ollama-relay",
+      "publishedAt": "2026-12-26T07:27:46.000Z",
+      "summary": "前々回の記事では、Windows PC の Ollama を、ラズパイからだけ使えるようにしました。ファイアウォールで、ラズパイの IP からの接続だけを通しています。前回の記事では、Windows にサインインしなくても、PC の起動だけで Ollama が動くようにしました。 ただ、このままだと Mac からは使えません。SSH のポートフォワードを使えば Mac からも届きますが、使うたびに ssh -L ... を打つのは面倒です。 そこで、この記事では ラズパイに nginx を置いて、Ollama への中継役にします。 Mac からは、接続先（URL）をラズパイにするだけで ..."
+    }
+  ]
+}
