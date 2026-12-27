@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-28",
+  "collectedAt": "2026-12-27T22:44:57.163Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-16a70c9f32",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "publishedAt": "2026-12-27T16:40:59.000Z",
+      "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]"
+    },
+    {
+      "id": "s-7146cfc04f",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "majicaのポイント不正付与についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/28/005831",
+      "publishedAt": "2026-12-27T15:58:31.000Z",
+      "summary": "2026年12月26日、警視庁は不正に付与された電子マネー「majica」のポイントで商品を購入したとして、男女を詐欺などの疑いで逮捕したと発表しました。ここでは関連する情報をまとめます。 抽選企画システムに不正指令 majicaはドン・キホーテなどの加盟店で使える電子マネーで、買い物などでたまるポイントは1ポイントが1円分となる(出典: 6, 7)。悪用されたのはアプリ上の抽選でポイントが付与されるキャンペーン「毎日マジカチャレンジ」の仕組み(出典: 3, 7)。本来は利用者が1日1回の抽選で最大1000ポイントを得られる企画だった(出典: 5)。 警視庁の説明や捜査関係者の話によると、10月17日から18日に何者かがこの企画のシステムに不正アクセスし、ポイントを付与させる不正な指令を送ったとみられる(出典: 4, 7)。17日午後2時から18日午前1時にかけて二十数アカウントに計約45"
+    },
+    {
+      "id": "s-6f46d6998f",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "publishedAt": "2026-12-27T15:37:46.000Z",
+      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]"
+    },
+    {
+      "id": "s-4e6c566bfd",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
+      "url": "https://isc.sans.edu/diary/rss/33656",
+      "publishedAt": "2026-12-27T09:37:43.000Z",
+      "summary": "Wireshark 5.0.1 Released Published : 2026-12-27. Last Updated : 2026-12-27 09:37:43 UTC by Didier Stevens (Version: 1) 0 comment(s) Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs. Didier Stevens Senior handler blog.DidierStevens.com Keywords: 0 comment(s)"
+    },
+    {
+      "id": "s-b9df83cf33",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "WordPress用プラグインYoast SEO Freeに権限チェック欠如の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/24/57149.html",
+      "publishedAt": "2026-12-23T23:00:15.000Z",
+      "summary": "45 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月22日、WordPress用プラグインYoast SEO Freeにおける権限チェック欠如の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。野口由伎氏が報告を行っている。影響を受けるシステムは以下の通り。 Yoast SEO Free 28.9より前のバージョン Yoast BVが提供するWordPress用プラグインYoast SEO Freeには、権限チェック欠如の脆弱性（CVE-2026-120413）が存在し、プライベートポストや、ページ、カスタムポストタイプアイテムのURLを知っているまたは推測できる、遠隔の認証されていないユーザによって、タイトルや著者、公表日、コンテンツの抜粋を読み取られる可能性がある。 JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 WordPress バージョン 6 系および 7 系における遠隔からの任意のコード実行が可能となる複数の脆弱性（Scan Tech Report） 2026.11.4 Wed 8:20 WordPress 6.9 以降で 2 件の脆弱性の組み合わせで遠隔コード実行の可能性 2026.7.24 Fri 8:00 WordPress の深刻度「緊急」脆弱性「wp2shell 」の概要と対応指針 ～ GMO Flatt Security 解説 2026.7.23 Thu 8:00 WordPress 用プラグイン Zoho Mail for WordPress に CSRF の脆弱性 2026.6.8 Mon 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-826255dc87",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Movable Typeに複数の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/24/57148.html",
+      "publishedAt": "2026-12-23T23:00:13.000Z",
+      "summary": "27 views 独立行政法人情報処理推進機構（IPA）および一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月22日、Movable Typeにおける複数の脆弱性について「Japan Vulnerability Notes（JVN）」で発表した。kta1kri氏、ツェン・チンイェン氏が報告を行っている。影響を受けるシステムは以下の通り。 ・Movable Type 9.3.2およびそれ以前（9.3.x系、Advancedを含む） 9.0.12およびそれ以前（9.0.x系、Advancedを含む） 8.8.8およびそれ以前（8.8.x系、Advancedを含む） ・Movable Type Premium 9.3.2およびそれ以前（9.3.x系、Advanced Editionを含む） 9.0.12およびそれ以前（9.0.x系、Advanced Editionを含む） 2.20およびそれ以前（MT8系、Advanced Editionを含む） ※Movable Type クラウド版と、すでにサポートが終了しているMovable Type 5.1以降のすべてのバージョンも本脆弱性の影響を受ける。 シックス・アパート株式会社が提供するMovable Typeには、下記の影響を受ける可能性がある複数の脆弱性が存在する。シックス・アパートでは既に、CVE-2026-144980を悪用した攻撃を確認している。 ・コードインジェクション（CVE-2026-139968） →認証無しで任意のPerlコードが実行される ・セキュリティ関連の処理に対するレスポンスの違いに起因する情報漏えい（CVE-2026-144980） →機微な情報が取得される ・出力に対する不適切なエンコード処理もしくはエスケープ処理（CVE-2026-150519） →パスワード再設定メールの内容が改ざんされる ・SQLインジェクション（CVE-2026-154040） →認証無しで任意のSQLが実行される JVNでは、開発者が提供する情報をもとに最新版へアップデートするよう呼びかけている。本脆弱性を修正した下記のバージョンがリリースされている。 ・Movable Type 9.3.3（9.3.x系、Advancedを含む） 9.0.13（9.0.x系、Advancedを含む） 8.8.9（8.8.x系、Advancedを含む） ・Movable Type Premium 9.3.3（9.3.x系、Advanced Editionを含む） 9.0.13（9.0.x系、Advanced Editionを含む） 2.21（MT8系、Advanced Editionを含む） ※クラウド版は2026年12月22日のメンテナンスで修正済み。 【2026年12月25日追記】 シックス・アパートは12月24日、CVE-2026-144980に加え、認証無しで任意のPerlコードが実行されるCVE-2026-139968についても、悪用した攻撃を観測したと発表した。JPCERT/CCも同日、注意喚起を更新し、速やかに対策を適用するよう推奨している。すぐにアップデートできない場合の緩和策として、Data APIの無効化と、mt.cgiおよびmt-data-api.cgiへのアクセス制限が案内されている。 《ScanNetSecurity》 一次情報または関連リンク JVN 関連記事 Movable TypeにOSコマンドインジェクションの脆弱性、悪用した攻撃も確認 2026."
+    },
+    {
+      "id": "s-a5d29d3fb7",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "PHPにコマンドインジェクションにつながるおそれのある脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/24/57147.html",
+      "publishedAt": "2026-12-23T23:00:10.000Z",
+      "summary": "614 views 独立行政法人情報処理推進機構（IPA）は12月18日、PHPの脆弱性対策について発表した。影響を受けるシステムは以下の通り。 PHP 8.2.37より前の8.2系バージョン PHP 8.3.38より前の8.3系バージョン PHP 8.4.29より前の8.4系バージョン PHP 8.5.14より前の8.5系バージョン PHP 8.6.1より前の8.6系バージョン ※PHP 8.1系はサポートが終了している。 The PHP Groupが提供するPHPでは現地時間12月17日に、Apacheモジュール、PHP-FPM、MySQLnd、OPcache、セッション処理、SOAP、シェルエスケープ処理などに関連する複数の脆弱性を公表している。 IPAによると、今回、Criticalとして公表された脆弱性には、特定の文字コード環境でシェルのエスケープを回避し、コマンドインジェクションにつながるおそれのある脆弱性が含まれている他、悪用された場合に情報漏えい、データの改ざん、サービス停止、任意コード実行などにつながるおそれのある脆弱性も含まれている。 IPAでは、開発者が提供する情報をもとに、利用している系統の最新版へアップデートするよう呼びかけている。開発者は、本脆弱性を修正した下記バージョンをリリースしている。なお、PHP 8.2系の公式セキュリティサポートは2026年12月31日に終了予定で、PHP 8.2系を利用している場合は、今回の修正版を適用するとともに、引き続きサポートを受けられる系統への移行を計画するよう案内している。 PHP 8.2.37 PHP 8.3.38 PHP 8.4.29 PHP 8.5.14 PHP 8.6.1 《ScanNetSecurity》 一次情報または関連リンク 情報処理推進機構（IPA） 関連記事 首相も対策を呼びかけたあの脆弱性は何だったのか ～ PHP2Shell・Java4Shell・NGINX2Root【Tenableに20の質問】 2026.12.23 Wed 8:10 Tenable Blog 第5回 PHP2Shell に類似した脆弱性への公共部門の備えを支えるエクスポージャー管理 2026.12.10 Thu 8:15 PHPにセッション処理・リクエスト処理・メモリ管理などに関連する複数の脆弱性 2026.11.26 Thu 8:00 IPA が PHP のセキュリティリリース公開に向けて事前準備を呼びかけ 2026.11.24 Tue 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-c6083a0669",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Node.js同梱のV8が実装するJSON.parse()にメモリ破損の脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/24/57146.html",
+      "publishedAt": "2026-12-23T23:00:07.000Z",
+      "summary": "112 views 一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月18日、Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性について発表した。影響を受けるシステムは以下の通り。 Node.js 27.0.0-alpha.0.4.0より前の27系バージョン Node.js 26.15.1より前の26系バージョン The Node.js Projectでは日本時間12月18日に、Node.jsに同梱されているJavaScriptエンジン「V8」が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）のアドバイザリを公表している。 同脆弱性が悪用された場合、認証されていない遠隔の攻撃者が細工したJSONを含むリクエストを送信し、それをアプリケーションに解析させることでNode.jsプロセスのクラッシュによるサービス運用妨害（DoS）を引き起こしたり、サーバ上で任意のコードを実行したりする可能性がある。 The Node.js Projectでは、特定の条件下で同脆弱性の悪用による任意のコード実行を実証している。JPCERT/CCでは、同脆弱性の影響を受ける可能性のあるNode.jsを利用したサービスが、国内で多数稼働していることを確認している。 The Node.js Projectでは、影響を受けるバージョンの利用者に対し修正済みバージョンの適用を推奨している。JPCERT/CCでは、十分なテストを実施の上、速やかに修正済みバージョンを適用するよう呼びかけている。また、アップデート後にはすべてのNode.jsプロセスを再起動することが推奨されている。 《ScanNetSecurity》 一次情報または関連リンク JPCERT コーディネーションセンター（JPCERT/CC） ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-3d3ed5c430",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "Cisco Secure Firewall ASAおよびSecure FTDにヒープベースのバッファーオーバーフローの脆弱性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/24/57145.html",
+      "publishedAt": "2026-12-23T23:00:03.000Z",
+      "summary": "160 views 一般社団法人JPCERT コーディネーションセンター（JPCERT/CC）は12月17日、Cisco Secure Firewall ASAおよびSecure FTDにおけるヒープベースのバッファーオーバーフローの脆弱性について発表した。影響を受けるシステムは以下の通り。 Cisco Secure Firewall ASA Software 9.16、9.18、9.19、9.20、9.22、9.23、9.24系の一部のバージョン Cisco Secure FTD Software 7.0、7.2、7.3、7.4、7.6、7.7、10.0系の一部のバージョン ※対象となる製品およびバージョンにおいて、IKEv2リモートアクセスVPN（クライアントサービスを使用する構成）またはSSL VPNが有効になっている場合に影響を受ける Ciscoは日本時間12月17日に、Cisco Secure Firewall Adaptive Security Appliance（ASA）SoftwareおよびSecure Firewall Threat Defense（FTD）SoftwareのVPN Webサーバにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）のアドバイザリを公表している。 同脆弱性の悪用により、認証されていない遠隔の攻撃者が細工したHTTPリクエストを対象デバイスに送信することで、サービス運用妨害（DoS）を引き起こしたり、root権限で任意のコードを実行したりする可能性がある。 Ciscoでは11月に、本脆弱性の悪用を確認している。また、JPCERT/CCでは、本脆弱性の影響を受ける可能性のある当該製品が国内で多数稼働していることを確認している。 本脆弱性は、2026年9月16日に公開されたセキュリティ強化リリースで修正されている。Ciscoでは12月16日に公表したSSL VPNに関する他の脆弱性も修正したバージョンへのアップデートを推奨している。 《ScanNetSecurity》 一次情報または関連リンク JPCERT コーディネーションセンター（JPCERT/CC） 関連記事 Cisco Secure Email Gateway に SQLインジェクションの脆弱性 すでに悪用も確認 2026.9.18 Fri 8:00 Cisco Secure Firewall ASA および Cisco Secure FTD に脆弱性、一度侵害された場合は修正版にアップデート後でも永続的な攻撃を可能とする機能が埋め込まれている可能性 2026.4.30 Thu 8:00 悪用する攻撃も確認 ～ Cisco Secure Email Gateway に任意のコマンド実行の脆弱性 2026.1.23 Fri 8:00 Cisco Firepower Management Center Software に複数の脆弱性 2023.11.15 Wed 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    }
+  ]
+}
