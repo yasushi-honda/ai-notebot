@@ -57,7 +57,10 @@ async function main() {
 
   if (write) {
     // 手で実行しても、公開済みのニュースの記事とアーカイブを上書きしない
-    const existing = await readFile(join(POSTS_DIR, `${dateArg}.md`), 'utf8').catch(() => null);
+    const existing = await readFile(join(POSTS_DIR, `${dateArg}.md`), 'utf8').catch((err) => {
+      if (err.code === 'ENOENT') return null;
+      throw err; // 読めないだけの記事を「無い」とみなして上書きしない
+    });
     if (existing !== null && parseFrontmatter(existing).frontmatter.kind !== 'column') {
       console.error(`${dateArg} には記事があるため、コラムで上書きしません`);
       process.exit(1);

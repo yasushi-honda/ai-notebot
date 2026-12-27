@@ -155,6 +155,7 @@ test('台帳: 相談事例ではない話題に「相談」の見出しを付け
   assert.doesNotMatch(body('bec'), /こんな相談/);
   assert.match(body('fake-delivery-sms'), /初期化/);
   assert.match(body('fake-delivery-sms'), /パスワードを変更/);
-  assert.match(body('support-fraud'), /システムの復元/);
+  assert.match(body('support-fraud'), /個人のパソコンが遠隔操作された場合は[^\n]*システムの復元/);
+  assert.match(body('support-fraud'), /会社や組織のパソコンが遠隔操作された場合は、すぐには復元や初期化をせず/);
   assert.match(body('support-fraud'), /電話をかけていなければ/);
 });
