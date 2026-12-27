@@ -95,6 +95,9 @@ const security = defineCollection({
         }),
       )
       .default([]),
+    // column は、ニュース記事を作れない日に scripts/column-security.mjs が台帳と過去記事から組み立てたもの
+    kind: z.enum(['news', 'column']).default('news'),
+    columnTopics: z.array(z.string()).default([]),
   }),
 });
 

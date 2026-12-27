@@ -1003,6 +1003,15 @@ html {
 }
 
 /* --- 3) すぐできる対策: カード内の琥珀の囲み（タブ見出し＋チェックリスト） --- */
+/* コラムの小見出し（相談事例・迷う判断の問い・おさらいのテーマ名） */
+.prose-security .sec-theme > h4 {
+  margin: 1.4em 0 0.6em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
 .prose-security .sec-theme > h3 {
   display: inline-block;
   margin: 1.5rem 0 0;
