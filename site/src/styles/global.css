@@ -280,6 +280,12 @@ li:last-child > .list-link {
   --accent: var(--color-physical);
   --accent-soft: var(--color-physical-soft);
 }
+/* 週刊まとめ末尾の「手口の解説」の小見出し（指定が無いと本文と同じ見た目になる） */
+.prose-post :where(h3) {
+  @apply text-[17px] font-bold mt-8 mb-3 text-ink;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 .prose-post :where(h2),
 .prose-care :where(h2) {
   font-family: var(--font-display);

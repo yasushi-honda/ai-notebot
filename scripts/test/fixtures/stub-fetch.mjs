@@ -127,6 +127,12 @@ function edgeProposalResponse() {
   };
 }
 
+/** 週刊まとめ（STUB_WEEKLY=1）: 4テーマすべてが通る応答。日次版の応答（テーマを1つ必ず落とす）は変えない */
+function weeklyStageAResponse(prompt) {
+  const ids = [...prompt.matchAll(/^(s-[0-9a-f]+) \[/gm)].map((m) => m[1]);
+  return { themes: ['週の甲', '週の乙', '週の丙', '週の丁'].map((title, i) => ({ title, angle: `${title}の観点`, sourceIds: [ids[i % ids.length]] })) };
+}
+
 function stageBResponse(prompt) {
   const title = prompt.match(/見出し「(.+?)」/)?.[1] ?? '';
   const ids = [...prompt.matchAll(/^(s-[0-9a-f]+) \[/gm)].map((m) => m[1]);
@@ -188,7 +194,9 @@ globalThis.fetch = async (url, init = {}) => {
           ? edgeProposalResponse()
           : prompt.includes('## 参照可能な一次情報')
             ? stageBResponse(prompt)
-            : stageAResponse(prompt);
+            : process.env.STUB_WEEKLY === '1'
+              ? weeklyStageAResponse(prompt)
+              : stageAResponse(prompt);
     return jsonResponse({ candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }] });
   }
   const feedIndex = RSS_FEEDS.findIndex((f) => f.urls.includes(u));

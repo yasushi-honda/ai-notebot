@@ -229,6 +229,8 @@ const weekly = defineCollection({
     /** 実在した日次記事の日付（5〜7件）。validate-citations.mjs --type=weekly が
      *  weeklyWindow() の再計算結果との整合性を検査する対象 */
     sourceDates: z.array(z.string()).default([]),
+    /** 末尾の「手口の解説」の話題。次の号の話題選びに使う（節の無い号は空） */
+    columnTopics: z.array(z.string()).default([]),
     /** OGP/Twitter Card用に使い回す日次記事の hero.jpg の日付（新規画像生成はしない） */
     ogImageDate: isoDate.optional(),
   }),

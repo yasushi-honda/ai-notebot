@@ -17,19 +17,21 @@
  * 使い方: GEMINI_ACCESS_TOKEN=... node scripts/curate-weekly.mjs [YYYY-MM-DD(公開日)]
  */
 
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, readdir, rename, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { generateText } from './lib/vertex.mjs';
 import { todayJst, weeklyWindow, isSunday } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
+import { buildWeeklyTrick } from './lib/security-column.mjs';
 import { normalizeLiteralNewlines, normalizeBoldEmphasis, evaluateStageBCitations, decideStageBRetry } from './curate.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW_DIR = join(ROOT, 'data', 'raw');
 const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
 const WEEKLY_DIR = join(ROOT, 'site', 'src', 'content', 'weekly');
+const WEEKLY_RAW_DIR = join(ROOT, 'data', 'raw-weekly');
 const IMAGES_DIR = join(ROOT, 'site', 'public', 'images');
 
 const MIN_THEMES = 4;
@@ -345,6 +347,68 @@ async function fileExists(path) {
   }
 }
 
+/** 過去の号が載せた手口の話題。1件読めなくても、その号を飛ばして続ける。 */
+async function loadPastIssues() {
+  const out = [];
+  for (const f of await readdir(WEEKLY_DIR).catch(() => [])) {
+    const date = f.match(/^(\d{4}-\d{2}-\d{2})\.md$/)?.[1];
+    if (!date) continue;
+    try {
+      const { columnTopics } = parseFrontmatter(await readFile(join(WEEKLY_DIR, f), 'utf8')).frontmatter;
+      if (Array.isArray(columnTopics)) out.push({ date, columnTopics });
+    } catch (err) {
+      console.warn(`  ⚠ ${f} を読めないので、手口の話題の履歴に使いません: ${err.message}`);
+    }
+  }
+  return out;
+}
+
+/**
+ * ニュースの出典と手口の節の出典を合わせる。同じページを両方が引くと id が同じになるので、
+ * id は1回だけ数え、脚注の定義はニュース側にあるものを節側で重ねて出さない。
+ */
+export function combineTrickSources(usedIds, trick) {
+  const extra = (trick?.sourceIds ?? []).filter((id) => !usedIds.has(id));
+  const footnotes = (trick?.footnotes ?? '')
+    .split('\n')
+    .filter((line) => extra.some((id) => line.startsWith(`[^${id}]:`)))
+    .join('\n');
+  return { sourceIds: [...usedIds, ...extra], footnotes };
+}
+
+/**
+ * 末尾の「手口の解説」を用意し、掲載する参照を data/raw-weekly/<weekStart>.json に保存する。
+ * どこで失敗しても週刊まとめは止めない（null を返して節ごと省く）。
+ */
+async function prepareTrick({ publishDate, weekStart }) {
+  try {
+    const trick = buildWeeklyTrick({ publishDate, weekStart, pastIssues: await loadPastIssues() });
+    if (!trick) return null;
+    await mkdir(WEEKLY_RAW_DIR, { recursive: true });
+    const path = join(WEEKLY_RAW_DIR, `${weekStart}.json`);
+    // 作り直しで本文の書き出しに失敗しても公開済みの号が再検証できるように、前に保存した参照は残す
+    const previous = await readFile(path, 'utf8')
+      .then((t) => JSON.parse(t).references ?? [])
+      .catch((err) => {
+        if (err.code === 'ENOENT') return [];
+        throw err;
+      });
+    const references = [...new Map([...previous, ...trick.references].map((r) => [r.id, r])).values()];
+    // 書き込みの途中で失敗しても前の内容が壊れないように、別名に書いてから置き換える
+    const tmp = `${path}.tmp`;
+    try {
+      await writeFile(tmp, JSON.stringify({ date: weekStart, references }, null, 2) + '\n', 'utf8');
+      await rename(tmp, path);
+    } finally {
+      await rm(tmp, { force: true });
+    }
+    return trick;
+  } catch (err) {
+    console.warn(`::warning::[curate-weekly] 手口の解説を省きます: ${err.message}`);
+    return null;
+  }
+}
+
 async function main() {
   const publishDate = process.argv[2] ?? todayJst();
   const { weekStart, weekEnd, dates } = weeklyWindow(publishDate);
@@ -414,8 +478,10 @@ async function main() {
   }
 
   const overviewTable = buildWeeklyOverviewTable(dailyThemes);
-  const bodyParts = [overviewTable, ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`)];
-  const footnotes = buildFootnoteDefs(usedIds, itemsById);
+  const trick = await prepareTrick({ publishDate, weekStart });
+  const bodyParts = [overviewTable, ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`), ...(trick ? [trick.section] : [])];
+  const combined = combineTrickSources(usedIds, trick);
+  const footnotes = [buildFootnoteDefs(usedIds, itemsById), combined.footnotes].filter(Boolean).join('\n');
   const totalChars = bodyParts.join('').replace(/[#|\-\s]/g, '').length;
 
   const ogImageDate = await pickOgImageDate(presentDates, (date) =>
@@ -434,7 +500,8 @@ async function main() {
     ...themes.map((t) => `  - ${JSON.stringify(t.title)}`),
     `themes:`,
     ...themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceIds.length}`),
-    `sourceIds: [${[...usedIds].map((id) => JSON.stringify(id)).join(', ')}]`,
+    `sourceIds: [${combined.sourceIds.map((id) => JSON.stringify(id)).join(', ')}]`,
+    trick ? `columnTopics: ${JSON.stringify([trick.topicKey])}` : null,
     `sourceDates: [${presentDates.map((d) => JSON.stringify(d)).join(', ')}]`,
     ogImageDate ? `ogImageDate: ${JSON.stringify(ogImageDate)}` : null,
     '---',

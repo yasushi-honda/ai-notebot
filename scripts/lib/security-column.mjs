@@ -7,6 +7,7 @@ import { COLUMN_CONFIRMED_AT, COLUMN_REFERENCES, COLUMN_SEASONS, COLUMN_TOPICS }
 import { findUnsafeMarkup, sanitizeThemeTitle, termLine } from './security-article.mjs';
 import { buildFootnoteDefs, findUncitedListItems } from './digest-curation.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
+import { checkCitations } from './citation-gate.mjs';
 import { makeId } from './source-id.mjs';
 
 export const RECAP_DAYS = 7;
@@ -106,10 +107,69 @@ export function findColumnProblems(markdown) {
   return problems;
 }
 
+/** 週刊まとめに手口の解説を載せ始める公開日。これより前の週を作り直しても載せない（公開済みの号を変えない） */
+export const WEEKLY_TRICK_FROM = '2027-01-03';
+
 const refItem = (key) => {
   const r = COLUMN_REFERENCES[key];
   return { id: makeId(r.url), sourceType: 'reference', ...r, confirmedAt: COLUMN_CONFIRMED_AT };
 };
+
+/** 台帳の文を脚注つきで組み立てる関数の組。引用した参照は items に集める。 */
+function ledgerWriter(items) {
+  const cite = (e) => {
+    const item = refItem(e.ref);
+    items.set(item.id, item);
+    return `[^${item.id}]`;
+  };
+  return {
+    paragraph: (list) => list.map((e) => `${e.text}${cite(e)}。`).join(''),
+    actionList: (list) => ['### すぐできる対策', '', ...list.map((e) => `- ${e.text}${cite(e)}。`)].join('\n'),
+    termList: (terms) =>
+      terms
+        .map((t) => {
+          const item = refItem(t.ref);
+          items.set(item.id, item);
+          return termLine({ ...t, sourceIds: [item.id] });
+        })
+        .join('\n'),
+  };
+}
+
+/** 手口の話題の本文（相談事例 → 迷う判断 → 対策）。h2 と用語は呼び出し側が置く。sub は小見出しの記号。 */
+function trickParts(writer, topic, sub) {
+  return [
+    `${sub} ${topic.casesHeading ?? 'こんな相談が寄せられています'}`,
+    writer.paragraph(topic.cases),
+    `${sub} ${topic.question}`,
+    writer.paragraph(topic.answers),
+    writer.actionList(topic.actions),
+  ];
+}
+
+/**
+ * 週刊まとめの末尾の「手口の解説」。開始日より前は null。組み立てた節が出典の検査を通らなければ例外（呼び出し側が節ごと省く）。
+ * @param {object} opts
+ * @param {Array<{date: string, columnTopics?: string[]}>} opts.pastIssues 過去の号（date は週の開始日）
+ * @param {object} [opts.topic] テスト用の差し替え
+ */
+export function buildWeeklyTrick({ publishDate, weekStart, pastIssues, topic: override }) {
+  if (publishDate < WEEKLY_TRICK_FROM) return null;
+  const topic = override ?? pickTopic(pastIssues.filter((i) => i.date < weekStart));
+  const items = new Map();
+  const writer = ledgerWriter(items);
+  const parts = [`## 手口を知る：${topic.name}（セキュリティの基礎知識）`, ...trickParts(writer, topic, '###')];
+  if (topic.terms.length > 0) parts.push('### 用語', writer.termList(topic.terms));
+  const section = parts.join('\n\n');
+  const sourceIds = [...items.keys()];
+  const footnotes = buildFootnoteDefs(sourceIds, items);
+
+  const whole = `${section}\n\n${footnotes}\n`;
+  const gate = checkCitations({ markdown: whole, validIds: new Set(sourceIds), bodyOnly: true });
+  const problems = [...findColumnProblems(whole), ...gate.uncited.map((t) => `脚注のない文: ${t.slice(0, 80)}`), ...gate.unresolved, ...gate.malformed];
+  if (problems.length > 0) throw new Error(`手口の節が出典の検査を通りません: ${problems.join(' / ')}`);
+  return { topicKey: topic.key, section, footnotes, sourceIds, references: [...items.values()] };
+}
 
 /**
  * @param {object} opts
@@ -120,13 +180,8 @@ export function buildColumn({ dateStr, pastArticles }) {
   const past = pastArticles.filter((a) => a.date < dateStr);
   const columns = past.filter((a) => a.columnTopics?.length > 0);
   const items = new Map();
-  const cite = (e) => {
-    const item = refItem(e.ref);
-    items.set(item.id, item);
-    return `[^${item.id}]`;
-  };
-  const paragraph = (list) => list.map((e) => `${e.text}${cite(e)}。`).join('');
-  const actionList = (list) => ['### すぐできる対策', '', ...list.map((e) => `- ${e.text}${cite(e)}。`)].join('\n');
+  const writer = ledgerWriter(items);
+  const { paragraph, actionList } = writer;
 
   const parts = [];
   const used = [];
@@ -139,14 +194,7 @@ export function buildColumn({ dateStr, pastArticles }) {
 
   const topic = pickTopic(columns);
   used.push(topic.key);
-  parts.push(
-    `## 手口を知る：${topic.name}`,
-    `#### ${topic.casesHeading ?? 'こんな相談が寄せられています'}`,
-    paragraph(topic.cases),
-    `#### ${topic.question}`,
-    paragraph(topic.answers),
-    actionList(topic.actions),
-  );
+  parts.push(`## 手口を知る：${topic.name}`, ...trickParts(writer, topic, '####'));
 
   const recap = collectRecap(past, dateStr);
   if (recap.length > 0) {
@@ -157,14 +205,7 @@ export function buildColumn({ dateStr, pastArticles }) {
     }
   }
 
-  if (topic.terms.length > 0) {
-    const lines = topic.terms.map((t) => {
-      const item = refItem(t.ref);
-      items.set(item.id, item);
-      return termLine({ ...t, sourceIds: [item.id] });
-    });
-    parts.push('## 今日の用語', lines.join('\n'));
-  }
+  if (topic.terms.length > 0) parts.push('## 今日の用語', writer.termList(topic.terms));
 
   const body = parts.join('\n\n');
   const usedIds = new Set([...body.matchAll(FOOTNOTE_REF)].map((m) => m[1]));

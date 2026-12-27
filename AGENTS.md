@@ -34,6 +34,8 @@ weekly.yml（毎週日曜08:30/09:30/10:30 JSTの3回cron、daily.ymlとconcurre
   validate-citations.mjs --type=weekly（weeklyWindow()で対象7日を再計算しvalidIdsをunion）
 ```
 
+末尾には、セキュリティの「手口の解説」を台帳（`lib/security-column-topics.mjs`）から機械で1件足す（2027-01-03 公開号から。参照は `data/raw-weekly/`）。
+
 実在する日次記事が5日未満の週は生成を中止する（安全側フェイルセーフ）。hero画像は新規生成
 せず、その週で実際に生成済みのhero.jpgを1枚OGP用に使い回す。詳細:
 `docs/adr/adr-2026-09-14-weekly-digest.md`。
