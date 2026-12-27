@@ -161,6 +161,8 @@ jobs:
           git config user.name "ai-notebot-bot"
           git config user.email "actions@github.com"
           git add site/src/content/weekly
+          # 手口の解説の参照。節を省いた週には無いことがあるので、存在するときだけ add する
+          if [ -e data/raw-weekly ]; then git add data/raw-weekly; fi
           if git diff --cached --quiet; then
             echo "変更なし。コミットをスキップします。"
           else

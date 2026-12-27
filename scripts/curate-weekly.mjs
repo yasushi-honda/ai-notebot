@@ -17,19 +17,21 @@
  * 使い方: GEMINI_ACCESS_TOKEN=... node scripts/curate-weekly.mjs [YYYY-MM-DD(公開日)]
  */
 
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { generateText } from './lib/vertex.mjs';
 import { todayJst, weeklyWindow, isSunday } from './lib/date.mjs';
 import { parseFrontmatter } from './lib/frontmatter.mjs';
+import { buildWeeklyTrick } from './lib/security-column.mjs';
 import { normalizeLiteralNewlines, normalizeBoldEmphasis, evaluateStageBCitations, decideStageBRetry } from './curate.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW_DIR = join(ROOT, 'data', 'raw');
 const POSTS_DIR = join(ROOT, 'site', 'src', 'content', 'posts');
 const WEEKLY_DIR = join(ROOT, 'site', 'src', 'content', 'weekly');
+const WEEKLY_RAW_DIR = join(ROOT, 'data', 'raw-weekly');
 const IMAGES_DIR = join(ROOT, 'site', 'public', 'images');
 
 const MIN_THEMES = 4;
@@ -345,6 +347,40 @@ async function fileExists(path) {
   }
 }
 
+/** 過去の号が載せた手口の話題。1件読めなくても、その号を飛ばして続ける。 */
+async function loadPastIssues() {
+  const out = [];
+  for (const f of await readdir(WEEKLY_DIR).catch(() => [])) {
+    const date = f.match(/^(\d{4}-\d{2}-\d{2})\.md$/)?.[1];
+    if (!date) continue;
+    try {
+      const { columnTopics } = parseFrontmatter(await readFile(join(WEEKLY_DIR, f), 'utf8')).frontmatter;
+      if (Array.isArray(columnTopics)) out.push({ date, columnTopics });
+    } catch (err) {
+      console.warn(`  ⚠ ${f} を読めないので、手口の話題の履歴に使いません: ${err.message}`);
+    }
+  }
+  return out;
+}
+
+/**
+ * 末尾の「手口の解説」を用意し、掲載する参照を data/raw-weekly/<weekStart>.json に保存する。
+ * どこで失敗しても週刊まとめは止めない（null を返して節ごと省く）。
+ */
+async function prepareTrick({ publishDate, weekStart }) {
+  try {
+    const trick = buildWeeklyTrick({ publishDate, weekStart, pastIssues: await loadPastIssues() });
+    if (!trick) return null;
+    await mkdir(WEEKLY_RAW_DIR, { recursive: true });
+    const archive = { date: weekStart, references: trick.references };
+    await writeFile(join(WEEKLY_RAW_DIR, `${weekStart}.json`), JSON.stringify(archive, null, 2) + '\n', 'utf8');
+    return trick;
+  } catch (err) {
+    console.warn(`::warning::[curate-weekly] 手口の解説を省きます: ${err.message}`);
+    return null;
+  }
+}
+
 async function main() {
   const publishDate = process.argv[2] ?? todayJst();
   const { weekStart, weekEnd, dates } = weeklyWindow(publishDate);
@@ -414,8 +450,9 @@ async function main() {
   }
 
   const overviewTable = buildWeeklyOverviewTable(dailyThemes);
-  const bodyParts = [overviewTable, ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`)];
-  const footnotes = buildFootnoteDefs(usedIds, itemsById);
+  const trick = await prepareTrick({ publishDate, weekStart });
+  const bodyParts = [overviewTable, ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`), ...(trick ? [trick.section] : [])];
+  const footnotes = [buildFootnoteDefs(usedIds, itemsById), ...(trick ? [trick.footnotes] : [])].join('\n');
   const totalChars = bodyParts.join('').replace(/[#|\-\s]/g, '').length;
 
   const ogImageDate = await pickOgImageDate(presentDates, (date) =>
@@ -434,7 +471,8 @@ async function main() {
     ...themes.map((t) => `  - ${JSON.stringify(t.title)}`),
     `themes:`,
     ...themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceIds.length}`),
-    `sourceIds: [${[...usedIds].map((id) => JSON.stringify(id)).join(', ')}]`,
+    `sourceIds: [${[...usedIds, ...(trick?.sourceIds ?? [])].map((id) => JSON.stringify(id)).join(', ')}]`,
+    trick ? `columnTopics: ${JSON.stringify([trick.topicKey])}` : null,
     `sourceDates: [${presentDates.map((d) => JSON.stringify(d)).join(', ')}]`,
     ogImageDate ? `ogImageDate: ${JSON.stringify(ogImageDate)}` : null,
     '---',

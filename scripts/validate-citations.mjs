@@ -90,6 +90,14 @@ if (isWeekly) {
     }
   }
   console.log(`対象週${dates.length}日中${archivesFound}日分のアーカイブを読み込みました。`);
+  // 末尾の「手口の解説」が引用する参照（curate-weekly.mjs が号ごとに保存する）。節の無い号にはファイルが無い
+  let trickRefs = [];
+  try {
+    trickRefs = JSON.parse(await readFile(join(ROOT, 'data', 'raw-weekly', `${weekStart}.json`), 'utf8')).references ?? [];
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.error(`週刊の参照の読み込みで想定外のエラー（${weekStart}）: ${err.message}`);
+  }
+  for (const ref of trickRefs) validIds.add(ref.id);
   if (archivesFound === 0) {
     console.error(`対象週（${weekStart}〜${dates[dates.length - 1]}）のアーカイブが1件も読めません。`);
     process.exit(1);
