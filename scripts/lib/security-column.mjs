@@ -79,7 +79,10 @@ export function collectRecap(pastArticles, dateStr) {
     for (const theme of themeActions(article.markdown)) {
       if (out.length >= MAX_RECAP_THEMES) return out;
       const usable = theme.lines.every((l) => ACTION_LINE.test(l) && findUnsafeMarkup(l).length === 0 && idsOf([l]).every((id) => byId.has(id)));
-      if (!usable) continue;
+      if (!usable) {
+        console.warn(`::warning::[column-security] ${article.date}「${theme.title}」の対策は形式か出典を確認できないため、おさらいに載せません`);
+        continue;
+      }
       const ids = idsOf(theme.lines);
       const keys = [...ids, ...theme.lines.map((l) => l.replace(FOOTNOTE_REF, ''))];
       if (keys.some((k) => seen.has(k))) continue;

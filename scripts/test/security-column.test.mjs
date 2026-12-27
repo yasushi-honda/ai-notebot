@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { COLUMN_REFERENCES, COLUMN_SEASONS, COLUMN_TOPICS } from '../lib/security-column-topics.mjs';
 import { buildColumn, collectRecap, findColumnProblems, pickTopic, seasonFor, validSentences } from '../lib/security-column.mjs';
 import { checkCitations } from '../lib/citation-gate.mjs';
-import { validateSecurityFrontmatter } from '../lib/security-article.mjs';
+import { assembleThemeMarkdown, validateSecurityFrontmatter } from '../lib/security-article.mjs';
 
 const validIdsOf = (archive) => new Set([...archive.items, ...archive.references].map((i) => i.id));
 function assertPublishable(column, label) {
@@ -158,4 +158,12 @@ test('台帳: 相談事例ではない話題に「相談」の見出しを付け
   assert.match(body('support-fraud'), /個人のパソコンが遠隔操作された場合は[^\n]*システムの復元/);
   assert.match(body('support-fraud'), /会社や組織のパソコンが遠隔操作された場合は、すぐには復元や初期化をせず/);
   assert.match(body('support-fraud'), /電話をかけていなければ/);
+});
+
+test('collectRecap: ニュース記事の組み立て関数の出力から対策を取り出せる（形式がずれたら気づく）', () => {
+  const action = { who: '管理者', what: '更新してください', condition: '旧版の場合', sourceIds: ['s-aaaaaaaaaa'] };
+  const markdown = `---\ndate: "2026-12-28"\n---\n## テーマ\n\n${assembleThemeMarkdown('本文[^s-aaaaaaaaaa]。', [action])}\n`;
+  const recap = collectRecap([{ date: '2026-12-28', markdown, items: [{ id: 's-aaaaaaaaaa' }] }], '2026-12-29');
+  assert.equal(recap.length, 1);
+  assert.equal(recap[0].lines.length, 1);
 });

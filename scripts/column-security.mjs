@@ -26,8 +26,9 @@ async function loadArticles(postsDir, rawDir) {
   let files;
   try {
     files = await readdir(postsDir);
-  } catch {
-    return [];
+  } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw err; // 過去記事を読めないまま、履歴もおさらいも無いコラムを成功扱いにしない
   }
   const out = [];
   for (const f of files) {
@@ -39,7 +40,7 @@ async function loadArticles(postsDir, rawDir) {
       const { columnTopics } = parseFrontmatter(markdown).frontmatter;
       out.push({ date, markdown, columnTopics, items: [...(archive.items ?? []), ...(archive.references ?? [])] });
     } catch (err) {
-      console.warn(`  ⚠ ${date} の記事を読めないので使いません: ${err.message}`);
+      console.warn(`::warning::[column-security] ${date} の記事を読めないので使いません: ${err.message}`);
     }
   }
   return out;
