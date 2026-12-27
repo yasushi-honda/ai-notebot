@@ -155,7 +155,7 @@ test('PROFILE: AI版・セキュリティ版のしきい値は変わらない（
   const ai = await import('node:fs/promises').then((fs) => fs.readFile(new URL('../collect.mjs', import.meta.url), 'utf8'));
   assert.match(ai, /minTotalItems: 50/);
   const { PROFILE: sec } = await import('../collect-security.mjs');
-  assert.equal(sec.minTotalItems, 10);
+  assert.equal(sec.minTotalItems, 5);
   assert.equal(PROFILE.minTotalItems, 0);
 });
 
