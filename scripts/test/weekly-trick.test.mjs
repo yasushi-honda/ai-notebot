@@ -134,3 +134,26 @@ test('curate-weekly: 参照ファイルを書けないときは、節なしの�
     await rm(refsPath, { recursive: true, force: true });
   }
 });
+
+test('curate-weekly: 過去の号の columnTopics を読んで、次の話題を選ぶ', async () => {
+  // 全話題を使い済みにした過去号を置く。実在の号より新しい日付なので、いちばん昔に使った扱いの COLUMN_TOPICS[3] が選ばれる
+  const past = COLUMN_TOPICS.map((t, i) => ({ path: join(ROOT, 'site', 'src', 'content', 'weekly', `2096-0${i === 3 ? 1 : i + 2}-01.md`), key: t.key }));
+  try {
+    for (const { path, key } of past) await writeFile(path, `---\ncolumnTopics: ["${key}"]\n---\n`);
+    for (const [i, d] of DATES.entries()) {
+      const id = `s-bbbb0000${i}`;
+      await writeFile(post(d), `---\ntitle: "t"\ndate: "${d}"\nsourceIds: ["${id}"]\n---\n本文\n`);
+      await writeFile(raw(d), JSON.stringify({ date: d, items: [{ id, source: 'S', title: 'x', url: `https://e.test/${i}`, publishedAt: `${d}T00:00:00Z` }] }));
+    }
+    await run('curate-weekly.mjs', [PUBLISH]);
+    assert.match(await readFile(weeklyPath, 'utf8'), new RegExp(`^columnTopics: \\["${COLUMN_TOPICS[3].key}"\\]$`, 'm'));
+  } finally {
+    for (const { path } of past) await rm(path, { force: true });
+    for (const d of DATES) {
+      await rm(post(d), { force: true });
+      await rm(raw(d), { force: true });
+    }
+    await rm(weeklyPath, { force: true });
+    await rm(refsPath, { force: true });
+  }
+});

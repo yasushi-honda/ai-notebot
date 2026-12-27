@@ -115,11 +115,6 @@ const refItem = (key) => {
   return { id: makeId(r.url), sourceType: 'reference', ...r, confirmedAt: COLUMN_CONFIRMED_AT };
 };
 
-/**
- * @param {object} opts
- * @param {string} opts.dateStr YYYY-MM-DD
- * @param {Array<{date: string, markdown: string, items: Array, columnTopics?: string[]}>} opts.pastArticles 対象日より前の記事
- */
 /** 台帳の文を脚注つきで組み立てる関数の組。引用した参照は items に集める。 */
 function ledgerWriter(items) {
   const cite = (e) => {
@@ -176,6 +171,11 @@ export function buildWeeklyTrick({ publishDate, weekStart, pastIssues, topic: ov
   return { topicKey: topic.key, section, footnotes, sourceIds, references: [...items.values()] };
 }
 
+/**
+ * @param {object} opts
+ * @param {string} opts.dateStr YYYY-MM-DD
+ * @param {Array<{date: string, markdown: string, items: Array, columnTopics?: string[]}>} opts.pastArticles 対象日より前の記事
+ */
 export function buildColumn({ dateStr, pastArticles }) {
   const past = pastArticles.filter((a) => a.date < dateStr);
   const columns = past.filter((a) => a.columnTopics?.length > 0);
