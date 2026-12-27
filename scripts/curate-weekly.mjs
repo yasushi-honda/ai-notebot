@@ -364,6 +364,19 @@ async function loadPastIssues() {
 }
 
 /**
+ * ニュースの出典と手口の節の出典を合わせる。同じページを両方が引くと id が同じになるので、
+ * id は1回だけ数え、脚注の定義はニュース側にあるものを節側で重ねて出さない。
+ */
+export function combineTrickSources(usedIds, trick) {
+  const extra = (trick?.sourceIds ?? []).filter((id) => !usedIds.has(id));
+  const footnotes = (trick?.footnotes ?? '')
+    .split('\n')
+    .filter((line) => extra.some((id) => line.startsWith(`[^${id}]:`)))
+    .join('\n');
+  return { sourceIds: [...usedIds, ...extra], footnotes };
+}
+
+/**
  * 末尾の「手口の解説」を用意し、掲載する参照を data/raw-weekly/<weekStart>.json に保存する。
  * どこで失敗しても週刊まとめは止めない（null を返して節ごと省く）。
  */
@@ -372,8 +385,16 @@ async function prepareTrick({ publishDate, weekStart }) {
     const trick = buildWeeklyTrick({ publishDate, weekStart, pastIssues: await loadPastIssues() });
     if (!trick) return null;
     await mkdir(WEEKLY_RAW_DIR, { recursive: true });
-    const archive = { date: weekStart, references: trick.references };
-    await writeFile(join(WEEKLY_RAW_DIR, `${weekStart}.json`), JSON.stringify(archive, null, 2) + '\n', 'utf8');
+    const path = join(WEEKLY_RAW_DIR, `${weekStart}.json`);
+    // 作り直しで本文の書き出しに失敗しても公開済みの号が再検証できるように、前に保存した参照は残す
+    const previous = await readFile(path, 'utf8')
+      .then((t) => JSON.parse(t).references ?? [])
+      .catch((err) => {
+        if (err.code === 'ENOENT') return [];
+        throw err;
+      });
+    const references = [...new Map([...previous, ...trick.references].map((r) => [r.id, r])).values()];
+    await writeFile(path, JSON.stringify({ date: weekStart, references }, null, 2) + '\n', 'utf8');
     return trick;
   } catch (err) {
     console.warn(`::warning::[curate-weekly] 手口の解説を省きます: ${err.message}`);
@@ -452,7 +473,8 @@ async function main() {
   const overviewTable = buildWeeklyOverviewTable(dailyThemes);
   const trick = await prepareTrick({ publishDate, weekStart });
   const bodyParts = [overviewTable, ...sections.map((s) => `## ${s.title}\n\n${s.bodyMarkdown}`), ...(trick ? [trick.section] : [])];
-  const footnotes = [buildFootnoteDefs(usedIds, itemsById), ...(trick ? [trick.footnotes] : [])].join('\n');
+  const combined = combineTrickSources(usedIds, trick);
+  const footnotes = [buildFootnoteDefs(usedIds, itemsById), combined.footnotes].filter(Boolean).join('\n');
   const totalChars = bodyParts.join('').replace(/[#|\-\s]/g, '').length;
 
   const ogImageDate = await pickOgImageDate(presentDates, (date) =>
@@ -471,7 +493,7 @@ async function main() {
     ...themes.map((t) => `  - ${JSON.stringify(t.title)}`),
     `themes:`,
     ...themes.map((t) => `  - title: ${JSON.stringify(t.title)}\n    sourceCount: ${t.sourceIds.length}`),
-    `sourceIds: [${[...usedIds, ...(trick?.sourceIds ?? [])].map((id) => JSON.stringify(id)).join(', ')}]`,
+    `sourceIds: [${combined.sourceIds.map((id) => JSON.stringify(id)).join(', ')}]`,
     trick ? `columnTopics: ${JSON.stringify([trick.topicKey])}` : null,
     `sourceDates: [${presentDates.map((d) => JSON.stringify(d)).join(', ')}]`,
     ogImageDate ? `ogImageDate: ${JSON.stringify(ogImageDate)}` : null,

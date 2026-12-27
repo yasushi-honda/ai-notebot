@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { COLUMN_TOPICS } from '../lib/security-column-topics.mjs';
 import { buildWeeklyTrick, WEEKLY_TRICK_FROM } from '../lib/security-column.mjs';
 import { checkCitations } from '../lib/citation-gate.mjs';
+import { combineTrickSources } from '../curate-weekly.mjs';
 
 const exec = promisify(execFile);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -44,6 +45,17 @@ test('buildWeeklyTrick: 開始日より前は null。対象週以降の号は履
 test('buildWeeklyTrick: 節が検査に落ちる話題は例外にする（呼び出し側が節ごと省く）', () => {
   const broken = { ...COLUMN_TOPICS[0], answers: [{ ...COLUMN_TOPICS[0].answers[0], text: '脚注のない文。続き' }] };
   assert.throws(() => buildWeeklyTrick({ publishDate: '2027-01-10', weekStart: '2027-01-03', pastIssues: [], topic: broken }), /手口の節/);
+  const malformed = { ...COLUMN_TOPICS[0], answers: [{ ...COLUMN_TOPICS[0].answers[0], text: '壊れた脚注[^s-aaa, s-bbb]がある文' }] };
+  assert.throws(() => buildWeeklyTrick({ publishDate: '2027-01-10', weekStart: '2027-01-03', pastIssues: [], topic: malformed }), /手口の節/);
+});
+
+test('combineTrickSources: ニュースと節が同じ出典を引くとき、id と脚注の定義は1つにする', () => {
+  const trick = buildWeeklyTrick({ publishDate: '2027-01-10', weekStart: '2027-01-03', pastIssues: [] });
+  const shared = trick.sourceIds[0];
+  const r = combineTrickSources(new Set([shared, 's-1111111111']), trick);
+  assert.equal(r.sourceIds.filter((id) => id === shared).length, 1);
+  assert.doesNotMatch(r.footnotes, new RegExp(`^\\[\\^${shared}\\]:`, 'm'));
+  assert.equal(r.sourceIds.length, trick.sourceIds.length + 1);
 });
 
 // --- 通し。他のテストと重ならない日付を使う
@@ -65,13 +77,17 @@ test('curate-weekly: 末尾に手口の節と参照ファイルが入り、出�
       await writeFile(post(d), `---\ntitle: "t"\ndate: "${d}"\nsourceIds: ["${id}"]\nthemeTitles:\n  - "テーマ"\n---\n本文\n`);
       await writeFile(raw(d), JSON.stringify({ date: d, items: [{ id, source: 'S', title: `${d} の出典`, url: `https://e.test/${i}`, publishedAt: `${d}T00:00:00Z`, summary: '概要' }] }));
     }
+    await mkdir(dirname(refsPath), { recursive: true });
+    await writeFile(refsPath, JSON.stringify({ date: DATES[0], references: [{ id: 's-0ddba11000', url: 'https://e.test/old-ledger' }] }));
     await run('curate-weekly.mjs', [PUBLISH]);
     const md = await readFile(weeklyPath, 'utf8');
     const refs = JSON.parse(await readFile(refsPath, 'utf8')).references;
     const key = md.match(/^columnTopics: \["([a-z-]+)"\]$/m)?.[1];
     assert.ok(COLUMN_TOPICS.some((t) => t.key === key));
     assert.match(md, /\n## 手口を知る：[^\n]+（セキュリティの基礎知識）\n/);
-    assert.ok(refs.every((r) => md.includes(`[^${r.id}]: [`)));
+    // 作り直しで本文を書き損ねても公開済みの号を再検証できるように、前の参照は残す
+    assert.ok(refs.some((r) => r.id === 's-0ddba11000'));
+    assert.ok(refs.filter((r) => r.id !== 's-0ddba11000').every((r) => md.includes(`[^${r.id}]: [`)));
     await run('validate-citations.mjs', [PUBLISH, '--type=weekly']);
 
     await rm(refsPath);

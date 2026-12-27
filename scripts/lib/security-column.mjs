@@ -171,7 +171,7 @@ export function buildWeeklyTrick({ publishDate, weekStart, pastIssues, topic: ov
 
   const whole = `${section}\n\n${footnotes}\n`;
   const gate = checkCitations({ markdown: whole, validIds: new Set(sourceIds), bodyOnly: true });
-  const problems = [...findColumnProblems(whole), ...gate.uncited.map((t) => `脚注のない文: ${t.slice(0, 80)}`), ...gate.unresolved];
+  const problems = [...findColumnProblems(whole), ...gate.uncited.map((t) => `脚注のない文: ${t.slice(0, 80)}`), ...gate.unresolved, ...gate.malformed];
   if (problems.length > 0) throw new Error(`手口の節が出典の検査を通りません: ${problems.join(' / ')}`);
   return { topicKey: topic.key, section, footnotes, sourceIds, references: [...items.values()] };
 }
