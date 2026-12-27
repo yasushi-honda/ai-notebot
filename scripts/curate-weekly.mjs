@@ -17,7 +17,7 @@
  * 使い方: GEMINI_ACCESS_TOKEN=... node scripts/curate-weekly.mjs [YYYY-MM-DD(公開日)]
  */
 
-import { readFile, writeFile, mkdir, access, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, readdir, rename, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
@@ -394,7 +394,14 @@ async function prepareTrick({ publishDate, weekStart }) {
         throw err;
       });
     const references = [...new Map([...previous, ...trick.references].map((r) => [r.id, r])).values()];
-    await writeFile(path, JSON.stringify({ date: weekStart, references }, null, 2) + '\n', 'utf8');
+    // 書き込みの途中で失敗しても前の内容が壊れないように、別名に書いてから置き換える
+    const tmp = `${path}.tmp`;
+    try {
+      await writeFile(tmp, JSON.stringify({ date: weekStart, references }, null, 2) + '\n', 'utf8');
+      await rename(tmp, path);
+    } finally {
+      await rm(tmp, { force: true });
+    }
     return trick;
   } catch (err) {
     console.warn(`::warning::[curate-weekly] 手口の解説を省きます: ${err.message}`);

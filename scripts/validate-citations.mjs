@@ -93,11 +93,13 @@ if (isWeekly) {
   // 末尾の「手口の解説」が引用する参照（curate-weekly.mjs が号ごとに保存する）。節の無い号にはファイルが無い
   let trickRefs = [];
   try {
-    trickRefs = JSON.parse(await readFile(join(ROOT, 'data', 'raw-weekly', `${weekStart}.json`), 'utf8')).references ?? [];
+    const { references } = JSON.parse(await readFile(join(ROOT, 'data', 'raw-weekly', `${weekStart}.json`), 'utf8'));
+    if (Array.isArray(references)) trickRefs = references;
+    else console.error(`週刊の参照の形が壊れています（${weekStart}）: references が配列ではありません`);
   } catch (err) {
     if (err.code !== 'ENOENT') console.error(`週刊の参照の読み込みで想定外のエラー（${weekStart}）: ${err.message}`);
   }
-  for (const ref of trickRefs) validIds.add(ref.id);
+  for (const ref of trickRefs) if (ref?.id) validIds.add(ref.id);
   if (archivesFound === 0) {
     console.error(`対象週（${weekStart}〜${dates[dates.length - 1]}）のアーカイブが1件も読めません。`);
     process.exit(1);

@@ -90,6 +90,13 @@ test('curate-weekly: 末尾に手口の節と参照ファイルが入り、出�
     assert.ok(refs.filter((r) => r.id !== 's-0ddba11000').every((r) => md.includes(`[^${r.id}]: [`)));
     await run('validate-citations.mjs', [PUBLISH, '--type=weekly']);
 
+    // 参照ファイルの形が壊れていても検証は例外で止まらず、未解決の脚注として扱う
+    await writeFile(refsPath, JSON.stringify({ references: { broken: true } }));
+    await assert.rejects(() => run('validate-citations.mjs', [PUBLISH, '--type=weekly']), (err) => {
+      assert.match(err.stderr, /unresolved citations/);
+      return true;
+    });
+
     await rm(refsPath);
     await assert.rejects(() => run('validate-citations.mjs', [PUBLISH, '--type=weekly']), (err) => {
       assert.match(err.stderr, /unresolved citations/);
