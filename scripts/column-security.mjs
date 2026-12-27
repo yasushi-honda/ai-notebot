@@ -55,6 +55,15 @@ async function main() {
     process.exit(1);
   }
 
+  if (write) {
+    // 手で実行しても、公開済みのニュースの記事とアーカイブを上書きしない
+    const existing = await readFile(join(POSTS_DIR, `${dateArg}.md`), 'utf8').catch(() => null);
+    if (existing !== null && parseFrontmatter(existing).frontmatter.kind !== 'column') {
+      console.error(`${dateArg} には記事があるため、コラムで上書きしません`);
+      process.exit(1);
+    }
+  }
+
   const pastArticles = await loadArticles(POSTS_DIR, RAW_DIR);
   if (preview) pastArticles.push(...(await loadArticles(resolve(preview), resolve(preview))));
   const { frontmatter, markdown, archive } = buildColumn({ dateStr: dateArg, pastArticles });

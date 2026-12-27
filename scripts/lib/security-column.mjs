@@ -82,9 +82,9 @@ export function collectRecap(pastArticles, dateStr) {
       if (!usable) continue;
       const ids = idsOf(theme.lines);
       const keys = [...ids, ...theme.lines.map((l) => l.replace(FOOTNOTE_REF, ''))];
-      const duplicated = keys.some((k) => seen.has(k));
+      if (keys.some((k) => seen.has(k))) continue;
+      // 載せたテーマの分だけ既出にする（落としたテーマが、別のテーマの枠を塞がないように）
       for (const k of keys) seen.add(k);
-      if (duplicated) continue;
       out.push({ title: theme.title, date: article.date, lines: theme.lines, items: ids.map((id) => byId.get(id)) });
     }
   }
@@ -138,7 +138,7 @@ export function buildColumn({ dateStr, pastArticles }) {
   used.push(topic.key);
   parts.push(
     `## 手口を知る：${topic.name}`,
-    '#### こんな相談が寄せられています',
+    `#### ${topic.casesHeading ?? 'こんな相談が寄せられています'}`,
     paragraph(topic.cases),
     `#### ${topic.question}`,
     paragraph(topic.answers),

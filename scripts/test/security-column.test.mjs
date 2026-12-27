@@ -46,17 +46,17 @@ test('seasonFor: 期間の両端を含み、年をまたぐ', () => {
   const key = (d) => seasonFor(d)?.key ?? null;
   assert.equal(key('2026-12-21'), null);
   assert.equal(key('2026-12-22'), 'season-newyear');
-  assert.equal(key('2027-01-07'), 'season-newyear');
-  assert.equal(key('2027-01-08'), null);
+  assert.equal(key('2027-01-03'), 'season-newyear');
+  assert.equal(key('2027-01-04'), null);
   assert.equal(key('2027-04-25'), 'season-gw');
-  assert.equal(key('2027-08-18'), 'season-summer');
-  assert.equal(key('2027-08-19'), null);
+  assert.equal(key('2027-08-16'), 'season-summer');
+  assert.equal(key('2027-08-17'), null);
 });
 
 test('validSentences: 年に依存する文は期間内だけ残り、次の年は依存しない文が残る', () => {
   const s = seasonFor('2026-12-29').sentences;
   assert.equal(validSentences(s, '2026-12-29').length, s.length);
-  assert.equal(validSentences(s, '2027-01-04').length, s.length);
+  assert.equal(validSentences(s, '2027-01-03').length, s.length);
   const later = validSentences(s, '2027-12-29');
   assert.ok(later.length > 0 && later.length < s.length);
   assert.ok(later.every((e) => !e.validUntil));
@@ -132,4 +132,29 @@ test('buildColumn: 季節の備えは直近7日に載せていれば省く', () 
 test('findColumnProblems: 脚注のない箇条書きと、定義のない脚注を見つける', () => {
   assert.ok(findColumnProblems('- 脚注なし\n- 脚注あり[^s-aaaaaaaaaa]。\n\n[^s-aaaaaaaaaa]: x').length > 0);
   assert.ok(findColumnProblems('本文[^s-bbbbbbbbbb]。').length > 0);
+});
+
+test('collectRecap: 落としたテーマの出典は既出にしない。7日前は含み8日前と当日は除く。形式外の行は落とす', () => {
+  const t = (title, ids, actions) => ({ title, ids, actions });
+  const two = newsArticle('2026-12-28', [t('A', ['s-aaaaaaaaaa'], ['A を更新してください']), t('AB', ['s-aaaaaaaaaa'], ['AB を更新してください']), t('B', ['s-bbbbbbbbbb'], ['B を更新してください'])]);
+  two.markdown = two.markdown.replace('- AB を更新してください[^s-aaaaaaaaaa]。', '- AB を更新してください[^s-aaaaaaaaaa]。\n- 続き[^s-bbbbbbbbbb]。');
+  two.items.push({ id: 's-bbbbbbbbbb' });
+  assert.deepEqual(collectRecap([two], '2026-12-29').map((x) => x.title), ['A', 'B']);
+  const one = (date) => newsArticle(date, [t(date, ['s-1234567890'], ['更新してください'])]);
+  assert.equal(collectRecap([one('2026-12-22')], '2026-12-29').length, 1);
+  assert.equal(collectRecap([one('2026-12-21')], '2026-12-29').length, 0);
+  assert.equal(collectRecap([one('2026-12-29')], '2026-12-29').length, 0);
+  const broken = one('2026-12-28');
+  broken.markdown = broken.markdown.replace('- 更新してください[^s-1234567890]。', '- 更新してください[^s-1234567890]。続けて再起動');
+  assert.equal(collectRecap([broken], '2026-12-29').length, 0);
+});
+
+test('台帳: 相談事例ではない話題に「相談」の見出しを付けない。被害後の対処まで載せる', () => {
+  const past = (n) => COLUMN_TOPICS.slice(0, n).map((x, j) => ({ date: `2026-10-0${j + 1}`, columnTopics: [x.key], markdown: '---\nkind: "column"\n---\n', items: [] }));
+  const body = (key) => buildColumn({ dateStr: '2027-06-15', pastArticles: past(COLUMN_TOPICS.findIndex((x) => x.key === key)) }).markdown;
+  assert.doesNotMatch(body('bec'), /こんな相談/);
+  assert.match(body('fake-delivery-sms'), /初期化/);
+  assert.match(body('fake-delivery-sms'), /パスワードを変更/);
+  assert.match(body('support-fraud'), /システムの復元/);
+  assert.match(body('support-fraud'), /電話をかけていなければ/);
 });

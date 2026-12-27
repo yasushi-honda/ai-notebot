@@ -138,6 +138,33 @@ test('build-security: 記事生成に失敗してもコラムを出し、後で�
   }
 });
 
+test('runSecurityBuild: ニュースの出典検証に失敗したらコラムに進む。コラムの復元に失敗したら exit 1', async () => {
+  try {
+    const calls = [];
+    const spawn = (_cmd, args) => {
+      const script = args[0].split('/').pop();
+      calls.push(script);
+      return { status: script === 'validate-citations.mjs' && !calls.includes('column-security.mjs') ? 1 : 0 };
+    };
+    assert.equal(await runSecurityBuild({ dateArg: DATE, strict: false, spawn }), 0);
+    assert.deepEqual(calls, ['collect-security.mjs', 'curate-security.mjs', 'validate-citations.mjs', 'column-security.mjs', 'validate-citations.mjs']);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('column-security --write: 既にニュースの記事がある日は上書きしない', async () => {
+  try {
+    await mkdir(dirname(postPath), { recursive: true });
+    await writeFile(postPath, '---\ntitle: "news"\n---\n本文', 'utf8');
+    const r = await run('column-security.mjs', [DATE, '--write'], {});
+    assert.equal(r.code, 1);
+    assert.match(await readFile(postPath, 'utf8'), /title: "news"/);
+  } finally {
+    await cleanup();
+  }
+});
+
 test('runSecurityBuild: コラムの出典検証に失敗したら、記事もアーカイブも残さない', async () => {
   try {
     const spawn = (_cmd, args) => {
