@@ -1,0 +1,448 @@
+{
+  "date": "2026-12-29",
+  "collectedAt": "2026-12-28T22:01:36.223Z",
+  "sourceSuccessCount": 12,
+  "items": [
+    {
+      "id": "s-60fce2bf13",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "publishedAt": "2026-12-28T21:37:41.000Z",
+      "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]"
+    },
+    {
+      "id": "s-a41e1a68be",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "publishedAt": "2026-12-28T19:59:35.000Z",
+      "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]"
+    },
+    {
+      "id": "s-8fc898b2f5",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "University of Arizona delays classes after cyberattack",
+      "url": "https://therecord.media/arizona-cyberattack-university-ai",
+      "publishedAt": "2026-12-28T19:15:00.000Z",
+      "summary": "Image: Tony Webster via Wikimedia Commons University of Arizona delays classes after cyberattack A cyberattack on Christmas Eve forced the University of Arizona to shut down most campus systems and delay winter classes. The incident began on December 24 when the university removed access to all systems that require school-provided IDs and passwords — including Microsoft 365 and several other platforms. On Sunday evening, the Tucson-based university said winter session classes will be delayed and campus WiFi is still down. “The university has mobilized the Critical Incident Response Team to assess potential impact on its operations, including online education, campus facilities and residence halls, events, health services, research, dining, enrollment, finance and human resources,” the university explained . “While we cannot provide a definitive timeline, our teams are working around the clock with third-party vendors and cyber experts to restore access to university systems as soon as possible.” The university did not respond to requests for comment about the nature of the cyberattack. It is the largest university in Arizona, serving more than 54,000 students. Professors on social media said they have not had access to their email since December 24 and urged people to contact them through personal email accounts. The university is one of several educational institutions to face attacks over the last week. Duke University and Carnegie Mellon reported cyberattacks last week tha"
+    },
+    {
+      "id": "s-1565bc6018",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Cyberattack disrupts access to hundreds of scientific journals",
+      "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+      "publishedAt": "2026-12-28T18:59:00.000Z",
+      "summary": "Springer Nature, which reportedly hosts more than 13 percent of the world’s scientific papers, said in a Sunday press release that there is no evidence that research records have been affected by the breach."
+    },
+    {
+      "id": "s-cc79437144",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+      "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+      "publishedAt": "2026-12-28T17:15:00.000Z",
+      "summary": "The fraudulent emails, sent in German and English, claimed there was a security threat to the 40th Chaos Communication Congress (40C3) and its attendees."
+    },
+    {
+      "id": "s-7eaa7eb58a",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "publishedAt": "2026-12-28T17:00:39.000Z",
+      "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too."
+    },
+    {
+      "id": "s-d9a283849d",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
+      "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "publishedAt": "2026-12-28T16:45:00.000Z",
+      "summary": "Credit: Ivan Radic / Flickr Coinbase confirms security incident after $84 million stolen on Christmas Day Coinbase suffered a security incident on Christmas that involved the theft of more than $80 million worth of cryptocurrency. Blockchain security experts said they saw $84.11 million in withdrawals from Coinbase hot wallets to 38 outside wallets . Company representatives claimed on social media, in responses to posts about the incident, that customer accounts had not been accessed. Multiple Coinbase spokespersons directed Recorded Future News to the social media comments and did not respond to other questions. Coinbase CISO Jeff Lunglhofer said the company had “detected a deposit processing bug that was exploited to take a small amount of [Coinbase’s] corporate cash.” There was no impact to customer funds, he said. “We&#x27;ve patched the bug. We&#x27;re now pursuing the individuals responsible, and working to recover the funds,” he said. Coinbase’s support account replied to another post about the theft with a similar comment, saying “corporate cash was taken through a bug in the platform.” The account said the incident did not impact Coinbase’s operations. The vast majority of stolen funds were in the stablecoin USDC before being transferred into Ethereum and spread out across dozens of different wallets. Coinbase is the largest U.S.-based crypto exchange, with more than 100 million users. It reported an adjusted net income of $78 million last quarter. The company has be"
+    },
+    {
+      "id": "s-9a1e48027e",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "publishedAt": "2026-12-28T16:27:40.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a cybersecurity campaign in which an unknown threat actor has been observed attempting to target artificial intelligence (AI) infrastructure with an aim to steal credentials and compromise cloud accounts. The activity, detailed by Broadcom's cybersecurity division, took place between October 10 and 16, 2026. It involved a single IP address (\""
+    },
+    {
+      "id": "s-9b7b9b9f1b",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "publishedAt": "2026-12-28T16:09:24.000Z",
+      "summary": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH"
+    },
+    {
+      "id": "s-79314947bb",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "publishedAt": "2026-12-28T16:04:50.000Z",
+      "summary": "Cybersecurity researchers have disclosed details of a sophisticated malware campaign dubbed CryRaster that employs three seemingly harmless npm packages to distribute a Windows remote access trojan (RAT). The malware kit, according to SafeDep, is split across the three packages so that no single package detonates the attack. The packages in question, which have been taken down from npm, are"
+    },
+    {
+      "id": "s-ef7a1a5b4d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "publishedAt": "2026-12-28T15:47:05.000Z",
+      "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security"
+    },
+    {
+      "id": "s-56bbb72aef",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "publishedAt": "2026-12-28T15:45:22.000Z",
+      "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]"
+    },
+    {
+      "id": "s-910e7be0ef",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "publishedAt": "2026-12-28T15:23:54.000Z",
+      "summary": "Anthropic has disabled a device-fingerprinting mechanism in Claude Desktop for Windows and macOS after a researcher uncovered an extensive data-collection module called Umber Finch. [...]"
+    },
+    {
+      "id": "s-777d214dbe",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+      "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "publishedAt": "2026-12-28T14:45:00.000Z",
+      "summary": "A prominent French law firm whose clients have included Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident."
+    },
+    {
+      "id": "s-72532303c9",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft to disable Exchange Online basic auth by default in January",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "publishedAt": "2026-12-28T14:39:18.000Z",
+      "summary": "Microsoft to disable Exchange Online basic auth by default in January By Sergiu Gatlan December 28, 2026 09:39 AM 0 Microsoft warned customers that it will start turning off SMTP basic authentication for Exchange Online by default in late January 2027. Basic authentication (also known as legacy authentication or proxy authentication) is an HTTP-based auth scheme that lets applications send credentials in plain text to servers, endpoints, or various online services. Unfortunately, this also lets malicious actors steal credentials through man-in-the-middle attacks over TLS or guess them in password-spray attacks. They can also steal clear-text credentials from apps using basic auth using several tactics, including info-stealing malware and social engineering. Modern Authentication (a term used to describe multiple authentication and authorization methods) uses OAuth access tokens that can't be reused to authenticate to resources other than the ones they were issued for. This follows multiple reminders and warnings Redmond has issued in recent years, the first published in September 2019 , three more in September 2021 , in May 2022 , and December 2022 , and another in January 2026 after many customers delayed switching to modern authentication. Disabled by default starting late January A new update revealed that SMTP AUTH Basic Authentication will be disabled by default for existing tenants, with the option to re-enable it if needed by mid-March 2027. However, basic authenticati"
+    },
+    {
+      "id": "s-bc9a940b67",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Microsoft Teams now lets admins block custom file extensions",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+      "publishedAt": "2026-12-28T13:28:56.000Z",
+      "summary": "Microsoft Teams now lets administrators modify the list of file extensions commonly associated with security threats to meet their company's security requirements. [...]"
+    },
+    {
+      "id": "s-138bc533ac",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "イオンのネットスーパーにサイバー攻撃 - サービスを一時停止",
+      "url": "https://www.security-next.com/194806",
+      "publishedAt": "2026-12-28T12:36:48.000Z",
+      "summary": "イオンのネットスーパーにサイバー攻撃 - サービスを一時停止 イオンリテールのeコマースサイト「おうちでイオン イオンネットスーパー」がサイバー攻撃を受けたことがわかった。サービスを一時停止している。 同社によれば、2026年12月26日に同サイトに対する第三者のアクセスを確認したもの。システムの安全確保や復旧のため、サイトを一時停止。影響など詳細について調査を進めている。 サイトが停止する前に確定していた注文については、予約商品も含めて予定どおり配達する方針。 同社では、システムの安全性や復旧状況を確認した上で、サービスの再開時期についてあらためてアナウンスする予定。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-70c82b26d1",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Academic publishing giant Springer Nature hit by cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+      "publishedAt": "2026-12-28T12:23:41.000Z",
+      "summary": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve. [...]"
+    },
+    {
+      "id": "s-eecdd5998d",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "不動産査定システムから顧客情報などが流出 - 三井不動産リアルティ",
+      "url": "https://www.security-next.com/194344",
+      "publishedAt": "2026-12-28T12:20:01.000Z",
+      "summary": "不動産査定システムから顧客情報などが流出 - 三井不動産リアルティ 三井不動産リアルティは、不動産査定システムが侵害され、不動産の査定を依頼した顧客の個人情報などが流出したことを明らかにした。 同社によれば、2026年12月8日に「三井のリハウス」不動産査定システムが侵害されたことを確認。その後の調査で同システムに保存されていた個人情報を含むファイルが外部に流出したことが判明した。 対象となるのは、同社およびグループ4社へ不動産の査定を依頼した顧客の氏名や住所、電話番号、メールアドレス、査定対象物件の所在地やマンション名、査定価格など733件。 査定対象物件周辺の成約や売り出し事例389件、不動産および所有者の情報が含まれる登記情報3012件、他社の会社情報と担当者情報1239件、同社従業員の氏名1073件なども流出が確認された。 被害拡大を防ぐため、対象サーバを停止。個人情報保護委員会へ報告した。不動産査定システムに関連する「三井のリハウス」売却サポートページについては、安全性が確認されるまで一時停止している。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-62d4b6553a",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+      "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+      "publishedAt": "2026-12-28T12:15:22.000Z",
+      "summary": "An intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories. The post Mistral AI Discloses Security Breach Affecting Vibe Users appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-5380067701",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "summary": "CISA has added three new vulnerabilities to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability CVE-2026-152654 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-155261 Rocket Software Rocket Terminal Emulator Missing Authent"
+    },
+    {
+      "id": "s-7d9201f70a",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "包装資材通販サイトで個人情報流出か - サイトの一部機能を悪用",
+      "url": "https://www.security-next.com/194466",
+      "publishedAt": "2026-12-28T10:40:31.000Z",
+      "summary": "包装資材通販サイトで個人情報流出か - サイトの一部機能を悪用 包装資材の通信販売サイト「箱マイスター」において、顧客の個人情報が流出した可能性があることがわかった。 同サイトを運営する高桑美術印刷によれば、2026年12月9日、同サイトが不正アクセスを受けた可能性があることが判明したもので、同日サイトを停止した。 調査の結果、2026年10月10日および11日に、同サイトの一部機能が悪用され、第三者がアクセスした痕跡があることがわかった。 同サイトで使用していたソフトウェアの脆弱性が悪用されたことが原因と見られており、痕跡から2026年10月10日の時点で同サイトに保存されていた会員情報推計1万5641件が外部へ流出した可能性がある。 具体的には、氏名、性別、生年月日、住所、電話番号、メールアドレス、会社名、職業、会員番号、会員登録状況、初回購入日、最終購入日、購入回数、保有ポイント、ポイント有効期限、顧客に関する管理メモなどが含まれる。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-c112095b17",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+      "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+      "publishedAt": "2026-12-28T09:57:23.000Z",
+      "summary": "The company said “limited information” about some customers was accessed and that affected users were told by email. The post UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-0b264a480a",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「.NET」向けDBドライバ「MySqlConnector」に複数の脆弱性",
+      "url": "https://www.security-next.com/194793",
+      "publishedAt": "2026-12-28T09:32:39.000Z",
+      "summary": "「.NET」向けDBドライバ「MySqlConnector」に複数の脆弱性 データベースの「MySQL」や「MariaDB」などへ接続するための「.NET」向けドライバ「MySqlConnector」に複数の脆弱性が明らかとなった。 開発チームは現地時間2026年12月25日、3件の脆弱性に関するセキュリティアドバイザリを公開。修正版となる「MySqlConnector 3.1.0」をリリースした。 「CVE-2026-160212」は、TLS接続時における証明書の検証処理に関する脆弱性。 証明書を検証する設定でも、データベースによる認証後まで検証が保留されるケースがあり、通信経路上で中間者攻撃を受けるおそれがあった。 開発元は重要度を「高（High）」、共通脆弱性評価システム「CVSSv3.1」のベーススコアを「7.4」と評価。CVE番号を採番したVulnCheckは「CVSSv4.0」のベーススコアを「9.1」とし、重要度を「クリティカル（Critical）」としている。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-0d1d9dadc5",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Blackboard Breach Triggers Global Learning Platform Outage",
+      "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+      "publishedAt": "2026-12-28T09:04:53.000Z",
+      "summary": "The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud. The post Blackboard Breach Triggers Global Learning Platform Outage appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-11ebaf6336",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "コンタクトレンズ関連の複数システムで侵害 - メニコン",
+      "url": "https://www.security-next.com/194463",
+      "publishedAt": "2026-12-28T08:27:01.000Z",
+      "summary": "コンタクトレンズ関連の複数システムで侵害 - メニコン コンタクトレンズメーカーのメニコンは、複数の同社サービスがサイバー攻撃を受けたことを明らかにした。 コンタクトレンズ注文サービス「ClickMiru」では、サーバが外部から第三者によるアクセスを受けたことを2026年12月2日に検知。顧客の個人情報が流出した可能性があることがわかった。 流出の可能性があるのは、同サービス会員の個人情報813件。氏名や住所、電話番号、生年月日、性別、メールアドレス、Menicon ID、顧客ID、レンズ規格などが含まれる。 また12月11日にも、メニコングループが展開する一部のサービスにおいて、第三者による不正アクセスを受けたことを確認した。 脆弱性が確認されたとして、サービスを一時停止し、脆弱性への対応などメンテナンスを実施している。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-bf229be5eb",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+      "url": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/",
+      "publishedAt": "2026-12-28T07:50:08.000Z",
+      "summary": "The court said the use of the smart glasses with built-in cameras can lead to “large-scale and structural” privacy breaches. The post Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-edcdd6404e",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "publishedAt": "2026-12-28T07:27:09.000Z",
+      "summary": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-dd668bd516",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「Vim」に脆弱性 - 細工ファイルを開くとコマンド実行されるおそれ",
+      "url": "https://www.security-next.com/194785",
+      "publishedAt": "2026-12-28T07:18:09.000Z",
+      "summary": "「Vim」に脆弱性 - 細工ファイルを開くとコマンド実行されるおそれ テキストエディタ「Vim」に、細工されたファイルを開くことで任意のOSコマンドを実行されるおそれがある脆弱性が明らかとなった。開発チームは修正版を公開している。 開発チームが2026年12月27日にセキュリティアドバイザリを公開。細工されたファイルを開くと、任意のコマンドを実行されるおそれがある脆弱性「CVE-2026-160591」について明らかにした。 ファイル内に記述した設定を読み込む「モードライン」や、処理を制限するサンドボックスにおいて、端末のキーコードの設定に関する制限が不十分であることに起因。 UNIX系OS上で動作するターミナル版が対象で、モードラインはroot以外の利用者ではデフォルトで有効となっており、モードラインの設定を厳格化する機能を有効にしていても影響を受けるとしている。 開発チームは共通脆弱性評価システム「CVSSv4.0」のベーススコアを「8.5」、重要度を「高（High）」と評価。GUI版は脆弱性の影響を受けないとしている。 同日に公開した「同9.2.1608」において、モードラインおよびサンドボックスからキーコードを設定できないよう修正を実施。利用者に注意を呼びかけている。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-8eabd18261",
+      "source": "piyolog",
+      "sourceType": "japanese",
+      "title": "「ARTEX」による攻撃を受けた米Orlando Healthのシステム停止についてまとめてみた",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/28/145622",
+      "publishedAt": "2026-12-28T05:56:22.000Z",
+      "summary": "2026年12月21日、米フロリダ州の医療機関Orlando Healthはサイバー事象(cyber event)でシステムに影響が出ていると公表し、12月24日にはAIエージェント型のペネトレーションテストツール「ARTEX」による攻撃と説明しました。ここでは関連する情報をまとめます。 一部システムを自ら停止 Orlando Healthは12月20日夜、一部の技術システムを自らオフラインにした。サイバー攻撃を受け、患者、職員と組織を保護するための予防措置だったと説明している(出典: 1)。以下の日時は米東部時間。 12月21日午前0時30分付の案内ではサイバー事象が複数の電子システムと電話回線に影響しており復旧作業中と説明していた *1 (出典: 8)。同日午前9時3分には公式Xでも同じ趣旨を公表(出典: 2)。広報担当者は22日までにランサムウェア攻撃かどうかへの回答を控えた(出典:"
+    },
+    {
+      "id": "s-ebbd21dbb8",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "publishedAt": "2026-12-28T05:46:55.000Z",
+      "summary": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists. The advisory, published yesterday on the Cacti project's GitHub page, lists versions 1.2.0 through 1.2.31 as affected, scores the flaw"
+    },
+    {
+      "id": "s-b9487b5210",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+      "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+      "publishedAt": "2026-12-28T05:41:08.000Z",
+      "summary": "Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces. The post Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-b8ecf05da1",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "publishedAt": "2026-12-28T04:34:56.000Z",
+      "summary": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe,"
+    },
+    {
+      "id": "s-28c1c0e386",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "publishedAt": "2026-12-28T04:16:20.000Z",
+      "summary": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages. The vulnerability, tracked as"
+    },
+    {
+      "id": "s-e585f7233b",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: GROWIにおける権限チェックの欠如の脆弱性",
+      "url": "https://jvn.jp/vu/JVNVU91629745/",
+      "publishedAt": "2026-12-28T03:15:00.000Z",
+      "summary": "JVNVU#91629745 GROWIにおける権限チェックの欠如の脆弱性 緊急 株式会社GROWIが提供するGROWIには、権限チェックの欠如の脆弱性が存在します。 GROWI v1.0.0からv8.0.11までのバージョン 株式会社GROWIが提供するGROWIには、次の脆弱性が存在します。 開発者によると、現時点で本脆弱性の悪用の事実までは確認されていないものの、悪用が疑われる事象が報告されているとのことです。 招待ユーザー有効化APIにおける権限チェックの欠如（ CWE-862 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N 基本値 8.6 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N 基本値 8.1 CVE-2026-158844 当該製品の有効なログインセッションを保持しているユーザが、管理者によって自身のアカウントに設定された制限を解除できる可能性があります。 結果として、管理者によって制限されていたページを閲覧されたり、編集されたりする可能性があります。 アップデートする 開発者が提供する情報をもとに、最新版へアップデートしてください。 本脆弱性は次のバージョンで修正されています。 ワークアラウンドを実施する 修正バージョンにアップデートできない場合、招待ユーザー有効化APIへのアクセスを遮断することで本脆弱性の影響を回避できます。 なお、すでに本脆弱性が悪用されていた場合、対策を適用してもアカウント設定は当初の状態に戻りません。 そのため、対策適用後には意図しない設定のアカウントがないかを確認してください。 詳細は、開発者が提供する情報を確認してください。 GROWI v8.0.12 ベンダ ステータス ステータス 最終更新日 ベンダの告知ページ 株式会社GROWI 2026/12/28 この脆弱性情報は、株式会社ベルコア・コンサルティング 高橋 柊 氏が製品開発者に直接報告し、製品開発者との調整を経て、製品利用者への周知を目的にJVNでの公表に至りました。 JPCERT 緊急報告 JPCERT REPORT CERT Advisory CPNI Advisory TRnotes CVE JVN iPedia JVN"
+    },
+    {
+      "id": "s-dbda015f54",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "委託先が測量や登記関連の書類を紛失 - 福岡県",
+      "url": "https://www.security-next.com/194727",
+      "publishedAt": "2026-12-28T02:47:42.000Z",
+      "summary": "委託先が測量や登記関連の書類を紛失 - 福岡県 福岡県は、農林業総合試験場豊前分場が敷地の測量や登記を委託している福岡県公共嘱託登記土地家屋調査士協会において、個人情報を含む書類が所在不明となっていることを明らかにした。 同県によれば、委託先の土地家屋調査士が業務に関する立会証明書兼筆界承諾書を紛失したもの。 添付資料には土地所有者25人分の氏名、登記簿上の住所、所有地番、地目、地積が記載されていた。また、承諾書には署名した3人の氏名、住所、電話番号、印影が含まれていた。 2026年10月3日に個人情報を含む書類を携帯して業務外の施設に立ち寄ったが、その後、土地所有者のもとへ向かう際、携帯していた書類が所在不明であることが判明した。 施設に立ち寄ったあとに不用品を処分したほか、帰所後、事務所内の不要な書類をシュレッダーで処分しており、各所やシュレッダーで裁断された紙片を確認したが発見できなかったという。 豊前分場と受託業者が、対象となる土地所有者を訪問し、経緯を説明するとともに謝罪を行っている。 （Security NEXT - 2026/12/28 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-8f36314f32",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "先週注目された記事（2026年12月20日〜2026年12月26日）",
+      "url": "https://www.security-next.com/194782",
+      "publishedAt": "2026-12-28T02:45:38.000Z",
+      "summary": "先週注目された記事（2026年12月20日〜2026年12月26日） 2026年12月20日から2026年12月26日までの1週間にSecurity NEXTにおいて注目度が高かった上位10記事は以下のとおり。 1位： 「iOS」などのゼロデイ脆弱性を修正 - Apple 2位： 「Node.js」に深刻なRCE脆弱性 - 早急に更新を 3位： 「Samba」が今月2度目のセキュ更新 - 深刻な脆弱性など修正 4位： 「ServiceNow」や「iOS」の脆弱性悪用に注意喚起 - 米当局 5位： ヤマハ製の無線LANアクセスポイント7モデルに脆弱性 6位： 「macOS」にアップデート、脆弱性へ対応 - 「Safari」にも更新版 7位： 「PHP」脆弱性15件を修正 - 5件が「クリティカル」 8位： Adobe、「AEM」など4製品にセキュ更新 - 深刻な脆弱性を修正 9位： 「VMware ESX」など複数製品にクリティカル脆弱性 - 修正版公開 10位： 日立製ストレージ複製管理ソフトに複数のクリティカル脆弱性 （Security NEXT - 2026/12/28 ） ツイート PR 関連記事"
+    },
+    {
+      "id": "s-1b5ef4ff88",
+      "source": "JPCERT/CC",
+      "sourceType": "official",
+      "title": "JVN: Tera Termおよび同梱のプラグインにおける複数の脆弱性",
+      "url": "https://jvn.jp/jp/JVN95360045/",
+      "publishedAt": "2026-12-28T02:45:00.000Z",
+      "summary": "JVN#95360045 Tera Termおよび同梱のプラグインにおける複数の脆弱性 TeraTerm Projectが提供するTera Termおよび同梱のTTSSH2プラグイン、TTProxyプラグインには、複数の脆弱性が存在します。 CVE-2026-137692 CVE-2026-137693、CVE-2026-137698 CVE-2026-137694、CVE-2026-137699 CVE-2026-137695、CVE-2026-137696、CVE-2026-137697 影響を受けるTTSSH2プラグインおよびTTProxyプラグインを含むTera Termのバージョンに関しては、開発者が提供する情報を確認してください。 TTSSH2 2.45から3.7.1 Tera Term 5.7.1およびそれ以前 TTProxy 1.0.0.27およびそれ以前 TTSSH2 1.00 alpha1から 3.7.1 TeraTerm Projectが提供するTera Termおよび同梱のTTSSH2プラグイン、TTProxyプラグインには、次の複数の脆弱性が存在します。 エラーハンドラーにおける整数アンダーフロー（ CWE-191 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H 基本値 8.8 CVE-2026-137692 境界外書き込み（ CWE-787 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N 基本値 8.7 CVE-2026-137693 Off-by-oneエラー（ CWE-193 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L 基本値 5.4 CVE-2026-137694 整数オーバーフロー（ CWE-190 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137695 受信パケットのデータ長算出処理における整数アンダーフロー（ CWE-191 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137696 境界外読み取り（ CWE-125 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L 基本値 5.4 CVE-2026-137697 符号付き数値から符号なし数値への変換エラー（ CWE-195 ） CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N 基本値 5.3 CVE-2026-137698 戻り値のチェック欠如（ CWE-252 ） CVSS:4.0/AV:N/A"
+    },
+    {
+      "id": "s-cb728a55a7",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "テネシー大学農業研究所「最高情報セキュリティ猫（Chief Infurmation Security Kitty）」、CISOと連名で年末年始の詐欺への注意喚起",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57182.html",
+      "publishedAt": "2026-12-27T23:15:03.000Z",
+      "summary": "135 views 米テネシー大学農業研究所（UTIA：University of Tennessee Institute of Agriculture）は 12 月 22 日、教職員向けのセキュリティニュースで、年末年始の詐欺に注意を呼びかけた。筆者は CISO（最高情報セキュリティ責任者）の Sandy Lindsey で、年末のあいさつには黒猫のグレイシー（Gracie）も名を連ねている。 黒猫グレイシーの肩書は「Chief In fur mation Security Kitty」だ。In for mation のつづりに、ふさふさの毛並みを意味する fur を忍ばせている。グレイシーは「CFO：Chief Feline Officer（最高ネコ責任者）」も兼務しており（ feline：猫の、ネコ科の）、 おしらせページにはクリスマスツリーの前に座る写真 も掲載されている。 注意喚起の中身は簡潔だ。忙しい時期は詐欺師に狙われやすいとして、メール、テキストメッセージ、電話のいずれでも「うますぎる話」「急がせる話」「どこかつじつまの合わない話」には特に用心するよう求めている。手口を細かく並べず、立ち止まるべき 3 つの兆候に絞った。 あわせて、サイバーセキュリティを含む必修研修の期限が 12 月 31 日であることも知らせている。未修了者のアカウントは自動処理で無効になるが、その日付は知らされていない。無効になった後に研修を修了すると復旧処理も自動で始まるが、完全に使えるようになるまで 2～3 時間かかることがあるという。 なお、大学の Sandy Lindsey CISO の紹介ページ には「大の猫好き（She is an animal lover who is crazy about cats.）」と記されている。 （ScanNetSecurity は 永世名誉編集長りく君 に敬意を表して猫ニュースを積極配信しています） 《ScanNetSecurity》 一次情報または関連リンク テネシー大学農業研究所 関連記事 りく君 永世名誉編集長就任のお知らせ 2024.10.21 Mon 8:20 nancoco、飼い主が急病や事故で倒れた際にペットの世話を引き継ぐアプリ「うちの子バトン」公開 2026.12.18 Fri 8:10 スペースデータ、カメラ映像から猫の異変に気づく見守り技術を開発 2026.12.11 Fri 8:15 WTW-NEKO（みてるちゃん猫）にハードコードされた認証情報の使用の脆弱性 2026.12.4 Fri 8:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-b160745a0d",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "Linuxの管理者権限は「偽の返事」で奪える　24年間見逃された脆弱性を技術解説",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news027.html",
+      "publishedAt": "2026-12-27T23:15:00.000Z",
+      "summary": "Linuxの一般ユーザーが、管理者のパスワードも他人の操作も必要とせず、最高権限のrootを取得できる。そんな脆弱性「FakeReply」が、D-Busの通信ライブラリ「libdbus」で見つかった。2002年から約24年間残り続けた問題は、なぜ見逃されてきたのか。"
+    },
+    {
+      "id": "s-05e7e34719",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "GMOサイバーセキュリティ byイエラエ、株式上場承認",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57181.html",
+      "publishedAt": "2026-12-27T23:10:02.000Z",
+      "summary": "172 views GMOサイバーセキュリティ byイエラエ株式会社は12月24日、東京証券取引所グロース市場への新規上場が承認されたと発表した。上場予定日は2027年2月3日。 同社が同日公表した取締役会決議の資料によると、公募による募集株式発行で調達する手取概算額は 13 億 9,800 万円で、人件費及び人材採用費、研究開発費、広告宣伝費に充当する。手取概算額は、想定発行価格 2,390 円を基礎として算出した見込額である。 調達資金の使途は下記の通り。 ・人件費及び人材採用費：7 億 9,800 万円 ホワイトハッカーを中心としたエンジニアの採用を強化し、増員に係る人件費及び採用費に充てる ・研究開発費（AIホワイトハッカー byGMO）：1 億 5,000 万円 ホワイトハッカーの知見を AI モデルに学習させたサイバーセキュリティ特化型 AI プラットフォームの研究開発に充てる。攻撃手法の予測精度の向上や新たな脅威への即応性の強化に加え、SOC 等の運用基盤への実装を含め、同社サービス全体へ適用範囲を拡大する ・研究開発費（GMOサイバー攻撃ネットde診断 ASM）：1 億 5,000 万円 同製品の機能を WAF へ横展開するとともに、提供領域を現在の「診断」から、検知した脅威の「対策・復旧」、常時の「監視・検知」へと拡大する ・広告宣伝費：3 億円 「AIホワイトハッカー byGMO」を活用したサービスと「GMOサイバー攻撃ネットde診断 ASM」の認知度向上及び新規顧客獲得のためのマーケティング施策に充てる いずれも2027年12月期と2028年12月期の 2 期にわたって充当する予定で、具体的な充当時期までは安全性の高い金融商品等で運用する方針である。 《ScanNetSecurity》 一次情報または関連リンク GMOサイバーセキュリティ byイエラエ 関連記事 牧田誠が語る イエラエセキュリティがGMOインターネットのグループ会社になった理由 2022.2.3 Thu 8:15 ほっかむりをねじりハチマキに変えて ～ 熊谷正寿に聞いた GMOサイバーセキュリティ byイエラエの目的 2022.4.4 Mon 8:10 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-d13ff3112e",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "「お名前.com デスクトップクラウド」12月24日付でサービス終了、不正アクセスの影響でデータ返却も不可",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57180.html",
+      "publishedAt": "2026-12-27T23:05:17.000Z",
+      "summary": "224 views GMOインターネットは12月24日、不正アクセスを受けて停止していたクラウドサービス「お名前.com デスクトップクラウド」を、同日付で終了すると発表しました。GMOインターネットは再開に向けて検討を重ねたものの、利用者の安全を最優先とする観点から終了を決めたと説明しています。 サーバー内に保存していた利用者のデータは、原則として返却、ダウンロード、複製の提供ができません。GMOインターネットによると、調査の結果、利用者の利用領域に不正なプログラムが置かれていた形跡を確認しました。データをそのまま渡すと、利用者のパソコンやネットワークに影響がおよぶ恐れがあるため、渡さない判断をしたとしています。 すでにサーバーからデータを取り出し、手元のパソコンや外部の保存先に保存している場合は、取り扱いに注意が必要です。GMOインターネットは、利用する際にウイルス対策ソフトでフルスキャンを実施するなど、一般的なセキュリティ対策を行うよう求めています。 代替サービスとして、乗り換えを申し込んだ利用者には「ConoHa byGMO」の「Windows Server RDS」を12月24日から提供します。利用を申告した月の翌月から6か月間は料金がかかりません。ただし、「お名前.com デスクトップクラウド」のサーバー内のデータを代替サービスへ移すことはできません。 サービス終了に伴う利用者側の手続きは不要です。一方、お名前.comの会員契約は自動では解約にならないため、解約を希望する場合は「お名前IDの削除」の手続きが必要です。問い合わせは、お名前.comの問い合わせフォームと電話（0120-195-595、平日10時～18時）で受け付けています。 「お名前.com デスクトップクラウド」が再開を断念しサービス終了、サーバー内のデータは返却できず 不正アクセスで停止中 《テクノエッジ編集部ピックアップ》 関連記事 「お名前.com」でまた不正アクセス、共用サーバーSDプランとお名前メールの認証情報が流出のおそれ FTPやWebメールは停止中 更新：お名前.comとConoHa WINGのレンタルサーバー、再開が遅延 一部顧客のサーバー内データに閲覧のおそれ お名前.comとConoHa WINGのレンタルサーバーが全サーバー停止、不正アクセスのおそれ 一次情報または関連リンク 「お名前.com デスクトップクラウド」サービス終了について | GMOインターネット株式会社 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-f558fe868f",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "チューリッヒ生命、顧客や募集人の情報最大150万件が漏えい 口座や健康情報は含まず",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57179.html",
+      "publishedAt": "2026-12-27T23:05:16.000Z",
+      "summary": "368 views チューリッヒ生命保険は12月25日、第三者による不正アクセスを受け、顧客の個人情報を含む情報 最大150万件が漏えいしたと公表しました。件数は12月24日20時時点のデータ件数で、人数とは異なります。 チューリッヒ生命によると、12月22日に顧客向けサイト「マイページ/Z-Life」と代理店向けサイト「Z-Navi」への不正アクセスを検知し、同日中に両サイトを停止してインターネット経由のアクセスを遮断しました。不正アクセスを受けた期間は、12月21日19時から22日15時までです。原因は調査中としています。 対象は、契約中の顧客（契約者、被保険者、受取人など）、解約や満了で契約が終了した過去の顧客、過去に申し込みや資料請求をした人、生命保険募集人です。漏えいした項目は、証券番号、氏名、生年月日、電話番号、住所、メールアドレス、お客さま番号、募集人コード、募集人登録番号です。口座情報、クレジットカード情報、マイナンバー、健康情報などの機微情報は含まないとしています。 チューリッヒ生命は12月22日11時30分から緊急メンテナンスを実施しており、ネットでの見積もりから申し込み、マイページ、Web請求、代理店ポータルなどが利用できません。再開時期は未定です。保険契約の手続きや保険金・給付金の支払いに影響はなく、各種の手続きと請求は電話で受け付けています。 漏えいの対象者はまだ特定できておらず、チューリッヒ生命は調査が完了次第、順次個別に連絡します。個別の連絡が困難な場合は、今回の公表をもって連絡に代えるとしています。現時点で、漏えいした情報の悪用による被害の報告は確認していません。 チューリッヒ生命は同社やや関係者を装った電話やメールよる詐欺のおそれがあるとして、不審なリンクやファイルを開かないよう呼びかけています。警察には報告済みで、関係当局への報告を含む対応を進めています。 チューリッヒ生命、不正アクセスで最大150万件の顧客情報が漏えい 過去の契約者や資料請求者も対象、マイページは停止中 《テクノエッジ編集部ピックアップ》 関連記事 損保ジャパン、委託先への不正アクセスで顧客情報が漏えい 氏名・連絡先・証券番号を含むデータは最大1162万件、健康情報を含む可能性も アイリスオーヤマ公式通販の漏えい、対象は最大約875万人に 原因はレビュー投稿機能の脆弱性、ホームセンター「ユニディ」公式サイトも対象 電子チケット「LivePocket」、メールアドレス1039万9360件が漏えい 委託先のメール配信サービスに不正アクセス、約28万件は本文も対象 一次情報または関連リンク 【第一報】当社システムへの不正アクセスに伴う お客さま情報の漏えいに関するお詫びとお知らせ | チューリッヒ生命 当社システムへの不正アクセスに伴うお客さま情報の漏えいに関するお詫びとお知らせ（FAQ） | チューリッヒ生命 【重要】緊急メンテナンスによる各種サービスの一時停止について | チューリッヒ生命 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-142b1e8225",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "ベネッセ、不正アクセス検知で「進研ゼミ」含む全デジタルサービスを停止",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57178.html",
+      "publishedAt": "2026-12-27T23:05:15.000Z",
+      "summary": "3516 views ベネッセコーポレーションは12月24日、一部の会員サイトで不正なアクセスを検知し、安全確認のため、個人向けと学校向けの全てのデジタルサービスを停止すると発表しました。 ベネッセは、不正なアクセスを検知したのは12月24日で、詳細は調査中としています。状況が判明し次第、報告する方針です。停止の理由については、利用者の個人情報を守り、安全にサービスを提供するための対応と説明しています。 ベネッセは通信教育「進研ゼミ」のほか、学校向けのICT学習ソフト「ミライシード」などを提供しています。ベネッセの公式サイトによると、進研ゼミ小学講座の受講者は約88万人、ミライシードの導入校は全国で1万700校です（いずれも2026年4月現在）。 ベネッセは11月にも、利用しているWebサービス「KARTE」への不正アクセスによる情報漏えいを公表しています。 ベネッセ、不正アクセスの検知で個人向け・学校向けの全デジタルサービスを停止 《テクノエッジ編集部ピックアップ》 関連記事 KARTE不正アクセス、プレイドが「解約後のデータ」漏えいを認める 取り込みデータは570社、連携用の認証情報は754社 楽天証券、KARTEへの不正アクセスで顧客の年代や性別など最大約156.8万件が漏えい Amazonとベネッセが子ども向けで連携強化、しまじろうの知育アプリ5本をKids+に 専用デザインのタブレットは4万1980円 一次情報または関連リンク 【重要】弊社デジタルサービスの安全確認のための停止について | 大切なお知らせ | 株式会社ベネッセコーポレーション 関連記事 1位はベネッセ、2位はサイバーセキュリティ基本法--2014年十大ニュース（JNSA） 2015.1.5 Mon 17:42 業務委託先の元契約社員が顧客情報を不正に持ち出し（ベネッセホールディングス） 2015.3.19 Thu 8:00 顧客情報漏えいにともなう情報セキュリティ対策費260億円を特別損失として計上(ベネッセホールディングス) 2015.2.10 Tue 12:00 ラックと合弁でベネッセグループの基幹情報システムの運用・保守を担う専門機能会社を設立(ベネッセHD) 2015.1.17 Sat 10:00 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-21699e6f5c",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "エン開発環境に不正アクセス、今後は本番環境のデータを使用しない運用を徹底",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57177.html",
+      "publishedAt": "2026-12-27T23:05:07.000Z",
+      "summary": "455 views エン株式会社は12月17日、同社開発環境への不正アクセスについて発表した。 これは同社の開発環境に外部から不正アクセスがあり、開発環境に保存されていた過去の個人情報の一部が漏えいした可能性が判明したというもの。 同社では12月7日に、同社開発環境への不正アクセスを確認後、不正アクセスに使用された認証情報の無効化と外部からのアクセスの遮断を行ない、関連するシステムの認証情報を変更するとともに、外部の専門機関と連携して調査を進めていた。 漏えいの可能性がある情報は下記の通り。 1.【en】チャレンジ！はたらく（※エンバイトの前身となる求人サイト） ・ユーザー 氏名、住所、電話番号、メールアドレス：23,371件 ・企業 氏名、電話番号、メールアドレス：1,722社 ※2011年8月～2012年12月のデータ 2.エン派遣、エンバイト ・ユーザー 氏名（カナ）、住所、電話番号、職歴：71件 ※2012～2013年当時のデータ（エンバイトは前身サイトである【en】チャレンジ！はたらくのデータ） ・ユーザー メールアドレス（配信エラーとなったメールアドレス）：198,967件 ※2019年10月時点のデータ 同社では対象者に順次、メールにて個別に連絡を行う。 同社によると、今回流出の可能性があるデータは、過去に一部の検証・開発目的で使用されたのち、開発環境内に残存していたデータで、同社では現在、開発環境で本番環境のデータを使用しない運用を徹底しているという。 同社では外部の専門機関の助言のもと、下記の再発防止策を徹底するとのこと。 ・開発環境に残っている過去のデータを改めて調査し、本番環境由来の個人情報を削除。 ・開発環境で本番環境のデータを使用しない運用を徹底し、開発環境に個人情報が含まれていないかを定期的に確認。 ・保有期間を過ぎた個人情報や、終了したサービスのデータを削除するルールの運用を徹底。 ・社内システムへのアクセス管理と認証を強化。 ・不正アクセスの監視体制を強化し、外部の専門機関と連携した点検を継続。 《ScanNetSecurity》 一次情報または関連リンク 当社開発環境への不正アクセス発生に関するお詫びとご報告 関連記事 楽天証券の情報漏えい、検証環境で「未加工の本番データ」を規定違反で利用 WAFの設定不備と重なり侵入許す 2026.12.14 Mon 8:05 ダークウェブでの会員情報販売報道、楽天グループが「事実確認されず」と見解 2026.12.14 Mon 8:05 楽天証券に不正アクセス、最大約1,125万口座の情報が漏えいした可能性 2026.11.20 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-08c2ccd8d7",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "エキスパートが過去に提供していた「旧チャプロ」に不正アクセス、APIキーの不正利用と利用料金が発生",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57176.html",
+      "publishedAt": "2026-12-27T23:05:05.000Z",
+      "summary": "213 views 株式会社エキスパートは12月16日、同社が過去に提供していた「旧チャプロ」への不正アクセスについて発表した。 これは12月13日から12月14日にかけて、同社が過去に提供していた「旧チャプロ」のシステムに外部から不正アクセスがあり、旧システムで同社が管理していた情報の一部が外部流出したというもの。 今回、不正アクセスの対象となった「旧チャプロ」は、同社が以前提供していたサービスで、すでにサービスの提供を終了し、閉鎖している。同社が現在、提供している「チャプロAI」は、新たに開発・構築したシステムで、不正アクセスの対象となった旧システムとは異なる。 同社では12月16日時点で、一部の販売代理店に関する情報の流出を確認している。また、旧チャプロの利用に際して、過去に登録のあった情報についても、一部が外部に流出した可能性がある。流出した情報および流出した可能性のある情報は、下記の通り。 ・氏名 ・メールアドレス ・住所 ・一部の販売代理店に関する登録情報 ・過去に旧チャプロに登録のあった一部のAPIキー 同社では対象者に順次、個別にメール等で案内を行う。 なお、過去に旧チャプロにAPIキーを登録した人については、不正利用による意図しない利用料金が発生する可能性があるため、速やかに各AIサービスの管理画面で、該当するAPIキーの削除と利用履歴・請求内容の確認をするよう呼びかけている。 同社では一部の顧客について、第三者によるAPIキーの不正利用と利用料金の発生を確認しており、同社が「責任を持って全額補償」する。 同社では引き続き、被害の全容解明、被害を受けたユーザーへの対応と補償、セキュリティ対策の強化、再発防止に取り組むとのこと。 《ScanNetSecurity》 一次情報または関連リンク 【第1報】旧チャプロにおける不正アクセスによる個人情報等の流出に関するお詫びとお知らせ 【第2報】サービス再開および情報流出に関する現在の対応状況について 【第3報】情報流出に関する調査状況とAPIキーの不正利用による被害の申告・補償について 関連記事 月額利用料の10％減額を調整 ～ 不正アクセスによるSpeeCAN RAIDEN停止 2026.12.21 Mon 8:05 大阪ガスのシステムに不正アクセス、一部のサービスを停止 2026.12.21 Mon 8:05 スカラコミュニケーションズ提供のアンケートフォームシステム「i-entry」に不正アクセス 2026.12.21 Mon 8:05 ECサイト「PAL CLOSET」に不正アクセス、約960万件の会員情報が漏えい 2026.12.21 Mon 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-05e7ff2534",
+      "source": "ScanNetSecurity",
+      "sourceType": "japanese",
+      "title": "伊藤忠テクノソリューションズ提供のクラウドサービス「StageCrew」に不正アクセス",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/28/57175.html",
+      "publishedAt": "2026-12-27T23:05:02.000Z",
+      "summary": "235 views 伊藤忠テクノソリューションズ株式会社は12月16日、同社提供のクラウドサービス「StageCrew」への不正アクセスについて発表した。 これは12月12日に、「StageCrew」への不審なIPアドレスからの不正アクセスを確認したため調査したところ、同サービスに保持されていた一部の認証情報が漏えいしたことに加え、顧客情報についても漏えいした可能性が判明したというもの。 同社では12月12日午前4時頃に、同サービス環境に対する不審なIPアドレスからの不正アクセスが発生し、同日午前12時から午後2時半頃には同サービスを契約している顧客の別システムに対し、同IPアドレスからの不正アクセスが発生している。 同社では同日午後3時頃に、同サービスのAIサービス基盤の異常により監視アラートが発報し、同時に同サービスのAIサービスとWebサービスを停止している。 同社では「StageCrew」を契約している顧客への影響について、顧客が契約している別システムに不正アクセスを試みた事が確認されているという。 同社では影響を受ける可能性がある顧客に対し、個別に状況を案内するとともに、認証情報の変更や不審なアクセスの確認など、必要な対応を依頼している。 同社では引き続き、事実関係の把握と影響範囲の特定を最優先に対応するとのこと。 《ScanNetSecurity》 一次情報または関連リンク 当社クラウドサービス「StageCrew」への不正アクセスによる情報漏洩について 関連記事 タワーレコード オンラインに不正アクセス、会員情報約1,100万件が流出 2026.12.16 Wed 8:10 幼児活動研究会のネットワークに環境寄生型攻撃 2026.12.15 Tue 8:05 「MUJIアプリ」への不正アクセス、新たにカード情報が外部からアクセスされた可能性も 2026.11.6 Fri 8:05 NHK文化センターに不正アクセス、受講者 約121万人の情報が漏えい 2026.12.18 Fri 8:05 ScanNetSecurityをフォローしよう！ @scannetsecurityをフォロー facebook シェア ポスト hatebu ブックマーク Pocket 後で読む"
+    },
+    {
+      "id": "s-6843b7ea4f",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "お名前.com デスクトップクラウド再開断念でサービス終了　データは“原則返却不可”",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news025.html",
+      "publishedAt": "2026-12-27T23:00:00.000Z",
+      "summary": "不正アクセスを受けた「お名前.com デスクトップクラウド」が2026年12月24日でサービスを終了した。利用領域に不正プログラムの形跡があり保存データは原則返却されず、代替環境の6カ月無償提供が案内されている。"
+    },
+    {
+      "id": "s-287e1a7007",
+      "source": "ITmedia NEWS セキュリティ",
+      "sourceType": "japanese",
+      "title": "OSSの「AIペンテストツール」6選を徹底比較　実運用で直面する限界も紹介",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news024.html",
+      "publishedAt": "2026-12-27T22:45:00.000Z",
+      "summary": "Aikido Securityは、OSSのAIペネトレーションテストツールを比較評価して6選を公開した。選定基準に加えて実運用で直面する限界についても解説している。"
+    }
+  ]
+}
