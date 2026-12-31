@@ -1,0 +1,241 @@
+{
+  "date": "2027-01-01",
+  "collectedAt": "2026-12-31T22:02:01.877Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-a3b9c2037c",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "publishedAt": "2026-12-31T20:56:54.000Z",
+      "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]"
+    },
+    {
+      "id": "s-02131063d5",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "publishedAt": "2026-12-31T16:14:11.000Z",
+      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]"
+    },
+    {
+      "id": "s-e5e990ce78",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "publishedAt": "2026-12-31T15:49:47.000Z",
+      "summary": "Vail Resorts data breach exposed personal info of 8.9 million guests By Bill Toulas December 31, 2026 10:49 AM 0 Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. Data breach alert and lookup service Have I Been Pwned (HIBP) analyzed the published data and found 8.9 million unique email addresses along with combinations of names, contact details, dates of birth, survey responses, Epic Pass purchases, and partial credit card details. According to the service, some guest records also contained estimated income ranges, while employee records included job titles and pay rates. Vail Resorts is one of the world&rsquo;s largest ski resort operators, with 42 mountain resorts across the United States, Canada, Australia, and Switzerland, over 15 million annual visitors, and $2.84 billion in annual revenue. The Vail Daily news publication said that the company's Chief Information Officer (CIO), in an email to employees, said that an unauthorized party accessed a limited portion of its network as part of a broader campaign targeting dozens of firms. The company's security systems detected the unauthorized activity, prompting its teams to contain the incident and notify federal law enforcement. Vail Resorts said the breach did not affect critical systems or disrupt mountain or business operations. The attack was claimed by the data extortion group &lsquo;Inception,&rsquo; which launched a large-scale hack"
+    },
+    {
+      "id": "s-96396d344e",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "publishedAt": "2026-12-31T15:17:26.000Z",
+      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In"
+    },
+    {
+      "id": "s-399793517e",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "publishedAt": "2026-12-31T14:45:30.000Z",
+      "summary": "Zoho confirms data breach after hackers compromise employee accounts By Bill Toulas December 31, 2026 09:45 AM 1 Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. The attacker leveraged their access to one of the accounts to reach an internal system hosting Zoho's records of customer interactions. The enterprise software vendor said it blocked access to the attackers upon detecting the compromise; however, the following details may have been exposed: Names, job titles, email addresses, and phone numbers Company names and addresses Subscription and renewal details, invoices, payments, and contracts Records of interactions with Zoho&rsquo;s sales and support teams Zoho underlined that business data stored in its applications, customer login credentials, password hashes, authentication tokens, payment card numbers, and bank account numbers were not compromised. Zoho Corporation is a multinational technology firm founded in 1996 that specializes in cloud-based business software and productivity tools. Its most notable offerings include Zoho CRM, Zoho Mail, Zoho Workplace, Zoho Books, Zoho Desk, Zoho One, and ManageEngine. The company warned users that attackers could leverage the stolen information to impersonate Zoho, colleagues, or suppliers in targeted phishing or payment fraud attempts. Communications that request payments or sensitive information and contain genuine invoicing or subscription det"
+    },
+    {
+      "id": "s-d5f6fd2bba",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+      "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "publishedAt": "2026-12-31T14:37:00.000Z",
+      "summary": "The company said it received the demand on December 30 and was investigating whether the attack was linked to a breach disclosed earlier this month, when a ransomware group claimed to have stolen data from four major Italian luxury brands."
+    },
+    {
+      "id": "s-b59ee3563a",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "「PaperCut」や「Trellix」などの脆弱性悪用で注意喚起 - 米当局",
+      "url": "https://www.security-next.com/194844",
+      "publishedAt": "2026-12-31T14:22:36.000Z",
+      "summary": "「PaperCut」や「Trellix」などの脆弱性悪用で注意喚起 - 米当局 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、悪用が確認されている脆弱性8件について注意喚起を行った。4製品が対象でいずれも年明け1月2日を対応期限としており、侵害調査も必要となる。 現地時間2026年12月30日に「悪用が確認された脆弱性カタログ（KEV）」へ8件の脆弱性をあらたに追加したもの。米行政機関における対応期限について、6件を2027年1月2日、残る2件を同月13日に指定している。また4件については侵害調査も求めている。 具体的には、印刷管理ソフトウェア「PaperCut NG」「同MF」に関する脆弱性あわせて4件を追加した。認証処理に問題がある「CVE-2026-94182」や、安全でないデシリアライズにより、一定の条件下で任意のコードを実行される「CVE-2026-160619」が含まれる。 アクセス制御の不備により設定を変更されるおそれがある「CVE-2026-160616」や、ファイルの保存先に関する検証不備の脆弱性「CVE-2026-160618」についても悪用を確認した。 開発元は複数の脆弱性を組み合わせた攻撃を確認しており、12月29日に「同26.0.8」および「同25.0.15」を公開している。 （Security NEXT - 2026/12/31 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-c2f91f5b1a",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "publishedAt": "2026-12-31T14:15:00.000Z",
+      "summary": "The French government took its tax website offline and suspended driver’s license applications following a cyber intrusion, with Prime Minister Sébastien Lecornu warning that an unprecedented wave of cyberattacks is disrupting public services."
+    },
+    {
+      "id": "s-d16b2ade6a",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+      "url": "https://therecord.media/spain-football-rfef-cyberattack",
+      "publishedAt": "2026-12-31T13:15:00.000Z",
+      "summary": "The Spanish national football team celebrates after defeating Argentina in the final of the 2026 World Cup. Credit: Bryan Berlin, via Wikimedia Commons Spanish soccer federation hit by cyberattack ahead of winter transfer window Spain’s national soccer federation disclosed a cyberattack Wednesday that affected the digital platform used to register players and issue licenses. The Royal Spanish Football Federation (RFEF) warned that users could experience temporary disruptions over the coming days as it gradually restores the platform, known as Fenix. The federation did not say whether hackers had accessed personal information or identify who was behind the attack. The incident was reported to Spain’s data protection regulator and other relevant authorities. Fenix is used by regional soccer federations and clubs across Spain to register players, coaches, referees and club officials, issue licenses and manage administrative tasks, including match scheduling and disciplinary sanctions. The platform handles sensitive personal information. Under the federation’s regulations, players applying for their first license must submit a copy of their national identity card or passport, while minors must provide authorization from a parent or legal guardian. The federation recorded approximately 1.13 million athlete licenses during the 2025–2026 season, according to its annual equality report. It is unclear how many individuals may have been affected by the attack. Spanish sports publicatio"
+    },
+    {
+      "id": "s-22b9a9a994",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+      "url": "https://isc.sans.edu/diary/rss/33664",
+      "publishedAt": "2026-12-31T12:39:55.000Z",
+      "summary": "As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year. I would like to take a moment to explain why and how the Internet Storm Center will move forward."
+    },
+    {
+      "id": "s-051f01863b",
+      "source": "CISA Advisories",
+      "sourceType": "official",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "publishedAt": "2026-12-31T12:00:00.000Z",
+      "summary": "CISA has added one new vulnerability to its&nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Bindi"
+    },
+    {
+      "id": "s-c925fe82a2",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "publishedAt": "2026-12-31T11:54:01.000Z",
+      "summary": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows,\" Vladimir Fedorov, GitHub's Chief Technology Officer, said in an X post. \"We took"
+    },
+    {
+      "id": "s-419584889c",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "European banks shut off online services as cyberattacks surge",
+      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "publishedAt": "2026-12-31T11:00:00.000Z",
+      "summary": "At least 18 banks in six European countries have restricted their online services over the past two weeks — some after security breaches, others as a precaution — amid growing concerns that AI-enabled cyberattacks could cause widespread disruption to the financial sector."
+    },
+    {
+      "id": "s-c0c0a380ee",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "publishedAt": "2026-12-31T10:47:21.000Z",
+      "summary": "Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-ba80044b76",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+      "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+      "publishedAt": "2026-12-31T10:30:44.000Z",
+      "summary": "CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-a11a4c8de9",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+      "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+      "publishedAt": "2026-12-31T10:11:07.000Z",
+      "summary": "Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-e18599940c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "publishedAt": "2026-12-31T08:51:31.000Z",
+      "summary": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported, citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or"
+    },
+    {
+      "id": "s-1ac00fd234",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "publishedAt": "2026-12-31T08:48:35.000Z",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An"
+    },
+    {
+      "id": "s-b0f0f1532c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+      "publishedAt": "2026-12-31T08:34:19.000Z",
+      "summary": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher"
+    },
+    {
+      "id": "s-71d4f39512",
+      "source": "SecurityWeek",
+      "sourceType": "media",
+      "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+      "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+      "publishedAt": "2026-12-31T08:33:19.000Z",
+      "summary": "Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 next. The post US Government Names Crypto Algorithms at Risk From AI Discoveries appeared first on SecurityWeek ."
+    },
+    {
+      "id": "s-bd3c600038",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "publishedAt": "2026-12-31T08:15:23.000Z",
+      "summary": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. [...]"
+    },
+    {
+      "id": "s-d5dcffe004",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "publishedAt": "2026-12-31T02:17:50.000Z",
+      "summary": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027. The cutoff comes eight years earlier than the plan the agency set on October 27. Deprecation means the agency now advises moving off the two"
+    },
+    {
+      "id": "s-f4e48ab6d4",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "publishedAt": "2026-12-31T01:18:44.000Z",
+      "summary": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications"
+    },
+    {
+      "id": "s-928245ecb2",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "publishedAt": "2026-12-31T01:14:13.000Z",
+      "summary": "An artificial intelligence (AI)-assisted operation has abused the anonymous ticket-creation functionality on HaloPSA 24 days before details of Halo2Shell became public. The activity involved Numa, an AI agent harness that's assessed to be used by a Russian-speaking operator to break into websites. It was observed on December 3, 2026, between 6:59 to 7:31 p.m. UTC, when anonymous POST \"/api/"
+    },
+    {
+      "id": "s-96baec53a3",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "publishedAt": "2026-12-30T22:47:28.000Z",
+      "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]"
+    },
+    {
+      "id": "s-baa8130d8f",
+      "source": "The Record",
+      "sourceType": "media",
+      "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+      "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "publishedAt": "2026-12-30T22:00:00.000Z",
+      "summary": "The NSA and several other agencies took an extra step in trying to warn about specific vulnerable cryptologic algorithms, saying organizations should replace four for higher-security, post-quantum encryption."
+    }
+  ]
+}
