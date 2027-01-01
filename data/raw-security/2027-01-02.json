@@ -1,0 +1,106 @@
+{
+  "date": "2027-01-02",
+  "collectedAt": "2027-01-01T22:01:45.319Z",
+  "sourceSuccessCount": 13,
+  "items": [
+    {
+      "id": "s-5abdb089e7",
+      "source": "Security NEXT",
+      "sourceType": "japanese",
+      "title": "MSP向け管理ソフト「HaloPSA」の脆弱性悪用 - 米当局が注意喚起",
+      "url": "https://www.security-next.com/194849",
+      "publishedAt": "2027-01-01T14:22:07.000Z",
+      "summary": "MSP向け管理ソフト「HaloPSA」の脆弱性悪用 - 米当局が注意喚起 米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、ITサービス事業者向けの業務管理ソフトウェア「HaloPSA」の脆弱性が悪用されているとして、注意を喚起した。 現地時間2026年12月31日、「悪用が確認された脆弱性カタログ（KEV）」に認証回避の脆弱性「CVE-2026-160777」を追加したもの。米行政機関における対応期限を2027年1月3日に指定しており、侵害調査も求めている。 同製品のチケット管理用APIに確認された脆弱性で、認証を必要とせずに任意のSQLを実行されるおそれがある。悪用されると管理者権限を持つAPIアプリケーションの作成や、管理者のパスワードのリセット、チケットの削除などが可能になるという。 CVE番号を採番したVulnCheckは、共通脆弱性評価システム「CVSSv4.0」のベーススコアを「9.3」、重要度を「クリティカル（Critical）」と評価している。 開発元のHalo Service Solutionsでは、2026年12月27日に問題を公表。ホスティング環境においてファイアウォールによる緩和策を講じるとともに、予防措置としてサービスを一時停止するなど対応を進め、翌28日に修正版「HaloPSA 2.250.115」をリリースした。 修正版をリリースした同日、修正プログラムが適用されていないセルフホスト環境の一部で脆弱性が悪用されていることを確認した。未修正の環境についてはネットワークを遮断し、修正前にログの保全やデータベースのバックアップを実施するよう強く求めた。 修正プログラムを適用しても侵害された状態から回復できないため、案内している「IoC（Indicators of Compromise）」情報や調査手順をもとに侵害調査を行うよう呼びかけている。 （Security NEXT - 2027/01/01 ） ツイート 関連リンク PR 関連記事"
+    },
+    {
+      "id": "s-ddc0c2c9a1",
+      "source": "BleepingComputer",
+      "sourceType": "media",
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "publishedAt": "2027-01-01T13:31:39.000Z",
+      "summary": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]"
+    },
+    {
+      "id": "s-24307db3be",
+      "source": "SANS ISC",
+      "sourceType": "media",
+      "title": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)",
+      "url": "https://isc.sans.edu/diary/rss/33666",
+      "publishedAt": "2027-01-01T13:20:57.000Z",
+      "summary": "Another site impersonating a legitimate software company to distribute malware Published : 2027-01-01. Last Updated : 2027-01-01 13:20:57 UTC by Brad Duncan (Version: 1) 0 comment(s) Introduction This diary reviews malicious activity on Thursday, 2026-12-31 from a campaign distributing malware through various sites impersonating legitimate software companies. The original writeup is available here . Pivoting in VirusTotal, I discovered malicious zip archives with the same SHA-256 hash from different malicious sites impersonating legitimate companies. At least one of these sites was still active, so I downloaded and ran a copy of the malware and ran it in my lab. Images Shown above: Example of a malicious site impersonating a legitimate company. Shown above: Malware installer from the downloaded zip archive. Shown above: Traffic from the infection filtered in Wireshark. Shown above: Malware persistent on the infected Windows host. Shown above: Other files persistent on the infected Windows host. Shown above: Another Windows executable making outbound connections over TCP ports 3333 and 3334. Shown above: A TCP stream of the encoded/encrypted traffic over TCP port 3334. Indicators SHA-256 hash: aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642 File size: 100,692,429 bytes File type: Zip archive data, at least v2.0 to extract File name: nvidia_broadcast_4.05.12.zip Downloaded from: hxxps[:]//www.nvidbroadcast[.]com/nvidia_broadcast_4.05.12.zip File description: Zi"
+    },
+    {
+      "id": "s-7eb745acd8",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "publishedAt": "2027-01-01T11:30:00.000Z",
+      "summary": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and"
+    },
+    {
+      "id": "s-90eb99858e",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "publishedAt": "2027-01-01T11:20:28.000Z",
+      "summary": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and"
+    },
+    {
+      "id": "s-0897eed15c",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "publishedAt": "2027-01-01T10:32:44.000Z",
+      "summary": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial"
+    },
+    {
+      "id": "s-e11e4fb4ad",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "publishedAt": "2027-01-01T07:02:29.000Z",
+      "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory."
+    },
+    {
+      "id": "s-2d88ff376e",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "publishedAt": "2027-01-01T06:54:38.000Z",
+      "summary": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not"
+    },
+    {
+      "id": "s-8b38d9f6c3",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "publishedAt": "2027-01-01T05:47:13.000Z",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027. \""
+    },
+    {
+      "id": "s-888326b900",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "publishedAt": "2027-01-01T02:03:26.000Z",
+      "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are"
+    },
+    {
+      "id": "s-94b0dd7a8d",
+      "source": "The Hacker News",
+      "sourceType": "media",
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "publishedAt": "2026-12-29T03:48:40.000Z",
+      "summary": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that"
+    }
+  ]
+}
